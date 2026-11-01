@@ -30,9 +30,9 @@ struct HomeDashboardView: View {
                         }
                     } else {
                         Button { showStart = true } label: {
-                            Label("开始自由训练", systemImage: "plus").frame(minWidth: 200, minHeight: 44)
+                            Label("开始自由训练", systemImage: "plus")
+                                .frame(maxWidth: .infinity, minHeight: 44)
                         }.modifier(NativePrimaryButtonStyle())
-                        .frame(maxWidth: .infinity)
                     }
                 }
                 HomePlanningSection(date: selectedDay)
