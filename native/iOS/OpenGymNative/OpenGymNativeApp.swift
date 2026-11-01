@@ -76,6 +76,10 @@ struct BackupFile: FileDocument {
 
 struct TrainingHome: View {
     @EnvironmentObject private var store: TrainingStore
+    @State private var selectedTab = 0
+    @State private var showSettings = false
+    @State private var showStartWorkout = false
+    @State private var showActiveWorkout = false
     private var colorScheme: ColorScheme? {
         switch store.backup?.raw["theme"]?.string { case "dark": return .dark; case "light": return .light; default: return nil }
     }
@@ -91,17 +95,78 @@ struct TrainingHome: View {
         }
     }
     var body: some View {
-        TabView {
-            NavigationStack { HomeDashboardView() }.tabItem { Label("首页", systemImage: "house") }
-            NavigationStack { PlansView() }.tabItem { Label("计划", systemImage: "calendar") }
-            NavigationStack { NativeHistoryView() }.tabItem { Label("历史", systemImage: "clock.arrow.circlepath") }
-            NavigationStack { NativeStatsView(store: store) }.tabItem { Label("统计", systemImage: "chart.bar") }
-            NavigationStack { ExerciseLibraryView() }.tabItem { Label("动作库", systemImage: "dumbbell") }
-            NavigationStack { NativeSettingsView(store: store) }.tabItem { Label("设置", systemImage: "gearshape") }
+        TabView(selection: $selectedTab) {
+            NavigationStack {
+                HomeDashboardView(showSettings: $showSettings, showStartWorkout: $showStartWorkout, showActiveWorkout: $showActiveWorkout)
+            }
+            .tabItem { Label("Home", systemImage: "house") }
+            .tag(0)
+
+            NavigationStack {
+                PlansView()
+            }
+            .tabItem { Label("Plan", systemImage: "calendar") }
+            .tag(1)
+
+            Color.clear
+                .tabItem { Label("Start", systemImage: "play.circle.fill") }
+                .tag(2)
+
+            NavigationStack {
+                NativeStatsView(store: store)
+            }
+            .tabItem { Label("Stats", systemImage: "chart.bar") }
+            .tag(3)
+
+            NavigationStack {
+                ExerciseLibraryView()
+            }
+            .tabItem { Label("Exercises", systemImage: "dumbbell") }
+            .tag(4)
         }
-        .overlay(alignment:.top){NativeSaveToast()}
+        .onChange(of: selectedTab) { oldTab, newTab in
+            if newTab == 2 {
+                selectedTab = oldTab == 2 ? 0 : oldTab
+                if store.backup?.active != nil {
+                    showActiveWorkout = true
+                } else {
+                    let planned = HomeSchedule.effective(store.backup, date: Date())
+                    if let first = planned.first,
+                       let routine = HomeSchedule.routines(store.backup).first(where: { $0["id"]?.string == first }) {
+                        let ids = (routine["ex"]?.array ?? []).compactMap({ $0.object?["id"]?.string ?? $0.string })
+                        if !ids.isEmpty {
+                            _ = store.perform { try $0.startWorkout(name: routine["name"]?.string ?? first, exerciseIDs: ids) }
+                            showActiveWorkout = true
+                        } else {
+                            showStartWorkout = true
+                        }
+                    } else {
+                        showStartWorkout = true
+                    }
+                }
+            }
+        }
+        .overlay(alignment: .top) { NativeSaveToast() }
         .preferredColorScheme(colorScheme)
         .tint(accent)
+        .sheet(isPresented: $showSettings) {
+            NavigationStack {
+                NativeSettingsView(store: store)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("完成") { showSettings = false }
+                        }
+                    }
+            }
+        }
+        .sheet(isPresented: $showStartWorkout) {
+            StartWorkoutView()
+        }
+        .sheet(isPresented: $showActiveWorkout) {
+            NavigationStack {
+                ActiveWorkoutView()
+            }
+        }
         .alert("操作未完成", isPresented: Binding(get: { store.error != nil }, set: { if !$0 { store.error = nil } })) {
             Button("好", role: .cancel) { store.error = nil }
         } message: { Text(store.error ?? "请重试") }

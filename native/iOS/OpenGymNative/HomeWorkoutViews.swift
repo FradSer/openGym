@@ -1,85 +1,593 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SwiftUI
+import Charts
 import OpenGymCore
 
 struct HomeDashboardView: View {
     @EnvironmentObject private var store: TrainingStore
-    @State private var showStart = false
+    @Binding var showSettings: Bool
+    @Binding var showStartWorkout: Bool
+    @Binding var showActiveWorkout: Bool
+    @State private var internalStart = false
     @State private var selectedDay = Date()
+
+    init(showSettings: Binding<Bool> = .constant(false),
+         showStartWorkout: Binding<Bool> = .constant(false),
+         showActiveWorkout: Binding<Bool> = .constant(false)) {
+        self._showSettings = showSettings
+        self._showStartWorkout = showStartWorkout
+        self._showActiveWorkout = showActiveWorkout
+    }
+
     private var workouts: [Workout] { store.backup?.workouts ?? [] }
     private var day: String { Self.dayString(selectedDay) }
     static func dayString(_ date: Date) -> String {
         let formatter = DateFormatter(); formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"; return formatter.string(from: date)
     }
+
     var body: some View {
-        List {
-            if !store.ready {
-                ContentUnavailableView("无法读取数据", systemImage: "externaldrive.badge.exclamationmark",
-                    description: Text("原文件未被重置。请查看错误并重试。"))
-                Button("重新读取") { store.reload() }
-            } else {
-                Section {
-                    Text(Date.now.formatted(date: .complete, time: .omitted)).foregroundStyle(.secondary)
-                    if let active = store.backup?.active {
-                        NavigationLink { ActiveWorkoutView() } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Label("继续 \(active.name)", systemImage: "play.fill").font(.headline)
-                                Text("\(active.completedSetCount) 组已完成 · 本机已保存").font(.subheadline)
-                            }
-                        }
-                    } else {
-                        Button { showStart = true } label: {
-                            Label("开始自由训练", systemImage: "plus")
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                        }.modifier(NativePrimaryButtonStyle())
+        ScrollView {
+            VStack(spacing: 16) {
+                // Header: openGym + date
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("openGym")
+                            .font(.system(size: 34, weight: .bold))
+                            .foregroundStyle(.primary)
+                        Text(Date().formatted(date: .complete, time: .omitted))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
+                    Spacer()
                 }
-                HomePlanningSection(date: selectedDay)
-                HomeGoalsSection()
-                HomeBodyweightCurve(store:store)
-                NativeSeasonDecoration(backup:store.backup)
-                Section("训练日历") {
-                    TrainingActivityHeatmap(workouts:workouts,selectedDay:$selectedDay)
-                    HStack { Button("前一周") { selectedDay = Calendar.current.date(byAdding: .day, value: -7, to: selectedDay) ?? selectedDay }; Spacer(); Button("后一周") { selectedDay = Calendar.current.date(byAdding: .day, value: 7, to: selectedDay) ?? selectedDay } }
-                    NavigationLink("编辑当天备注") { DayNoteEditor(date: selectedDay) }
-                    DatePicker("查看日期", selection: $selectedDay, displayedComponents: .date).datePickerStyle(.graphical)
-                    let sessions = workouts.filter { $0.date == day }
-                    if sessions.isEmpty { Text("这天没有训练记录").foregroundStyle(.secondary) }
-                    ForEach(sessions) { workout in
-                        NavigationLink { WorkoutReadView(workout: workout) } label: { WorkoutListLabel(workout: workout) }
-                    }
-                    if let note = store.backup?.raw["dayNotes"]?.object?[day] {
-                        Text(note.string ?? note.object?["text"]?.string ?? note.object?["note"]?.string ?? "").font(.callout)
-                    }
+                .padding(.horizontal, 4)
+                .padding(.top, 4)
+
+                // 1. Week strip & Today's Workout Card
+                HomeWeekStripCard(
+                    selectedDay: $selectedDay,
+                    showStartSheet: Binding(get: { showStartWorkout || internalStart }, set: { showStartWorkout = $0; internalStart = $0 }),
+                    showActiveWorkout: $showActiveWorkout
+                )
+
+                // 2. At the gym (Check in) Card
+                HomeGymCheckInCard()
+
+                // 3. Body weight Card
+                HomeWeightCard(store: store)
+
+                // 4. Streak & 12-Week Heatmap Card
+                HomeStreakCard(selectedDay: $selectedDay)
+
+                // 5. Recent Workouts Card
+                HomeRecentWorkoutsCard()
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 28)
+        }
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .frame(width: 36, height: 36)
+                        .background(Color.secondary.opacity(0.12), in: Circle())
                 }
-                Section("概览") {
-                    LabeledContent("已保存训练", value: "\(workouts.count) 次")
-                    LabeledContent("累计完成组", value: "\(workouts.reduce(0) { $0 + $1.completedSetCount }) 组")
-                    if store.backup?.raw["showWeightCard"]?.bool != false, let latest = store.backup?.raw["bodyweight"]?.array?.compactMap({ $0.object }).max(by: { ($0["d"]?.string ?? "") < ($1["d"]?.string ?? "") }), let weight = latest["w"]?.number {
-                        LabeledContent("最近体重", value: "\(weight.formatted()) \(store.backup?.unit ?? "kg")")
-                        Text(latest["d"]?.string ?? "").font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-                Section("身体记录") {
-                    NavigationLink("记录体重") { NativeBodyweightView(store: store) }
-                    NavigationLink("进度照片") { NativeProgressPhotosView(store: store) }
-                    NavigationLink("会员卡") { NativeCheckInView(store: store) }
-                }
-                Section("最近训练") {
-                    ForEach(Array(workouts.sorted { $0.date > $1.date }.prefix(5))) { workout in
-                        NavigationLink { WorkoutReadView(workout: workout) } label: { WorkoutListLabel(workout: workout) }
-                    }
-                    NavigationLink("查看全部历史") { NativeHistoryView() }
-                }
-                Section {
-                    Label("仅在本机保存；未连接服务器", systemImage: "iphone")
-                    Text("计划按本地日期与队列读取，自动进阶与训练建议引擎未迁移。")
-                }.font(.footnote).foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("openGym")
-        .sheet(isPresented: $showStart) { StartWorkoutView() }
+        .sheet(isPresented: $internalStart) {
+            StartWorkoutView()
+        }
+    }
+}
+
+struct HomeWeekStripCard: View {
+    @EnvironmentObject private var store: TrainingStore
+    @Binding var selectedDay: Date
+    @Binding var showStartSheet: Bool
+    @Binding var showActiveWorkout: Bool
+    @State private var weekOffset: Int = 0
+
+    private var today: Date { Date() }
+    private var workouts: [Workout] { store.backup?.workouts ?? [] }
+    private var doneDays: Set<String> { Set(workouts.map(\.date)) }
+
+    private var currentWeekDays: [Date] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.firstWeekday = (store.backup?.raw["weekStart"]?.number == 0) ? 1 : 2
+        let baseDate = calendar.date(byAdding: .weekOfYear, value: weekOffset, to: today) ?? today
+        let startOfWeek = calendar.dateInterval(of: .weekOfYear, for: baseDate)?.start ?? baseDate
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: startOfWeek) }
+    }
+
+    private var weekLabel: String {
+        if weekOffset == 0 { return "This week" }
+        guard let first = currentWeekDays.first, let last = currentWeekDays.last else { return "This week" }
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "d MMM"
+        return "\(f.string(from: first)) – \(f.string(from: last))"
+    }
+
+    private func dayAbbrev(_ date: Date) -> String {
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "EE"
+        let s = f.string(from: date).uppercased()
+        return String(s.prefix(2))
+    }
+
+    private var effectiveRoutineIDs: [String] {
+        HomeSchedule.effective(store.backup, date: selectedDay)
+    }
+
+    private var todayRoutine: [String: JSONValue]? {
+        guard let first = effectiveRoutineIDs.first else { return nil }
+        return HomeSchedule.routines(store.backup).first { $0["id"]?.string == first }
+    }
+
+    private func startRoutine(_ routine: [String: JSONValue]) {
+        let name = routine["name"]?.string ?? "Workout"
+        let ids = (routine["ex"]?.array ?? []).compactMap { $0.object?["id"]?.string ?? $0.string }
+        if !ids.isEmpty {
+            _ = store.perform { try $0.startWorkout(name: name, exerciseIDs: ids) }
+            showActiveWorkout = true
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            // Week navigation header
+            HStack {
+                Button { weekOffset -= 1 } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                }
+                Spacer()
+                Text(weekLabel)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button { weekOffset += 1 } label: {
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                }
+            }
+            .buttonStyle(.plain)
+
+            // 7 Weekday columns
+            HStack(spacing: 0) {
+                ForEach(currentWeekDays, id: \.self) { d in
+                    let iso = HomeDashboardView.dayString(d)
+                    let isToday = Calendar.current.isDateInToday(d)
+                    let isSelected = Calendar.current.isDate(d, inSameDayAs: selectedDay)
+                    let isDone = doneDays.contains(iso)
+                    let isPlanned = !HomeSchedule.effective(store.backup, date: d).isEmpty
+
+                    Button {
+                        selectedDay = d
+                    } label: {
+                        VStack(spacing: 6) {
+                            Text(dayAbbrev(d))
+                                .font(.caption2.bold())
+                                .foregroundStyle(.secondary)
+
+                            ZStack {
+                                if isToday {
+                                    Circle()
+                                        .fill(Color.green)
+                                        .frame(width: 32, height: 32)
+                                    Text("\(Calendar.current.component(.day, from: d))")
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.white)
+                                } else if isSelected {
+                                    Circle()
+                                        .strokeBorder(Color.primary, lineWidth: 2)
+                                        .frame(width: 32, height: 32)
+                                    Text("\(Calendar.current.component(.day, from: d))")
+                                        .font(.subheadline)
+                                        .foregroundStyle(.primary)
+                                } else {
+                                    Text("\(Calendar.current.component(.day, from: d))")
+                                        .font(.subheadline)
+                                        .foregroundStyle(.primary)
+                                        .frame(width: 32, height: 32)
+                                }
+                            }
+
+                            // Dot indicator
+                            Circle()
+                                .fill(isDone ? Color.green : (isPlanned ? Color.orange : Color.clear))
+                                .frame(width: 5, height: 5)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            Divider().padding(.vertical, 2)
+
+            // Today's workout row
+            if let active = store.backup?.active {
+                HStack(spacing: 12) {
+                    Image(systemName: "play.fill")
+                        .font(.title3)
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(Color.orange, in: RoundedRectangle(cornerRadius: 10))
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("TODAY").font(.caption2.bold()).foregroundStyle(.orange)
+                        Text(active.name).font(.headline).lineLimit(1)
+                        Text("\(active.completedSetCount) 组已完成").font(.caption).foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+
+                    NavigationLink {
+                        ActiveWorkoutView()
+                    } label: {
+                        Text("Resume")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(Color.orange, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            } else if let routine = todayRoutine {
+                HStack(spacing: 12) {
+                    Image(systemName: "dumbbell.fill")
+                        .font(.title3)
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(Color.green, in: RoundedRectangle(cornerRadius: 10))
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("TODAY").font(.caption2.bold()).foregroundStyle(.secondary)
+                        Text(routine["name"]?.string ?? "Pull Day").font(.headline).lineLimit(1)
+                    }
+
+                    Spacer()
+
+                    MiniRoutineBodyMap(routines: [routine], backup: store.backup)
+
+                    Button {
+                        startRoutine(routine)
+                    } label: {
+                        Text("Start")
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(Color.green, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            } else {
+                HStack(spacing: 12) {
+                    Image(systemName: "moon.fill")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                        .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("TODAY").font(.caption2.bold()).foregroundStyle(.secondary)
+                        Text("Rest day").font(.headline)
+                    }
+                    Spacer()
+                }
+            }
+
+            // Choose a different workout button
+            if store.backup?.active == nil {
+                HStack {
+                    Spacer()
+                    Button {
+                        showStartSheet = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                            Text("Choose a different workout")
+                        }
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.green)
+                    }
+                    Spacer()
+                }
+                .padding(.top, 4)
+            }
+        }
+        .padding(16)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+struct HomeGymCheckInCard: View {
+    @EnvironmentObject private var store: TrainingStore
+    var body: some View {
+        if store.backup?.raw["checkIn"]?.bool != false {
+            NavigationLink {
+                NativeCheckInView(store: store)
+            } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "qrcode")
+                        .font(.title2)
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(Color.blue, in: RoundedRectangle(cornerRadius: 10))
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("At the gym").font(.caption2.bold()).foregroundStyle(.secondary)
+                        Text("Check in").font(.headline).foregroundStyle(.primary)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: "chevron.right")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(16)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
+struct HomeWeightCard: View {
+    @ObservedObject var store: TrainingStore
+    @State private var showWeighIn = false
+    @State private var showGoalSheet = false
+
+    private var unit: String { store.backup?.unit ?? "kg" }
+    private var rawWeights: [[String: JSONValue]] { (store.backup?.raw["bodyweight"]?.array ?? []).compactMap(\.object) }
+    private var latestWeight: [String: JSONValue]? {
+        rawWeights.max(by: { ($0["d"]?.string ?? "") < ($1["d"]?.string ?? "") })
+    }
+    private var prevWeight: [String: JSONValue]? {
+        let sorted = rawWeights.sorted(by: { ($0["d"]?.string ?? "") < ($1["d"]?.string ?? "") })
+        return sorted.count > 1 ? sorted[sorted.count - 2] : nil
+    }
+    private var delta: Double? {
+        guard let cur = latestWeight?["w"]?.number, let prev = prevWeight?["w"]?.number else { return nil }
+        return cur - prev
+    }
+    private var targetWeight: Double? {
+        guard let n = store.backup?.raw["targetW"]?.number, n.isFinite, n > 0 else { return nil }
+        return n
+    }
+
+    var body: some View {
+        if store.backup?.raw["showWeightCard"]?.bool != false {
+            VStack(alignment: .leading, spacing: 12) {
+                // Header
+                HStack {
+                    Text("Body weight").font(.headline).foregroundStyle(.primary)
+                    Spacer()
+                    if let target = targetWeight {
+                        Button { showGoalSheet = true } label: {
+                            HStack(spacing: 3) {
+                                Image(systemName: "target")
+                                Text("\(target.formatted())")
+                            }
+                            .font(.caption.bold())
+                            .foregroundStyle(.yellow)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Color.yellow.opacity(0.15), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Button { showWeighIn = true } label: {
+                        HStack(spacing: 3) {
+                            Image(systemName: "plus")
+                            Text("Log")
+                        }
+                        .font(.caption.bold())
+                        .foregroundStyle(Color.green)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Color.green.opacity(0.15), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                // Big number & delta
+                if let latest = latestWeight, let w = latest["w"]?.number {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text("\(w.formatted())")
+                            .font(.system(size: 34, weight: .bold))
+                            .foregroundStyle(.primary)
+                        Text(unit)
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+
+                        if let d = delta, abs(d) >= 0.05 {
+                            HStack(spacing: 2) {
+                                Image(systemName: d > 0 ? "arrow.up" : "arrow.down")
+                                Text(String(format: "%.1f", abs(d)))
+                            }
+                            .font(.subheadline.bold())
+                            .foregroundStyle(d < 0 ? Color.green : Color.orange)
+                        }
+
+                        Spacer()
+
+                        if let dateStr = latest["d"]?.string {
+                            Text(dateStr).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+
+                    if let target = targetWeight {
+                        let diff = w - target
+                        HStack(spacing: 4) {
+                            Image(systemName: "target").font(.caption2)
+                            Text("Goal \(target.formatted()) \(unit) · \(String(format: "%.1f", abs(diff))) \(unit) to \(diff > 0 ? "lose" : "gain")")
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.yellow)
+                    }
+
+                    // Chart
+                    HomeBodyweightChartContent(store: store)
+
+                    // All weigh-ins link
+                    HStack {
+                        Spacer()
+                        NavigationLink {
+                            NativeBodyweightView(store: store)
+                        } label: {
+                            HStack(spacing: 2) {
+                                Text("All weigh-ins")
+                                Image(systemName: "chevron.right")
+                            }
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Color.green)
+                        }
+                    }
+                } else {
+                    Text("No weigh-ins yet. Log your weight to start the curve.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .padding(.vertical, 6)
+                }
+            }
+            .padding(16)
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+            .sheet(isPresented: $showWeighIn) {
+                NavigationStack {
+                    NativeBodyweightView(store: store)
+                }
+            }
+            .sheet(isPresented: $showGoalSheet) {
+                NavigationStack {
+                    HomeGoalsSection()
+                }
+            }
+        }
+    }
+}
+
+struct HomeBodyweightChartContent: View {
+    @ObservedObject var store: TrainingStore
+    @State private var selected: Date?
+    private var unit: String { store.backup?.unit ?? "kg" }
+    private var values: HomeVisualData.Weights { HomeVisualData.weights(store.backup?.raw["bodyweight"]?.array ?? [], unit: unit) }
+    private var points: [HomeVisualData.WeightPoint] { Array(values.points.suffix(30)) }
+    private var goal: Double? { guard let n = store.backup?.raw["targetW"]?.number, n.isFinite, n > 0, n <= 10000 else { return nil }; return n }
+
+    var body: some View {
+        if points.isEmpty {
+            EmptyView()
+        } else {
+            Chart {
+                ForEach(points) { point in
+                    LineMark(x: .value("Date", point.date), y: .value(unit, point.weight))
+                        .foregroundStyle(Color.green)
+                    AreaMark(x: .value("Date", point.date), y: .value(unit, point.weight))
+                        .foregroundStyle(LinearGradient(colors: [Color.green.opacity(0.2), Color.clear], startPoint: .top, endPoint: .bottom))
+                    PointMark(x: .value("Date", point.date), y: .value(unit, point.weight))
+                        .foregroundStyle(Color.green)
+                        .symbolSize(14)
+                }
+                if let goal {
+                    RuleMark(y: .value("Goal", goal))
+                        .foregroundStyle(.yellow)
+                        .lineStyle(StrokeStyle(dash: [4, 4]))
+                }
+            }
+            .chartYScale(domain: .automatic(includesZero: false))
+            .chartXSelection(value: $selected)
+            .frame(height: 120)
+        }
+    }
+}
+
+struct HomeStreakCard: View {
+    @EnvironmentObject private var store: TrainingStore
+    @Binding var selectedDay: Date
+    private var workouts: [Workout] { store.backup?.workouts ?? [] }
+    private var streak: Int {
+        let dates = Set(workouts.map(\.date))
+        if dates.isEmpty { return 0 }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.firstWeekday = 2
+        var current = Date()
+        var count = 0
+        while true {
+            guard let interval = calendar.dateInterval(of: .weekOfYear, for: current) else { break }
+            let weekDays = (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: interval.start) }.map(HomeDashboardView.dayString)
+            if weekDays.contains(where: { dates.contains($0) }) {
+                count += 1
+                guard let prev = calendar.date(byAdding: .weekOfYear, value: -1, to: current) else { break }
+                current = prev
+            } else {
+                break
+            }
+        }
+        return count
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 7) {
+                Image(systemName: "flame.fill")
+                    .font(.title2)
+                    .foregroundStyle(.orange)
+                Text("\(streak) week streak")
+                    .font(.title3.bold())
+                Spacer()
+            }
+
+            TrainingActivityHeatmap(workouts: workouts, selectedDay: $selectedDay)
+        }
+        .padding(16)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+struct HomeRecentWorkoutsCard: View {
+    @EnvironmentObject private var store: TrainingStore
+    private var workouts: [Workout] { store.backup?.workouts ?? [] }
+    var body: some View {
+        if !workouts.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Recent workouts").font(.headline)
+                    Spacer()
+                    NavigationLink {
+                        NativeHistoryView()
+                    } label: {
+                        Text("All history >").font(.subheadline).foregroundStyle(Color.green)
+                    }
+                }
+
+                ForEach(Array(workouts.sorted { $0.date > $1.date }.prefix(3))) { workout in
+                    NavigationLink {
+                        WorkoutReadView(workout: workout)
+                    } label: {
+                        WorkoutListLabel(workout: workout)
+                    }
+                    .buttonStyle(.plain)
+                    if workout.id != workouts.sorted(by: { $0.date > $1.date }).prefix(3).last?.id {
+                        Divider()
+                    }
+                }
+            }
+            .padding(16)
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        }
     }
 }
 
