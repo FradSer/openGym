@@ -1,0 +1,15 @@
+scopes:
+    - name: api
+      description: server-side API, coach core logic, and database routines in api/; does not cover frontend client code or MCP tools
+    - name: cat
+      description: exercise catalogue metadata and browse definitions in catalogue/; does not cover frontend views or API routes
+    - name: fe
+      description: frontend web application, UI components, views, and mobile assets in frontend/; does not cover the backend API or CLI tools
+    - name: infra
+      description: deployment configurations, Kubernetes manifests, Helm charts, and dockerfiles in helm/, kubernetes/, and web/; does not cover app source code
+    - name: mcp
+      description: Model Context Protocol tools and client integration in mcp/; does not cover the main backend api/ directory
+    - name: scripts
+      description: build helpers, icon generation, and maintenance utilities in scripts/; does not cover CI/CD workflows or app source code
+    - name: web
+      description: landing pages, marketing site, and short links in website/; does not cover the main frontend application
