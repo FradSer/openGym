@@ -66,20 +66,17 @@ final class OpenGymNativeUITests: XCTestCase {
         let start = app.buttons["开始自由训练"]
         if start.waitForExistence(timeout: 5) {
             start.tap()
-            // Wait for sheet to appear
-            let sheet = app.sheets.firstMatch
-            if sheet.waitForExistence(timeout: 5) {
+            // Wait for sheet content to appear (look for the name field)
+            let nameField = app.textFields["训练名称"]
+            if nameField.waitForExistence(timeout: 8) {
                 screenshot("13-start-workout-sheet")
-                let nameField = app.textFields["训练名称"]
-                if nameField.waitForExistence(timeout: 3) {
-                    nameField.tap()
-                    nameField.typeText("Hypertrophy E2E")
-                }
+                nameField.tap()
+                nameField.typeText("Hypertrophy E2E")
                 // Add exercise ID
                 let exerciseField = app.textFields["动作 ID，每行一个"]
                 if exerciseField.waitForExistence(timeout: 3) {
                     exerciseField.tap()
-                    exerciseField.typeText("0025")
+                    exerciseField.typeText("0025\n")
                 }
                 let startBtn = app.buttons["开始"]
                 if startBtn.waitForExistence(timeout: 3) {
@@ -116,17 +113,23 @@ final class OpenGymNativeUITests: XCTestCase {
         if more.waitForExistence(timeout: 5) {
             more.tap()
             sleep(1)
-            let library = app.cells.matching(NSPredicate(format: "label CONTAINS[c] 'Exercis' OR label CONTAINS[c] '动作' OR label CONTAINS[c] 'dumbbell'")).firstMatch
-            if library.waitForExistence(timeout: 5) {
-                library.tap()
+            screenshot("06-more")
+            // Try to find and tap Exercises/Library row
+            let libraryRow = app.staticTexts["Exercises"]
+            if libraryRow.waitForExistence(timeout: 5) {
+                libraryRow.tap()
                 _ = app.navigationBars.firstMatch.waitForExistence(timeout: 5)
+                sleep(1)
                 screenshot("17-exercise-library")
                 app.navigationBars.buttons.firstMatch.tap()
+                _ = app.buttons["更多"].waitForExistence(timeout: 5)
             }
-            let settings = app.cells.matching(NSPredicate(format: "label CONTAINS[c] 'Setting' OR label CONTAINS[c] '设置' OR label CONTAINS[c] 'gearshape'")).firstMatch
-            if settings.waitForExistence(timeout: 5) {
-                settings.tap()
+            // Try to find and tap Settings row
+            let settingsRow = app.staticTexts["Settings"]
+            if settingsRow.waitForExistence(timeout: 5) {
+                settingsRow.tap()
                 _ = app.navigationBars.firstMatch.waitForExistence(timeout: 5)
+                sleep(1)
                 screenshot("18-settings")
                 app.navigationBars.buttons.firstMatch.tap()
             }
