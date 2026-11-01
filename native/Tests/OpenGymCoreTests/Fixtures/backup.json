@@ -1,0 +1,11 @@
+{
+  "unit": "lb",
+  "restSec": 90,
+  "workouts": [{"id":"legacy-1","d":"2026-08-08","start":1000,"end":2000,"name":"Push","bw":180,"routineIds":["routine-1"],"routineId":"routine-1","entries":[{"id":"0025","sets":[{"done":true,"w":60,"r":8}],"topW":60,"target":{"sets":1,"reps":8}}],"prs":[]}],
+  "active": null,
+  "routines": [{"id":"routine-1","name":"Push","ex":[{"id":"0025","sets":3,"reps":8}]}],
+  "customEx": [{"id":"custom-1","name":"Custom movement"}],
+  "futureField": {"preserved":true,"nested":[1,null,"x"]},
+  "bodyweight": [{"d":"2026-08-08","w":180}],
+  "_ts": 1786147200000
+}

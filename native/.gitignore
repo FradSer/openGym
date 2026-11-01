@@ -1,0 +1,7 @@
+.build/
+.cache/
+.config/
+.security/
+.swiftpm/
+.DS_Store
+*.xcodeproj/xcuserdata/

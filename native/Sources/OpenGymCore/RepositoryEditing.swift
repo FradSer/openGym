@@ -1,0 +1,319 @@
+import Foundation
+
+extension WorkoutRepository {
+    /// Persist an ordinary profile preference or auxiliary collection. Training state has dedicated APIs.
+    public func setValue(key: String, value: JSONValue) throws {
+        guard !["active", "workouts", "unit"].contains(key), !key.isEmpty, key.count <= 100 else {
+            throw GymError.invalidInput("此字段必须使用专用编辑操作")
+        }
+        var next = state
+        next.backup.raw[key] = value
+        if key == "restSound" { next.backup.raw["classicChime"] = .bool(value.string == "classic") }
+        try commit(next)
+    }
+
+    public func upsert(collection: String, item: [String: JSONValue]) throws {
+        guard ["routines","customEx","bodyweight","measurements","customMeasurements","equipProfiles","checkins","checkIn","cards"].contains(collection),
+              let id = item["id"]?.string, !id.isEmpty else { throw GymError.invalidInput("集合或记录 ID 无效") }
+        var next = state
+        var rows = next.backup.raw[collection]?.array ?? []
+        if let i = rows.firstIndex(where: { $0.object?["id"]?.string == id }) { rows[i] = .object(item) }
+        else { rows.append(.object(item)) }
+        guard rows.count <= 20_000 else { throw GymError.invalidInput("记录过多") }
+        next.backup.raw[collection] = .array(rows)
+        try commit(next)
+    }
+
+    public func remove(collection: String, id: String) throws {
+        guard ["routines","customEx","bodyweight","measurements","customMeasurements","equipProfiles","checkins","checkIn","cards"].contains(collection) else {
+            throw GymError.invalidInput("集合无效")
+        }
+        var next = state
+        next.backup.raw[collection] = .array((next.backup.raw[collection]?.array ?? []).filter { $0.object?["id"]?.string != id })
+        if collection == "routines" {
+            for key in ["week", "dayPlan"] {
+                if var plan = next.backup.raw[key]?.object {
+                    for (day, value) in plan {
+                        if let ids = value.array { plan[day] = .array(ids.filter { $0.string != id }) }
+                        else if value.string == id { plan.removeValue(forKey: day) }
+                    }
+                    next.backup.raw[key] = .object(plan)
+                }
+            }
+            if var rotation = next.backup.raw["rotation"]?.object {
+                rotation["sequence"] = .array((rotation["sequence"]?.array ?? []).filter { $0.string != id })
+                next.backup.raw["rotation"] = .object(rotation)
+            }
+            // Queue shapes vary; do not silently alter a live queue without its scheduler.
+            if next.backup.raw["queue"] != nil && next.backup.raw["queue"] != .null {
+                throw GymError.invalidInput("存在轮转队列，请先清除队列后删除例程")
+            }
+        }
+        try commit(next)
+    }
+
+    public func deleteWorkout(id: String) throws {
+        var next = state
+        next.backup.raw["workouts"] = .array((next.backup.raw["workouts"]?.array ?? []).filter { $0.object?["id"]?.string != id })
+        try commit(next)
+    }
+
+    public func updateActive(name: String, notes: String) throws {
+        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, name.count <= 200, notes.count <= 10_000 else {
+            throw GymError.invalidInput("名称或备注无效")
+        }
+        try editActive { active in active["name"] = .string(name); active["note"] = .string(notes) }
+    }
+
+    public func addActiveEntry(exerciseID: String) throws {
+        guard !exerciseID.isEmpty, exerciseID.count <= 200 else { throw GymError.invalidInput("动作 ID 无效") }
+        try editActive { active in
+            var entries = active["entries"]!.array!
+            guard entries.count < 500 else { throw GymError.invalidInput("动作过多") }
+            entries.append(.object(["id": .string(exerciseID), "sets": .array([]), "target": .object(defaultTarget(exerciseID: exerciseID))]))
+            active["entries"] = .array(entries)
+        }
+    }
+    public func removeActiveEntry(entryIndex: Int) throws {
+        try editActive { active in
+            var entries = active["entries"]!.array!
+            guard entries.indices.contains(entryIndex) else { throw GymError.invalidInput("动作不存在") }
+            entries.remove(at: entryIndex); active["entries"] = .array(entries)
+        }
+    }
+    public func reorderActiveEntry(from: Int, to: Int) throws {
+        try editActive { active in
+            var entries = active["entries"]!.array!
+            guard entries.indices.contains(from), entries.indices.contains(to) else { throw GymError.invalidInput("动作位置无效") }
+            let row = entries.remove(at: from); entries.insert(row, at: to); active["entries"] = .array(entries)
+        }
+    }
+    public func updateActiveEntry(entryIndex: Int, fields: [String: JSONValue]) throws {
+        guard Set(fields.keys).isSubset(of: ["note","target","sg","ss","superset"]) else { throw GymError.invalidInput("动作字段不可编辑") }
+        try editActiveEntry(entryIndex) { row in row.merge(fields) { _, new in new } }
+    }
+    public func addActiveSet(entryIndex: Int, fields: [String: JSONValue]) throws {
+        var row = fields; row["done"] = .bool(false); row.removeValue(forKey: "at")
+        try SetSemantics.validate(row, completed: false)
+        try editActiveEntry(entryIndex) { entry in
+            var sets = entry["sets"]!.array!
+            guard sets.count < 500 else { throw GymError.invalidInput("组数过多") }
+            sets.append(.object(row)); entry["sets"] = .array(sets)
+        }
+    }
+    public func updateActiveSet(entryIndex: Int, setIndex: Int, fields: [String: JSONValue]) throws {
+        guard fields["done"] == nil, fields["at"] == nil else { throw GymError.invalidInput("请使用完成操作") }
+        try editActiveEntry(entryIndex) { entry in
+            var sets = entry["sets"]!.array!
+            guard sets.indices.contains(setIndex) else { throw GymError.invalidInput("组不存在") }
+            var row = sets[setIndex].object!
+            row.merge(fields) { _, new in new }
+            try SetSemantics.validate(row, completed: row["done"]?.bool == true)
+            sets[setIndex] = .object(row); entry["sets"] = .array(sets)
+        }
+    }
+    public func deleteActiveSet(entryIndex: Int, setIndex: Int) throws {
+        try editActiveEntry(entryIndex) { entry in
+            var sets = entry["sets"]!.array!
+            guard sets.indices.contains(setIndex) else { throw GymError.invalidInput("组不存在") }
+            sets.remove(at: setIndex); entry["sets"] = .array(sets)
+        }
+    }
+    public func setRest(seconds: Int, now: Date = Date()) throws {
+        guard (0...3600).contains(seconds) else { throw GymError.invalidInput("休息应为 0–3600 秒") }
+        var next = state
+        next.restDeadline = seconds == 0 ? nil : now.timeIntervalSince1970 * 1000 + Double(seconds * 1000)
+        try commit(next)
+    }
+    func editActive(_ change: (inout [String: JSONValue]) throws -> Void) throws {
+        guard var active = state.backup.active?.raw else { throw GymError.noActiveWorkout }
+        try change(&active)
+        var next = state; next.backup.raw["active"] = .object(active); try commit(next)
+    }
+    func editActiveEntry(_ index: Int, _ change: (inout [String: JSONValue]) throws -> Void) throws {
+        try editActive { active in
+            var entries = active["entries"]!.array!
+            guard entries.indices.contains(index) else { throw GymError.invalidInput("动作不存在") }
+            var entry = entries[index].object!; try change(&entry)
+            entries[index] = .object(entry); active["entries"] = .array(entries)
+        }
+    }
+}
+
+extension WorkoutRepository {
+    /// Starts at the routine's explicit prescription, without automatic progression.
+    func routineWorkout(id: String, now: Date) throws -> [String: JSONValue] {
+        guard let routine = (state.backup.raw["routines"]?.array ?? []).compactMap(\.object).first(where: { $0["id"]?.string == id }),
+              let configs = routine["ex"]?.array, !configs.isEmpty else { throw GymError.invalidInput("例程不存在或无动作") }
+        var entries: [JSONValue] = []
+        for config in configs {
+            guard let cfg = config.object, let exerciseID = cfg["id"]?.string else { throw GymError.invalidInput("例程动作无效") }
+            try SetSemantics.validateModes(cfg)
+            // Automatic complex prescriptions need the original progression engine, not guessed loads.
+            for key in ["warmup","pyramid","pyramidWeight","intensifier","backoff","rowReps"] {
+                if let value = cfg[key], value != .null, value != .array([]), value != .bool(false) {
+                    throw GymError.invalidInput("此例程含自动热身/金字塔/强化处方，请使用自由训练手动录组；未自动推断")
+                }
+            }
+            if (cfg["warmupSets"]?.number ?? 0) > 0 { throw GymError.invalidInput("自动热身组尚未迁移，请手动录组") }
+            let number = cfg["sets"]?.number ?? 3
+            guard number.isFinite, number.rounded() == number, number >= 1, number <= 500 else { throw GymError.invalidInput("计划组数无效") }
+            let mode = SetSemantics.mode(cfg)
+            var row: [String: JSONValue] = ["done": .bool(false), "mode": .string(mode), "w": cfg["weight"] ?? .number(0)]
+            switch mode {
+            case "time": row["sec"] = cfg["sec"] ?? cfg["seconds"] ?? cfg["durationSec"] ?? .number(30)
+            case "cardio": row["min"] = cfg["min"] ?? .number(10); for key in ["speed", "incline"] { if let value = cfg[key] { row[key] = value } }
+            default: row["r"] = cfg["reps"] ?? .number(8)
+            }
+            if let rest = cfg["restSec"] { row["restSec"] = rest }
+            if cfg["restOff"]?.bool == true { row["restSec"] = .number(0) }
+            if cfg["side"]?.bool == true {
+                guard mode == "reps" else { throw GymError.unsupportedWorkout }
+                var side = row; side["r"] = .number(((row["r"]?.number ?? 8) / 2).rounded())
+                row["r"] = .number((side["r"]?.number ?? 4) * 2)
+                row["sides"] = .object(["L": .object(side), "R": .object(side)])
+            }
+            try SetSemantics.validate(row, completed: false)
+            var entry: [String: JSONValue] = ["id": .string(exerciseID), "target": .object(defaultTarget(exerciseID: exerciseID, config: cfg)), "planned": .object(cfg), "sets": .array(Array(repeating: .object(row), count: Int(number))), "nativePrescription": .string("explicit-plan-no-progression")]
+            if let group = cfg["sg"] { entry["sg"] = group }
+            if let note = cfg["note"] { entry["note"] = note }
+            entries.append(.object(entry))
+        }
+        let format = DateFormatter(); format.locale = Locale(identifier: "en_US_POSIX"); format.dateFormat = "yyyy-MM-dd"
+        let active: [String: JSONValue] = ["id": .string(UUID().uuidString), "name": routine["name"] ?? .string("训练"), "d": .string(format.string(from: now)), "start": .number(now.timeIntervalSince1970 * 1000), "routineIds": .array([.string(id)]), "routineId": .string(id), "entries": .array(entries), "nativePrescription": .string("explicit-plan-no-progression")]
+        return active
+    }
+}
+
+extension WorkoutRepository {
+    public func applyProfileFields(_ fields: [String: JSONValue]) throws {
+        guard !fields.keys.contains(where: { ["active","workouts","unit"].contains($0) || $0.isEmpty || $0.count > 100 }) else { throw GymError.invalidInput("批量资料不能替换训练或单位") }
+        var next = state; next.backup.raw.merge(fields) { _, new in new }; try commit(next)
+    }
+    public func uncompleteActiveSet(entryIndex: Int, setIndex: Int) throws {
+        guard let active = state.backup.active, active.entries.indices.contains(entryIndex),
+              active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput("组不存在") }
+        var next = state; var workout = active.raw; var entries = workout["entries"]!.array!
+        var entry = entries[entryIndex].object!; var sets = entry["sets"]!.array!; var row = sets[setIndex].object!
+        row["done"] = .bool(false); row.removeValue(forKey: "at")
+        if var sides = row["sides"]?.object {
+            for key in ["L","R"] { if var side = sides[key]?.object { side["done"] = .bool(false); side.removeValue(forKey: "at"); sides[key] = .object(side) } }
+            row["sides"] = .object(sides)
+        }
+        sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
+        workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout); next.restDeadline = nil; try commit(next)
+    }
+}
+
+extension WorkoutRepository {
+    public func startRoutine(id: String, bodyweight:Double?=nil, now: Date = Date()) throws {
+        guard state.backup.active == nil else { throw GymError.activeWorkoutExists }
+        var active = try routineWorkout(id: id, now: now)
+        active["bw"] = try sessionBodyweight(bodyweight)
+        var next = state; next.backup.raw["active"] = .object(active); next.restDeadline = nil; try commit(next)
+    }
+    public func appendRoutine(id: String, now: Date = Date()) throws {
+        guard let active = state.backup.active else { throw GymError.noActiveWorkout }
+        let addition = try routineWorkout(id: id, now: now)
+        guard !(active.raw["routineIds"]?.array ?? []).contains(.string(id)) else { throw GymError.invalidInput("本次已包含此例程") }
+        try editActive { workout in
+            let old = workout["entries"]?.array ?? []
+            let added = addition["entries"]?.array ?? []
+            guard old.count + added.count <= 500 else { throw GymError.invalidInput("合并后动作过多") }
+            workout["entries"] = .array(old + added)
+            workout["routineIds"] = .array((workout["routineIds"]?.array ?? []) + [.string(id)])
+            workout["name"] = .string((workout["name"]?.string ?? "训练") + " + " + (addition["name"]?.string ?? "例程"))
+        }
+    }
+    /// Replacement is explicit and clears only the confirmed entry's sets.
+    public func replaceActiveEntry(entryIndex: Int, exerciseID: String) throws {
+        guard !exerciseID.isEmpty, exerciseID.count <= 200 else { throw GymError.invalidInput("动作 ID 无效") }
+        try editActiveEntry(entryIndex) { entry in
+            let group = entry["sg"]
+            entry = ["id": .string(exerciseID), "sets": .array([]), "target": .object(defaultTarget(exerciseID: exerciseID))]
+            if let group { entry["sg"] = group }
+        }
+    }
+    public func keepActiveEntryInRoutine(entryIndex: Int, routineID: String) throws {
+        guard let active = state.backup.active, active.entries.indices.contains(entryIndex) else { throw GymError.invalidInput("动作不存在") }
+        guard var routine = (state.backup.raw["routines"]?.array ?? []).compactMap(\.object).first(where: { $0["id"]?.string == routineID }) else { throw GymError.invalidInput("例程不存在") }
+        let entry = active.entries[entryIndex]
+        let config = try routineConfig(from: entry)
+        var list = routine["ex"]?.array ?? []
+        guard !list.contains(where: { $0.object?["id"]?.string == entry.id }) else { throw GymError.invalidInput("例程已有此动作，请在计划中编辑") }
+        list.append(.object(config)); routine["ex"] = .array(list); try upsert(collection: "routines", item: routine)
+    }
+}
+
+extension WorkoutRepository {
+    func defaultTarget(exerciseID: String, config: [String: JSONValue] = [:]) -> [String: JSONValue] {
+        var target = config
+        if target["dbLoad"] == nil, let mode = state.backup.raw["dbLoad"]?.object?[exerciseID]?.object?["mode"]?.string,
+           ["as","each","total"].contains(mode) {
+            target["dbLoad"] = .string(mode)
+        }
+        return target
+    }
+}
+
+extension WorkoutRepository {
+    public func keepWorkoutEntryInRoutine(workoutID: String, entryIndex: Int, routineID: String) throws {
+        guard let workout = state.backup.workouts.first(where: { $0.id == workoutID }), workout.entries.indices.contains(entryIndex) else { throw GymError.invalidInput("已保存训练动作不存在") }
+        guard var routine = (state.backup.raw["routines"]?.array ?? []).compactMap(\.object).first(where: { $0["id"]?.string == routineID }) else { throw GymError.invalidInput("例程不存在") }
+        let entry = workout.entries[entryIndex]
+        let config = try routineConfig(from: entry)
+        var list = routine["ex"]?.array ?? []
+        guard !list.contains(where: { $0.object?["id"]?.string == entry.id }) else { throw GymError.invalidInput("例程已有此动作") }
+        list.append(.object(config));routine["ex"] = .array(list);try upsert(collection:"routines",item:routine)
+    }
+}
+
+extension WorkoutRepository {
+    public func setWorkoutLayout(_ layout:String) throws {
+        guard ["cards","list","compact"].contains(layout) else {throw GymError.invalidInput("布局无效")}
+        try editActive{$0["workoutView"] = .string(layout)}
+    }
+}
+
+
+extension WorkoutRepository {
+    /// Both active and saved entries use the same explicit prescription conversion.
+    /// Unsupported complex records are refused rather than flattened into ordinary reps.
+    private func routineConfig(from entry: WorkoutEntry) throws -> [String: JSONValue] {
+        if let raw = entry.raw["target"], raw != .null, raw.object == nil { throw GymError.unsupportedWorkout }
+        var config = entry.raw["target"]?.object ?? [:]
+        try SetSemantics.validateModes(config)
+        config["id"] = .string(entry.id)
+        config["sets"] = config["sets"] ?? .number(Double(max(1, entry.sets.count)))
+        guard let first = entry.sets.first else { return config }
+        for set in entry.sets {
+            try SetSemantics.validateModes(set.raw, target: config)
+            try SetSemantics.validate(set.raw, completed: set.done)
+        }
+        guard entry.sets.allSatisfy({ SetSemantics.mode($0.raw, target: config) == SetSemantics.mode(first.raw, target: config) }),
+              entry.sets.allSatisfy({ $0.raw["drops"] == nil && $0.raw["clusters"] == nil && ($0.raw["type"] == nil || $0.raw["type"]?.string == "straight") }) else {
+            throw GymError.invalidInput("混合模式或复杂追加组不能简化为例程；请在计划中明确编辑处方")
+        }
+        let mode = SetSemantics.mode(first.raw, target: config)
+        config["mode"] = .string(mode)
+        config["weight"] = config["weight"] ?? first.raw["w"]
+        if mode == "time" {
+            config["sec"] = config["sec"] ?? config["seconds"] ?? config["durationSec"] ?? first.raw["sec"] ?? first.raw["seconds"] ?? first.raw["durationSec"]
+        } else if mode == "cardio" {
+            for key in ["min", "speed", "incline"] { config[key] = config[key] ?? first.raw[key] }
+        } else {
+            config["reps"] = config["reps"] ?? first.raw["r"]
+        }
+        if let sides = first.raw["sides"]?.object {
+            guard mode == "reps", let left = sides["L"]?.object, let right = sides["R"]?.object,
+                  let reps = left["r"]?.number, reps == right["r"]?.number,
+                  let weight = left["w"]?.number, weight == right["w"]?.number else {
+                throw GymError.invalidInput("不对称左右侧不能简化为例程；请手动编辑处方")
+            }
+            config["side"] = .bool(true)
+            config["reps"] = .number(reps * 2)
+            config["weight"] = .number(weight)
+        }
+        return config
+    }
+}

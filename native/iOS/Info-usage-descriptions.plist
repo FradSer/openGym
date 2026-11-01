@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>NSCameraUsageDescription</key><string>仅在你选择扫描会员卡时使用相机识别二维码；不会自动保存原图。</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>仅在你主动授权后用于健身房地点设置；当前版本未实现后台到达提醒。</string>
+<key>NSHealthShareUsageDescription</key><string>仅在你主动设置健康功能时请求授权；当前迁移源码尚未实现健康记录读取。</string>
+<key>NSHealthUpdateUsageDescription</key><string>仅在你主动设置健康功能时请求授权；当前迁移源码尚未实现训练记录写入。</string>
+</dict></plist>

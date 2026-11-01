@@ -1,0 +1,31 @@
+2026-10-31 Linux CLI verification (synthetic data only)
+Command:
+  .build/debug/opengym /tmp/opengym-demo-20261031/state.json demo
+Observed:
+  通过：开始 → 录组 → 落盘 → 新实例恢复 → 完成（1 条历史）。
+Command:
+  .build/debug/opengym /tmp/opengym-demo-20261031/state.json status
+Observed:
+  单位：kg，历史训练：1，进行中：无，剩余休息：0 秒
+Command:
+  .build/debug/opengym /tmp/opengym-demo-20261031/state.json export /tmp/opengym-demo-20261031/backup.json
+Observed:
+  已导出。
+
+Final SwiftUI source syntax check:
+  swift -frontend -parse iOS/OpenGymNative/OpenGymNativeApp.swift
+Exit status: 0
+This is syntax only, NOT Apple SDK type-check / iOS build / runtime validation.
+
+Second migration checkpoint, 2026-10-31:
+  bash scripts/check-all.sh
+Observed:
+  43 Swift Testing tests / 5 suites passed.
+  Catalogue: 5632 unique records, no media, custom override pass.
+  Plan transfer: upstream v1 / unit conversion / IDs / schedule / starters / queue checks pass.
+  HomeSchedule: 6 actual-source compiled assertions passed.
+  All iOS Swift source syntax parsed (not Apple SDK typecheck).
+
+Fresh CLI demo /tmp/opengym-v1-cli-final/state.json:
+  通过：开始 → 录组 → 落盘 → 新实例恢复 → 完成（1 条历史）。
+  单位：kg，历史训练：1，进行中：无，剩余休息：0 秒
