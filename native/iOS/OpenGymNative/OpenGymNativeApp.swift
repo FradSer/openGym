@@ -22,7 +22,14 @@ final class TrainingStore: ObservableObject {
     @Published private(set) var ready = false
     private(set) var repository: WorkoutRepository?
 
-    init() { reload() }
+    init() {
+        reload()
+        storeSampleDataIfNeeded()
+    }
+
+    func storeSampleDataIfNeeded() {
+        seedSampleData()
+    }
 
     func reload() {
         do {
