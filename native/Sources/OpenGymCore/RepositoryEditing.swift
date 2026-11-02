@@ -167,14 +167,29 @@ extension WorkoutRepository {
             }
             if let rest = cfg["restSec"] { row["restSec"] = rest }
             if cfg["restOff"]?.bool == true { row["restSec"] = .number(0) }
-            if cfg["side"]?.bool == true {
-                guard mode == "reps" else { throw GymError.unsupportedWorkout }
-                var side = row; side["r"] = .number(((row["r"]?.number ?? 8) / 2).rounded())
-                row["r"] = .number((side["r"]?.number ?? 4) * 2)
+            if cfg["side"]?.bool == true && mode == "reps" {
+                let half = ((row["r"]?.number ?? 8) / 2).rounded()
+                let side: [String: JSONValue] = ["w": row["w"] ?? .number(0), "r": .number(half), "done": .bool(false)]
+                row["r"] = .number(half * 2)
                 row["sides"] = .object(["L": .object(side), "R": .object(side)])
             }
             try SetSemantics.validate(row, completed: false)
-            var entry: [String: JSONValue] = ["id": .string(exerciseID), "target": .object(defaultTarget(exerciseID: exerciseID, config: cfg)), "planned": .object(cfg), "sets": .array(Array(repeating: .object(row), count: Int(number))), "nativePrescription": .string("explicit-plan-no-progression")]
+            var rows: [JSONValue]
+            if cfg["side"]?.bool == true && mode == "time" {
+                guard number <= 250 else { throw GymError.invalidInput("左右侧计时组总数超过限制") }
+                rows = (0..<Int(number)).flatMap { _ in
+                    ["L", "R"].map { side in var sideRow = row; sideRow["side"] = .string(side); return .object(sideRow) }
+                }
+            } else {
+                rows = Array(repeating: .object(row), count: Int(number))
+            }
+            if cfg["lastToFailure"]?.bool == true && mode != "cardio" {
+                let count = cfg["side"]?.bool == true && mode == "time" ? 2 : 1
+                for index in (rows.count - count)..<rows.count {
+                    if var work = rows[index].object { work["failure"] = .bool(true); rows[index] = .object(work) }
+                }
+            }
+            var entry: [String: JSONValue] = ["id": .string(exerciseID), "target": .object(defaultTarget(exerciseID: exerciseID, config: cfg)), "planned": .object(cfg), "sets": .array(rows), "nativePrescription": .string("explicit-plan-no-progression")]
             if let group = cfg["sg"] { entry["sg"] = group }
             if let note = cfg["note"] { entry["note"] = note }
             entries.append(.object(entry))
@@ -207,8 +222,24 @@ extension WorkoutRepository {
 
 extension WorkoutRepository {
     public func startRoutine(id: String, bodyweight:Double?=nil, now: Date = Date()) throws {
+        try startRoutines(ids: [id], bodyweight: bodyweight, now: now)
+    }
+    public func startRoutines(ids: [String], bodyweight: Double? = nil, now: Date = Date()) throws {
         guard state.backup.active == nil else { throw GymError.activeWorkoutExists }
-        var active = try routineWorkout(id: id, now: now)
+        guard !ids.isEmpty, Set(ids).count == ids.count else { throw GymError.invalidInput("例程为空或重复") }
+        let routines = try ids.map { try routineWorkout(id: $0, now: now) }
+        var active = routines[0]
+        let entries: [JSONValue] = zip(ids, routines).flatMap { id, routine in
+            (routine["entries"]?.array ?? []).map { value in
+                guard ids.count > 1, var entry = value.object else { return value }
+                entry["rid"] = .string(id)
+                return .object(entry)
+            }
+        }
+        guard entries.count <= 500 else { throw GymError.invalidInput("合并后动作过多") }
+        active["entries"] = .array(entries)
+        active["routineIds"] = .array(ids.map(JSONValue.string))
+        active["name"] = .string(routines.map { $0["name"]?.string ?? "训练" }.joined(separator: " + "))
         active["bw"] = try sessionBodyweight(bodyweight)
         var next = state; next.backup.raw["active"] = .object(active); next.restDeadline = nil; try commit(next)
     }

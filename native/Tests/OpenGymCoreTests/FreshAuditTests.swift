@@ -70,7 +70,15 @@ struct FreshAuditTests {
         try SetSemantics.validateCompletionConsistency(undone)
         #expect(SetSemantics.volume(undone) == 0)
         #expect(undone["sides"]?.object?["L"]?.object?["at"] == nil)
+        var partial = row
+        partial["done"] = .bool(false)
+        var sides = partial["sides"]!.object!
+        var right = sides["R"]!.object!; right["done"] = .bool(false); sides["R"] = .object(right)
+        partial["sides"] = .object(sides)
+        try SetSemantics.validateCompletionConsistency(partial)
         let repo = try repo(); defer { try? FileManager.default.removeItem(at:repo.fileURL.deletingLastPathComponent()) }
+        try repo.logWorkout(name:"Partial",date:Date(timeIntervalSince1970:0),durationMinutes:1,entries:[["id":.string("x"),"sets":.array([.object(partial)])]])
+        #expect(repo.state.backup.workouts.first?.completedSetCount == 1)
         var inconsistent = row; inconsistent["done"] = .bool(false)
         let before = repo.state
         #expect(throws:GymError.self) { try repo.logWorkout(name:"Invalid",date:Date(timeIntervalSince1970:0),durationMinutes:1,entries:[["id":.string("x"),"sets":.array([.object(inconsistent)])]]) }

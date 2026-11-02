@@ -6,7 +6,7 @@ public enum WorkoutNavigation {
         guard let start=workout.start,start.isFinite,start>0 else{return nil}
         return history.filter {candidate in
             guard candidate.id != workout.id,let previous=candidate.start,previous.isFinite,previous>0,previous<start else{return false}
-            return candidate.entries.contains{$0.id==exerciseID && $0.sets.contains(where:\.done)}
+            return candidate.entries.contains{$0.id==exerciseID && $0.sets.contains(where:\.hasCompletedWork)}
         }.max{($0.start ?? 0)<($1.start ?? 0)}
     }
     public struct Chip:Identifiable,Equatable,Sendable {

@@ -51,6 +51,15 @@ struct CoreTests {
         #expect(final.state.backup.workouts[0].entries[0].sets.count == 2)
         #expect(final.state.backup.workouts[0].completedSetCount == 1)
     }
+    @Test func freestyleCanStartEmptyAndAddExercisesLater() throws {
+        let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let repo = try WorkoutRepository(fileURL: url)
+        try repo.startWorkout(name: "Freestyle", exerciseIDs: [])
+        #expect(repo.state.backup.active?.entries.isEmpty == true)
+        try repo.addActiveEntry(exerciseID: "0025")
+        #expect(repo.state.backup.active?.entries.first?.id == "0025")
+        #expect(try WorkoutRepository(fileURL: url).state == repo.state)
+    }
     @Test func duplicateCompletionDoesNotResetTimer() throws {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         let repo = try WorkoutRepository(fileURL: url); let now = Date()

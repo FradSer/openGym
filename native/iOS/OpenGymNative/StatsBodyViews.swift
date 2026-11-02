@@ -65,7 +65,7 @@ struct NativeStatsView: View {
             var totals: [Date:Double] = [:]
             for workout in workouts {
                 let start = calendar.dateInterval(of: .weekOfYear, for: dayDate(workout.date))?.start ?? dayDate(workout.date)
-                totals[start, default: 0] += Double(workout.entries.filter { selectedExercise.isEmpty || $0.id == selectedExercise }.flatMap(\.sets).filter { $0.done && !$0.isWarmup }.count)
+                totals[start, default: 0] += Double(workout.entries.filter { selectedExercise.isEmpty || $0.id == selectedExercise }.flatMap(\.sets).filter { $0.hasCompletedWork && !$0.isWarmup }.count)
             }
             return totals.map { StatPoint(id:dayString($0.key),date:$0.key,value:$0.value) }.sorted { $0.date < $1.date }
         }
@@ -704,7 +704,7 @@ struct NativeTrainingDistributionView: View {
         var result: [String: Int] = [:]
         for entry in workouts.flatMap(\.entries) {
             if muscle != "全部", catalogue.first(where: { $0["id"]?.string == entry.id })?["tg"]?.string != muscle { continue }
-            result[entry.id, default: 0] += entry.sets.filter { $0.done && !$0.isWarmup }.count
+            result[entry.id, default: 0] += entry.sets.filter { $0.hasCompletedWork && !$0.isWarmup }.count
         }
         return result.map { (id: $0.key, count: $0.value) }.sorted { $0.count > $1.count }
     }
@@ -967,7 +967,7 @@ struct NativeRecoveryView: View {
         for workout in store.backup?.workouts ?? [] where parsedDay(workout.date) != nil && (days == 0 || dayDate(workout.date) >= cutoff) {
             for (index,entry) in workout.entries.enumerated() {
                 guard let ex = catalogue.first(where:{$0["id"]?.string == entry.id}), NativeMusclesView.muscleIDs(ex).contains(selected) else { continue }
-                let sets = entry.sets.filter { $0.done && !$0.isWarmup }
+                let sets = entry.sets.filter { $0.hasCompletedWork && !$0.isWarmup }
                 if !sets.isEmpty { result.append(Exposure(id:workout.id+":"+String(index),workout:workout,exercise:entry,sets:sets)) }
             }
         }
@@ -980,7 +980,7 @@ struct NativeRecoveryView: View {
         for workout in store.backup?.workouts ?? [] where parsedDay(workout.date) != nil && (days == 0 || dayDate(workout.date) >= cutoff) {
             for entry in workout.entries {
                 guard let ex = catalogue.first(where:{$0["id"]?.string == entry.id}) else { continue }
-                let count = entry.sets.filter {$0.done && !$0.isWarmup}.count
+                let count = entry.sets.filter {$0.hasCompletedWork && !$0.isWarmup}.count
                 for muscle in NativeMusclesView.muscleIDs(ex) { totals[muscle,default:0] += count }
             }
         }

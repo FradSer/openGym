@@ -14,6 +14,12 @@ struct WorkoutNavigationTests {
         #expect(WorkoutNavigation.chips(entries).map(\.entries)==[[0,1],[2],[3]])
         #expect(WorkoutNavigation.chips(entries).allSatisfy{$0.state=="todo"})
     }
+    @Test func previousIncludesPartiallyCompletedSide(){
+        let set: JSONValue = .object(["done": .bool(false), "sides": .object(["L": .object(["done": .bool(true)]), "R": .object(["done": .bool(false)])])])
+        let previous = Workout(raw: ["id": .string("old"), "start": .number(50), "entries": .array([.object(["id": .string("x"), "sets": .array([set])])])])
+        let current = Workout(raw: ["id": .string("now"), "start": .number(100)])
+        #expect(WorkoutNavigation.previous(exerciseID: "x", before: current, in: [previous])?.id == "old")
+    }
     @Test func missingStartDoesNotBecomeEarlierHistory(){
         let entries:JSONValue = .array([.object(["id":.string("ex"),"sets":.array([.object(["done":.bool(true)])])])])
         let current=Workout(raw:["id":.string("now"),"start":.number(100),"entries":entries])

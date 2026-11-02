@@ -8,12 +8,11 @@ struct HomeDashboardView: View {
     @Binding var showSettings: Bool
     @Binding var showStartWorkout: Bool
     @Binding var showActiveWorkout: Bool
-    @State private var internalStart = false
     @State private var selectedDay = Date()
 
-    init(showSettings: Binding<Bool> = .constant(false),
-         showStartWorkout: Binding<Bool> = .constant(false),
-         showActiveWorkout: Binding<Bool> = .constant(false)) {
+    init(showSettings: Binding<Bool>,
+         showStartWorkout: Binding<Bool>,
+         showActiveWorkout: Binding<Bool>) {
         self._showSettings = showSettings
         self._showStartWorkout = showStartWorkout
         self._showActiveWorkout = showActiveWorkout
@@ -47,7 +46,7 @@ struct HomeDashboardView: View {
                 // 1. Week strip & Today's Workout Card
                 HomeWeekStripCard(
                     selectedDay: $selectedDay,
-                    showStartSheet: Binding(get: { showStartWorkout || internalStart }, set: { showStartWorkout = $0; internalStart = $0 }),
+                    showStartSheet: $showStartWorkout,
                     showActiveWorkout: $showActiveWorkout
                 )
 
@@ -81,9 +80,6 @@ struct HomeDashboardView: View {
                 }
             }
         }
-        .sheet(isPresented: $internalStart) {
-            StartWorkoutView()
-        }
     }
 }
 
@@ -93,6 +89,7 @@ struct HomeWeekStripCard: View {
     @Binding var showStartSheet: Bool
     @Binding var showActiveWorkout: Bool
     @State private var weekOffset: Int = 0
+    @State private var weighing = false
 
     private var today: Date { Date() }
     private var workouts: [Workout] { store.backup?.workouts ?? [] }
@@ -120,7 +117,7 @@ struct HomeWeekStripCard: View {
     }
 
     private var effectiveRoutineIDs: [String] {
-        HomeSchedule.effective(store.backup, date: selectedDay)
+        HomeSchedule.effective(store.backup, date: Date())
     }
 
     private var todayRoutine: [String: JSONValue]? {
@@ -128,13 +125,11 @@ struct HomeWeekStripCard: View {
         return HomeSchedule.routines(store.backup).first { $0["id"]?.string == first }
     }
 
-    private func startRoutine(_ routine: [String: JSONValue]) {
-        let name = routine["name"]?.string ?? "Workout"
-        let ids = (routine["ex"]?.array ?? []).compactMap { $0.object?["id"]?.string ?? $0.string }
-        if !ids.isEmpty {
-            _ = store.perform { try $0.startWorkout(name: name, exerciseIDs: ids) }
-            showActiveWorkout = true
-        }
+    private func startRoutine(_ routine: [String: JSONValue], weight: Double?) -> Bool {
+        guard routine["id"]?.string != nil,
+              store.perform({ try $0.startRoutines(ids: effectiveRoutineIDs, bodyweight: weight) }) else { return false }
+        if !weighing { showActiveWorkout = true }
+        return true
     }
 
     var body: some View {
@@ -253,15 +248,19 @@ struct HomeWeekStripCard: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text("TODAY").font(.caption2.bold()).foregroundStyle(.secondary)
-                        Text(routine["name"]?.string ?? "Pull Day").font(.headline).lineLimit(1)
+                        Text(HomeSchedule.routines(store.backup).filter { effectiveRoutineIDs.contains($0["id"]?.string ?? "") }.compactMap { $0["name"]?.string }.joined(separator: " + ")).font(.headline).lineLimit(1)
                     }
 
                     Spacer()
 
-                    MiniRoutineBodyMap(routines: [routine], backup: store.backup)
+                    MiniRoutineBodyMap(routines: HomeSchedule.routines(store.backup).filter { effectiveRoutineIDs.contains($0["id"]?.string ?? "") }, backup: store.backup)
 
                     Button {
-                        startRoutine(routine)
+                        if store.backup?.raw["weighIn"]?.bool == false {
+                            _ = startRoutine(routine, weight: nil)
+                        } else {
+                            weighing = true
+                        }
                     } label: {
                         Text("Start")
                             .font(.subheadline.bold())
@@ -309,6 +308,14 @@ struct HomeWeekStripCard: View {
         }
         .padding(16)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .sheet(isPresented: $weighing, onDismiss: {
+            if store.backup?.active != nil { showActiveWorkout = true }
+        }) {
+            NativeSessionWeighIn { weight in
+                guard let routine = todayRoutine else { return false }
+                return startRoutine(routine, weight: weight)
+            }
+        }
     }
 }
 

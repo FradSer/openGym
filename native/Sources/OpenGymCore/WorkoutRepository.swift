@@ -47,7 +47,7 @@ public final class WorkoutRepository {
         guard state.backup.active == nil else { throw GymError.activeWorkoutExists }
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let ids = exerciseIDs.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-        guard !name.isEmpty, name.count <= 200, !ids.isEmpty, ids.count <= 100,
+        guard !name.isEmpty, name.count <= 200, ids.count <= 100,
               ids.allSatisfy({ !$0.isEmpty && $0.count <= 200 }), Set(ids).count == ids.count else {
             throw GymError.invalidInput("训练名称或动作 ID 为空、重复或过长")
         }
@@ -103,22 +103,40 @@ public final class WorkoutRepository {
         guard active.isEditable || allowRecordedModes else { throw GymError.unsupportedWorkout }
         guard active.completedSetCount > 0 else { throw GymError.noCompletedSets }
         let end = try milliseconds(now)
-        guard active.entries.flatMap(\.sets).filter(\.done).allSatisfy({ row in
+        guard active.entries.flatMap(\.sets).filter(\.hasCompletedWork).allSatisfy({ row in
             guard let tick = row.raw["at"]?.number else { return true }; return tick >= (active.start ?? 0) && tick <= end
         }) else { throw GymError.invalidInput("组时间戳不在训练时间范围内") }
         guard end >= (active.start ?? 0) else { throw GymError.invalidInput("结束时间早于开始时间") }
         var finished = active.raw
         // Preserve metadata and every historical row, including unfinished rows, like upstream.
-        let entries: [JSONValue] = active.entries.filter { $0.sets.contains(where: \.done) }.map { entry in
+        var entries: [JSONValue] = active.entries.filter { $0.sets.contains(where: \.hasCompletedWork) }.map { entry in
             var value = entry.raw
             value["sets"] = .array(entry.sets.map { row in
-                var raw = row.raw; raw.removeValue(forKey: "weightOrigin"); raw.removeValue(forKey: "restSec")
+                var raw = row.raw
+                if let planned = raw.removeValue(forKey: "planSec"), planned != .null, !row.done { raw["sec"] = planned }
+                raw.removeValue(forKey: "weightOrigin"); raw.removeValue(forKey: "restSec")
+                if var sides = raw["sides"]?.object {
+                    for key in ["L", "R"] {
+                        if var side = sides[key]?.object { side.removeValue(forKey: "weightOrigin"); sides[key] = .object(side) }
+                    }
+                    raw["sides"] = .object(sides)
+                }
                 return .object(raw)
             })
             // Exercise-aware best-weight/assistance semantics are not ported.
             value["topW"] = .null
             value["target"] = value["target"] ?? .null
             return .object(value)
+        }
+        let groups = entries.map { $0.object?["sg"]?.string }
+        for index in entries.indices {
+            guard var entry = entries[index].object else { continue }
+            if let group = groups[index], !group.isEmpty {
+                let adjacent = (index > 0 && groups[index - 1] == group) || (index + 1 < groups.count && groups[index + 1] == group)
+                if !adjacent { entry.removeValue(forKey: "sg") }
+            }
+            if entry["sg"]?.string?.isEmpty != false { entry.removeValue(forKey: "sgName"); entry.removeValue(forKey: "sgRest") }
+            entries[index] = .object(entry)
         }
         let routineIDs = finished["routineIds"]?.array ?? finished["routineId"]?.string.map { [.string($0)] } ?? []
         finished["routineIds"] = .array(routineIDs); finished["routineId"] = routineIDs.first ?? .null
@@ -163,7 +181,7 @@ public final class WorkoutRepository {
     /// Port of upstream finish-workout.js including the time/cardio row reach.
     static func sessionEnd(_ workout: Workout, now: Double) -> Double {
         func positive(_ value: JSONValue?) -> Double { max(0,value?.number ?? 0) }
-        let ticks: [(at:Double,len:Double)] = workout.entries.flatMap(\.sets).filter(\.done).compactMap { row in
+        let ticks: [(at:Double,len:Double)] = workout.entries.flatMap(\.sets).filter(\.hasCompletedWork).compactMap { row in
             guard let at=row.raw["at"]?.number else{return nil}
             let length:Double
             if let sides=row.raw["sides"]?.object {

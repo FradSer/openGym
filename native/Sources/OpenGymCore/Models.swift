@@ -9,6 +9,12 @@ public struct WorkoutSet: Equatable, Sendable {
         return Int(n)
     }
     public var done: Bool { raw["done"]?.bool == true }
+    public var hasCompletedWork: Bool {
+        if let sides = raw["sides"]?.object, let left = sides["L"]?.object, let right = sides["R"]?.object {
+            return left["done"]?.bool == true || right["done"]?.bool == true
+        }
+        return done
+    }
     public var isEditable: Bool {
         let mode = raw["mode"]?.string ?? "reps"
         let type = raw["type"]?.string ?? "straight"
@@ -39,7 +45,7 @@ public struct Workout: Equatable, Sendable, Identifiable {
     public var end: Double? { raw["end"]?.number }
     public var entries: [WorkoutEntry] { (raw["entries"]?.array ?? []).compactMap { $0.object.map(WorkoutEntry.init) } }
     public var isEditable: Bool { entries.allSatisfy(\.isEditable) }
-    public var completedSetCount: Int { entries.reduce(0) { $0 + $1.sets.filter(\.done).count } }
+    public var completedSetCount: Int { entries.reduce(0) { $0 + $1.sets.filter(\.hasCompletedWork).count } }
 }
 
 public struct OpenGymBackup: Equatable, Sendable {

@@ -22,14 +22,7 @@ final class TrainingStore: ObservableObject {
     @Published private(set) var ready = false
     private(set) var repository: WorkoutRepository?
 
-    init() {
-        reload()
-        storeSampleDataIfNeeded()
-    }
-
-    func storeSampleDataIfNeeded() {
-        seedSampleData()
-    }
+    init() { reload() }
 
     func reload() {
         do {
@@ -87,6 +80,7 @@ struct TrainingHome: View {
     @State private var showSettings = false
     @State private var showStartWorkout = false
     @State private var showActiveWorkout = false
+    @State private var plannedRoutineIDs: [String] = []
     private var colorScheme: ColorScheme? {
         switch store.backup?.raw["theme"]?.string { case "dark": return .dark; case "light": return .light; default: return nil }
     }
@@ -138,17 +132,12 @@ struct TrainingHome: View {
                     showActiveWorkout = true
                 } else {
                     let planned = HomeSchedule.effective(store.backup, date: Date())
-                    if let first = planned.first,
-                       let routine = HomeSchedule.routines(store.backup).first(where: { $0["id"]?.string == first }) {
-                        let ids = (routine["ex"]?.array ?? []).compactMap({ $0.object?["id"]?.string ?? $0.string })
-                        if !ids.isEmpty {
-                            _ = store.perform { try $0.startWorkout(name: routine["name"]?.string ?? first, exerciseIDs: ids) }
-                            showActiveWorkout = true
-                        } else {
-                            showStartWorkout = true
-                        }
-                    } else {
+                    if planned.isEmpty {
                         showStartWorkout = true
+                    } else if store.backup?.raw["weighIn"]?.bool == false {
+                        if store.perform({ try $0.startRoutines(ids: planned) }) { showActiveWorkout = true }
+                    } else {
+                        plannedRoutineIDs = planned
                     }
                 }
             }
@@ -166,8 +155,19 @@ struct TrainingHome: View {
                     }
             }
         }
-        .sheet(isPresented: $showStartWorkout) {
-            StartWorkoutView()
+        .sheet(isPresented: Binding(get: { !plannedRoutineIDs.isEmpty }, set: { if !$0 { plannedRoutineIDs = [] } }), onDismiss: {
+            if store.backup?.active != nil { showActiveWorkout = true }
+        }) {
+            NativeSessionWeighIn { weight in
+                guard !plannedRoutineIDs.isEmpty, store.perform({ try $0.startRoutines(ids: plannedRoutineIDs, bodyweight: weight) }) else { return false }
+                plannedRoutineIDs = []
+                return true
+            }
+        }
+        .sheet(isPresented: $showStartWorkout, onDismiss: {
+            if store.backup?.active != nil { showActiveWorkout = true }
+        }) {
+            NativeStartChooser()
         }
         .sheet(isPresented: $showActiveWorkout) {
             NavigationStack {
@@ -187,7 +187,13 @@ struct StartWorkoutView: View {
     @State private var exerciseIDs = ""
     @State private var pickExercise = false
     @State private var weighing=false
-    private func start(_ weight:Double?)->Bool {if store.perform({try $0.startWorkout(name:name.trimmingCharacters(in:.whitespacesAndNewlines),exerciseIDs:ids,bodyweight:weight)}){dismiss();return true};return false}
+    @State private var started = false
+    private func start(_ weight:Double?)->Bool {
+        guard store.perform({try $0.startWorkout(name:name.trimmingCharacters(in:.whitespacesAndNewlines),exerciseIDs:ids,bodyweight:weight)}) else { return false }
+        started = true
+        if !weighing { dismiss() }
+        return true
+    }
 
     private var ids: [String] {
         exerciseIDs.split(whereSeparator: { $0 == "\n" || $0 == "," })
@@ -220,13 +226,13 @@ struct StartWorkoutView: View {
                     pickExercise = false
                 }
             }
-            .sheet(isPresented:$weighing){NativeSessionWeighIn(start:start)}
+            .sheet(isPresented:$weighing, onDismiss: { if started { dismiss() } }) { NativeSessionWeighIn(start:start) }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("开始") {
                         if store.backup?.raw["weighIn"]?.bool == false {_ = start(nil)}else{weighing=true}
-                    }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || ids.isEmpty || store.backup?.active != nil)
+                    }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.backup?.active != nil)
                 }
             }
         }

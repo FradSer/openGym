@@ -17,7 +17,7 @@ struct TrainingActivityHeatmap: View {
     private var metadata:[String:[String:JSONValue]] {Dictionary(ExerciseCatalogue.exercises(backup:store.backup).compactMap{item in item["id"]?.string.map{($0,item)}},uniquingKeysWith:{first,_ in first})}
     private var muscleNames:[String] {Array(Set(workouts.flatMap(\.entries).flatMap{NativeMusclesView.muscleIDs(metadata[$0.id] ?? [:])})).sorted()}
     private var counts:[String:Int] {
-        let filtered=muscle=="all" ? workouts : workouts.filter{workout in workout.entries.contains{entry in entry.sets.contains(where:{$0.done}) && NativeMusclesView.muscleIDs(metadata[entry.id] ?? [:]).contains(muscle)}}
+        let filtered=muscle=="all" ? workouts : workouts.filter{workout in workout.entries.contains{entry in entry.sets.contains(where:{$0.hasCompletedWork}) && NativeMusclesView.muscleIDs(metadata[entry.id] ?? [:]).contains(muscle)}}
         return Dictionary(grouping:filtered,by:{$0.date}).mapValues(\.count)
     }
     var body:some View {
@@ -51,7 +51,7 @@ struct WorkoutMuscleOverview: View {
     private var muscles:[String:Int] {
         let metadata=Dictionary(ExerciseCatalogue.exercises(backup:store.backup).compactMap {item in item["id"]?.string.map{($0,item)}},uniquingKeysWith:{first,_ in first})
         var result:[String:Int]=[:]
-        for entry in workout.entries where entry.sets.contains(where:{$0.done}) {
+        for entry in workout.entries where entry.sets.contains(where:{$0.hasCompletedWork}) {
             let key=metadata[entry.id]?["mg"]?.string ?? metadata[entry.id]?["tg"]?.string ?? "未分类"
             result[key,default:0] += 1
         }
@@ -60,7 +60,7 @@ struct WorkoutMuscleOverview: View {
     var body:some View {
         Section("本次动作肌群") {
             let metadata=Dictionary(ExerciseCatalogue.exercises(backup:store.backup).compactMap{item in item["id"]?.string.map{($0,item)}},uniquingKeysWith:{first,_ in first})
-            let involved=Set(workout.entries.filter{$0.sets.contains(where:{$0.done})}.flatMap{NativeMusclesView.muscleIDs(metadata[$0.id] ?? [:])})
+            let involved=Set(workout.entries.filter{$0.sets.contains(where:{$0.hasCompletedWork})}.flatMap{NativeMusclesView.muscleIDs(metadata[$0.id] ?? [:])})
             if !involved.isEmpty {MiniBodyMap(muscles:involved,compact:false).frame(maxWidth:.infinity)}
             ForEach(muscles.keys.sorted(),id:\.self){muscle in
                 LabeledContent(muscle,value:"\(muscles[muscle] ?? 0) 个动作条目")

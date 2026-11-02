@@ -21,6 +21,18 @@ struct TimerTests {
         #expect(throws:GymError.self){try recovered.finishSetTimer(now:now.addingTimeInterval(121))}
         #expect(recovered.state==after)
     }
+    @Test func exerciseRestAndWarmupOverridesFollowPlan() throws {
+        let repo = try EditingTests().repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        let now = Date(timeIntervalSince1970: 1800000000)
+        let json = #"{"workouts":[],"restSec":90,"warmupRestSec":30,"active":{"id":"w","start":1800000000000,"entries":[{"id":"x","target":{"restSec":120,"warmupRestSec":20},"sets":[{"w":10,"r":8,"done":false,"phase":"warmup"},{"w":15,"r":8,"done":false,"phase":"warmup"},{"w":20,"r":8,"done":false}]}]}}"#
+        try repo.importBackup(Data(json.utf8))
+        try repo.completeActiveSet(entryIndex: 0, setIndex: 0, now: now)
+        #expect(repo.restRemaining(now: now) == 20)
+        try repo.completeActiveSet(entryIndex: 0, setIndex: 1, now: now)
+        #expect(repo.restRemaining(now: now) == 120)
+        try repo.completeActiveSet(entryIndex: 0, setIndex: 2, now: now)
+        #expect(repo.restRemaining(now: now) == 120)
+    }
     @Test func removedTimedSetCannotWriteReplacement() throws {
         let repo=try EditingTests().repository();defer{try? FileManager.default.removeItem(at:repo.fileURL.deletingLastPathComponent())}
         let now=Date(timeIntervalSince1970:1800000000)
@@ -37,6 +49,18 @@ struct TimerTests {
     }
 }
 extension TimerTests {
+    @Test func finishedTimedRowsDiscardSessionOnlyFields() throws {
+        let repo = try EditingTests().repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        let json = """
+        {"workouts":[],"active":{"id":"w","name":"Hold","start":1000000,"entries":[{"id":"x","target":{"mode":"time"},"sets":[{"mode":"time","sec":28,"planSec":45,"done":true,"weightOrigin":"manual","restSec":90},{"mode":"time","sec":3,"planSec":30,"done":false}]}]}}
+        """
+        try repo.importBackup(Data(json.utf8))
+        try repo.finishRecordedWorkout(now: Date(timeIntervalSince1970: 1100))
+        let rows = repo.state.backup.workouts[0].entries[0].sets
+        #expect(rows[0].raw["sec"]?.number == 28)
+        #expect(rows[1].raw["sec"]?.number == 30)
+        #expect(rows.allSatisfy { $0.raw["planSec"] == nil && $0.raw["weightOrigin"] == nil && $0.raw["restSec"] == nil })
+    }
     @Test func longCardioDoesNotLookLikeForgottenBreak() {
         let raw:[String:JSONValue] = ["id":.string("x"),"entries":.array([.object(["id":.string("x"),"sets":.array([
             .object(["done":.bool(true),"at":.number(1000),"w":.number(20),"r":.number(8)]),

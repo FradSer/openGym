@@ -31,6 +31,16 @@ struct EditingTests {
         #expect(repo.state.backup.workouts.first?.entries.count == 3)
         #expect(try WorkoutRepository(fileURL: repo.fileURL).state == repo.state)
     }
+    @Test func finishedWorkoutRemovesOrphanedSuperset() throws {
+        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        let json = #"{"workouts":[],"active":{"id":"w","start":1000000,"entries":[{"id":"a","sg":"g","sgName":"Pair","sets":[{"w":20,"r":8,"done":true}]},{"id":"b","sg":"g","sets":[{"w":20,"r":8,"done":false}]}]}}"#
+        try repo.importBackup(Data(json.utf8))
+        try repo.finishRecordedWorkout(now: Date(timeIntervalSince1970: 1100))
+        let entries = repo.state.backup.workouts[0].entries
+        #expect(entries.count == 1)
+        #expect(entries[0].raw["sg"] == nil)
+        #expect(entries[0].raw["sgName"] == nil)
+    }
     @Test func unknownModesAndPartialSidesAreRejected() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
         let source = #"{"workouts":[],"active":{"id":"a","start":1000,"entries":[{"id":"x","sets":[{"mode":"future","unit":"unknown","w":20,"r":8,"done":false}]}]}}"#
@@ -39,9 +49,26 @@ struct EditingTests {
         #expect(repo.state == before)
         try repo.cancelWorkout()
         let sides = #"{"workouts":[],"active":{"id":"a","start":1000,"entries":[{"id":"x","sets":[{"w":20,"r":8,"done":false,"sides":{"L":{"w":20,"r":4,"done":true},"R":{"w":20,"r":4,"done":false}}}]}]}}"#
-        try repo.importBackup(Data(sides.utf8)); let partial = repo.state
-        #expect(throws: GymError.self) { try repo.finishRecordedWorkout() }
-        #expect(repo.state == partial)
+        try repo.importBackup(Data(sides.utf8))
+        try repo.finishRecordedWorkout()
+        let saved = repo.state.backup.workouts.last!.entries[0].sets[0]
+        #expect(saved.raw["sides"]?.object?["L"]?.object?["done"]?.bool == true)
+        #expect(saved.raw["sides"]?.object?["R"]?.object?["done"]?.bool == false)
+        #expect(repo.state.backup.workouts.last?.completedSetCount == 1)
+        let inconsistent = sides.replacingOccurrences(of: "\"done\":false,\"sides\"", with: "\"done\":true,\"sides\"")
+        let second = try repository(); defer { try? FileManager.default.removeItem(at: second.fileURL.deletingLastPathComponent()) }
+        try second.importBackup(Data(inconsistent.utf8))
+        let inconsistentState = second.state
+        #expect(throws: GymError.self) { try second.finishRecordedWorkout() }
+        #expect(second.state == inconsistentState)
+    }
+    @Test func completingBothSidesRequiresValidValuesForBoth() throws {
+        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        let json = #"{"workouts":[],"active":{"id":"a","start":1000,"entries":[{"id":"x","sets":[{"w":20,"r":8,"done":false,"sides":{"L":{"w":20,"r":4,"done":false},"R":{"w":20,"r":0,"done":false}}}]}]}}"#
+        try repo.importBackup(Data(json.utf8))
+        let before = repo.state
+        #expect(throws: GymError.self) { try repo.completeActiveSet(entryIndex: 0, setIndex: 0) }
+        #expect(repo.state == before)
     }
     @Test func sideAndRestPauseVolume() throws {
         let row: [String: JSONValue] = ["sides": .object([
@@ -93,6 +120,56 @@ extension EditingTests {
         #expect(repo.state.backup.active?.entries[0].sets.count == 3)
         #expect(repo.state.backup.active?.entries[0].sets[0].weight == 20)
         #expect(repo.state.backup.active?.raw["routineId"]?.string == "r")
+    }
+    @Test func routineMarksOnlyLastWorkSetForFailure() throws {
+        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        try repo.upsert(collection: "routines", item: ["id": .string("r"), "ex": .array([.object(["id": .string("x"), "sets": .number(3), "reps": .number(8), "lastToFailure": .bool(true)])])])
+        try repo.startRoutine(id: "r")
+        let rows = repo.state.backup.active!.entries[0].sets
+        #expect(rows.map { $0.raw["failure"]?.bool == true } == [false, false, true])
+        try repo.cancelWorkout()
+        try repo.upsert(collection: "routines", item: ["id": .string("r"), "ex": .array([.object(["id": .string("x"), "mode": .string("time"), "side": .bool(true), "sets": .number(2), "sec": .number(30), "lastToFailure": .bool(true)])])])
+        try repo.startRoutine(id: "r")
+        #expect(repo.state.backup.active!.entries[0].sets.map { $0.raw["failure"]?.bool == true } == [false, false, true, true])
+    }
+    @Test func oddPerSidePrescriptionRoundsLikeUpstream() throws {
+        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        try repo.upsert(collection: "routines", item: ["id": .string("r"), "ex": .array([.object(["id": .string("x"), "sets": .number(1), "reps": .number(5), "weight": .number(10), "side": .bool(true), "restSec": .number(60)])])])
+        try repo.startRoutine(id: "r")
+        let row = repo.state.backup.active!.entries[0].sets[0].raw
+        #expect(row["r"]?.number == 6)
+        #expect(row["sides"]?.object?["L"]?.object?["r"]?.number == 3)
+        #expect(row["sides"]?.object?["L"]?.object?["restSec"] == nil)
+    }
+    @Test func timedPerSideRoutineCreatesLeftAndRightRows() throws {
+        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        try repo.upsert(collection: "routines", item: ["id": .string("r"), "name": .string("Holds"), "ex": .array([.object(["id": .string("x"), "mode": .string("time"), "side": .bool(true), "sets": .number(2), "sec": .number(30)])])])
+        try repo.startRoutine(id: "r")
+        let rows = repo.state.backup.active!.entries[0].sets
+        #expect(rows.count == 4)
+        #expect(rows.compactMap { $0.raw["side"]?.string } == ["L", "R", "L", "R"])
+        #expect(rows.allSatisfy { $0.raw["sec"]?.number == 30 && !$0.done })
+    }
+    @Test func multipleRoutinesStartTogetherOrLeaveStateUntouched() throws {
+        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        for id in ["a", "b"] {
+            try repo.upsert(collection: "routines", item: ["id": .string(id), "name": .string(id), "ex": .array([.object(["id": .string(id), "sets": .number(2), "reps": .number(8)])])])
+        }
+        let before = repo.state
+        #expect(throws: GymError.self) { try repo.startRoutines(ids: ["a", "missing"]) }
+        #expect(repo.state == before)
+        #expect(throws: GymError.self) { try repo.startRoutines(ids: ["a", "a"]) }
+        #expect(repo.state == before)
+        try repo.startRoutines(ids: ["a", "b"], bodyweight: 70)
+        #expect(repo.state.backup.active?.raw["routineIds"]?.array == [.string("a"), .string("b")])
+        #expect(repo.state.backup.active?.entries.map { $0.sets.count } == [2, 2])
+        #expect(repo.state.backup.active?.entries.compactMap { $0.raw["rid"]?.string } == ["a", "b"])
+        #expect(repo.state.backup.active?.raw["bw"]?.number == 70)
+        #expect(try WorkoutRepository(fileURL: repo.fileURL).state == repo.state)
+        try repo.completeActiveSet(entryIndex: 0, setIndex: 0)
+        try repo.completeActiveSet(entryIndex: 1, setIndex: 0)
+        try repo.finishRecordedWorkout()
+        #expect(repo.state.backup.workouts.last?.entries.compactMap { $0.raw["rid"]?.string } == ["a", "b"])
     }
     @Test func historyTimingAndPersistedNumbersAreSafe() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }

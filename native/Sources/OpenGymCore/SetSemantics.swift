@@ -40,7 +40,7 @@ public enum SetSemantics {
         if let sides = row["sides"] {
             guard let obj = sides.object, let left = obj["L"]?.object, let right = obj["R"]?.object,
                   left["sides"] == nil, right["sides"] == nil else { throw GymError.invalidInput("单侧组必须含 L/R") }
-            try validate(left, completed: completed); try validate(right, completed: completed)
+            try validate(left, completed: completed || left["done"]?.bool == true); try validate(right, completed: completed || right["done"]?.bool == true)
         } else if completed {
             switch mode(row) {
             case "time":
@@ -77,7 +77,7 @@ public enum SetSemantics {
         if let sides = row["sides"]?.object {
             let left = sides["L"]?.object?["done"]?.bool == true
             let right = sides["R"]?.object?["done"]?.bool == true
-            guard left == right && (row["done"]?.bool == true) == (left && right) else {
+            guard (row["done"]?.bool == true) == (left && right) else {
                 throw GymError.invalidInput("左右侧完成状态不一致；请明确双方完成或保留原记录")
             }
         }
@@ -124,7 +124,19 @@ extension WorkoutRepository {
         var workout = active.raw; var entries = workout["entries"]!.array!; var entry = entries[entryIndex].object!
         var sets = entry["sets"]!.array!; sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
         workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout)
-        next.restDeadline = stamp + min(3600, max(0, row["restSec"]?.number ?? next.backup.raw["restSec"]?.number ?? 90)) * 1000
+        let workRest: Double
+        if let setRest = row["restSec"]?.number, setRest.isFinite, setRest >= 0 { workRest = setRest }
+        else if let own = target["restSec"]?.number, own.isFinite, own > 0 { workRest = own }
+        else if target["restOff"]?.bool == true { workRest = 0 }
+        else { workRest = next.backup.raw["restSec"]?.number ?? 90 }
+        var seconds = workRest
+        let nextUnfinished = active.entries[entryIndex].sets.dropFirst(setIndex + 1).first { !$0.done }
+        if active.entries[entryIndex].sets[setIndex].isWarmup, nextUnfinished?.isWarmup == true, row["restSec"] == nil {
+            if target["warmupRestOff"]?.bool == true { seconds = 0 }
+            else if let own = target["warmupRestSec"]?.number, own.isFinite, own > 0 { seconds = own }
+            else if let profile = next.backup.raw["warmupRestSec"]?.number, profile.isFinite, profile >= 0 { seconds = profile }
+        }
+        next.restDeadline = stamp + min(3600, max(0, seconds)) * 1000
         try commit(next)
     }
 
@@ -134,12 +146,8 @@ extension WorkoutRepository {
             for set in entry.sets {
                 var raw = set.raw
                 try SetSemantics.validateModes(raw, target: entry.raw["target"]?.object ?? [:])
-                if let sides = raw["sides"]?.object {
-                    let left = sides["L"]?.object?["done"]?.bool == true
-                    let right = sides["R"]?.object?["done"]?.bool == true
-                    guard left == right && set.done == (left && right) else { throw GymError.invalidInput("单侧完成状态不一致；请先明确完成双方或保留原记录") }
-                }
                 raw["mode"] = .string(SetSemantics.mode(raw, target: entry.raw["target"]?.object ?? [:]))
+                try SetSemantics.validateCompletionConsistency(raw)
                 try SetSemantics.validate(raw, completed: set.done)
             }
         }
