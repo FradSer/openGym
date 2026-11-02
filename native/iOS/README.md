@@ -19,7 +19,7 @@ xcodebuild -project native/iOS/OpenGymNative.xcodeproj -scheme OpenGymNative \
   CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES -parallel-testing-enabled NO test
 ```
 
-The target uses a separate bundle identifier (`ch.opengym.native`) and does not carry production signing, Associated Domains, HealthKit entitlements, Watch targets, or exercise media. Configure and validate those explicitly before device distribution. [Simulator screenshots](screenshots/) show the initial empty state.
+The target uses a separate bundle identifier (`ch.opengym.native`) and does not carry production signing, Associated Domains, HealthKit entitlements, Watch targets, or exercise media. Configure and validate those explicitly before device distribution. [Simulator screenshots](screenshots/) include earlier empty-state captures and `02-home-demo-data.png`, captured on iOS 27.2 with synthetic plans, workouts and bodyweight in an isolated simulator. These are demonstration data, not a user's records; the screenshot does not establish feature parity.
 
 ## Original source handoff
 

@@ -90,6 +90,7 @@ struct HomeWeekStripCard: View {
     @Binding var showActiveWorkout: Bool
     @State private var weekOffset: Int = 0
     @State private var weighing = false
+    @State private var openingWorkout = false
 
     private var today: Date { Date() }
     private var workouts: [Workout] { store.backup?.workouts ?? [] }
@@ -128,7 +129,7 @@ struct HomeWeekStripCard: View {
     private func startRoutine(_ routine: [String: JSONValue], weight: Double?) -> Bool {
         guard routine["id"]?.string != nil,
               store.perform({ try $0.startRoutines(ids: effectiveRoutineIDs, bodyweight: weight) }) else { return false }
-        if !weighing { showActiveWorkout = true }
+        if !weighing { openingWorkout = true }
         return true
     }
 
@@ -270,6 +271,7 @@ struct HomeWeekStripCard: View {
                             .background(Color.green, in: Capsule())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("home.startPlannedWorkout")
                 }
             } else {
                 HStack(spacing: 12) {
@@ -308,8 +310,9 @@ struct HomeWeekStripCard: View {
         }
         .padding(16)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .navigationDestination(isPresented: $openingWorkout) { ActiveWorkoutView() }
         .sheet(isPresented: $weighing, onDismiss: {
-            if store.backup?.active != nil { showActiveWorkout = true }
+            if store.backup?.active != nil { openingWorkout = true }
         }) {
             NativeSessionWeighIn { weight in
                 guard let routine = todayRoutine else { return false }
@@ -493,6 +496,12 @@ struct HomeBodyweightChartContent: View {
     private var values: HomeVisualData.Weights { HomeVisualData.weights(store.backup?.raw["bodyweight"]?.array ?? [], unit: unit) }
     private var points: [HomeVisualData.WeightPoint] { Array(values.points.suffix(30)) }
     private var goal: Double? { guard let n = store.backup?.raw["targetW"]?.number, n.isFinite, n > 0, n <= 10000 else { return nil }; return n }
+    private var chartDomain: ClosedRange<Double> {
+        let weights = points.map(\.weight) + (goal.map { [$0] } ?? [])
+        let low = weights.min() ?? 0, high = weights.max() ?? 1
+        let padding = max((high - low) * 0.15, 1)
+        return max(0, low - padding)...(high + padding)
+    }
 
     var body: some View {
         if points.isEmpty {
@@ -514,7 +523,7 @@ struct HomeBodyweightChartContent: View {
                         .lineStyle(StrokeStyle(dash: [4, 4]))
                 }
             }
-            .chartYScale(domain: .automatic(includesZero: false))
+            .chartYScale(domain: chartDomain)
             .chartXSelection(value: $selected)
             .frame(height: 120)
         }
