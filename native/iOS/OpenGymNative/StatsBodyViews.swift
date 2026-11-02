@@ -28,6 +28,7 @@ struct NativeStatsView: View {
     @State private var days = 30
     @State private var selectedExercise = ""
     @State private var metric = "volume"
+    @State private var setMetric: PerSetProgress.Metric = .weight
     @State private var reportURL: URL?
     @State private var showReport = false
     @State private var showGraphReport = false
@@ -44,7 +45,8 @@ struct NativeStatsView: View {
         case "volume": (store.backup?.unit ?? "kg") + "·次"
         case "top", "e1rm": store.backup?.unit ?? "kg"
         case "relative": "倍体重"
-        case "max", "sets": "次"
+        case "max": "次"
+        case "sets": setMetric == .reps ? "次" : (store.backup?.unit ?? "kg")
         case "effort": "RIR"
         case "weekly": "组"
         default: ""
@@ -53,13 +55,9 @@ struct NativeStatsView: View {
     private var points: [StatPoint] {
         if metric == "sets" {
             guard !selectedExercise.isEmpty else { return [] }
-            return workouts.sorted { $0.date < $1.date }.flatMap { workout in
-                workout.entries.enumerated().filter { $0.element.id == selectedExercise && $0.element.isEditable }.flatMap { entryIndex,entry in
-                    entry.sets.enumerated().compactMap { index,row -> StatPoint? in
-                        guard row.done, !row.isWarmup, row.isEditable, let reps = row.reps else { return nil }
-                        return StatPoint(id:workout.id+":"+String(entryIndex)+":"+String(index),date:dayDate(workout.date),value:Double(reps),series:"第 \(index+1) 组")
-                    }
-                }
+            return PerSetProgress.points(workouts: workouts.sorted { $0.date < $1.date }, exerciseID: selectedExercise, metric: setMetric, formula: store.backup?.raw["oneRmFormula"]?.string ?? "epley").compactMap { point in
+                guard let date = parsedDay(point.date) else { return nil }
+                return StatPoint(id: point.workoutID + ":" + String(point.number), date: date, value: point.value, series: "第 \(point.number) 组")
             }
         }
         if metric == "weekly" {
@@ -125,10 +123,19 @@ struct NativeStatsView: View {
             Section("训练趋势") {
                 Picker("指标", selection: $metric) { ForEach(metrics,id:\.0) { Text($0.1).tag($0.0) } }
                 Text("单位：" + metricUnit + "；日期无效的记录不纳入趋势。").font(.caption).foregroundStyle(.secondary)
-                Picker("动作", selection: $selectedExercise) { Text("全部动作").tag(""); ForEach(ids, id: \.self) { Text($0).tag($0) } }
+                Picker("动作", selection: $selectedExercise) { Text("全部动作").tag(""); ForEach(ids, id: \.self) { Text(ExerciseCatalogue.name($0, backup: store.backup)).tag($0) } }
+                if metric == "sets" {
+                    Picker("每组指标", selection: $setMetric) {
+                        Text("重量").tag(PerSetProgress.Metric.weight)
+                        Text("次数").tag(PerSetProgress.Metric.reps)
+                        Text("估算 1RM").tag(PerSetProgress.Metric.oneRM)
+                    }.pickerStyle(.segmented)
+                    Text("最多显示前五个普通工作组；其他组类型暂未纳入。请先选择动作。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
                 if points.isEmpty { ContentUnavailableView("暂无训练记录", systemImage: "chart.xyaxis.line") }
                 else { Chart(points) { p in
-                    if metric == "sets" { LineMark(x:.value("日期",p.date),y:.value("次数",p.value)).foregroundStyle(by:.value("组",p.series)); PointMark(x:.value("日期",p.date),y:.value("次数",p.value)).foregroundStyle(by:.value("组",p.series)) }
+                    if metric == "sets" { LineMark(x:.value("日期",p.date),y:.value(metricUnit,p.value)).foregroundStyle(by:.value("组",p.series)); PointMark(x:.value("日期",p.date),y:.value(metricUnit,p.value)).foregroundStyle(by:.value("组",p.series)) }
                     else { BarMark(x: .value("日期", p.date), y: .value(metrics.first { $0.0 == metric }?.1 ?? "值", p.value)) }
                 }.frame(height: 190) }
                 Text("力量指标需先选择动作；只计算已确认普通负重含义，排除自重/辅助及 each/total 哑铃含义。1RM使用Epley且≤12次；相对体重使用当次或此前最近体重。Max只读failure组；每次平均RIR至少5条评分（RPE转10−RPE）。这些是有边界的计算，不是完整上游算法。")

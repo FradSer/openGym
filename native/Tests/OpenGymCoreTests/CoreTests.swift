@@ -11,6 +11,18 @@ struct CoreTests {
     func fixture() throws -> Data {
         try Data(contentsOf: Bundle.module.url(forResource: "backup", withExtension: "json", subdirectory: "Fixtures")!)
     }
+    @Test func perSetProgressPreservesWorkingSetNumbersAndFormula() throws {
+        let json = """
+        {"workouts":[{"id":"w","d":"2026-08-08","entries":[{"id":"x","sets":[{"w":20,"r":5,"done":true,"phase":"warmup"},{"w":60,"r":8,"done":true},{"w":60,"r":8,"done":false}]},{"id":"x","sets":[{"w":50,"r":6,"done":true}]}]}]}
+        """
+        let workouts = try OpenGymBackup.decode(Data(json.utf8)).workouts
+        let reps = PerSetProgress.points(workouts: workouts, exerciseID: "x", metric: .reps)
+        #expect(reps.map(\.number) == [1, 3])
+        #expect(reps.map(\.value) == [8, 6])
+        let estimates = PerSetProgress.points(workouts: workouts, exerciseID: "x", metric: .oneRM, formula: "brzycki")
+        #expect(estimates.first?.value == LoadCalculators.oneRM(weight: 60, reps: 8, formula: "brzycki"))
+        #expect(PerSetProgress.points(workouts: workouts, exerciseID: "other", metric: .weight).isEmpty)
+    }
     @Test func importPreservesUnknownFields() throws {
         let input = try fixture(); let backup = try OpenGymBackup.decode(input)
         #expect(backup.workouts.count == 1)
