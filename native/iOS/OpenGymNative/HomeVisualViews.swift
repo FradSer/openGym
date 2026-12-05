@@ -4,7 +4,7 @@ import Charts
 import OpenGymCore
 
 struct HomeBodyweightCurve:View {
-    @ObservedObject var store:TrainingStore
+    let store: TrainingStore
     @State private var range=30
     @State private var selected:Date?
     private var unit:String {store.backup?.unit ?? "kg"}
@@ -25,7 +25,7 @@ struct HomeBodyweightCurve:View {
                     if let goal {RuleMark(y:.value("目标",goal)).foregroundStyle(.orange).lineStyle(StrokeStyle(dash:[4,4])).annotation(position:.top,alignment:.leading){Text("目标 \(goal.formatted()) \(unit)").font(.caption)}}
                     if let nearest,selected != nil {RuleMark(x:.value("所选日期",nearest.date)).foregroundStyle(.secondary).lineStyle(StrokeStyle(dash:[3,3]))}
                 }.chartYScale(domain:.automatic(includesZero:false)).chartXSelection(value:$selected).frame(height:170)
-                if let nearest {LabeledContent(nearest.date.formatted(date:.abbreviated,time:.omitted),value:"\(nearest.weight.formatted(.number.precision(.fractionLength(1)))) \(unit)")}
+                if let nearest {LabeledContent(nearest.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NativeLocalization.locale(nil))),value:"\(nearest.weight.formatted(.number.precision(.fractionLength(1)))) \(unit)")}
                 Text("点按或拖动曲线查看称重；目标线不代表健康建议。不同日期的水分波动不等于脂肪变化。").font(.caption).foregroundStyle(.secondary)
             }
             if values.skipped>0 {Text("\(values.skipped) 条无效日期、重量或未知单位记录未绘制，原数据保持不变。").font(.caption).foregroundStyle(.orange)}

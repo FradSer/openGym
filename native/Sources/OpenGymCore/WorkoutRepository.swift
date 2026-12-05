@@ -28,7 +28,7 @@ public final class WorkoutRepository {
         let data = try encoder.encode(JSONValue.object(envelope))
         // Never write values that this repository's guarded decoder cannot recover.
         do { _ = try JSONDecoder().decode(JSONValue.self, from: data) }
-        catch { throw GymError.invalidInput("数据数值超出可安全恢复范围") }
+        catch { throw GymError.invalidInput(GymLocalization.string("数据数值超出可安全恢复范围")) }
         try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try data.write(to: fileURL, options: [.atomic])
         state = candidate
@@ -43,13 +43,22 @@ public final class WorkoutRepository {
     }
     public func exportBackup() throws -> Data { try state.backup.encoded() }
 
+    /// Atomically adopt a whole merged state document after a 409 merge. The caller
+    /// owns the merge; this only validates, persists, and then exposes the new state.
+    /// `active` stays with the local caller exactly as `mergeStates` leaves it.
+    public func replaceState(_ document: [String: JSONValue]) throws {
+        var candidate = state
+        candidate.backup.raw = document
+        try commit(candidate)
+    }
+
     public func startWorkout(name: String, exerciseIDs: [String], bodyweight:Double?=nil, now: Date = Date()) throws {
         guard state.backup.active == nil else { throw GymError.activeWorkoutExists }
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let ids = exerciseIDs.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         guard !name.isEmpty, name.count <= 200, ids.count <= 100,
               ids.allSatisfy({ !$0.isEmpty && $0.count <= 200 }), Set(ids).count == ids.count else {
-            throw GymError.invalidInput("训练名称或动作 ID 为空、重复或过长")
+            throw GymError.invalidInput(GymLocalization.string("训练名称或动作 ID 为空、重复或过长"))
         }
         let date = DateFormatter(); date.calendar = Calendar(identifier: .gregorian); date.locale = Locale(identifier: "en_US_POSIX"); date.dateFormat = "yyyy-MM-dd"
         var next = state
@@ -63,10 +72,10 @@ public final class WorkoutRepository {
     }
 
     public func addSet(entryIndex: Int, weight: Double, reps: Int) throws {
-        guard weight.isFinite, weight >= 0, weight <= 100_000, reps > 0, reps <= 10_000 else { throw GymError.invalidInput("重量或次数超出范围") }
+        guard weight.isFinite, weight >= 0, weight <= 100_000, reps > 0, reps <= 10_000 else { throw GymError.invalidInput(GymLocalization.string("重量或次数超出范围")) }
         try updateEntry(entryIndex) { entry in
             var sets = entry["sets"]!.array!
-            guard sets.count < 500 else { throw GymError.invalidInput("组数超过限制") }
+            guard sets.count < 500 else { throw GymError.invalidInput(GymLocalization.string("组数超过限制")) }
             sets.append(.object(["w": .number(weight), "r": .number(Double(reps)), "done": .bool(false)]))
             entry["sets"] = .array(sets)
         }
@@ -75,13 +84,13 @@ public final class WorkoutRepository {
     /// A repeated completion is a no-op, preserving the original timestamp and rest deadline.
     public func completeSet(entryIndex: Int, setIndex: Int, now: Date = Date()) throws {
         guard let active = state.backup.active else { throw GymError.noActiveWorkout }
-        guard active.entries.indices.contains(entryIndex), active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput("动作或组不存在") }
+        guard active.entries.indices.contains(entryIndex), active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput(GymLocalization.string("动作或组不存在")) }
         guard active.isEditable else { throw GymError.unsupportedWorkout }
         let row = active.entries[entryIndex].sets[setIndex]
-        guard let w = row.weight, w.isFinite, w >= 0, let r = row.reps, r > 0 else { throw GymError.invalidInput("组缺少有效重量或次数") }
+        guard let w = row.weight, w.isFinite, w >= 0, let r = row.reps, r > 0 else { throw GymError.invalidInput(GymLocalization.string("组缺少有效重量或次数")) }
         if row.done { return }
         let stamp = try milliseconds(now)
-        guard stamp >= (active.start ?? 0) else { throw GymError.invalidInput("完成时间早于开始时间") }
+        guard stamp >= (active.start ?? 0) else { throw GymError.invalidInput(GymLocalization.string("完成时间早于开始时间")) }
         var next = state
         var workout = active.raw
         var entries = workout["entries"]!.array!
@@ -105,51 +114,130 @@ public final class WorkoutRepository {
         let end = try milliseconds(now)
         guard active.entries.flatMap(\.sets).filter(\.hasCompletedWork).allSatisfy({ row in
             guard let tick = row.raw["at"]?.number else { return true }; return tick >= (active.start ?? 0) && tick <= end
-        }) else { throw GymError.invalidInput("组时间戳不在训练时间范围内") }
-        guard end >= (active.start ?? 0) else { throw GymError.invalidInput("结束时间早于开始时间") }
-        var finished = active.raw
-        // Preserve metadata and every historical row, including unfinished rows, like upstream.
-        var entries: [JSONValue] = active.entries.filter { $0.sets.contains(where: \.hasCompletedWork) }.map { entry in
-            var value = entry.raw
-            value["sets"] = .array(entry.sets.map { row in
-                var raw = row.raw
-                if let planned = raw.removeValue(forKey: "planSec"), planned != .null, !row.done { raw["sec"] = planned }
-                raw.removeValue(forKey: "weightOrigin"); raw.removeValue(forKey: "restSec")
-                if var sides = raw["sides"]?.object {
-                    for key in ["L", "R"] {
-                        if var side = sides[key]?.object { side.removeValue(forKey: "weightOrigin"); sides[key] = .object(side) }
-                    }
-                    raw["sides"] = .object(sides)
-                }
-                return .object(raw)
-            })
-            // Exercise-aware best-weight/assistance semantics are not ported.
-            value["topW"] = .null
-            value["target"] = value["target"] ?? .null
-            return .object(value)
-        }
-        let groups = entries.map { $0.object?["sg"]?.string }
-        for index in entries.indices {
-            guard var entry = entries[index].object else { continue }
-            if let group = groups[index], !group.isEmpty {
-                let adjacent = (index > 0 && groups[index - 1] == group) || (index + 1 < groups.count && groups[index + 1] == group)
-                if !adjacent { entry.removeValue(forKey: "sg") }
-            }
-            if entry["sg"]?.string?.isEmpty != false { entry.removeValue(forKey: "sgName"); entry.removeValue(forKey: "sgRest") }
-            entries[index] = .object(entry)
-        }
-        let routineIDs = finished["routineIds"]?.array ?? finished["routineId"]?.string.map { [.string($0)] } ?? []
-        finished["routineIds"] = .array(routineIDs); finished["routineId"] = routineIDs.first ?? .null
-        let sessionEnd = Self.sessionEnd(active, now: end)
-        guard sessionEnd >= (active.start ?? 0), sessionEnd <= end else { throw GymError.invalidInput("组时间戳不在训练时间范围内") }
-        finished["entries"] = .array(entries); finished["end"] = .number(sessionEnd)
-        finished["prs"] = .array([]) // PR/progression engine is intentionally not ported in this slice.
+        }) else { throw GymError.invalidInput(GymLocalization.string("组时间戳不在训练时间范围内")) }
+        guard end >= (active.start ?? 0) else { throw GymError.invalidInput(GymLocalization.string("结束时间早于开始时间")) }
+        // A finished session is built by the pure upstream-ported reducer. It keeps unknown
+        // active-session metadata, writes topW/target/routineIds/prs and tidies supersets.
+        // Records are read against history that does not yet contain this session.
+        let isBackfill = active.raw["backfill"] != nil && active.raw["backfill"] != .null
+        let sessionEnd = WorkoutHistory.sessionEnd(active.raw, now: end)
+        guard sessionEnd >= (active.start ?? 0), sessionEnd <= end else { throw GymError.invalidInput(GymLocalization.string("组时间戳不在训练时间范围内")) }
+        let records: (weightIDs: [String], e1prs: [JSONValue]) = isBackfill
+            ? (weightIDs: [], e1prs: [])
+            : Self.recordPRs(active: active.raw, history: state.backup.raw)
+        var finished = WorkoutHistory.buildCompletedWorkout(active.raw, end: sessionEnd, prs: records.weightIDs.map(JSONValue.string))
+        for key in ["vol", "nativeSetTimer"] { finished.removeValue(forKey: key) }
+        if let volume = Self.workoutVolume(finished) { finished["vol"] = .number(volume) }
+        // Estimated-1RM records sit beside, never inside, the weight-PR id list.
+        finished["e1prs"] = .array(records.e1prs)
         var next = state
         var workouts = next.backup.raw["workouts"]!.array!
-        guard !next.backup.workouts.contains(where: { $0.id == active.id }) else { throw GymError.invalidInput("训练 ID 已存在") }
+        guard !next.backup.workouts.contains(where: { $0.id == active.id }) else { throw GymError.invalidInput(GymLocalization.string("训练 ID 已存在")) }
         workouts.append(.object(finished)); next.backup.raw["workouts"] = .array(workouts)
+        if !isBackfill { Self.updateExerciseWeights(&finished, in: &next.backup.raw) }
         next.backup.raw["active"] = .null; next.backup.raw["nativeSetTimer"] = .null; next.restDeadline = nil
         try commit(next)
+    }
+
+    /// Records at Finish (sheets.jsx doFinishWorkout). Weight PRs: a completed non-warm-up
+    /// row's best load beats every prior load for that exercise, with assistance machines
+    /// counting less. Estimated-1RM records: OneRM.is1RMRecord against history that does not
+    /// yet contain this session, using the profile's formula. A heavier estimate without a
+    /// heavier top set is its own kind of progress, so it is reported separately and never
+    /// read as a load PR. Unknown active-session fields survive; history is only read.
+    private static func recordPRs(active: [String: JSONValue], history: [String: JSONValue]) -> ([String], [JSONValue]) {
+        let pastWorkouts = (history["workouts"]?.array ?? []).compactMap(\.object)
+        let customEx = (history["customEx"]?.array ?? []).compactMap(\.object)
+        let activeEntries = (active["entries"]?.array ?? []).compactMap(\.object)
+        let formula = OneRM.formulaOf(history)
+        let assistedIDs = Self.assistedIDs(active: activeEntries, history: pastWorkouts, customEx: customEx)
+        var prs: [String] = []
+        var e1prs: [JSONValue] = []
+        for entry in activeEntries {
+            guard let id = entry["id"]?.string, !id.isEmpty else { continue }
+            let assisted = Self.assisted(id: id, entry: entry, customEx: customEx)
+            var best = 0.0
+            for row in (entry["sets"]?.array ?? []).compactMap(\.object) {
+                guard row["done"]?.bool == true, !Self.isWarmup(row),
+                      let w = row["w"]?.number, w > 0 else { continue }
+                best = best == 0 ? w : (assisted ? min(best, w) : max(best, w))
+            }
+            var prior = 0.0
+            for workout in pastWorkouts {
+                for old in (workout["entries"]?.array ?? []).compactMap(\.object) where old["id"]?.string == id {
+                    guard let top = WorkoutHistory.bestWeightForEntry(old), top > 0 else { continue }
+                    prior = prior == 0 ? top : (assisted ? min(prior, top) : max(prior, top))
+                }
+            }
+            let beats = best > 0 && (prior <= 0 || (assisted ? best < prior : best > prior))
+            if beats && !prs.contains(id) { prs.append(id) }
+            // Upstream reports the estimate only when it is not already a load PR, and once
+            // per exercise. Assisted shapes are excluded by their own flag or catalogue id.
+            if !prs.contains(id), !e1prs.contains(where: { $0.object?["id"]?.string == id }),
+               let rec = OneRM.is1RMRecord(history, entry: entry, formula: formula, assistedIDs: assistedIDs) {
+                e1prs.append(.object([
+                    "id": .string(id), "est": .number(rec.est), "w": .number(rec.w),
+                    "r": .number(Double(rec.r)), "prev": .number(rec.prev ?? 0)
+                ]))
+            }
+        }
+        return (prs, e1prs)
+    }
+
+    /// Assist IDs that OneRM must skip: custom exercises declared `assisted: true`, plus the
+    /// catalogue's assistance machines among every exercise this comparison can touch. Their
+    /// load is help given, so a rising Epley estimate would mean getting weaker (issue #232).
+    private static func assistedIDs(active: [[String: JSONValue]], history: [[String: JSONValue]], customEx: [[String: JSONValue]]) -> Set<String> {
+        var ids = Set<String>()
+        for custom in customEx where custom["assisted"]?.bool == true {
+            if let id = custom["id"]?.string, !id.isEmpty { ids.insert(id) }
+        }
+        var seen = Set<String>()
+        for entry in active + history.flatMap({ ($0["entries"]?.array ?? []).compactMap(\.object) }) {
+            guard let id = entry["id"]?.string, !id.isEmpty, seen.insert(id).inserted else { continue }
+            if WorkoutHistory.isAssistedCatalogueID(id) { ids.insert(id) }
+        }
+        return ids
+    }
+
+    private static func assisted(id: String, entry: [String: JSONValue], customEx: [[String: JSONValue]]) -> Bool {
+        if let flag = entry["assisted"]?.bool { return flag }
+        if let flag = entry["target"]?.object?["assisted"]?.bool { return flag }
+        if let custom = customEx.first(where: { $0["id"]?.string == id }),
+           let flag = custom["assisted"]?.bool { return flag }
+        return WorkoutHistory.isAssistedCatalogueID(id)
+    }
+
+    private static func isWarmup(_ row: [String: JSONValue]) -> Bool {
+        if let phase = row["phase"]?.string?.lowercased(), ["warmup", "warm-up", "warm_up"].contains(phase) { return true }
+        return row["warmup"]?.bool == true
+    }
+
+    /// Completed work rows, excluding warm-ups, with drop-set bursts. Mirrors
+    /// history.js workoutVolume without the dumbbell `volumeFactor` (the native
+    /// repository has no exercise catalogue to determine per-bell semantics).
+    private static func workoutVolume(_ workout: [String: JSONValue]) -> Double? {
+        var total = 0.0
+        for entry in (workout["entries"]?.array ?? []).compactMap(\.object) {
+            for row in (entry["sets"]?.array ?? []).compactMap(\.object) where !Self.isWarmup(row) {
+                total += SetSemantics.volume(row)
+            }
+        }
+        return total
+    }
+
+    /// Confirmed best load per exercise, exactly the Finish path's exWeights update.
+    private static func updateExerciseWeights(_ workout: inout [String: JSONValue], in state: inout [String: JSONValue]) {
+        var weights = state["exWeights"]?.object ?? [:]
+        let customEx = (state["customEx"]?.array ?? []).compactMap(\.object)
+        for entry in (workout["entries"]?.array ?? []).compactMap(\.object) {
+            guard let id = entry["id"]?.string, let best = WorkoutHistory.bestWeightForEntry(entry), best > 0 else { continue }
+            let previous = weights[id]?.object?["w"]?.number ?? 0
+            let assisted = Self.assisted(id: id, entry: entry, customEx: customEx)
+            guard best > 0, previous <= 0 || (assisted ? best < previous : best > previous) else { continue }
+            weights[id] = .object(["w": .number(best), "d": workout["d"] ?? .null])
+        }
+        state["exWeights"] = .object(weights)
     }
 
     /// Clears only the explicitly cancelled active session, never the history.
@@ -167,7 +255,7 @@ public final class WorkoutRepository {
     private func updateEntry(_ index: Int, edit: (inout [String: JSONValue]) throws -> Void) throws {
         guard let active = state.backup.active else { throw GymError.noActiveWorkout }
         guard active.isEditable else { throw GymError.unsupportedWorkout }
-        guard active.entries.indices.contains(index) else { throw GymError.invalidInput("动作不存在") }
+        guard active.entries.indices.contains(index) else { throw GymError.invalidInput(GymLocalization.string("动作不存在")) }
         var next = state; var workout = active.raw; var entries = workout["entries"]!.array!
         var entry = entries[index].object!; try edit(&entry)
         entries[index] = .object(entry); workout["entries"] = .array(entries)
@@ -176,7 +264,7 @@ public final class WorkoutRepository {
     }
     private func milliseconds(_ date: Date) throws -> Double {
         let n = date.timeIntervalSince1970 * 1000
-        guard n.isFinite, n >= 0 else { throw GymError.invalidInput("时间无效") }; return n
+        guard n.isFinite, n >= 0 else { throw GymError.invalidInput(GymLocalization.string("时间无效")) }; return n
     }
     /// Port of upstream finish-workout.js including the time/cardio row reach.
     static func sessionEnd(_ workout: Workout, now: Double) -> Double {

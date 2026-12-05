@@ -1,0 +1,205 @@
+Attributes: Application, 0x111f45040, pid: 68018, label: 'openGym Native'
+Element subtree:
+ →Application, 0x111f45040, pid: 68018, label: 'openGym Native'
+    Window (Main), 0x111f47700, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111f46800, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111f47d40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x111f46580, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x111f45900, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x111f45cc0, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x111f45e00, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x111f46300, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x111f46440, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x111f45a40, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x111f45b80, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x111f44c80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x111f45400, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x111f457c0, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x111f45680, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x111910640, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x111910500, {{0.0, 24.0}, {466.0, 58.0}}, identifier: '今日'
+                              StaticText, 0x111910280, {{20.0, 31.0}, {53.3, 34.0}}, label: '今日'
+                            Other, 0x1119108c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x111910dc0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x111910a00, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x111911900, {{0.0, 0.0}, {466.0, 678.0}}
+                                    ScrollView, 0x111912580, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'home.dashboardScrollView'
+                                      Other, 0x111910780, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x1119117c0, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x111910c80, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x111910b40, {{0.0, 82.0}, {382.0, 1896.0}}
+                                        StaticText, 0x110810140, {{16.0, 82.0}, {102.0, 18.0}}, label: '11月7日 星期六'
+                                        ScrollView, 0x110810640, {{16.0, 116.0}, {350.0, 120.7}}
+                                          Other, 0x110810000, {{16.0, 116.0}, {432.0, 120.7}}
+                                            Button, 0x110bd4dc0, {{16.0, 116.0}, {136.0, 120.7}}, identifier: 'home.highlight.history', label: '0、训练次数'
+                                              Other, 0x110bd6d00, {{16.0, 116.0}, {136.0, 120.7}}
+                                              Image, 0x110bd75c0, {{30.0, 130.0}, {32.0, 32.0}}, identifier: 'figure.strengthtraining.traditional', label: '进行传统力量训练的人'
+                                              StaticText, 0x110bd7340, {{30.0, 172.0}, {14.3, 26.3}}, label: '0'
+                                              StaticText, 0x10f78ea80, {{30.0, 208.3}, {48.0, 14.3}}, label: '训练次数'
+                                            Button, 0x10f78e940, {{164.0, 116.0}, {136.0, 120.7}}, identifier: 'home.highlight.plans', label: '0、计划'
+                                              Other, 0x10f78ebc0, {{164.0, 116.0}, {136.0, 120.7}}
+                                              Image, 0x10f78e080, {{178.0, 130.0}, {32.0, 32.0}}, identifier: 'list.bullet.clipboard.fill', label: '剪贴板上的项目符号列表，实心'
+                                              StaticText, 0x10f78da40, {{178.0, 172.0}, {14.3, 26.3}}, label: '0'
+                                              StaticText, 0x10f78fe80, {{178.0, 208.3}, {24.0, 14.3}}, label: '计划'
+                                            Button, 0x11190ebc0, {{312.0, 116.0}, {136.0, 120.7}}, identifier: 'home.highlight.weight', label: '—、体重'
+                                              Other, 0x11190d900, {{312.0, 116.0}, {136.0, 120.7}}
+                                              Image, 0x11190e300, {{326.0, 130.0}, {32.0, 32.0}}, identifier: 'scalemass.fill', label: '称重秤，实心'
+                                              StaticText, 0x11190df40, {{326.0, 172.0}, {19.3, 26.3}}, label: '—'
+                                              StaticText, 0x11190cc80, {{326.0, 208.3}, {24.0, 14.3}}, label: '体重'
+                                        StaticText, 0x11190d540, {{120.0, 294.7}, {57.7, 24.0}}, label: '休息日'
+                                        Button, 0x11190d680, {{32.0, 360.7}, {318.0, 58.0}}, identifier: 'home.startWorkout', label: '开始训练'
+                                          StaticText, 0x11190d7c0, {{32.0, 360.7}, {318.0, 58.0}}, label: '开始训练'
+                                          Image, 0x11190de00, {{147.7, 383.0}, {12.7, 14.0}}, identifier: 'play.fill', label: '播放'
+                                        Button, 0x11190d2c0, {{32.0, 466.7}, {44.0, 44.0}}, identifier: 'home.calendar.previousWeek', label: '上一周'
+                                        StaticText, 0x11190ca00, {{176.0, 479.7}, {30.0, 18.0}}, identifier: 'home.calendar.weekLabel', label: '本周'
+                                        Button, 0x11190c780, {{306.0, 466.7}, {44.0, 44.0}}, identifier: 'home.calendar.nextWeek', label: '下一周'
+                                        Button, 0x11190da40, {{32.0, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: '周一、2'
+                                          StaticText, 0x11190db80, {{43.7, 522.7}, {22.0, 13.3}}, label: '周一'
+                                          StaticText, 0x11190e440, {{50.2, 549.0}, {9.0, 18.0}}, label: '2'
+                                        Button, 0x11190e580, {{77.3, 522.7}, {45.7, 62.3}}, identifier: 'home.weekstrip', label: '周二、3'
+                                          StaticText, 0x11190e6c0, {{89.1, 522.7}, {22.0, 13.3}}, label: '周二'
+                                          StaticText, 0x11190e800, {{95.5, 549.0}, {9.3, 18.0}}, label: '3'
+                                        Button, 0x11190e940, {{123.0, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: '周三、4'
+                                          StaticText, 0x11190ea80, {{134.6, 522.7}, {22.0, 13.3}}, label: '周三'
+                                          StaticText, 0x110bda800, {{140.7, 549.0}, {9.7, 18.0}}, label: '4'
+                                        Button, 0x110bda580, {{168.3, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: '周四、5'
+                                          StaticText, 0x110bda6c0, {{180.0, 522.7}, {22.0, 13.3}}, label: '周四'
+                                          StaticText, 0x110bdbac0, {{186.3, 549.0}, {9.3, 18.0}}, label: '5'
+                                        Button, 0x110bdbc00, {{213.7, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: '周五、6'
+                                          StaticText, 0x110bdbd40, {{225.4, 522.7}, {22.0, 13.3}}, label: '周五'
+                                          StaticText, 0x110bdbe80, {{231.8, 549.0}, {9.3, 18.0}}, label: '6'
+                                        Button, 0x110bd9e00, {{259.0, 522.7}, {45.7, 62.3}}, identifier: 'home.weekstrip', label: '周六、7'
+                                          StaticText, 0x110bd9b80, {{270.9, 522.7}, {22.0, 13.3}}, label: '周六'
+                                          StaticText, 0x110bd9cc0, {{277.5, 549.0}, {8.7, 18.0}}, label: '7'
+                                        Button, 0x110bda300, {{304.7, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: '周日、8'
+                                          StaticText, 0x110bda080, {{316.3, 522.7}, {22.0, 13.3}}, label: '周日'
+                                          StaticText, 0x110bd9f40, {{322.5, 549.0}, {9.7, 18.0}}, label: '8'
+                                        Button, 0x1118bad00, {{16.0, 617.0}, {350.0, 67.7}}, label: '到达健身房、签到'
+                                          Other, 0x1118bbac0, {{16.0, 617.0}, {350.0, 67.7}}
+                                          Image, 0x1118bb5c0, {{32.0, 635.0}, {32.0, 32.0}}, identifier: 'qrcode', label: '二维码'
+                                          StaticText, 0x1118bb700, {{78.0, 633.0}, {55.0, 13.3}}, label: '到达健身房'
+                                          StaticText, 0x1118ba800, {{78.0, 648.3}, {34.0, 20.3}}, label: '签到'
+                                          Image, 0x1118b9900, {{341.3, 644.3}, {7.7, 13.3}}, identifier: 'chevron.right', label: '前进'
+                                        StaticText, 0x111821f40, {{74.0, 722.5}, {34.0, 20.3}}, label: '体重'
+                                        Button, 0x111821180, {{32.0, 760.7}, {74.7, 44.0}}, identifier: 'home.weight.log', label: '记录'
+                                          StaticText, 0x111820280, {{32.0, 760.7}, {74.7, 44.0}}, label: '记录'
+                                          Image, 0x111822d00, {{44.0, 776.3}, {12.7, 12.7}}, identifier: 'plus', label: '添加'
+                                        StaticText, 0x111b5ee40, {{32.0, 822.7}, {290.7, 18.0}}, label: '还没有称重记录。记录体重后即可查看趋势。'
+                                        StaticText, 0x111b5da40, {{71.0, 898.7}, {137.0, 24.0}}, label: '连续 0 周有训练'
+                                        Other, 0x111b5c140, {{32.0, 938.7}, {318.0, 987.7}}, identifier: 'activity.heatmap'
+                                          StaticText, 0x111b5ca00, {{32.0, 938.7}, {127.7, 20.3}}, label: '近 12 周训练频率'
+                                          Button, 0x111b5c8c0, {{32.0, 967.0}, {91.0, 44.0}}, identifier: 'activity.muscleFilter', label: '肌群筛选', value: 全部训练
+                                            Button, 0x111b5d400, {{32.0, 967.0}, {91.0, 44.0}}
+                                              StaticText, 0x111b5dcc0, {{32.0, 978.8}, {67.7, 20.3}}, label: '全部训练'
+                                              Image, 0x111b5d180, {{109.7, 981.0}, {11.3, 16.0}}, identifier: 'chevron.up.chevron.down', label: 'V形向上和向下符号'
+                                          StaticText, 0x111b5d540, {{32.0, 1019.0}, {257.0, 14.3}}, identifier: 'activity.guide', label: '每格一天。点选日期，查看当天的准确训练次数。'
+                                          Other, 0x111b5d900, {{62.7, 1045.3}, {258.3, 40.3}}, identifier: 'activity.legend', label: '每日训练次数：横线为零次，短柱依次表示一次、两次、三次及以上。'
+                                            Other, 0x111b5db80, {{227.3, 1052.3}, {9.0, 15.0}}
+                                            Other, 0x111b5de00, {{308.7, 1045.3}, {9.0, 22.0}}
+                                            Other, 0x110b86bc0, {{62.7, 1065.3}, {12.0, 2.0}}
+                                            Other, 0x111bb5a40, {{145.7, 1059.3}, {9.0, 8.0}}
+                                            StaticText, 0x111bb5900, {{64.9, 1071.3}, {7.7, 14.3}}, label: '0'
+                                            StaticText, 0x111bb7d40, {{146.4, 1071.3}, {7.7, 14.3}}, label: '1'
+                                            StaticText, 0x111bb5cc0, {{227.9, 1071.3}, {7.7, 14.3}}, label: '2'
+                                            StaticText, 0x111bb5e00, {{305.6, 1071.3}, {15.3, 14.3}}, label: '3+'
+                                          Other, 0x111bb7e80, {{32.0, 1097.7}, {318.0, 148.0}}, identifier: 'activity.grid'
+                                            Button, 0x111bb7c00, {{32.0, 1097.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-16', label: '2026年8月16日 星期日，训练 0 次', value: 未选中
+                                              Other, 0x111bb7ac0, {{32.0, 1097.7}, {46.3, 44.0}}
+                                            Button, 0x111f84000, {{86.3, 1097.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-17', label: '2026年8月17日 星期一，训练 0 次', value: 未选中
+                                              Other, 0x111f84140, {{86.3, 1097.7}, {46.3, 44.0}}
+                                            Button, 0x111f84280, {{140.7, 1097.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-18', label: '2026年8月18日 星期二，训练 0 次', value: 未选中
+                                              Other, 0x111f84c80, {{140.7, 1097.7}, {46.3, 44.0}}
+                                            Button, 0x111f84780, {{195.0, 1097.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-19', label: '2026年8月19日 星期三，训练 0 次', value: 未选中
+                                              Other, 0x111f84b40, {{195.0, 1097.7}, {46.3, 44.0}}
+                                            Button, 0x111f84500, {{249.3, 1097.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-20', label: '2026年8月20日 星期四，训练 0 次', value: 未选中
+                                              Other, 0x111f848c0, {{249.3, 1097.7}, {46.3, 44.0}}
+                                            Button, 0x111f84a00, {{303.7, 1097.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-21', label: '2026年8月21日 星期五，训练 0 次', value: 未选中
+                                              Other, 0x111f843c0, {{303.7, 1097.7}, {46.3, 44.0}}
+                                            Button, 0x111f84640, {{32.0, 1149.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-22', label: '2026年8月22日 星期六，训练 0 次', value: 未选中
+                                              Other, 0x111f85040, {{32.0, 1149.7}, {46.3, 44.0}}
+                                            Button, 0x111f84f00, {{86.3, 1149.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-23', label: '2026年8月23日 星期日，训练 0 次', value: 未选中
+                                              Other, 0x111f84dc0, {{86.3, 1149.7}, {46.3, 44.0}}
+                                            Button, 0x1121e8280, {{140.7, 1149.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-24', label: '2026年8月24日 星期一，训练 0 次', value: 未选中
+                                              Other, 0x1121e83c0, {{140.7, 1149.7}, {46.3, 44.0}}
+                                            Button, 0x1121e8640, {{195.0, 1149.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-25', label: '2026年8月25日 星期二，训练 0 次', value: 未选中
+                                              Other, 0x1121e8780, {{195.0, 1149.7}, {46.3, 44.0}}
+                                            Button, 0x1121e88c0, {{249.3, 1149.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-26', label: '2026年8月26日 星期三，训练 0 次', value: 未选中
+                                              Other, 0x1121e8a00, {{249.3, 1149.7}, {46.3, 44.0}}
+                                            Button, 0x1121e8c80, {{303.7, 1149.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-27', label: '2026年8月27日 星期四，训练 0 次', value: 未选中
+                                              Other, 0x1121e8dc0, {{303.7, 1149.7}, {46.3, 44.0}}
+                                            Button, 0x1121e8f00, {{32.0, 1201.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-28', label: '2026年8月28日 星期五，训练 0 次', value: 未选中
+                                              Other, 0x1121e9040, {{32.0, 1201.7}, {46.3, 44.0}}
+                                            Button, 0x1121e9180, {{86.3, 1201.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-29', label: '2026年8月29日 星期六，训练 0 次', value: 未选中
+                                              Other, 0x1121e92c0, {{86.3, 1201.7}, {46.3, 44.0}}
+                                            Button, 0x1121e9400, {{140.7, 1201.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-30', label: '2026年8月30日 星期日，训练 0 次', value: 未选中
+                                              Other, 0x1121e9a40, {{140.7, 1201.7}, {46.3, 44.0}}
+                                            Button, 0x1121e9b80, {{195.0, 1201.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-31', label: '2026年8月31日 星期一，训练 0 次', value: 未选中
+                                              Other, 0x1121e9cc0, {{195.0, 1201.7}, {46.3, 44.0}}
+                                            Button, 0x1121e9e00, {{249.3, 1201.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-09-01', label: '2026年9月1日 星期二，训练 0 次', value: 未选中
+                                              Other, 0x1121e9f40, {{249.3, 1201.7}, {46.3, 44.0}}
+                                            Button, 0x1121eb5c0, {{303.7, 1201.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-09-02', label: '2026年9月2日 星期三，训练 0 次', value: 未选中
+                                              Other, 0x1121eb980, {{303.7, 1201.7}, {46.3, 44.0}}
+                                          StaticText, 0x1121ebac0, {{32.0, 1842.0}, {108.3, 40.0}}, identifier: 'activity.selection', label: '2026年11月7日、0 次训练'
+                                            StaticText, 0x1121ebc00, {{32.0, 1842.0}, {108.3, 18.0}}, label: '2026年11月7日'
+                                            StaticText, 0x1121ebd40, {{32.0, 1864.0}, {58.0, 18.0}}, label: '0 次训练'
+                                          Button, 0x1121ebe80, {{32.0, 1898.0}, {318.0, 28.3}}, label: '统计口径'
+                                            StaticText, 0x1121eb700, {{32.0, 1898.0}, {318.0, 28.3}}, label: '统计口径'
+                                            Image, 0x1121eb840, {{342.3, 1906.0}, {7.0, 12.0}}, identifier: 'collapsed'
+                                      Other, 0x1121ead00, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 4页', value: 0%
+                                        Other, 0x1121eb0c0, {{460.0, 85.0}, {3.0, 179.0}}
+                                      Other, 0x1121eb200, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 4页', value: 0%
+                                        Other, 0x1121eb340, {{460.0, 85.0}, {3.0, 179.0}}
+                Other, 0x1121eb480, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x1121eae40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x1121eaf80, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x1121ea580, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x1121ea800, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1121ea940, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x1121eaa80, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x1121eabc0, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x1121ea6c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x1121ea440, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x1121ea1c0, {{399.0, 179.0}, {38.0, 38.0}}, label: '设置'
+                        Other, 0x1121ea300, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1121ea080, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x1121e97c0, {{394.0, 392.0}, {48.0, 262.0}}
+                              Other, 0x1121e9900, {{394.0, 392.0}, {48.0, 262.0}}
+                                Other, 0x1121e9540, {{394.0, 392.0}, {48.0, 262.0}}
+                                  Other, 0x1121e9680, {{394.0, 392.0}, {48.0, 262.0}}
+                                    Other, 0x1121e8b40, {{394.0, 392.0}, {48.0, 262.0}}
+                                      Other, 0x1121e8500, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x111f7c000, {{394.0, 392.0}, {44.0, 58.0}}
+                                        Other, 0x111f7c140, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Button, 0x111f7c280, {{396.0, 394.0}, {44.0, 58.0}}, identifier: 'house.fill', label: '今日', Selected
+                                            Image, 0x111f7c3c0, {{401.3, 409.0}, {33.3, 28.0}}, identifier: 'house.fill', label: '主页'
+                                          Button, 0x111f7c500, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'calendar', label: '计划'
+                                            Image, 0x111f7c640, {{403.7, 460.3}, {29.0, 25.0}}, identifier: 'calendar', label: '日历'
+                                          Button, 0x111f7c780, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'chart.xyaxis.line', label: '进展'
+                                            Image, 0x111f7c8c0, {{402.7, 510.0}, {30.7, 25.7}}, identifier: 'chart.xyaxis.line', label: '带趋势线的XY轴'
+                                          Button, 0x111f7ca00, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'dumbbell.fill', label: '动作'
+                                            Image, 0x111f7cb40, {{400.7, 562.3}, {35.0, 21.0}}, identifier: 'dumbbell.fill', label: '哑铃，实心'
+                                          Button, 0x111f7cc80, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'gearshape.fill', label: '设置'
+                                            Image, 0x111f7cdc0, {{404.0, 609.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: '齿轮形状，实心'
+                                        Other, 0x111f7cf00, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x111f7d040, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Other, 0x111f7d180, {{394.0, 392.0}, {48.0, 262.0}}
+                                            Other, 0x111f7d2c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x111f7d400, {{394.0, 392.0}, {48.0, 262.0}}
+                                                Other, 0x111f7d540, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x111f7d680, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x111f7d7c0, {{396.0, 394.0}, {44.0, 58.0}}
+                                          Other, 0x111f7d900, {{396.0, 394.0}, {44.0, 58.0}}
+                                            Other, 0x111f7da40, {{396.0, 394.0}, {44.0, 58.0}}
+                                            Other, 0x111f7db80, {{396.0, 394.0}, {44.0, 58.0}}
+                                              Other, 0x111f7dcc0, {{396.0, 394.0}, {44.0, 58.0}}
+                                                Other, 0x111f7de00, {{396.0, 394.0}, {44.0, 58.0}}
+                                                  Other, 0x111f7df40, {{396.0, 394.0}, {44.0, 58.0}}
+                                                Other, 0x111f7e080, {{396.0, 394.0}, {44.0, 58.0}}
+                                              Other, 0x111f7e1c0, {{396.0, 394.0}, {44.0, 58.0}}
+Path to element:
+ →Application, 0x111f45040, pid: 68018, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x111f7e300, pid: 68018, label: 'openGym Native'
+  }

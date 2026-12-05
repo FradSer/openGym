@@ -40,7 +40,7 @@ public enum LoadCalculators {
     public struct Plate: Equatable, Sendable { public var weight:Double; public var pairs:Int; public init(weight:Double,pairs:Int){self.weight=weight;self.pairs=pairs} }
     /// Conservative heaviest-first pair allocation. Reports leftover instead of claiming exact fit.
     public static func plates(target:Double,bar:Double,inventory:[Plate]) throws -> (plates:[Plate], remainder:Double) {
-        guard target.isFinite,bar.isFinite,target>=bar,bar>=0,target<=100_000 else {throw GymError.invalidInput("目标重量不得低于杆重")}
+        guard target.isFinite,bar.isFinite,target>=bar,bar>=0,target<=100_000 else {throw GymError.invalidInput(GymLocalization.string("目标重量不得低于杆重"))}
         var remaining=(target-bar)/2;var result:[Plate]=[]
         for plate in inventory.sorted(by:{$0.weight>$1.weight}) where plate.weight.isFinite && plate.weight>0 && plate.pairs>0 {
             let count=Int(min(Double(min(1000,plate.pairs)),max(0,floor((remaining+0.000001)/plate.weight))))

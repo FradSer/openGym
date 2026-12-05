@@ -1,0 +1,165 @@
+Attributes: Application, 0x1062a0000, pid: 65636, label: 'openGym Native'
+Element subtree:
+ →Application, 0x1062a0000, pid: 65636, label: 'openGym Native'
+    Window (Main), 0x1062a0280, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1062a03c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1062a3980, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x1062a2f80, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x1062a3200, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x1062a30c0, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x1062a2d00, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x1062a2e40, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x1062a2300, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x1062a0140, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x1062a3840, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x1062a35c0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x1062a3700, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1062a2bc0, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x1062a2080, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x1062a21c0, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x1062a2440, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Stats'
+                              StaticText, 0x1062a2800, {{20.0, 31.0}, {69.3, 34.0}}, label: 'Stats'
+                            Other, 0x1062a2580, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x1062a26c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x1062a1f40, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10eaa57c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                    SegmentedControl, 0x10ea9dcc0, {{16.0, 90.0}, {350.0, 31.0}}, identifier: 'progress.sections'
+                                      Button, 0x10ea9f340, {{16.0, 90.0}, {175.0, 32.0}}, label: 'History'
+                                      Button, 0x10ea9c280, {{191.0, 90.0}, {175.0, 32.0}}, label: 'Statistics', Selected
+                                    CollectionView, 0x10ea9c3c0, {{0.0, 129.0}, {382.0, 515.0}}
+                                      Cell, 0x10ea9c500, {{0.0, 129.0}, {382.0, 515.0}}
+                                        Other, 0x10ea9d540, {{0.0, 129.0}, {382.0, 515.0}}
+                                          Other, 0x10ea9de00, {{0.0, 129.0}, {382.0, 515.0}}
+                                            Other, 0x106286080, {{0.0, 129.0}, {382.0, 515.0}}
+                                              CollectionView, 0x1062861c0, {{0.0, 129.0}, {382.0, 515.0}}
+                                                Other, 0x106285680, {{-20.0, -793.0}, {402.0, 1187.7}}
+                                                Cell, 0x106285f40, {{20.0, 164.0}, {362.0, 213.0}}
+                                                  Other, 0x106286440, {{20.0, 164.0}, {362.0, 213.0}}
+                                                    Other, 0x10f271e00, {{20.0, 164.0}, {362.0, 213.0}}
+                                                      Other, 0x10f271b80, {{20.0, 164.0}, {362.0, 213.0}}
+                                                        Other, 0x10f271cc0, {{20.0, 164.0}, {362.0, 213.0}}
+                                                          Other, 0x10f271a40, {{20.0, 164.0}, {362.0, 213.0}}
+                                                  Other, 0x10f270a00, {{20.0, 164.0}, {362.0, 213.0}}
+                                                    Other, 0x10f271040, {{20.0, 164.0}, {362.0, 213.0}}
+                                                      Other, 0x10f270000, {{20.0, 164.0}, {362.0, 213.0}}
+                                                        SegmentedControl, 0x10f270500, {{40.0, 187.0}, {322.0, 31.0}}, identifier: 'progress.range'
+                                                          Button, 0x10f2703c0, {{40.0, 187.0}, {80.5, 32.0}}, label: '30 days', Selected
+                                                          Button, 0x10f270280, {{120.5, 187.0}, {80.5, 32.0}}, label: '90 days'
+                                                          Button, 0x10f270640, {{201.0, 187.0}, {80.5, 32.0}}, label: '1 year'
+                                                          Button, 0x10f270140, {{281.5, 187.0}, {80.5, 32.0}}, label: 'All time'
+                                                        Other, 0x10f702300, {{40.0, 235.7}, {108.3, 60.2}}, identifier: 'progress.metric.workouts'
+                                                          Image, 0x10f701f40, {{40.7, 235.7}, {23.0, 23.3}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                                          StaticText, 0x10f702080, {{40.7, 235.7}, {107.7, 23.3}}, label: 'Workouts'
+                                                          StaticText, 0x10f701cc0, {{40.0, 262.2}, {18.7, 33.7}}, label: '0'
+                                                        Other, 0x10f701e00, {{213.0, 238.2}, {122.3, 77.7}}, identifier: 'progress.metric.sets'
+                                                          StaticText, 0x10f701a40, {{213.3, 238.2}, {122.0, 38.0}}, label: 'Completed sets'
+                                                          Image, 0x10f701b80, {{213.3, 245.7}, {23.3, 23.0}}, identifier: 'checkmark.rectangle.stack.fill', label: 'Checkmark In A Filled Rectangle Stack', Selected
+                                                          StaticText, 0x10f700500, {{213.0, 282.2}, {18.7, 33.7}}, label: '0'
+                                                        StaticText, 0x10f700140, {{40.0, 335.8}, {43.7, 18.0}}, label: 'Range'
+                                                        StaticText, 0x10f700280, {{40.0, 335.8}, {322.0, 18.0}}, label: 'Range, Last 30 days'
+                                                Other, 0x10f700000, {{-20.0, 394.7}, {402.0, 546.7}}
+                                                Cell, 0x10f7017c0, {{20.0, 394.7}, {362.0, 46.0}}
+                                                  Other, 0x10f700640, {{20.0, 394.7}, {362.0, 46.0}}
+                                                  Other, 0x10f700780, {{20.0, 394.7}, {362.0, 46.0}}
+                                                    Other, 0x10f7003c0, {{20.0, 394.7}, {362.0, 46.0}}
+                                                      Other, 0x10f702580, {{20.0, 394.7}, {362.0, 46.0}}
+                                                        StaticText, 0x10f7021c0, {{20.0, 394.7}, {362.0, 46.0}}, label: 'Workout trends'
+                                                        Image, 0x10f701900, {{40.0, 404.7}, {26.0, 26.0}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                                                Cell, 0x10f702440, {{20.0, 440.7}, {362.0, 74.0}}
+                                                  Other, 0x10f702d00, {{20.0, 440.7}, {362.0, 74.0}}
+                                                    Other, 0x10f7026c0, {{20.0, 440.7}, {362.0, 74.0}}
+                                                  Other, 0x10f702e40, {{20.0, 440.7}, {362.0, 74.0}}
+                                                    Other, 0x10f702bc0, {{20.0, 440.7}, {362.0, 74.0}}
+                                                      Other, 0x10f703980, {{20.0, 440.7}, {362.0, 74.0}}
+                                                        Button, 0x10f7035c0, {{20.0, 440.7}, {362.0, 74.0}}, label: 'Metric, Volume'
+                                                          Button, 0x10f703700, {{40.0, 455.7}, {322.0, 44.0}}
+                                                            StaticText, 0x10f703200, {{40.0, 467.5}, {48.7, 20.3}}, label: 'Metric'
+                                                            StaticText, 0x10f702a80, {{282.3, 467.5}, {57.0, 20.3}}, label: 'Volume'
+                                                            Image, 0x10f702940, {{352.7, 474.0}, {8.0, 11.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                                                Cell, 0x10f702800, {{20.0, 514.7}, {362.0, 74.0}}
+                                                  Other, 0x10f703480, {{20.0, 514.7}, {362.0, 74.0}}
+                                                    Other, 0x10f703840, {{20.0, 514.7}, {362.0, 74.0}}
+                                                  Other, 0x10f7012c0, {{20.0, 514.7}, {362.0, 74.0}}
+                                                    Other, 0x10f701540, {{20.0, 514.7}, {362.0, 74.0}}
+                                                      Other, 0x10f701680, {{20.0, 514.7}, {362.0, 74.0}}
+                                                        Button, 0x10f702f80, {{20.0, 514.7}, {362.0, 74.0}}, label: 'Exercises, All exercises'
+                                                          Button, 0x10f703340, {{40.0, 529.7}, {322.0, 44.0}}
+                                                            StaticText, 0x10f7030c0, {{40.0, 541.5}, {72.0, 20.3}}, label: 'Exercises'
+                                                            StaticText, 0x10f701400, {{245.0, 541.5}, {94.3, 20.3}}, label: 'All exercises'
+                                                            Image, 0x10f701180, {{352.7, 548.0}, {8.0, 11.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                                                Other, 0x10f703ac0, {{40.0, 513.7}, {322.0, 1.0}}
+                                                Cell, 0x10f7008c0, {{20.0, 588.7}, {362.0, 231.0}}
+                                                  Other, 0x10f700a00, {{20.0, 588.7}, {362.0, 231.0}}
+                                                    Other, 0x10f700b40, {{20.0, 588.7}, {362.0, 231.0}}
+                                                  Other, 0x10f700c80, {{20.0, 588.7}, {362.0, 231.0}}
+                                                    Other, 0x10f700f00, {{20.0, 588.7}, {362.0, 231.0}}
+                                                      Other, 0x10f701040, {{20.0, 588.7}, {362.0, 231.0}}
+                                                        StaticText, 0x10f700dc0, {{84.0, 623.0}, {234.0, 83.7}}, label: 'No data for this selection'
+                                                        Image, 0x10f703c00, {{180.0, 623.0}, {42.0, 36.3}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                                                        StaticText, 0x10f703d40, {{96.8, 709.7}, {208.3, 49.0}}, label: 'Try another date range, exercise, or metric.'
+                                                Other, 0x10f790280, {{40.0, 587.7}, {322.0, 1.0}}
+                                                Other, 0x10f7903c0, {{349.0, 129.0}, {30.0, 515.0}}, label: '垂直滚动条, 3页', value: 0%
+                                                  Other, 0x10f790640, {{376.0, 580.0}, {3.0, 7.0}}
+                                                Other, 0x10f790780, {{349.0, 129.0}, {30.0, 515.0}}, label: '垂直滚动条, 3页', value: 0%
+                                                  Other, 0x10f7908c0, {{376.0, 580.0}, {3.0, 7.0}}
+                                      Other, 0x10f790a00, {{349.0, 129.0}, {30.0, 515.0}}, label: '垂直滚动条, 2页', value: 0%
+                                        Other, 0x10f790c80, {{376.0, 132.0}, {3.0, 455.0}}
+                                      Other, 0x10f790dc0, {{349.0, 129.0}, {30.0, 515.0}}, label: '垂直滚动条, 2页', value: 0%
+                                        Other, 0x10f790f00, {{376.0, 132.0}, {3.0, 455.0}}
+                Other, 0x10f791040, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10f791180, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x10f7912c0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10f791400, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10f791cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10f791e00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10f791f40, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x10f792080, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x10f792580, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x10f7926c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x10f792800, {{399.0, 179.0}, {38.0, 38.0}}, label: 'Export report'
+                        Other, 0x10f792940, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10f792a80, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10f792bc0, {{394.0, 392.0}, {48.0, 262.0}}
+                              Other, 0x10f793e80, {{394.0, 392.0}, {48.0, 262.0}}
+                                Other, 0x10f792e40, {{394.0, 392.0}, {48.0, 262.0}}
+                                  Other, 0x10f7935c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                    Other, 0x10f793700, {{394.0, 392.0}, {48.0, 262.0}}
+                                      Other, 0x10f793840, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x10f793980, {{394.0, 392.0}, {44.0, 58.0}}
+                                        Other, 0x10f793d40, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Button, 0x10f793c00, {{396.0, 394.0}, {44.0, 58.0}}, identifier: 'house.fill', label: 'Today'
+                                            Image, 0x10f793ac0, {{401.3, 409.0}, {33.3, 28.0}}, identifier: 'house.fill', label: '主页'
+                                          Button, 0x10f792f80, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'calendar', label: 'Plans'
+                                            Image, 0x10f7930c0, {{403.7, 460.3}, {29.0, 25.0}}, identifier: 'calendar', label: '日历'
+                                          Button, 0x10f793200, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'chart.xyaxis.line', label: 'Progress', Selected
+                                            Image, 0x10f793340, {{402.7, 510.0}, {30.7, 25.7}}, identifier: 'chart.xyaxis.line', label: '带趋势线的XY轴'
+                                          Button, 0x10f793480, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'dumbbell.fill', label: 'Exercises'
+                                            Image, 0x10f792d00, {{400.7, 562.3}, {35.0, 21.0}}, identifier: 'dumbbell.fill', label: '哑铃，实心'
+                                          Button, 0x10f7921c0, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'gearshape.fill', label: 'Settings'
+                                            Image, 0x10f792440, {{404.0, 609.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: '齿轮形状，实心'
+                                        Other, 0x10f792300, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x10f7917c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Other, 0x10f791a40, {{394.0, 392.0}, {48.0, 262.0}}
+                                            Other, 0x10f791b80, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x10f791900, {{394.0, 392.0}, {48.0, 262.0}}
+                                                Other, 0x10f791540, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x10f791680, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x10f790b40, {{396.0, 494.0}, {44.0, 58.0}}
+                                          Other, 0x10f790500, {{396.0, 494.0}, {44.0, 58.0}}
+                                            Other, 0x10f26c000, {{396.0, 494.0}, {44.0, 58.0}}
+                                            Other, 0x10f26c140, {{396.0, 494.0}, {44.0, 58.0}}
+                                              Other, 0x10f26c280, {{396.0, 494.0}, {44.0, 58.0}}
+                                                Other, 0x10f26c3c0, {{396.0, 494.0}, {44.0, 58.0}}
+                                                  Other, 0x10f26c500, {{396.0, 494.0}, {44.0, 58.0}}
+                                                Other, 0x10f26c640, {{396.0, 494.0}, {44.0, 58.0}}
+                                              Other, 0x10f26c780, {{396.0, 494.0}, {44.0, 58.0}}
+    Window, 0x10f26c8c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10f26ca00, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10f26cb40, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x1062a0000, pid: 65636, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x10f26cc80, pid: 65636, label: 'openGym Native'
+  }

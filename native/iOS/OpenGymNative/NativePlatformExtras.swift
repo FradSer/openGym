@@ -2,7 +2,6 @@
 import SwiftUI
 import MapKit
 import CoreLocation
-import UIKit
 import OpenGymCore
 
 /// A foreground, explicitly requested single fix. Never requests Always authorization.
@@ -16,13 +15,13 @@ private final class NativePlaceLocator: NSObject, ObservableObject, @preconcurre
     override init() { super.init() }
     func request() {
         cancel();coordinate=nil
-        guard let usage=Bundle.main.object(forInfoDictionaryKey:"NSLocationWhenInUseUsageDescription") as? String,!usage.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else{message="此构建尚未配置定位用途说明，不能请求权限；请使用手动坐标或地图。";return}
+        guard let usage=Bundle.main.object(forInfoDictionaryKey:"NSLocationWhenInUseUsageDescription") as? String,!usage.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else{message=NativeLocalization.string("此构建尚未配置定位用途说明，不能请求权限；请使用手动坐标或地图。");return}
         manager=CLLocationManager();manager.delegate=self;manager.desiredAccuracy=kCLLocationAccuracyHundredMeters
         waiting=true; busy=true; message=nil
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()
         case .authorizedAlways,.authorizedWhenInUse: manager.requestLocation()
-        default: waiting=false;busy=false;message="定位未获授权，可直接输入经纬度或在地图点选。"
+        default: waiting=false;busy=false;message=NativeLocalization.string("定位未获授权，可直接输入经纬度或在地图点选。")
         }
     }
     func cancel() {waiting=false;busy=false;manager.delegate=nil;manager.stopUpdatingLocation()}
@@ -30,20 +29,20 @@ private final class NativePlaceLocator: NSObject, ObservableObject, @preconcurre
         guard manager === self.manager,waiting else{return}
         switch manager.authorizationStatus {
         case .authorizedAlways,.authorizedWhenInUse: manager.requestLocation()
-        case .denied,.restricted: waiting=false;busy=false;message="定位被拒绝，不影响手动编辑。"
+        case .denied,.restricted: waiting=false;busy=false;message=NativeLocalization.string("定位被拒绝，不影响手动编辑。")
         default:break
         }
     }
     func locationManager(_ manager:CLLocationManager,didUpdateLocations locations:[CLLocation]) {
         guard manager === self.manager,waiting else{return};waiting=false;busy=false
-        guard let location=locations.last,location.horizontalAccuracy >= 0,abs(location.timestamp.timeIntervalSinceNow)<120 else{message="没有取得有效的新位置，请重试或手动选择。";return}
-        coordinate=location.coordinate;message="已获取一次当前位置，尚未保存。"
+        guard let location=locations.last,location.horizontalAccuracy >= 0,abs(location.timestamp.timeIntervalSinceNow)<120 else{message=NativeLocalization.string("没有取得有效的新位置，请重试或手动选择。");return}
+        coordinate=location.coordinate;message=NativeLocalization.string("已获取一次当前位置，尚未保存。")
     }
-    func locationManager(_ manager:CLLocationManager,didFailWithError error:Error){guard manager === self.manager,waiting else{return};waiting=false;busy=false;message=error.localizedDescription}
+    func locationManager(_ manager:CLLocationManager,didFailWithError error:Error){guard manager === self.manager,waiting else{return};waiting=false;busy=false;message=NativeLocalization.error(error)}
 }
 
 struct NativeGymPlaceEditor: View {
-    @ObservedObject var places:NativeGymStore
+    let places: NativeGymStore
     let original:NativeGymPlace?
     @Environment(\.dismiss) private var dismiss
     @StateObject private var locator=NativePlaceLocator()
@@ -74,7 +73,7 @@ struct NativeGymPlaceEditor: View {
                 TextField("提醒文案",text:$note,axis:.vertical)
             }
             Section("选择位置") {
-                Button(locator.busy ? "正在定位…" : "使用一次当前位置"){locator.request()}.disabled(locator.busy)
+                Button(LocalizedStringKey(locator.busy ? "正在定位…" : "使用一次当前位置")){locator.request()}.disabled(locator.busy)
                 if locator.busy {Button("取消定位"){locator.cancel()}}
                 if let message=locator.message {Text(message).font(.caption)}
                 if !mapVisible {
@@ -92,7 +91,7 @@ struct NativeGymPlaceEditor: View {
                     Button("查询 Apple 地图"){runSearch()}.disabled(query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || searching)
                     if searching {ProgressView();Button("取消查询"){cancelSearch()}}
                     ForEach(Array(results.enumerated()),id:\.offset){_,item in
-                        Button {select(item.placemark.coordinate);if name.isEmpty{name=item.name ?? ""};results=[]} label:{VStack(alignment:.leading){Text(item.name ?? "地点");Text(item.placemark.title ?? "").font(.caption).foregroundStyle(.secondary)}}
+                        Button {select(item.placemark.coordinate);if name.isEmpty{name=item.name ?? ""};results=[]} label:{VStack(alignment:.leading){Text(item.name ?? NativeLocalization.lookup("地点"));Text(item.placemark.title ?? "").font(.caption).foregroundStyle(.secondary)}}
                     }
                     Button("关闭地图"){cancelSearch();mapVisible=false}
                 }
@@ -100,7 +99,7 @@ struct NativeGymPlaceEditor: View {
             if let error {Section{Text(error).foregroundStyle(.red)}}
             if let error=places.error {Section{Text(error).foregroundStyle(.red)}}
             Section {Text("保存仅更新本机独立地点文件，不写入训练JSON，不注册地理围栏或通知。取消返回会丢弃未保存编辑。").font(.caption)}
-        }.navigationTitle(original == nil ? "添加健身房" : "编辑健身房")
+        }.nativeNavigationTitle(original == nil ? "添加健身房" : "编辑健身房")
         .toolbar {
             ToolbarItem(placement:.cancellationAction){Button("取消"){dismiss()}}
             ToolbarItem(placement:.confirmationAction){Button("保存"){save()}.disabled(coordinate == nil || name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || !places.ready)}
@@ -120,16 +119,16 @@ struct NativeGymPlaceEditor: View {
         let operation=MKLocalSearch(request:request);search=operation
         operation.start {response,failure in Task {@MainActor in
             guard generation==searchID else{return};searching=false;search=nil
-            if let failure{error=failure.localizedDescription;return}
-            results=Array((response?.mapItems ?? []).prefix(20));if results.isEmpty{error="未找到地点，可用地图点选或手动输入。"}
+            if let failure{error=NativeLocalization.error(failure);return}
+            results=Array((response?.mapItems ?? []).prefix(20));if results.isEmpty{error=NativeLocalization.string("未找到地点，可用地图点选或手动输入。")}
         }}
     }
     private func save(){
         guard let coordinate,!name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else{return}
         let value=NativeGymPlace(id:original?.id ?? UUID().uuidString,name:String(name.trimmingCharacters(in:.whitespacesAndNewlines).prefix(60)),lat:coordinate.latitude,lng:coordinate.longitude,radius:radius,text:String(note.prefix(120)))
         var next=places.places
-        if let original {guard let index=next.firstIndex(where:{$0.id==original.id}) else{error="地点已不存在，未覆盖其他记录。";return};next[index]=value}
-        else {guard next.count<20 else{error="最多保存20个地点。";return};next.append(value)}
+        if let original {guard let index=next.firstIndex(where:{$0.id==original.id}) else{error=NativeLocalization.string("地点已不存在，未覆盖其他记录。");return};next[index]=value}
+        else {guard next.count<20 else{error=NativeLocalization.string("最多保存20个地点。");return};next.append(value)}
         places.save(next);if places.error == nil{dismiss()}
     }
 }
@@ -141,7 +140,7 @@ struct NativeAppIconSettings:View {
     private var icons:[String] {let root=(Bundle.main.infoDictionary?["CFBundleIcons"] as? [String:Any]) ?? [:];return ((root["CFBundleAlternateIcons"] as? [String:Any]) ?? [:]).keys.sorted()}
     var body:some View {
         Form {
-            Section {Text("只改变这台设备的主屏幕图标，不同步偏好。系统会显示自己的确认；不下载或生成替代图标。").font(.caption);LabeledContent("当前",value:current ?? "默认")}
+            Section {Text("只改变这台设备的主屏幕图标，不同步偏好。系统会显示自己的确认；不下载或生成替代图标。").font(.caption);LabeledContent("当前",value:current ?? NativeLocalization.lookup("默认"))}
             Section("已在应用包配置的图标") {
                 if !UIApplication.shared.supportsAlternateIcons {Text("此构建或设备不支持备用图标。")}
                 else {
@@ -150,13 +149,13 @@ struct NativeAppIconSettings:View {
                     if icons.isEmpty {Text("当前源码包尚无App Icon资源和CFBundleAlternateIcons配置。请在Xcode加入有权使用的图标资源后，此列表自动显示真实可选项。").font(.caption)}
                 }
                 if busy {ProgressView("等待系统结果")}
-                if let message{Text(message)}
+                if let message{Text(NativeLocalization.lookup(message))}
             }
-        }.navigationTitle("应用图标")
+        }.nativeNavigationTitle("应用图标")
     }
     private func set(_ name:String?){
         guard !busy,UIApplication.shared.supportsAlternateIcons,name==nil || icons.contains(name!) else{return};busy=true;message=nil
-        UIApplication.shared.setAlternateIconName(name){failure in Task {@MainActor in busy=false;current=UIApplication.shared.alternateIconName;message=failure?.localizedDescription ?? "系统已确认图标变更；主屏幕可能稍后刷新。"}}
+        UIApplication.shared.setAlternateIconName(name){failure in Task {@MainActor in busy=false;current=UIApplication.shared.alternateIconName;message=failure.map { NativeLocalization.error($0) } ?? NativeLocalization.lookup("系统已确认图标变更；主屏幕可能稍后刷新。")}}
     }
 }
 

@@ -5,7 +5,7 @@ public enum OnboardingPolicy {
         backup.raw["nativeOnboardingComplete"]?.bool != true
     }
     public static func completionFields(mode: String) throws -> [String: JSONValue] {
-        guard ["local","import","server"].contains(mode) else { throw GymError.invalidInput("入门模式无效") }
+        guard ["local","import","server"].contains(mode) else { throw GymError.invalidInput(GymLocalization.string("入门模式无效")) }
         return ["nativeOnboardingComplete":.bool(true),"nativePreferredMode":.string(mode)]
     }
 }

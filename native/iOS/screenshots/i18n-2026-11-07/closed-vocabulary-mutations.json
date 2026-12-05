@@ -1,0 +1,30 @@
+{
+  "requiredKeyCount": 2557,
+  "closedVocabularies": [
+    {
+      "name": "taxonomyTerms",
+      "sourceFile": "native/iOS/OpenGymNative/NativeLocalization.swift",
+      "sourceCount": 103,
+      "keyCount": 103
+    },
+    {
+      "name": "starterSource.routines[1]",
+      "sourceFile": "native/iOS/OpenGymNative/PlanTransfer.swift",
+      "sourceCount": 13,
+      "keyCount": 13
+    }
+  ],
+  "mutations": [
+    {
+      "deletedKey": "taxonomy.back",
+      "result": "rejected",
+      "expectedFailure": "Source key missing from catalog: taxonomy.back"
+    },
+    {
+      "deletedKey": "Push Day",
+      "result": "rejected",
+      "expectedFailure": "Source key missing from catalog: Push Day"
+    }
+  ],
+  "scope": "In-memory catalogue deletion only; no resource or app data was changed by these mutations."
+}

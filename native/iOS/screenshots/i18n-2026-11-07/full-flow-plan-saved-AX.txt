@@ -1,0 +1,201 @@
+Attributes: Application, 0x108a4e580, pid: 83303, label: 'openGym Native'
+Element subtree:
+ →Application, 0x108a4e580, pid: 83303, label: 'openGym Native'
+    Window (Main), 0x108a4e6c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108a4cb40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108a4cc80, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x108a4cdc0, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x108a4cf00, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x108a4d040, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x108a4d180, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x108a4d2c0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x108a4d400, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x108a4d540, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x108a4d680, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108a4d7c0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108a4d900, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108a4da40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x108a4db80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x108a4dcc0, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x108a4de00, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'i18n QA EN Verified C492F6A1'
+                            Other, 0x108a4df40, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x108a4e080, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x108a4e1c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x108a4e300, {{0.0, 0.0}, {466.0, 678.0}}
+                                    CollectionView, 0x108a4e440, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x108a4f980, {{-20.0, -1604.3}, {570.0, 1719.7}}
+                                      Cell, 0x108a4fac0, {{20.0, -18.3}, {362.0, 63.7}}
+                                        Other, 0x108a4fc00, {{20.0, -18.3}, {362.0, 63.7}}
+                                          Other, 0x108a4fd40, {{20.0, -18.3}, {362.0, 63.7}}
+                                        Other, 0x108a4fe80, {{20.0, -18.3}, {362.0, 63.7}}
+                                          Other, 0x1084cfc00, {{20.0, -18.3}, {362.0, 63.7}}
+                                            Other, 0x1084cde00, {{20.0, -18.3}, {362.0, 63.7}}
+                                              StaticText, 0x1084cfac0, {{20.0, -18.3}, {362.0, 63.7}}, label: 'Your plan stays saved. Progression may adjust this session’s targets; review the sets after starting.'
+                                      Cell, 0x1084cc640, {{20.0, 45.3}, {362.0, 52.3}}
+                                        Other, 0x1084cfd40, {{20.0, 45.3}, {362.0, 52.3}}
+                                          Other, 0x1084cfe80, {{20.0, 45.3}, {362.0, 52.3}}
+                                        Other, 0x1084cc140, {{20.0, 45.3}, {362.0, 52.3}}
+                                          Other, 0x1084cc280, {{20.0, 45.3}, {362.0, 52.3}}
+                                            Other, 0x1084cc3c0, {{20.0, 45.3}, {362.0, 52.3}}
+                                              Button, 0x1084cc500, {{20.0, 45.3}, {362.0, 52.3}}, label: 'How targets are applied'
+                                                StaticText, 0x1084cc780, {{40.0, 61.3}, {181.0, 20.3}}, label: 'How targets are applied'
+                                                Button, 0x1084cc8c0, {{351.7, 64.7}, {10.3, 14.0}}
+                                                  Image, 0x1084cca00, {{351.7, 64.7}, {10.3, 14.0}}, identifier: 'collapsed'
+                                      Other, 0x1084cd900, {{40.0, 44.3}, {322.0, 1.0}}
+                                      Other, 0x108ab4000, {{-20.0, 115.3}, {570.0, 245.3}}
+                                      Cell, 0x108ab4140, {{20.0, 115.3}, {362.0, 74.0}}
+                                        Other, 0x108ab4280, {{20.0, 115.3}, {362.0, 74.0}}
+                                        Other, 0x108ab43c0, {{20.0, 115.3}, {362.0, 74.0}}
+                                          Other, 0x108ab4500, {{20.0, 115.3}, {362.0, 74.0}}
+                                            Other, 0x108ab4640, {{20.0, 115.3}, {362.0, 74.0}}
+                                              StaticText, 0x108ab4780, {{20.0, 115.3}, {362.0, 74.0}}, label: 'Exercises'
+                                              Other, 0x108ab48c0, {{308.0, 129.3}, {54.0, 46.0}}, identifier: 'bodymap.summary', label: 'Muscles involved: Chest, Deltoids, and Triceps'
+                                                Other, 0x108ab4a00, {{308.0, 129.3}, {26.0, 46.0}}, identifier: 'bodymap.male.front', label: 'Front'
+                                                Other, 0x108ab4b40, {{336.0, 129.3}, {26.0, 46.0}}, identifier: 'bodymap.male.back', label: 'Back'
+                                              Image, 0x108ab4c80, {{40.0, 139.3}, {26.0, 26.0}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                      Cell, 0x108ab4dc0, {{20.0, 189.3}, {362.0, 73.3}}
+                                        Other, 0x108ab4f00, {{20.0, 189.3}, {362.0, 73.3}}
+                                          Other, 0x108ab5040, {{20.0, 189.3}, {362.0, 73.3}}
+                                        Other, 0x108ab5180, {{20.0, 189.3}, {362.0, 73.3}}
+                                          Other, 0x108ab52c0, {{20.0, 189.3}, {362.0, 73.3}}
+                                            Other, 0x108ab5400, {{20.0, 189.3}, {362.0, 73.3}}
+                                              Button, 0x108ab5540, {{20.0, 189.3}, {362.0, 73.3}}, label: 'barbell bench press, Sets: 3 · Reps: 10 · 20 kg'
+                                                Image, 0x108ab5680, {{40.0, 204.3}, {32.0, 32.0}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                                StaticText, 0x108ab57c0, {{84.0, 204.3}, {156.7, 20.3}}, label: 'barbell bench press'
+                                                Image, 0x108ab5900, {{352.7, 220.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                StaticText, 0x108ab5a40, {{84.0, 229.7}, {175.0, 18.0}}, label: 'Sets: 3 · Reps: 10 · 20 kg'
+                                      Cell, 0x108ab5b80, {{20.0, 262.7}, {362.0, 52.3}}
+                                        Other, 0x108ab5cc0, {{20.0, 262.7}, {362.0, 52.3}}
+                                          Other, 0x108ab5e00, {{20.0, 262.7}, {362.0, 52.3}}
+                                        Other, 0x108ab5f40, {{20.0, 262.7}, {362.0, 52.3}}
+                                          Other, 0x108ab6080, {{20.0, 262.7}, {362.0, 52.3}}
+                                            Other, 0x108ab61c0, {{20.0, 262.7}, {362.0, 52.3}}
+                                              Button, 0x108ab6300, {{20.0, 262.7}, {362.0, 52.3}}, identifier: 'plan.exercise.add', label: 'Add exercise'
+                                                StaticText, 0x108ab6440, {{43.3, 278.7}, {134.3, 20.3}}, label: 'Add exercise'
+                                                Image, 0x108ab6580, {{43.3, 280.0}, {17.7, 17.7}}, identifier: 'plus', label: 'Add'
+                                      Other, 0x108ab66c0, {{84.0, 261.7}, {278.0, 1.0}}
+                                      Cell, 0x108ab6800, {{20.0, 315.0}, {362.0, 45.7}}
+                                        Other, 0x108ab6940, {{20.0, 315.0}, {362.0, 45.7}}
+                                        Other, 0x108ab6a80, {{20.0, 315.0}, {362.0, 45.7}}
+                                          Other, 0x108ab6bc0, {{20.0, 315.0}, {362.0, 45.7}}
+                                            Other, 0x108ab6d00, {{20.0, 315.0}, {362.0, 45.7}}
+                                              StaticText, 0x108ab6e40, {{20.0, 315.0}, {362.0, 45.7}}, label: 'Saved plan targets are shown here. Tap an exercise to edit them.'
+                                      Other, 0x108ab6f80, {{-20.0, 360.3}, {570.0, 1795.0}}
+                                      Cell, 0x108ab70c0, {{20.0, 378.0}, {362.0, 56.0}}
+                                        Other, 0x108ab7200, {{20.0, 378.0}, {362.0, 56.0}}
+                                          Other, 0x108ab7340, {{20.0, 378.0}, {362.0, 56.0}}
+                                        Other, 0x108ab7480, {{20.0, 378.0}, {362.0, 56.0}}
+                                          Other, 0x108ab75c0, {{20.0, 378.0}, {362.0, 56.0}}
+                                            Other, 0x108ab7700, {{20.0, 378.0}, {362.0, 56.0}}
+                                              Button, 0x108ab7840, {{20.0, 378.0}, {362.0, 56.0}}, label: 'Routine options'
+                                                Image, 0x108ab7980, {{40.0, 393.0}, {26.0, 26.0}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                                StaticText, 0x108ab7ac0, {{40.0, 393.0}, {158.7, 26.0}}, label: 'Routine options'
+                                                Button, 0x108ab7c00, {{351.7, 399.0}, {10.3, 14.0}}
+                                                  Image, 0x108ab7d40, {{351.7, 399.0}, {10.3, 14.0}}, identifier: 'expanded'
+                                      Cell, 0x108ab7e80, {{20.0, 434.0}, {362.0, 52.3}}
+                                        Other, 0x108ac4000, {{20.0, 434.0}, {362.0, 52.3}}
+                                          Other, 0x108ac4140, {{20.0, 434.0}, {362.0, 52.3}}
+                                        Other, 0x108ac4280, {{20.0, 434.0}, {362.0, 52.3}}
+                                          Other, 0x108ac43c0, {{20.0, 434.0}, {362.0, 52.3}}
+                                            Other, 0x108ac4500, {{20.0, 434.0}, {362.0, 52.3}}
+                                              Button, 0x108ac4640, {{60.0, 443.0}, {302.0, 34.3}}, label: 'Icon, Strength'
+                                                StaticText, 0x108ac4780, {{279.3, 450.0}, {66.0, 20.3}}, label: 'Strength'
+                                              StaticText, 0x108ac48c0, {{60.0, 450.0}, {32.3, 20.3}}, label: 'Icon'
+                                      Other, 0x108ac4a00, {{74.0, 433.0}, {288.0, 1.0}}
+                                      Cell, 0x108ac4b40, {{20.0, 486.3}, {362.0, 52.3}}
+                                        Other, 0x108ac4c80, {{20.0, 486.3}, {362.0, 52.3}}
+                                          Other, 0x108ac4dc0, {{20.0, 486.3}, {362.0, 52.3}}
+                                        Other, 0x108ac4f00, {{20.0, 486.3}, {362.0, 52.3}}
+                                          Other, 0x108ac5040, {{20.0, 486.3}, {362.0, 52.3}}
+                                            Other, 0x108ac5180, {{20.0, 486.3}, {362.0, 52.3}}
+                                              Button, 0x108ac52c0, {{60.0, 495.3}, {302.0, 34.3}}, identifier: 'plan.progression', label: 'Progression, Off'
+                                                StaticText, 0x108ac5400, {{321.3, 502.3}, {24.3, 20.3}}, label: 'Off'
+                                              StaticText, 0x108ac5540, {{60.0, 502.3}, {90.7, 20.3}}, label: 'Progression'
+                                      Other, 0x108ac5680, {{60.0, 485.3}, {302.0, 1.0}}
+                                      Cell, 0x108ac57c0, {{20.0, 538.7}, {362.0, 72.3}}
+                                        Other, 0x108ac5900, {{20.0, 538.7}, {362.0, 72.3}}
+                                          Other, 0x108ac5a40, {{20.0, 538.7}, {362.0, 72.3}}
+                                        Other, 0x108ac5b80, {{20.0, 538.7}, {362.0, 72.3}}
+                                          Other, 0x108ac5cc0, {{20.0, 538.7}, {362.0, 72.3}}
+                                            Other, 0x108ac5e00, {{20.0, 538.7}, {362.0, 72.3}}
+                                              Switch, 0x108ac5f40, {{20.0, 538.7}, {362.0, 72.3}}, label: 'Deload routine: excluded from the progression baseline', value: 0
+                                                StaticText, 0x108ac6080, {{60.0, 553.7}, {233.0, 42.3}}, label: 'Deload routine: excluded from the progression baseline'
+                                                Switch, 0x108ac61c0, {{301.0, 561.0}, {63.0, 28.0}}, value: 0
+                                      Other, 0x108ac6300, {{60.0, 537.7}, {302.0, 1.0}}
+                                      Cell, 0x108ac6440, {{20.0, 611.0}, {362.0, 63.7}}
+                                        Other, 0x108ac6580, {{20.0, 611.0}, {362.0, 63.7}}
+                                          Other, 0x108ac66c0, {{20.0, 611.0}, {362.0, 63.7}}
+                                        Other, 0x108ac6800, {{20.0, 611.0}, {362.0, 63.7}}
+                                          Other, 0x108ac6940, {{20.0, 611.0}, {362.0, 63.7}}
+                                            Other, 0x108ac6a80, {{20.0, 611.0}, {362.0, 63.7}}
+                                              StaticText, 0x108ac6bc0, {{20.0, 611.0}, {362.0, 63.7}}, label: 'Progression settings stay with this routine. Review the generated targets when you start.'
+                                      Other, 0x108ac6d00, {{60.0, 610.0}, {302.0, 1.0}}
+                                      Cell, 0x108ac6e40, {{20.0, 674.7}, {362.0, 52.3}}
+                                        Other, 0x108ac6f80, {{20.0, 674.7}, {362.0, 52.3}}
+                                          Other, 0x108ac70c0, {{20.0, 674.7}, {362.0, 52.3}}
+                                        Other, 0x108ac7200, {{20.0, 674.7}, {362.0, 52.3}}
+                                          Other, 0x108ac7340, {{20.0, 674.7}, {362.0, 52.3}}
+                                            Other, 0x108ac7480, {{20.0, 674.7}, {362.0, 52.3}}
+                                              Button, 0x108ac75c0, {{20.0, 674.7}, {362.0, 52.3}}, label: 'Rename'
+                                      Other, 0x108ac7700, {{60.0, 673.7}, {302.0, 1.0}}
+                                      Other, 0x108ac7840, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 2页', value: 64%
+                                        Other, 0x108ac7980, {{460.0, 215.7}, {3.0, 325.7}}
+                                      Other, 0x108ac7ac0, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 2页', value: 64%
+                                        Other, 0x108ac7c00, {{460.0, 215.7}, {3.0, 325.7}}
+                Other, 0x108ac7d40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x108ac7e80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x108ad0000, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x108ad0140, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x108ad0280, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108ad03c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108ad0500, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x108ad0640, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x108ad0780, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x108ad08c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x108ad0a00, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x108ad0b40, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x108ad0c80, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x108ad0dc0, {{394.0, 392.0}, {48.0, 262.0}}
+                              Other, 0x108ad0f00, {{394.0, 392.0}, {48.0, 262.0}}
+                                Other, 0x108ad1040, {{394.0, 392.0}, {48.0, 262.0}}
+                                  Other, 0x108ad1180, {{394.0, 392.0}, {48.0, 262.0}}
+                                    Other, 0x108ad12c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                      Other, 0x108ad1400, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x108ad1540, {{394.0, 392.0}, {44.0, 58.0}}
+                                        Other, 0x108ad1680, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Button, 0x108ad17c0, {{396.0, 394.0}, {44.0, 58.0}}, identifier: 'house.fill', label: 'Today'
+                                            Image, 0x108ad1900, {{401.3, 409.0}, {33.3, 28.0}}, identifier: 'house.fill', label: '主页'
+                                          Button, 0x108ad1a40, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'calendar', label: 'Plans', Selected
+                                            Image, 0x108ad1b80, {{403.7, 460.3}, {29.0, 25.0}}, identifier: 'calendar', label: '日历'
+                                          Button, 0x108ad1cc0, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'chart.xyaxis.line', label: 'Progress'
+                                            Image, 0x108ad1e00, {{402.7, 510.0}, {30.7, 25.7}}, identifier: 'chart.xyaxis.line', label: '带趋势线的XY轴'
+                                          Button, 0x108ad1f40, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'dumbbell.fill', label: 'Exercises'
+                                            Image, 0x108ad2080, {{400.7, 562.3}, {35.0, 21.0}}, identifier: 'dumbbell.fill', label: '哑铃，实心'
+                                          Button, 0x108ad21c0, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'gearshape.fill', label: 'Settings'
+                                            Image, 0x108ad2300, {{404.0, 609.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: '齿轮形状，实心'
+                                        Other, 0x108ad2440, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x108ad2580, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Other, 0x108ad26c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                            Other, 0x108ad2800, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x108ad2940, {{394.0, 392.0}, {48.0, 262.0}}
+                                                Other, 0x108ad2a80, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x108ad2bc0, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x108ad2d00, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x108ad2e40, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x108ad2f80, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x108ad30c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x108ad3200, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x108ad3340, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x108ad3480, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x108ad35c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x108ad3700, {{396.0, 444.0}, {44.0, 58.0}}
+    Window, 0x108ad3840, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x108ad3980, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x108ad3ac0, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x108a4e580, pid: 83303, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x108ad3c00, pid: 83303, label: 'openGym Native'
+  }

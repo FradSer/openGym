@@ -21,7 +21,7 @@ struct NativeEffortFields: View {
                 HStack {
                     Text("选择 \(kind.uppercased())")
                     Spacer()
-                    Text(raw[kind]?.number.map { $0.formatted() } ?? "未评分").foregroundStyle(.secondary)
+                    Text(raw[kind]?.number.map { $0.formatted() } ?? NativeLocalization.lookup("未评分")).foregroundStyle(.secondary)
                     Image(systemName: "chevron.right").font(.caption)
                 }
             }
@@ -34,7 +34,7 @@ struct NativeEffortFields: View {
             Toggle("做到力竭 / AMRAP", isOn: Binding(get: { raw["failure"]?.bool == true }, set: { on in
                 if on { raw["failure"] = .bool(true) } else { raw.removeValue(forKey: "failure") }
             })).disabled(warmup)
-            Text(warmup ? "热身组不计为力竭组；已有原字段保留。" : "力竭标记独立于组类型。未手动评分时可视作 RIR 0；不会替你修改评分或完成此组。")
+            Text(LocalizedStringKey(warmup ? "热身组不计为力竭组；已有原字段保留。" : "力竭标记独立于组类型。未手动评分时可视作 RIR 0；不会替你修改评分或完成此组。"))
                 .font(.caption).foregroundStyle(.secondary)
         }
         }
@@ -80,8 +80,8 @@ struct NativeEffortPicker: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(cardio ? "这次感觉有多吃力？" : "这一组有多吃力？").font(.headline)
-                    Text(cardio ? "选择体感，或输入精确 RPE。" : "选择剩余次数，或输入精确 \(kind.uppercased())。")
+                    Text(LocalizedStringKey(cardio ? "这次感觉有多吃力？" : "这一组有多吃力？")).font(.headline)
+                    Text(cardio ? NativeLocalization.lookup("选择体感，或输入精确 RPE。") : NativeLocalization.string("effort.chooseReps \(kind.uppercased())"))
                     Text("评分只更新编辑草稿，不标记完成。取消或下滑关闭会丢弃本次未确认输入。").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("快速选择") {
@@ -91,10 +91,12 @@ struct NativeEffortPicker: View {
                         Button { commit(value) } label: {
                             HStack {
                                 Text(value.formatted() + (index == 5 && kind == "rir" ? "+" : ""))
-                                    .font(.headline.monospacedDigit()).frame(width: 44, height: 36)
+                                    .font(.headline.monospacedDigit())
+                                    .padding(.horizontal, 8).padding(.vertical, 6)
+                                    .frame(minWidth: 44, minHeight: 36)
                                     .background(band.1.opacity(0.2), in: RoundedRectangle(cornerRadius: 8))
                                     .foregroundStyle(band.1)
-                                Text(cardio ? band.3 : band.2).foregroundStyle(.primary)
+                                Text(LocalizedStringKey(cardio ? band.3 : band.2)).foregroundStyle(.primary)
                                 Spacer()
                                 if rir == band.0 { Image(systemName: "checkmark").accessibilityLabel("当前评分") }
                             }
@@ -102,11 +104,11 @@ struct NativeEffortPicker: View {
                     }
                 }
                 Section("精确 \(kind.uppercased())") {
-                    HStack {
-                        Button { step(-1) } label: { Image(systemName: "minus.circle") }.accessibilityLabel("减少评分")
+                    NativeActionRow {
+                        Button { step(-1) } label: { Image(systemName: "minus.circle").nativeActionTarget() }.accessibilityLabel("减少评分").accessibilityIdentifier("effort.decrease")
                         TextField("未评分", text: $exact).keyboardType(.decimalPad).multilineTextAlignment(.center)
-                        Button { step(1) } label: { Image(systemName: "plus.circle") }.accessibilityLabel("增加评分")
-                    }
+                        Button { step(1) } label: { Image(systemName: "plus.circle").nativeActionTarget() }.accessibilityLabel("增加评分").accessibilityIdentifier("effort.increase")
+                    }.buttonStyle(.borderless)
                     if !valid { Text("请输入 0–10 的有效数字，或清空评分。").foregroundStyle(.red) }
                     Text("每次步进 0.5。RPE 空值加号从 6 开始，但允许手动记录更低值。").font(.caption).foregroundStyle(.secondary)
                     Button("确认评分") { commit(number) }.disabled(!valid || committed)

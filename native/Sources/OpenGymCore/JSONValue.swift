@@ -45,13 +45,13 @@ public enum GymError: Error, LocalizedError, Equatable {
     case invalidBackup(String), activeWorkoutExists, noActiveWorkout, invalidInput(String), unsupportedWorkout, noCompletedSets, corruptStore
     public var errorDescription: String? {
         switch self {
-        case .invalidBackup(let reason): "备份无效：\(reason)"
-        case .activeWorkoutExists: "已有进行中的训练，请先完成或取消。"
-        case .noActiveWorkout: "没有进行中的训练。"
-        case .invalidInput(let reason): "输入无效：\(reason)"
-        case .unsupportedWorkout: "本阶段只支持普通次数组；此训练含尚未支持的类型，请在原 openGym 中继续。"
-        case .noCompletedSets: "至少完成一组后才能保存训练。"
-        case .corruptStore: "本地存档损坏或版本不受支持；原文件未被覆盖。"
+        case .invalidBackup(let reason): GymLocalization.string("备份无效：\(String(describing: reason))")
+        case .activeWorkoutExists: GymLocalization.string("已有进行中的训练，请先完成或取消。")
+        case .noActiveWorkout: GymLocalization.string("没有进行中的训练。")
+        case .invalidInput(let reason): GymLocalization.string("输入无效：\(String(describing: reason))")
+        case .unsupportedWorkout: GymLocalization.string("本阶段只支持普通次数组；此训练含尚未支持的类型，请在原 openGym 中继续。")
+        case .noCompletedSets: GymLocalization.string("至少完成一组后才能保存训练。")
+        case .corruptStore: GymLocalization.string("本地存档损坏或版本不受支持；原文件未被覆盖。")
         }
     }
 }

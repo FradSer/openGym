@@ -3,7 +3,7 @@ import SwiftUI
 import OpenGymCore
 
 struct NativeRootView: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     @State private var pendingLink:DeviceLinkRoute?
     @State private var linkSheet:DeviceLinkRoute?
     @State private var linkError:String?
@@ -22,12 +22,12 @@ struct NativeRootView: View {
                 VStack(alignment:.leading,spacing:8) {
                     if pendingLink != nil {
                         Text("收到设备连接链接。不会自动登录；先完成或取消当前操作，再打开核对。")
-                        HStack {
-                            Button("打开并核对"){linkSheet=pendingLink;pendingLink=nil}
-                            Button("丢弃",role:.cancel){pendingLink=nil}
+                        NativeActionRow {
+                            Button {linkSheet=pendingLink;pendingLink=nil} label: {Text("打开并核对").nativeActionTarget()}
+                            Button(role:.cancel) {pendingLink=nil} label: {Text("丢弃").nativeActionTarget()}
                         }
                     }
-                    if let linkError {Text(linkError);Button("关闭提示"){self.linkError=nil}}
+                    if let linkError {Text(LocalizedStringKey(linkError));Button {self.linkError=nil} label: {Text("关闭提示").nativeActionTarget()}}
                 }.font(.callout).padding().background(.regularMaterial,in:RoundedRectangle(cornerRadius:12)).padding()
             }
         }
@@ -36,7 +36,7 @@ struct NativeRootView: View {
 }
 
 struct NativeFirstRunView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var step=0
     @State private var mode="local"
     private let titles=["欢迎","数据方式","权限可选","准备好了"]
@@ -45,7 +45,7 @@ struct NativeFirstRunView: View {
             Form {
                 Section {
                     ProgressView(value:Double(step+1),total:Double(titles.count))
-                    Text(titles[step]).font(.largeTitle.bold())
+                    Text(LocalizedStringKey(titles[step])).font(.largeTitle.bold())
                 }
                 if step==0 {
                     Section {
@@ -88,7 +88,7 @@ struct NativeFirstRunView: View {
                 }
                 if let error=store.error { Section("未完成"){Text(error).foregroundStyle(.red)} }
             }
-            .navigationTitle("开始使用")
+            .nativeNavigationTitle("开始使用")
             .toolbar {
                 ToolbarItem(placement:.cancellationAction) {
                     if step>0 { Button("上一步"){step-=1} }

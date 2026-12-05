@@ -1,0 +1,16 @@
+{
+  "F7D48930-B977-4CBC-9CFF-9AFCB5FF1087": {
+    "sha256": "bd5d5e0e6933a75280420dcd9f0a7e008f6f3c68aa51783a8bf6f583d75c8ec7",
+    "byteEqualTo": "/tmp/opengym-button-audit-20261106/stack-reuse.before.json",
+    "routines": 1,
+    "workouts": 1,
+    "active": false
+  },
+  "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E": {
+    "sha256": "a33037a1217b1c4a41371d7b4799872c651aa85081da031578e64fa3408ba754",
+    "byteEqualTo": "/tmp/opengym-button-audit-20261106/6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E.before.json",
+    "routines": 5,
+    "workouts": 2,
+    "active": true
+  }
+}

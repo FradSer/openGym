@@ -1,0 +1,196 @@
+{
+  "observedAt": "2026-11-05T09:41:27.451575+00:00",
+  "repository": "/Users/FradSer/Developer/FradSer/openGym",
+  "scope": "Standalone macOS parser/resource and localization static checks; no iOS project build, device, UI, network or publication.",
+  "checks": [
+    {
+      "command": [
+        "/tmp/opengym-verify-body-geometry"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS: male.front viewBox=0 95 727 1280, paths=97\nPASS: male.back viewBox=718 95 727 1280, paths=70\nPASS: female.front viewBox=0 0 650 1450, paths=100\nPASS: female.back viewBox=823 0 650 1450, paths=66\nPASS: 333 exact upstream paths; 1263 assertions including finite bounds/control points, SVG semantics and 19 malformed inputs\nScope: standalone macOS parser/resource verification; no iOS build, device or UI evidence.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "native/scripts/sync-body-geometry.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"mode\":\"check\",\"source\":\"frontend/src/lib/body-paths.js\",\"resource\":\"native/iOS/Resources/BodyMapGeometry.json\",\"sourceSHA256\":\"6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642\",\"views\":[{\"body\":\"male\",\"side\":\"front\",\"viewBox\":\"0 95 727 1280\",\"parts\":21,\"paths\":97},{\"body\":\"male\",\"side\":\"back\",\"viewBox\":\"718 95 727 1280\",\"parts\":16,\"paths\":70},{\"body\":\"female\",\"side\":\"front\",\"viewBox\":\"0 0 650 1450\",\"parts\":21,\"paths\":100},{\"body\":\"female\",\"side\":\"back\",\"viewBox\":\"823 0 650 1450\",\"parts\":14,\"paths\":66}],\"totalPaths\":333}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "native/scripts/localization-check.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS localization JSON/schema/exact-source round-trip: 159 upstream keys, 0 retained upstream keys, 190 native manual keys, 369 other extracted keys; 18 exercise-name packs. 1501 unmatched and 28 ambiguous source candidates remain untranslated.\n",
+      "stderr": "",
+      "observedAt": "2026-11-05T09:51:29.177899+00:00"
+    },
+    {
+      "command": [
+        "node",
+        "native/scripts/localization-build.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"checkOnly\":true,\"staticChineseCandidates\":1711,\"matched\":154,\"retainedUpstream\":5,\"nativeManual\":190,\"otherExtracted\":369,\"existingKeysPreserved\":718,\"ambiguous\":29,\"unmatched\":1528,\"exerciseNameCounts\":{\"ar\":5632,\"bn\":5632,\"de\":5618,\"es\":5632,\"fr\":5632,\"hi\":5632,\"hu\":5632,\"it\":5632,\"ko\":5632,\"pl\":5632,\"pt-BR\":5632,\"ru\":5632,\"th\":5632,\"tr\":5632,\"uk\":5632,\"zh-TW\":5632,\"zh\":5632,\"de-CH\":5618}}\n",
+      "stderr": ""
+    }
+  ],
+  "geometry": {
+    "totalPaths": 333,
+    "views": [
+      {
+        "body": "male",
+        "side": "front",
+        "viewBox": "0 95 727 1280",
+        "paths": 97
+      },
+      {
+        "body": "male",
+        "side": "back",
+        "viewBox": "718 95 727 1280",
+        "paths": 70
+      },
+      {
+        "body": "female",
+        "side": "front",
+        "viewBox": "0 0 650 1450",
+        "paths": 100
+      },
+      {
+        "body": "female",
+        "side": "back",
+        "viewBox": "823 0 650 1450",
+        "paths": 66
+      }
+    ],
+    "bundledJSONEqualsWorkingUpstreamGeometry": true,
+    "source": {
+      "sha256": "6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642",
+      "bytes": 94285
+    },
+    "resource": {
+      "sha256": "8ef4db55601a5c958a6d4a6637fb3591e133cfbe5a72f64673f9826df12f5c06",
+      "bytes": 93411
+    }
+  },
+  "currentFiles": {
+    "frontend/src/lib/body-paths.js": {
+      "sha256": "6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642",
+      "bytes": 94285
+    },
+    "native/iOS/Resources/BodyMapGeometry.json": {
+      "sha256": "8ef4db55601a5c958a6d4a6637fb3591e133cfbe5a72f64673f9826df12f5c06",
+      "bytes": 93411
+    },
+    "native/iOS/OpenGymNative/SVGPathParser.swift": {
+      "sha256": "88a801d31cbce131594ad23712f1c72cbb6c7a6f4bac261c93ce787827632951",
+      "bytes": 10730
+    },
+    "native/iOS/OpenGymNative/BodyMapGeometry.swift": {
+      "sha256": "8d0ef2a3db050cd89e6da6587d0f540b039ab127be2ce4cd6031b2ae7f950110",
+      "bytes": 4432
+    },
+    "native/scripts/Verification/VerifyBodyGeometry.swift": {
+      "sha256": "f066f98dd54dce4a45b3b285b5534d7170457607a5eaaaddee641616337f60f2",
+      "bytes": 9476
+    },
+    "native/scripts/sync-body-geometry.mjs": {
+      "sha256": "89e97ae32bd946f722edaa88dfbd8b0cfc5bd2def6d8a67aed0b1cef361cc170",
+      "bytes": 4505
+    },
+    "native/iOS/Resources/Localizable.xcstrings": {
+      "sha256": "5175b56f2b7daf4c6c2bb5bf692591e9e26336800b97acdb19172daa125808cb",
+      "bytes": 653281
+    },
+    "native/scripts/localization-check.mjs": {
+      "sha256": "c4ca8bb92a213d44f79b9e65c2c9f3f46a3f35d25e214bd49e9e0e8ad923ed21",
+      "bytes": 4372
+    },
+    "native/scripts/localization-build.mjs": {
+      "sha256": "7444c974928bfa4f6906c0069cd2da1a9743f7abc4cc4f738296c8438266137d",
+      "bytes": 6364
+    },
+    "native/docs/localization-coverage.json": {
+      "sha256": "e968d53288090ac5cd998afa0aa86b4ac272aa5e5c560d4c45036ebbef27bfef",
+      "bytes": 272310
+    },
+    "native/iOS/Resources/ExerciseNames.json": {
+      "sha256": "a730855e8c269f9cee9f5ffe9aa9f016f81d810655cfe271c974bf609eee47b3",
+      "bytes": 5604715
+    }
+  },
+  "inputsUnchangedDuringChecks": true,
+  "verifier": {
+    "binary": "/tmp/opengym-verify-body-geometry",
+    "sha256": "249482d5282ca76aff989b8f726207d2a634860256ba6bde831dd738c67e4f69",
+    "reuse": "Existing standalone verifier from this session; no recompilation in this receipt. Current parser and verification source hashes are recorded above."
+  },
+  "localGitEvidence": [
+    {
+      "requestedRef": "upstream/main",
+      "resolution": {
+        "command": [
+          "git",
+          "rev-parse",
+          "--verify",
+          "upstream/main"
+        ],
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": "b6cfe2bbd3f099523ffbf2677438864e9a09a06f\n"
+      },
+      "sourceBlob": {
+        "command": [
+          "git",
+          "show",
+          "b6cfe2bbd3f099523ffbf2677438864e9a09a06f:frontend/src/lib/body-paths.js"
+        ],
+        "exitCode": 0,
+        "stderr": "",
+        "stdoutBytes": 94285,
+        "stdoutSHA256": "6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642",
+        "equalsWorkingSourceBytes": true
+      }
+    },
+    {
+      "requestedRef": "cd77cfdd^{commit}",
+      "resolution": {
+        "command": [
+          "git",
+          "rev-parse",
+          "--verify",
+          "cd77cfdd^{commit}"
+        ],
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": "cd77cfdd84accb32887af2aea3f6544ba79ae5f4\n"
+      },
+      "sourceBlob": {
+        "command": [
+          "git",
+          "show",
+          "cd77cfdd84accb32887af2aea3f6544ba79ae5f4:frontend/src/lib/body-paths.js"
+        ],
+        "exitCode": 0,
+        "stderr": "",
+        "stdoutBytes": 94285,
+        "stdoutSHA256": "6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642",
+        "equalsWorkingSourceBytes": true
+      }
+    }
+  ],
+  "allStaticChecksPassed": true,
+  "lastUpdate": {
+    "observedAt": "2026-11-05T09:51:29.177899+00:00",
+    "scope": "Only plan.start.hint and plan.targets.hint EN/Hans/Hant values changed; localization-check rerun once. Other check receipts retain their original observation.",
+    "catalogSHA256": "5175b56f2b7daf4c6c2bb5bf692591e9e26336800b97acdb19172daa125808cb",
+    "allOtherCatalogEntriesUnchanged": true
+  }
+}

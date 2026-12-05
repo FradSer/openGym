@@ -1,0 +1,135 @@
+{
+  "purpose": "Run-specific audit inputs and exact synthetic QA persisted-state observations. Not a replayable fixture and not instructions to seed, rerun, import or erase App data.",
+  "sourceDirectory": "/tmp/opengym-i18n-20261106/full-flow-en-verified",
+  "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+  "appMetadataIdentity": "ch.opengym.native",
+  "routineName": "i18n QA EN Verified C492F6A1",
+  "baselineSHA256": "b4b705b05b16660ecc8f1e535605c1b3ed20303dfbd3aad32b9dab3a2f96eb1e",
+  "protectedBaseline": {
+    "routineNames": [
+      "i18n QA EN 8C17B302",
+      "i18n QA EN Layout 64E9D205",
+      "i18n QA EN Grid B741CA90"
+    ],
+    "workoutNames": [
+      "i18n QA EN 8C17B302",
+      "i18n QA EN Layout 64E9D205"
+    ],
+    "pendingRoutineName": "i18n QA EN Grid B741CA90",
+    "routines": 3,
+    "workouts": 2,
+    "completedSets": 6,
+    "volumePerWorkout": 600,
+    "lang": "en",
+    "unit": "kg",
+    "active": false
+  },
+  "sourceAggregateSHA256": "23041b08f8409f687437172f7283b8f88dee0bf818fc935c99dabdab99cb9c21",
+  "scripts": "The four Python scripts are archived exactly as executed for this consumed run; their absolute temporary paths and guards remain intact.",
+  "metadataBoundary": "prepared-run.json and preparation-checks.json are pre-run receipts; the final XCTest/observer/data receipts separately establish execution.",
+  "dataBoundary": "Only this independent QA simulator synthetic baseline and its eight gate snapshots are archived. No original Duo or Phone user data was copied.",
+  "files": [
+    {
+      "file": "final-flow/observe.py",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/observe.py",
+      "bytes": 11971,
+      "sha256": "c6826a5c5eed2601bc8ade66b7b9d125f7841d649c8fc727b6e3ef9dd0a3a02f"
+    },
+    {
+      "file": "final-flow/baseline_contract.py",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/baseline_contract.py",
+      "bytes": 4198,
+      "sha256": "6b250ff4afcba35de5a49725fcfc0e2d1d6c8becbf3518496bf07089b5b7c704"
+    },
+    {
+      "file": "final-flow/ready_path_contract.py",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/ready_path_contract.py",
+      "bytes": 3692,
+      "sha256": "047f4e30f28e3d200a54165d157a1a4933e9a385c6849b903890ad0dc8061162"
+    },
+    {
+      "file": "final-flow/prepare-xctestrun.py",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/prepare-xctestrun.py",
+      "bytes": 3635,
+      "sha256": "e0d93117fcc12cae6a8e0cc69cf2feeaf7936db6785b51dc6da753a79bc0d0e4"
+    },
+    {
+      "file": "final-flow/full-flow-config.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-config.json",
+      "bytes": 2279,
+      "sha256": "559efbb516bb10bb28e2b4d3ebbfca3c687cb6527b485780f69eff3a79357a60"
+    },
+    {
+      "file": "final-flow/baseline.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/baseline.json",
+      "bytes": 657,
+      "sha256": "d5690e40755eebffb9d55645ea8845732f7fc69339e2a552639ed4761d170a1a"
+    },
+    {
+      "file": "final-flow/training.before.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/training.before.json",
+      "bytes": 5125,
+      "sha256": "b4b705b05b16660ecc8f1e535605c1b3ed20303dfbd3aad32b9dab3a2f96eb1e"
+    },
+    {
+      "file": "final-flow/preparation-checks.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/preparation-checks.json",
+      "bytes": 1503,
+      "sha256": "b8b5434401e3d00548c8b573984e7419e862617cb3a1f4d9b3f2974528226268"
+    },
+    {
+      "file": "final-flow/prepared-run.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/prepared-run.json",
+      "bytes": 1060,
+      "sha256": "a3aea0235605f8482eb6ea2d2526fbfb9c6d7a30510f724f24f4b543c487319c"
+    },
+    {
+      "file": "final-flow/plan-saved.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/plan-saved.training.json",
+      "bytes": 5610,
+      "sha256": "eebada650205fb8c0a1c43bf39ea8942bbbbe37e275c7e351b2c0dee07ec3aba"
+    },
+    {
+      "file": "final-flow/active-one-set.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/active-one-set.training.json",
+      "bytes": 6926,
+      "sha256": "0e595c04b6bf149f64bfc9c5fd5fad6c2f7f2231a45300163bf4f6afdc3f4882"
+    },
+    {
+      "file": "final-flow/active-resumed.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/active-resumed.training.json",
+      "bytes": 6926,
+      "sha256": "0e595c04b6bf149f64bfc9c5fd5fad6c2f7f2231a45300163bf4f6afdc3f4882"
+    },
+    {
+      "file": "final-flow/training-saved.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/training-saved.training.json",
+      "bytes": 7233,
+      "sha256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+    },
+    {
+      "file": "final-flow/history-review.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/history-review.training.json",
+      "bytes": 7233,
+      "sha256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+    },
+    {
+      "file": "final-flow/stats-review.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/stats-review.training.json",
+      "bytes": 7233,
+      "sha256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+    },
+    {
+      "file": "final-flow/home-review.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/home-review.training.json",
+      "bytes": 7233,
+      "sha256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+    },
+    {
+      "file": "final-flow/final-persisted.training.json",
+      "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/final-persisted.training.json",
+      "bytes": 7233,
+      "sha256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+    }
+  ]
+}

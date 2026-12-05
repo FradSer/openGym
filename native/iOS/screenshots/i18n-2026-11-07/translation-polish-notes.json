@@ -1,0 +1,6 @@
+{
+  "polishedKeys": 29,
+  "coreTotal": 255,
+  "scope": "Only Chinese display values change; English and source keys stay fixed. API/PDF/JSON/CSV/HTTPS/brands/protocols/units and meaningful schema field identifiers remain literal. Native overrides with Chinese changes need explicit coverage.nativeOverrides.chinese where provenance is upstream.",
+  "retainedStaleUnreferencedKey": "The old Universal Links/Linux-environment source key is preserved as historical catalog content; root owns removing the obsolete claim from the active source and its new translation."
+}

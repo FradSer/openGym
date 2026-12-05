@@ -59,13 +59,13 @@ enum NativePlanTransfer {
                 let canonical = customIDs.contains(eid) ? eid : aliases[eid] ?? eid
                 guard customIDs.contains(canonical) || ExerciseCatalogue.index[canonical] != nil else {
                     // Unlike upstream dropping, fail closed so a missing exercise is never hidden.
-                    throw GymError.invalidInput("动作 \(eid) 无法解析；未忽略或部分导入")
+                    throw GymError.invalidInput(NativeLocalization.string("error.planExercise \(eid)"))
                 }
                 entry["id"] = .string(canonical)
                 try SetSemantics.validateModes(entry)
                 for key in ["sets", "reps", "weight", "sec", "min", "speed", "inc", "restSec", "warmupSets"] {
                     if let value = entry[key], value != .null {
-                        guard let n = value.number, n.isFinite, n >= 0, n <= 100_000 else { throw GymError.invalidInput("动作 \(key) 数值无效") }
+                        guard let n = value.number, n.isFinite, n >= 0, n <= 100_000 else { throw GymError.invalidInput(NativeLocalization.string("error.planExerciseField \(NativeLocalization.lookup(["sets":"组数", "reps":"次数", "weight":"重量", "sec":"秒数", "min":"分钟", "speed":"速度", "inc":"递增值", "restSec":"组间休息", "warmupSets":"热身组数", "repsMin":"次数下限", "repsMax":"次数上限", "setsMax":"组数上限", "warmupRestSec":"热身组间", "sideRestSec":"左右侧之间", "sgRest":"每轮休息"][key] ?? key))")) }
                     }
                 }
                 if let source, source != destinationUnit {
@@ -94,7 +94,7 @@ enum NativePlanTransfer {
                     entry["subs"] = .array(try substitutes.map { value in
                         guard let old = value.string else { throw GymError.invalidInput("备选动作 ID 无效") }
                         let next = customIDs.contains(old) ? old : aliases[old] ?? old
-                        guard customIDs.contains(next) || ExerciseCatalogue.index[next] != nil else { throw GymError.invalidInput("备选动作 \(old) 无法解析；未丢弃") }
+                        guard customIDs.contains(next) || ExerciseCatalogue.index[next] != nil else { throw GymError.invalidInput(NativeLocalization.string("error.planAlternative \(old)")) }
                         return .string(next)
                     })
                 }
@@ -103,12 +103,12 @@ enum NativePlanTransfer {
             routine["ex"] = .array(result)
             routines.append(routine)
         }
-        if source == nil { warnings.append("旧文件未声明单位，按当前 \(destinationUnit) 读取。") }
-        if let source, source != destinationUnit { warnings.append("重量从 \(source) 换算到 \(destinationUnit)，按上游杠铃精度取整。") }
+        if source == nil { warnings.append(NativeLocalization.string("plan.warning.legacyUnit \(destinationUnit)")) }
+        if let source, source != destinationUnit { warnings.append(NativeLocalization.string("plan.warning.converted \(source) \(destinationUnit)")) }
         if routines.contains(where: { objects($0["ex"]).contains(where: { $0["pyramid"] != nil || $0["intensifier"] != nil || ($0["warmupSets"]?.number ?? 0) > 0 }) }) {
-            warnings.append("包含复杂处方：会保留配置，但本阶段不能自动生成这些训练目标。")
+            warnings.append(NativeLocalization.lookup("包含复杂处方：会保留配置，但本阶段不能自动生成这些训练目标。"))
         }
-        return NativePlanBundle(name: raw["name"]?.string ?? "共享计划", routines: routines, customs: customs, week: raw["week"]?.object ?? [:], sourceUnit: source, destinationUnit: destinationUnit, warnings: warnings)
+        return NativePlanBundle(name: raw["name"]?.string ?? NativeLocalization.lookup("共享计划"), routines: routines, customs: customs, week: raw["week"]?.object ?? [:], sourceUnit: source, destinationUnit: destinationUnit, warnings: warnings)
     }
     /// Returns fields for one atomic profile write. Never modifies history, active or credentials.
     static func merged(_ bundle: NativePlanBundle, backup: OpenGymBackup, selected: Set<String>, applySchedule: Bool) throws -> [String: JSONValue] {
@@ -128,7 +128,7 @@ enum NativePlanTransfer {
         var routineMap: [String: String] = [:]
         for source in selectedRoutines {
             if bundle.starterKey != nil, let same = routines.first(where: {
-                $0["name"] == source["name"] && objects($0["ex"]).map(id) == objects(source["ex"]).map(id)
+                ($0["name"]?.string.map { starterNameAliases(source["name"]?.string ?? "").contains($0) } ?? false) && objects($0["ex"]).map(id) == objects(source["ex"]).map(id)
             }) { routineMap[id(source)] = id(same); continue }
             let newID = UUID().uuidString; routineMap[id(source)] = newID
             var value = source; value["id"] = .string(newID)
@@ -166,7 +166,7 @@ enum NativePlanTransfer {
         }
         let used = Set(routines.flatMap { objects($0.object?["ex"]).flatMap { entry in [id(entry)] + strings(entry["subs"]) } })
         let customs = objects(backup.raw["customEx"]).filter { used.contains(id($0)) }.map { source in JSONValue.object(source.filter { ["id","n","bp","aliases","desc","eq","tg","primaries","secondaries","muscleGroups","url"].contains($0.key) }) }
-        let payload: JSONValue = .object(["opengym_plan": .number(1), "exported": .string(iso()), "name": .string("openGym 计划"), "unit": .string(backup.unit), "routines": .array(routines), "customEx": .array(customs), "week": backup.raw["week"] ?? .object([:])])
+        let payload: JSONValue = .object(["opengym_plan": .number(1), "exported": .string(iso()), "name": .string(NativeLocalization.lookup("openGym 计划")), "unit": .string(backup.unit), "routines": .array(routines), "customEx": .array(customs), "week": backup.raw["week"] ?? .object([:])])
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]; return try encoder.encode(payload)
     }
     static func starter(_ key: String, unit: String, equipment: [String]? = nil) throws -> NativePlanBundle {
@@ -185,13 +185,22 @@ enum NativePlanTransfer {
                 }
                 return .object(["id": .string(selectedID), "sets": values[1], "reps": values[2], "weight": .number(0)])
             }
-            if !entries.isEmpty { routines.append(["id": .string(key), "name": .string(name), "emoji": row[2], "ex": .array(entries)]) }
+            if !entries.isEmpty { routines.append(["id": .string(key), "name": .string(NativeLocalization.lookup(name)), "emoji": row[2], "ex": .array(entries)]) }
         }
         var week: [String: JSONValue] = [:]
         for value in plan["schedule"]?.array ?? [] {
             if let row = value.array, row.count == 2, let day = row[0].number, routines.contains(where: { $0["id"] == row[1] }) { week[String(Int(day))] = .array([row[1]]) }
         }
-        return NativePlanBundle(name: starterNames[key] ?? key, routines: routines, customs: [], week: week, sourceUnit: unit, destinationUnit: unit, warnings: [equipment == nil ? "按上游原始模板载入。目标重量为 0，请训练前确认。" : "按器械适配：替换 \(swapped) 个动作、移除 \(dropped) 个找不到合适替代的动作；请逐项检查预览。目标重量为 0。"], starterKey: key)
+        return NativePlanBundle(name: NativeLocalization.lookup(starterNames[key] ?? key), routines: routines, customs: [], week: week, sourceUnit: unit, destinationUnit: unit, warnings: [equipment == nil ? NativeLocalization.lookup("按上游原始模板载入。目标重量为 0，请训练前确认。") : NativeLocalization.string("plan.warning.equipment \(String(swapped)) \(String(dropped))")], starterKey: key)
+    }
+    /// Match only known app-authored template names; never rename a saved routine.
+    private static func starterNameAliases(_ name: String) -> Set<String> {
+        let names = starterData.values.flatMap { $0.object?["routines"]?.array ?? [] }.compactMap { $0.array?.dropFirst().first?.string }
+        for original in names {
+            let aliases = Set([original, NativeLocalization.lookup(original, language: "en"), NativeLocalization.lookup(original, language: "zh")])
+            if aliases.contains(name) { return aliases }
+        }
+        return [name]
     }
     private static let equipmentWords = Set((Array(NativeEquipmentFilter.knownEquipment) + ["bench","pull-up bar","clubbell","macebell","lever","leverage","machine","sled"]).flatMap { $0.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted) })
     private static func words(_ item: [String: JSONValue]) -> Set<String> {
@@ -210,8 +219,8 @@ enum NativePlanTransfer {
             guard candidate["bp"] == original["bp"], !taken.contains(id(candidate)),
                   NativeEquipmentFilter.available(candidate, equipment: equipment) else { continue }
             let name = candidate["n"]?.string ?? ""
-            if name.range(of: #"stretch|isometric|squeeze|yoga|\bpose\b|toe touch|\broll(er)?\b|mobility|circles|warm-?up|boxing|against wall"#, options: [.regularExpression,.caseInsensitive]) != nil { continue }
-            if !haveBall && name.range(of: "exercise ball|stability ball|swiss ball|bosu", options: [.regularExpression,.caseInsensitive]) != nil { continue }
+            if name.contains(#/stretch|isometric|squeeze|yoga|\bpose\b|toe touch|\broll(er)?\b|mobility|circles|warm-?up|boxing|against wall/#.wordBoundaryKind(.simple).ignoresCase()) { continue }
+            if !haveBall && name.contains(#/exercise ball|stability ball|swiss ball|bosu/#.ignoresCase()) { continue }
             let sm = similarity(helpers, Set(strings(candidate["sm"]) + [candidate["mg"]?.string ?? ""]))
             guard candidate["tg"] == original["tg"] || candidate["mg"] == original["mg"] || sm > 0 else { continue }
             let score = (candidate["tg"] == original["tg"] ? 2.0 : 0) + (candidate["mg"] == original["mg"] ? 1.0 : 0) +
@@ -308,8 +317,8 @@ enum NativeEquipmentFilter {
         if ["leverage machine", "sled machine", "assisted"].contains(eq) { return true }
         let name = (item["n"]?.string ?? "").lowercased()
         var required = Set(NativePlanTransfer.strings(item["nd"]).filter { ["bench", "pull-up bar"].contains($0) })
-        if name.range(of: #"\bbench\b|\bincline\b|\bdecline\b"#, options: .regularExpression) != nil { required.insert("bench") }
-        if name.range(of: #"pull-up|pull up|chin-up|\bchin\b|hanging|muscle-up|muscle up"#, options: .regularExpression) != nil { required.insert("pull-up bar") }
+        if name.contains(#/\bbench\b|\bincline\b|\bdecline\b/#.wordBoundaryKind(.simple)) { required.insert("bench") }
+        if name.contains(#/pull-up|pull up|chin-up|\bchin\b|hanging|muscle-up|muscle up/#.wordBoundaryKind(.simple)) { required.insert("pull-up bar") }
         return required.isSubset(of: have)
     }
 }

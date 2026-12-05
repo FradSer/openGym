@@ -5,7 +5,7 @@ This directory contains an experimental, independent SwiftUI refactor imported f
 An Xcode project and simulator smoke test have been added. See [iOS/README.md](iOS/README.md) for build and test commands and [iOS/screenshots](iOS/screenshots/) for simulator captures. The original Linux-only handoff and its historical limitations follow.
 
 ## 当前可用源码
-- 六分区 SwiftUI：首页、计划、历史、统计、动作库、设置；覆盖清单列出24个上游页面、16类设置、59个命名sheet/流程，对应中含部分实现及限制说明页，不能据此声称全部 UI 功能已重写完成。能力不等价、资源差异及平台状态详见 [逐项 UI 覆盖矩阵](docs/UI-COVERAGE.md)。
+- 五个 SwiftUI 系统入口：Today、Plans、Progress、Exercises、Settings；Progress 包含 History 与 Stats，开始或继续训练使用明确操作按钮。覆盖清单列出24个上游页面、16类设置、59个命名sheet/流程，对应中含部分实现及限制说明页，不能据此声称全部 UI 功能已重写完成。能力不等价、资源差异及平台状态详见 [逐项 UI 覆盖矩阵](docs/UI-COVERAGE.md)。
 - 原子本地存档、恢复、JSON 导入导出；原备份顶层就是 store.S 对象，不是额外 store/S wrapper。
 - 普通/计时/有氧/双侧/递减/休息暂停录组、编辑/撤销/删除、历史修改/重复/补录、例程启动/合并、计划和个人设置。
 - 5,632 条动作文本元数据、搜索、筛选、自定义动作与例程编辑；不附上游受限媒体。

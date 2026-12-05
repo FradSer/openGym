@@ -1,0 +1,8 @@
+{
+  "scope": "Only trial1 plan and its unfinished active, created by this run; original plan/history preserved",
+  "routineID": "D7B010CD-0917-40EB-8CCB-6D647D6C144D",
+  "workoutID": "A472E98E-C845-42A7-B1DB-7AB644C82A1B",
+  "beforeSHA256": "1b68f045b61f39ef36c548c88ae1eadd604bf5c64ab31adbbd66c2cd053e6f8b",
+  "afterSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+  "baselineRestoredByteForByte": true
+}

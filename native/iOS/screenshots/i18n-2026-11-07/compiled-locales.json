@@ -1,0 +1,18 @@
+{
+  "en": {
+    "catalogKeysMatched": 2680,
+    "compiledKeys": 2680,
+    "missing": 0,
+    "mismatched": 0,
+    "sha256": "8dac04f560c387c28269e3c68a01b6bd3a541fbd21dece9648c55815211086c9",
+    "permissionPurposes": 4
+  },
+  "zh-Hans": {
+    "catalogKeysMatched": 2680,
+    "compiledKeys": 2680,
+    "missing": 0,
+    "mismatched": 0,
+    "sha256": "ca86ca23f70eb4fc72cbcc861e271fb85fc2b869d044d16f48b77fbbae1bb362",
+    "permissionPurposes": 4
+  }
+}

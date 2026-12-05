@@ -34,31 +34,31 @@ public enum SetSemantics {
         if let type = row["type"]?.string, !["straight","dropset","restpause"].contains(type) { throw GymError.unsupportedWorkout }
         for key in ["w","r","sec","min","speed","incline","restSec","rir","rpe"] {
             if let value = row[key], value != .null {
-                guard let n = value.number, n.isFinite, n >= 0, n <= 100_000 else { throw GymError.invalidInput("组字段 \(key) 无效") }
+                guard let n = value.number, n.isFinite, n >= 0, n <= 100_000 else { throw GymError.invalidInput(GymLocalization.string("组字段 \(String(describing: key)) 无效")) }
             }
         }
         if let sides = row["sides"] {
             guard let obj = sides.object, let left = obj["L"]?.object, let right = obj["R"]?.object,
-                  left["sides"] == nil, right["sides"] == nil else { throw GymError.invalidInput("单侧组必须含 L/R") }
+                  left["sides"] == nil, right["sides"] == nil else { throw GymError.invalidInput(GymLocalization.string("单侧组必须含 L/R")) }
             try validate(left, completed: completed || left["done"]?.bool == true); try validate(right, completed: completed || right["done"]?.bool == true)
         } else if completed {
             switch mode(row) {
             case "time":
-                guard (row["sec"]?.number ?? row["seconds"]?.number ?? row["durationSec"]?.number ?? 0) > 0 else { throw GymError.invalidInput("请输入实际秒数") }
+                guard (row["sec"]?.number ?? row["seconds"]?.number ?? row["durationSec"]?.number ?? 0) > 0 else { throw GymError.invalidInput(GymLocalization.string("请输入实际秒数")) }
             case "cardio":
-                guard (row["min"]?.number ?? 0) > 0 else { throw GymError.invalidInput("请输入实际分钟数") }
+                guard (row["min"]?.number ?? 0) > 0 else { throw GymError.invalidInput(GymLocalization.string("请输入实际分钟数")) }
             default:
                 guard let reps = row["r"]?.number, reps > 0, reps <= 10_000, reps.rounded() == reps,
-                      let weight = row["w"]?.number, weight >= 0 else { throw GymError.invalidInput("请输入有效重量和整数次数") }
+                      let weight = row["w"]?.number, weight >= 0 else { throw GymError.invalidInput(GymLocalization.string("请输入有效重量和整数次数")) }
             }
         }
         for key in ["drops","clusters"] {
             if let raw = row[key] {
-                guard let values = raw.array, values.count <= 100 else { throw GymError.invalidInput("追加组无效或过多") }
+                guard let values = raw.array, values.count <= 100 else { throw GymError.invalidInput(GymLocalization.string("追加组无效或过多")) }
                 for value in values {
-                    guard let item = value.object, let reps = item["r"]?.number, reps > 0, reps.rounded() == reps else { throw GymError.invalidInput("追加组次数无效") }
-                    if key == "drops" { guard let w = item["w"]?.number, w >= 0, w <= 100_000 else { throw GymError.invalidInput("递减重量无效") } }
-                    if let rest = item["restSec"]?.number, !(0...3600).contains(rest) { throw GymError.invalidInput("短休息无效") }
+                    guard let item = value.object, let reps = item["r"]?.number, reps > 0, reps.rounded() == reps else { throw GymError.invalidInput(GymLocalization.string("追加组次数无效")) }
+                    if key == "drops" { guard let w = item["w"]?.number, w >= 0, w <= 100_000 else { throw GymError.invalidInput(GymLocalization.string("递减重量无效")) } }
+                    if let rest = item["restSec"]?.number, !(0...3600).contains(rest) { throw GymError.invalidInput(GymLocalization.string("短休息无效")) }
                 }
             }
         }
@@ -78,7 +78,7 @@ public enum SetSemantics {
             let left = sides["L"]?.object?["done"]?.bool == true
             let right = sides["R"]?.object?["done"]?.bool == true
             guard (row["done"]?.bool == true) == (left && right) else {
-                throw GymError.invalidInput("左右侧完成状态不一致；请明确双方完成或保留原记录")
+                throw GymError.invalidInput(GymLocalization.string("左右侧完成状态不一致；请明确双方完成或保留原记录"))
             }
         }
     }
@@ -102,7 +102,7 @@ extension WorkoutRepository {
     /// Both-side completion means the user explicitly confirms BOTH sides, not one limb.
     public func completeActiveSet(entryIndex: Int, setIndex: Int, now: Date = Date()) throws {
         guard let active = state.backup.active else { throw GymError.noActiveWorkout }
-        guard active.entries.indices.contains(entryIndex), active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput("组不存在") }
+        guard active.entries.indices.contains(entryIndex), active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput(GymLocalization.string("组不存在")) }
         var row = active.entries[entryIndex].sets[setIndex].raw
         if row["done"]?.bool == true { return }
         let target = active.entries[entryIndex].raw["target"]?.object ?? [:]
@@ -110,7 +110,7 @@ extension WorkoutRepository {
         row["mode"] = .string(SetSemantics.mode(row, target: target))
         try SetSemantics.validate(row, completed: true)
         let stamp = now.timeIntervalSince1970 * 1000
-        guard stamp.isFinite, stamp >= (active.start ?? 0) else { throw GymError.invalidInput("时间早于开始") }
+        guard stamp.isFinite, stamp >= (active.start ?? 0) else { throw GymError.invalidInput(GymLocalization.string("时间早于开始")) }
         if var sides = row["sides"]?.object {
             for key in ["L","R"] {
                 var side = sides[key]!.object!; side["done"] = .bool(true); side["at"] = .number(stamp); sides[key] = .object(side)
@@ -124,18 +124,20 @@ extension WorkoutRepository {
         var workout = active.raw; var entries = workout["entries"]!.array!; var entry = entries[entryIndex].object!
         var sets = entry["sets"]!.array!; sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
         workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout)
-        let workRest: Double
-        if let setRest = row["restSec"]?.number, setRest.isFinite, setRest >= 0 { workRest = setRest }
-        else if let own = target["restSec"]?.number, own.isFinite, own > 0 { workRest = own }
-        else if target["restOff"]?.bool == true { workRest = 0 }
-        else { workRest = next.backup.raw["restSec"]?.number ?? 90 }
-        var seconds = workRest
-        let nextUnfinished = active.entries[entryIndex].sets.dropFirst(setIndex + 1).first { !$0.done }
-        if active.entries[entryIndex].sets[setIndex].isWarmup, nextUnfinished?.isWarmup == true, row["restSec"] == nil {
-            if target["warmupRestOff"]?.bool == true { seconds = 0 }
-            else if let own = target["warmupRestSec"]?.number, own.isFinite, own > 0 { seconds = own }
-            else if let profile = next.backup.raw["warmupRestSec"]?.number, profile.isFinite, profile >= 0 { seconds = profile }
-        }
+        // supersetFlow.js: group rest (longest member / sgRest), set-specific rest,
+        // then the warm-up ramp rules into the first work set.
+        let flowEntries = active.entries.map(\.raw)
+        let units = WorkoutNavigation.chips(active.entries).map(\.entries)
+        let unit = units.first { $0.contains(entryIndex) } ?? [entryIndex]
+        let defaultRest = next.backup.raw["restSec"]?.number
+        let ownRow = WorkoutFlow.ownSetRest(row)
+        let setRest = row["restSec"]?.number.map { (idx: entryIndex, sec: $0) }
+        let workRest = ownRow ?? WorkoutFlow.restSecFor(flowEntries, unit, defaultRest, setRest)
+        let profileRest = next.backup.raw["warmupRestSec"]?.number
+        let seconds = ownRow ?? WorkoutFlow.warmupRestSecFor(active.entries[entryIndex].raw,
+                                                             setIdx: setIndex,
+                                                             workRestSec: workRest,
+                                                             profileSec: profileRest)
         next.restDeadline = stamp + min(3600, max(0, seconds)) * 1000
         try commit(next)
     }

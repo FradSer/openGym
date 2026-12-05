@@ -6,7 +6,7 @@ import OpenGymCore
 /// The root must clear its optional route when this sheet dismisses. Do not persist or log the URL.
 struct NativeAccountLinkView: View {
     let route: DeviceLinkRoute
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @Environment(\.dismiss) private var dismiss
     @State private var confirmed = false
     @State private var revealCode = false
@@ -28,9 +28,9 @@ struct NativeAccountLinkView: View {
                     }
                     Section("随后仍需主动确认") {
                         Text("继续仅新建独立账户页并预填，不替换其他页面的已登录会话。你需要再次点击“验证一次码并准备新通行密钥”，核实服务器返回的账户，再进行系统认证。")
-                        Text("Universal Links 需要工程 Associated Domains、服务器 AASA 和路由配置；此 Linux 开发环境尚未验证 iOS 链接唤起。不会为适配链接自动扩大域名权限。").font(.caption).foregroundStyle(.secondary)
+                        Text("Universal Links 需要工程 Associated Domains、服务器 AASA 和路由配置；当前构建尚未验证 iOS 链接唤起。不会为适配链接自动扩大域名权限。").font(.caption).foregroundStyle(.secondary)
                     }
-                }.navigationTitle("设备登录链接")
+                }.nativeNavigationTitle("设备登录链接")
             }
         }
     }

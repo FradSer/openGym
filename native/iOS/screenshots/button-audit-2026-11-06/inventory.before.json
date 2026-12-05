@@ -1,0 +1,458 @@
+[
+  {
+    "file": "native/iOS/OpenGymNative/BodyMapDiagram.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/BodyMapGeometry.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/DuoAdaptation.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/EffortPickerView.swift",
+    "counts": {
+      "Button": 8,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/HomeAuxiliaryViews.swift",
+    "counts": {
+      "Button": 12,
+      "NavigationLink": 7,
+      "Menu": 0,
+      "ShareLink": 1,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/HomeSchedule.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/HomeVisualData.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/HomeVisualViews.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 1,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/HomeWorkoutViews.swift",
+    "counts": {
+      "Button": 34,
+      "NavigationLink": 8,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/LoadToolsViews.swift",
+    "counts": {
+      "Button": 7,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/MiniBodyMap.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeAccountLinkView.swift",
+    "counts": {
+      "Button": 3,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeAccountViews.swift",
+    "counts": {
+      "Button": 25,
+      "NavigationLink": 1,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeAdminViews.swift",
+    "counts": {
+      "Button": 33,
+      "NavigationLink": 4,
+      "Menu": 0,
+      "ShareLink": 2,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeCoachViews.swift",
+    "counts": {
+      "Button": 31,
+      "NavigationLink": 9,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeFirstRunView.swift",
+    "counts": {
+      "Button": 7,
+      "NavigationLink": 3,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeHealthStyle.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeHevyImportView.swift",
+    "counts": {
+      "Button": 8,
+      "NavigationLink": 1,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeLocalization.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeMediaViews.swift",
+    "counts": {
+      "Button": 12,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 1,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativePlatformExtras.swift",
+    "counts": {
+      "Button": 11,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeProgressHub.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeRenderKit.swift",
+    "counts": {
+      "Button": 1,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 1,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeReportCharts.swift",
+    "counts": {
+      "Button": 5,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeReportData.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/NativeStartChooser.swift",
+    "counts": {
+      "Button": 4,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/OpenGymNativeApp.swift",
+    "counts": {
+      "Button": 24,
+      "NavigationLink": 6,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/PlanLibraryViews.swift",
+    "counts": {
+      "Button": 49,
+      "NavigationLink": 12,
+      "Menu": 1,
+      "ShareLink": 1,
+      "PhotosPicker": 0,
+      "EditButton": 2,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/PlanTransfer.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/RoutineAdvancedFields.swift",
+    "counts": {
+      "Button": 9,
+      "NavigationLink": 0,
+      "Menu": 1,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/SVGPathParser.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/SessionStartViews.swift",
+    "counts": {
+      "Button": 4,
+      "NavigationLink": 1,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/SettingsCoachViews.swift",
+    "counts": {
+      "Button": 47,
+      "NavigationLink": 16,
+      "Menu": 0,
+      "ShareLink": 2,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/StatsBodyViews.swift",
+    "counts": {
+      "Button": 44,
+      "NavigationLink": 10,
+      "Menu": 5,
+      "ShareLink": 0,
+      "PhotosPicker": 2,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/TrainingActivityMark.swift",
+    "counts": {
+      "Button": 0,
+      "NavigationLink": 0,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/TrainingActivityViews.swift",
+    "counts": {
+      "Button": 1,
+      "NavigationLink": 0,
+      "Menu": 1,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/WorkoutControls.swift",
+    "counts": {
+      "Button": 12,
+      "NavigationLink": 5,
+      "Menu": 4,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  },
+  {
+    "file": "native/iOS/OpenGymNative/WorkoutInteractionViews.swift",
+    "counts": {
+      "Button": 11,
+      "NavigationLink": 1,
+      "Menu": 0,
+      "ShareLink": 0,
+      "PhotosPicker": 0,
+      "EditButton": 0,
+      "PasteButton": 0
+    }
+  }
+]

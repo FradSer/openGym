@@ -1,0 +1,1125 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-11-06T16:45:27.019516+00:00",
+  "status": "passed-scoped-native-i18n",
+  "scope": "Native English and Simplified Chinese localization. Static resource receipts are not exhaustive runtime screen acceptance.",
+  "sourceSnapshot": "source-final.json",
+  "receipts": [
+    {
+      "file": "core-final-receipt.log",
+      "source": "/tmp/opengym-i18n-20261106/core-final-receipt.log",
+      "bytes": 55870,
+      "sha256": "e4c5e4829798de29724029efd95f27ef1715965d8f2d6ba8acaf7721376aa073"
+    },
+    {
+      "file": "compiled-locales.json",
+      "source": "/tmp/opengym-i18n-20261106/compiled-locales.json",
+      "bytes": 452,
+      "sha256": "076941d5d0b7cb6276bf63eddb0fa1af113e40e7fbf69a42099f0752a39d8838"
+    },
+    {
+      "file": "complete-localization-hot-chrome-check.log",
+      "source": "/tmp/opengym-i18n-20261106/complete-localization-hot-chrome-check.log",
+      "bytes": 319,
+      "sha256": "099010ab419c3ed34ad4f3d2a827738a546d51938206bf595589f5416788b610"
+    },
+    {
+      "file": "generator-hot-chrome-recheck.stdout.log",
+      "source": "/tmp/opengym-i18n-20261106/generator-hot-chrome-recheck.stdout.log",
+      "bytes": 794,
+      "sha256": "c1ddd52948cad43b24932b575b72c2e44e8d9b5eaaf798b4b95f93ab923be82c"
+    },
+    {
+      "file": "generator-hot-chrome-recheck.stderr.log",
+      "source": "/tmp/opengym-i18n-20261106/generator-hot-chrome-recheck.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "checker-smoke.log",
+      "source": "/tmp/opengym-i18n-20261106/checker-smoke.log",
+      "bytes": 124,
+      "sha256": "b5f6223ae3f6d3266147d96e5ffb0078a33688c1cac2914ffb3bda84bc219c2b"
+    },
+    {
+      "file": "closed-vocabulary-mutations.json",
+      "source": "/tmp/opengym-i18n-20261106/closed-vocabulary-mutations.json",
+      "bytes": 815,
+      "sha256": "231f87e89000f9264979010ee9daa3e45910804434af271aa6e05cffd098c9f7"
+    },
+    {
+      "file": "translation-polish-notes.json",
+      "source": "/tmp/opengym-i18n-20261106/translation-polish-notes.json",
+      "bytes": 568,
+      "sha256": "0592e807495a20c55f4a1fefad1b61a23f90e7bb637e788bace18de7d1aa15c6"
+    },
+    {
+      "file": "count-polish-notes.json",
+      "source": "/tmp/opengym-i18n-20261106/count-polish-notes.json",
+      "bytes": 941,
+      "sha256": "1edbb45fad78a1e8fbac9d5279373183ca904896442a11eea0cfb85f6507311a"
+    },
+    {
+      "file": "check-accepted.log",
+      "source": "/tmp/opengym-i18n-20261106/check-accepted.log",
+      "bytes": 319,
+      "sha256": "099010ab419c3ed34ad4f3d2a827738a546d51938206bf595589f5416788b610"
+    },
+    {
+      "file": "generator-accepted.log",
+      "source": "/tmp/opengym-i18n-20261106/generator-accepted.log",
+      "bytes": 794,
+      "sha256": "c1ddd52948cad43b24932b575b72c2e44e8d9b5eaaf798b4b95f93ab923be82c"
+    },
+    {
+      "file": "body-geometry-accepted.log",
+      "source": "/tmp/opengym-i18n-20261106/body-geometry-accepted.log",
+      "bytes": 544,
+      "sha256": "ba7fc8ac46dea752fc6b0d57857cb07d8493f9e64c1f6fb3df3a2df8fd279895"
+    },
+    {
+      "file": "compiled-locales-accepted.json",
+      "source": "/tmp/opengym-i18n-20261106/compiled-locales-accepted.json",
+      "bytes": 452,
+      "sha256": "076941d5d0b7cb6276bf63eddb0fa1af113e40e7fbf69a42099f0752a39d8838"
+    },
+    {
+      "file": "check-layout-accepted.log",
+      "source": "/tmp/opengym-i18n-20261106/check-layout-accepted.log",
+      "bytes": 319,
+      "sha256": "099010ab419c3ed34ad4f3d2a827738a546d51938206bf595589f5416788b610"
+    },
+    {
+      "file": "generator-layout-check.log",
+      "source": "/tmp/opengym-i18n-20261106/generator-layout-check.log",
+      "bytes": 794,
+      "sha256": "c1ddd52948cad43b24932b575b72c2e44e8d9b5eaaf798b4b95f93ab923be82c"
+    },
+    {
+      "file": "build-second-full-flow.json",
+      "source": "/tmp/opengym-i18n-20261106/build-final-i18n.log",
+      "bytes": 4265,
+      "sha256": "fff1ae7bf9510f2b3a4cad96fadb39eed6621f321fd29abe9a4185fee91b81e6"
+    },
+    {
+      "file": "check-grid-accepted.log",
+      "source": "/tmp/opengym-i18n-20261106/check-grid-accepted.log",
+      "bytes": 319,
+      "sha256": "099010ab419c3ed34ad4f3d2a827738a546d51938206bf595589f5416788b610"
+    },
+    {
+      "file": "generator-grid-check.log",
+      "source": "/tmp/opengym-i18n-20261106/generator-grid-check.log",
+      "bytes": 794,
+      "sha256": "c1ddd52948cad43b24932b575b72c2e44e8d9b5eaaf798b4b95f93ab923be82c"
+    },
+    {
+      "file": "build-final.json",
+      "source": "/tmp/opengym-i18n-20261106/build-final-grid.log",
+      "bytes": 4698,
+      "sha256": "0ae0a932df803e623a2f0672cec7f2e643e4e53767e0566b44cd592afac68dbb"
+    }
+  ],
+  "verifiedReceiptFacts": {
+    "coreTests": 385,
+    "coreSuites": 26,
+    "catalogKeysPerReviewedLocale": 2680,
+    "requiredSourceKeys": 2557,
+    "compilerKeyFacts": 1831,
+    "compiledResourceMissing": 0,
+    "compiledResourceMismatched": 0,
+    "permissionPurposesPerLocale": 4,
+    "taxonomyTerms": 103,
+    "starterNames": 13,
+    "chineseExerciseNames": 5632,
+    "chineseInstructionExercises": 1324,
+    "chineseInstructionSteps": 7710,
+    "targetedCheckerCases": 17,
+    "extraClosedVocabularyMutationCases": 2
+  },
+  "runtime": {
+    "languageSwitch": {
+      "status": "passed",
+      "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+      "sourceLog": "/tmp/opengym-i18n-20261106/language-search-reset.log",
+      "sourceAttachmentManifest": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/manifest.json",
+      "summary": {
+        "file": "language-switch-summary.json",
+        "source": "/tmp/opengym-i18n-20261106/language-search-reset-summary.json",
+        "bytes": 1016,
+        "sha256": "e0a2c3b5b352772c48a317ab70cd6681777ee7f9ec40b5680b2d59864d020de6"
+      },
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "testDurationSeconds": 248.849,
+      "totalScreenshotCaptures": 26,
+      "selectedScreenshotAXPairs": 10,
+      "duplicateWarmupCaptures": "The case has repeated en/zh language-selected warmup captures; no duplicate language-selected files are copied here.",
+      "captures": [
+        {
+          "checkpoint": "en-cold-restart",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "en-cold-restart.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/950712A2-8575-442B-BD10-59565D572F49.png",
+            "bytes": 1164797,
+            "sha256": "abcbdaf8620e303a23cdcc0f68a1f48ab5a47cd9081c83210b550102c874f5d1",
+            "exportedFileName": "950712A2-8575-442B-BD10-59565D572F49.png",
+            "originalAttachmentName": "i18n-en-cold-restart_0_B9C30B65-32D1-46FB-8ECA-9563D599F839.png",
+            "timestamp": 1793984063.598,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "en-cold-restart-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/FB5573E1-6847-44A2-A581-0ECCBE2903F1.txt",
+            "bytes": 21623,
+            "sha256": "b90b014220e34e843b639beea0fe7f4e438d9ab35e5a4201fd2a4ff56564dcad",
+            "exportedFileName": "FB5573E1-6847-44A2-A581-0ECCBE2903F1.txt",
+            "originalAttachmentName": "i18n-en-cold-restart-AX_0_B51AF16D-F06A-4F97-910A-0BEAA123FC27.txt",
+            "timestamp": 1793984063.598,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "zh-cold-restart",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "zh-cold-restart.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/225A3244-2C0E-469D-860F-D013C912953C.png",
+            "bytes": 1156261,
+            "sha256": "41d006825026f296d38dc5ff782ab4fa8d46fbe67d7e1d262de72a13dedf6a11",
+            "exportedFileName": "225A3244-2C0E-469D-860F-D013C912953C.png",
+            "originalAttachmentName": "i18n-zh-cold-restart_0_709C27E5-EB84-4F7C-A6A3-4B6E56766A35.png",
+            "timestamp": 1793984035.506,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "zh-cold-restart-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/11BE1D20-E3FE-4CE8-B774-E871AE4630E2.txt",
+            "bytes": 23482,
+            "sha256": "dee64acdffa470d1699cc13967283d562c8dcf0ee2962365fc514fcbb16c6220",
+            "exportedFileName": "11BE1D20-E3FE-4CE8-B774-E871AE4630E2.txt",
+            "originalAttachmentName": "i18n-zh-cold-restart-AX_0_2483E5E5-F665-41FE-AD84-9E52EF9E1452.txt",
+            "timestamp": 1793984035.507,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "en-exercise-details",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "en-exercise-details.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/229C5DBB-AD5B-4280-97DC-724687112E2B.png",
+            "bytes": 418831,
+            "sha256": "634432a9243dc962488c2eb39cf5f3d7759eb30a4a5897582d7da6aa83fe0ce0",
+            "exportedFileName": "229C5DBB-AD5B-4280-97DC-724687112E2B.png",
+            "originalAttachmentName": "i18n-en-exercise-details_0_06B04FCF-D54C-4101-A2F2-1E512554638A.png",
+            "timestamp": 1793983904.703,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "en-exercise-details-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/CB4643EF-532E-419E-9192-E6C7B5D7599B.txt",
+            "bytes": 16589,
+            "sha256": "c34d8d642bad1867d9f1f90ec71665514052713cc1bd16c1656a2f803a7062c3",
+            "exportedFileName": "CB4643EF-532E-419E-9192-E6C7B5D7599B.txt",
+            "originalAttachmentName": "i18n-en-exercise-details-AX_0_A09E8CD3-B50F-4CAB-9935-EDC4F5162034.txt",
+            "timestamp": 1793983904.703,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "zh-exercise-details",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "zh-exercise-details.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/E22799A6-D093-42E2-B5C5-614CCBD1BA7F.png",
+            "bytes": 419441,
+            "sha256": "d881b6bbc239e429518f3719ae2cf9a0b937de1b2e273fae4563bd9eae685666",
+            "exportedFileName": "E22799A6-D093-42E2-B5C5-614CCBD1BA7F.png",
+            "originalAttachmentName": "i18n-zh-exercise-details_0_4B913208-DB05-40C5-A3F4-C1EA107DBD9F.png",
+            "timestamp": 1793984005.179,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "zh-exercise-details-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/225656CF-DA3D-4097-9174-40ACAE407449.txt",
+            "bytes": 17258,
+            "sha256": "78d563da05fff595194bd78d92652ee8bb701b305d0b620af52830bb7427fd0a",
+            "exportedFileName": "225656CF-DA3D-4097-9174-40ACAE407449.txt",
+            "originalAttachmentName": "i18n-zh-exercise-details-AX_0_A3B43A26-491E-4B16-8751-91C5144FAEC3.txt",
+            "timestamp": 1793984005.179,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "zh-original-English-opt-in",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "zh-original-English-opt-in.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/3FFE78D9-F354-4457-8782-EFDFC163362C.png",
+            "bytes": 332482,
+            "sha256": "eed2d336e837e2e1539bbc9c0b2339905460d286413371822d3308aa3813bd98",
+            "exportedFileName": "3FFE78D9-F354-4457-8782-EFDFC163362C.png",
+            "originalAttachmentName": "i18n-zh-original-English-opt-in_0_65C33E6E-25E8-4D0A-99FE-33ED58E87AFD.png",
+            "timestamp": 1793984015.89,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "zh-original-English-opt-in-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/C4DF4B36-EAD8-4499-946B-731778AF5417.txt",
+            "bytes": 17822,
+            "sha256": "20d30e59ee0694f52adb5231c6d6442551f688c27501ebcd1f19884d54f024a9",
+            "exportedFileName": "C4DF4B36-EAD8-4499-946B-731778AF5417.txt",
+            "originalAttachmentName": "i18n-zh-original-English-opt-in-AX_0_D7D39DA1-60BD-4D38-9561-77AD3C3CD41F.txt",
+            "timestamp": 1793984015.89,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "en-local-validation",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "en-local-validation.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/FD609E38-48AA-4EB5-BCFE-62B36FDED40E.png",
+            "bytes": 354063,
+            "sha256": "cdd778ff782ad33d201044e94f3a4a608770cef1c75f56f1e93b3b3d2f01c096",
+            "exportedFileName": "FD609E38-48AA-4EB5-BCFE-62B36FDED40E.png",
+            "originalAttachmentName": "i18n-en-local-validation_0_86876B94-F595-4F69-916F-A028323F004D.png",
+            "timestamp": 1793983936.732,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "en-local-validation-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/567993A0-E7F3-426F-ADF0-F61EE2D1B04C.txt",
+            "bytes": 21813,
+            "sha256": "6927ce8843325db9dc96d6ea59d6fcfcf6c8d6d73cc24ebb083843a2fd857166",
+            "exportedFileName": "567993A0-E7F3-426F-ADF0-F61EE2D1B04C.txt",
+            "originalAttachmentName": "i18n-en-local-validation-AX_0_535A2A1D-0BB9-40B4-9ECA-4F0721864D79.txt",
+            "timestamp": 1793983936.732,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "en-settings-search",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "en-settings-search.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/5405D807-0984-484E-8D4E-512563F68393.png",
+            "bytes": 539687,
+            "sha256": "b9b0b5e7b64f11b0390c341d180410580376e10232f405a56a1f0ebfbe31746d",
+            "exportedFileName": "5405D807-0984-484E-8D4E-512563F68393.png",
+            "originalAttachmentName": "i18n-en-settings-search_0_765370D1-C45E-4ED9-81D2-1A5FA90C00A6.png",
+            "timestamp": 1793983891.437,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "en-settings-search-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/6D681607-839E-4A90-BCF1-06DB63767838.txt",
+            "bytes": 15377,
+            "sha256": "fb8ade31b0355c5b7c728b24c23e53a71e1d1d4a29f2f998b4ba4556c50aecac",
+            "exportedFileName": "6D681607-839E-4A90-BCF1-06DB63767838.txt",
+            "originalAttachmentName": "i18n-en-settings-search-AX_0_5607A3CB-2501-41B4-83A0-6B51C0EF2470.txt",
+            "timestamp": 1793983891.438,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "zh-settings-search",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "zh-settings-search.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/23AA9DFA-D765-444C-A212-61CFA6E4D35A.png",
+            "bytes": 573021,
+            "sha256": "66b5e0ab470b49fc7a6167c974de4e22af58242f512e027b5b926f5762f1e5a6",
+            "exportedFileName": "23AA9DFA-D765-444C-A212-61CFA6E4D35A.png",
+            "originalAttachmentName": "i18n-zh-settings-search_0_F6BEC7DB-BDE5-43FD-9B98-6BD37F0A6347.png",
+            "timestamp": 1793983991.196,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "zh-settings-search-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/048FD79D-0066-4345-8818-4DC1E2072242.txt",
+            "bytes": 14448,
+            "sha256": "08557e7888e1158d9266bc7b77c8402bb7399fa96c092d1c5f24eb6c809be20f",
+            "exportedFileName": "048FD79D-0066-4345-8818-4DC1E2072242.txt",
+            "originalAttachmentName": "i18n-zh-settings-search-AX_0_8CA63DA2-9016-4118-8007-5C19A4C0B89D.txt",
+            "timestamp": 1793983991.197,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "en-Statistics",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "en-statistics.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/AE042B31-597C-4145-BB5B-CB8A769C20CC.png",
+            "bytes": 499438,
+            "sha256": "3e178b160480509fd2c7f254b5ae2f5ee583e0b5246aaecc562f7888666941b6",
+            "exportedFileName": "AE042B31-597C-4145-BB5B-CB8A769C20CC.png",
+            "originalAttachmentName": "i18n-en-Statistics_0_220A79BA-6FE5-481B-ABD1-478435C87341.png",
+            "timestamp": 1793983877.461,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "en-statistics-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/2C6A7DFA-EC87-4D5F-BDD8-4F8229E015BD.txt",
+            "bytes": 16823,
+            "sha256": "bf8ec0499c8485a8a1176399b9bc1b5ac969eea92d0a18b6241af041bf37b3ff",
+            "exportedFileName": "2C6A7DFA-EC87-4D5F-BDD8-4F8229E015BD.txt",
+            "originalAttachmentName": "i18n-en-Statistics-AX_0_26B00253-7021-4431-9000-AD3CADE5A5BE.txt",
+            "timestamp": 1793983877.461,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        },
+        {
+          "checkpoint": "zh-统计",
+          "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+          "testIdentifier": "DuoLayoutUITests/testEnglishChineseLanguageSwitch()",
+          "sourceBundle": "/tmp/opengym-i18n-20261106/language-search-reset.xcresult",
+          "screenshot": {
+            "file": "zh-statistics.png",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/39918977-C22C-46BD-9A74-8B30BBFDBF61.png",
+            "bytes": 478104,
+            "sha256": "dd10c75962381b4672ece8885c20fcc60bcada0d7e27e731a3606b7e0d743931",
+            "exportedFileName": "39918977-C22C-46BD-9A74-8B30BBFDBF61.png",
+            "originalAttachmentName": "i18n-zh-统计_0_14E942F7-1D8D-49C4-A18B-E22CA9EB73D3.png",
+            "timestamp": 1793983977.832,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false,
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "accessibilitySnapshot": {
+            "file": "zh-statistics-AX.txt",
+            "source": "/tmp/opengym-i18n-20261106/language-search-reset-attachments/0A5F3395-308C-4209-B5F7-DF69D0F43F5A.txt",
+            "bytes": 16788,
+            "sha256": "928196ceb0f33b7cd9e69883d33aa8f9a0364c31502077570097f315123b605e",
+            "exportedFileName": "0A5F3395-308C-4209-B5F7-DF69D0F43F5A.txt",
+            "originalAttachmentName": "i18n-zh-统计-AX_0_66D9BC9D-3DA2-43D9-8E6E-65DAE940C6BE.txt",
+            "timestamp": 1793983977.832,
+            "configurationName": "Test Scheme Action",
+            "associatedWithFailure": false
+          }
+        }
+      ],
+      "visualReview": "Files and provenance verified by this evidence worker; root performs actual visual review.",
+      "coverage": "One real selected-language case: five destinations, Progress history/statistics, settings search, exercise details/taxonomy, English validation, explicit Chinese English-original disclosure, and cold restart persistence for both languages. System launch arguments remain Chinese.",
+      "sourceSnapshotAtPass": "source-first-full-flow.json",
+      "scopeAfterFinalDelta": "Passing language case remains evidence for its captured English/Chinese destinations, details, errors, search and restart scopes. It did not visit completion; that later layout is independently verified by the final grid full flow."
+    },
+    "englishPlanTrainingReview": {
+      "status": "passed-scoped-final-grid-ui-data-visual",
+      "preparationDirectory": "/tmp/opengym-i18n-20261106/full-flow-en",
+      "requiredPersistedGates": 8,
+      "baseline": "Root reports captured empty English/kg QA baseline; raw data is not copied into this evidence directory.",
+      "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+      "sourceLog": "/tmp/opengym-i18n-20261106/full-flow-en-verified/run.log",
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "persistedGatesPassed": 8,
+      "gateOrder": [
+        "plan-saved",
+        "active-one-set",
+        "active-resumed",
+        "training-saved",
+        "history-review",
+        "stats-review",
+        "home-review",
+        "final-persisted"
+      ],
+      "firstAttemptReceipts": {
+        "summary": {
+          "file": "full-flow-first-attempt-layout-before-summary.json",
+          "source": "/tmp/opengym-i18n-20261106/full-flow-en/summary.json",
+          "bytes": 1016,
+          "sha256": "fecef5b69494a36c28c245393677cbb513163aabba3b855f2b172ba35c2560df"
+        },
+        "observerResults": {
+          "file": "full-flow-first-attempt-layout-before-observer-results.json",
+          "source": "/tmp/opengym-i18n-20261106/full-flow-en/observer-results.json",
+          "bytes": 19013,
+          "sha256": "4e19ba7cb047c07bf8a1c1a1160becf936ae70aa1552cdcd97b10d53452482b4"
+        },
+        "observerLog": {
+          "file": "full-flow-first-attempt-layout-before-observer.log",
+          "source": "/tmp/opengym-i18n-20261106/full-flow-en/observer.log",
+          "bytes": 537,
+          "sha256": "5be30ce5cb633d7ca918c6e4719e7668b6e559a6f3f7378e0d5c73bccdecb8e0"
+        },
+        "completionScreenshot": {
+          "file": "full-flow-first-attempt-layout-before-training-saved.png",
+          "source": "/tmp/opengym-i18n-20261106/full-flow-en/training-saved.png",
+          "bytes": 970639,
+          "sha256": "5aff0bd261b9e8e65c459d02c9a7176bb6683e7554984cdb6bab6f7686d6b160",
+          "pixelDimensions": [
+            1398,
+            2034
+          ]
+        },
+        "sourceSnapshot": {
+          "file": "source-first-full-flow.json",
+          "source": "/Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/i18n-2026-11-07/source-final.json",
+          "bytes": 18860,
+          "sha256": "3524d9afd86fb4f0c77da80c3f1ac56e03c1f478d2ac49f2cc5e0e6f1aca115f"
+        },
+        "englishAXCheck": {
+          "file": "full-flow-first-attempt-layout-before-english-ax-check.json",
+          "source": "/tmp/opengym-i18n-20261106/full-flow-en/english-ax-check.json",
+          "bytes": 3235,
+          "sha256": "f59f9f5776dc48bdd8ecf1a85458c797747235acd5d2435b0883abecbc6e835d"
+        }
+      },
+      "firstSourceSnapshotAggregateSHA256": "07f2b000210515b4ce044e32f0ffc4d52b2b34c17f19dd1b508c5c66b425d3c6",
+      "fixture": "i18n QA EN Verified C492F6A1",
+      "observedData": "Final state has 4 QA routines and 3 saved workouts / 9 completed sets, no active workout, lang=en. All 3 baseline plans and 2 baseline workouts remain unchanged at each of the eight gates; the pending third-attempt Grid plan remains preserved. The final training hash matches final-persisted.",
+      "layoutIssue": {
+        "observedBy": "Root visual review of actual training-saved.png",
+        "before": "The three-column completion summary breaks English Duration, Completed sets and Working-set volume labels into narrow fragments.",
+        "fixReportedByRoot": "The rejected ViewThatFits attempt is replaced by a LazyVGrid with adaptive 200 pt minimum from @ScaledMetric; accessibility sizes use VStack. Labels and data are unchanged.",
+        "verification": "Fourth distinct QA flow passed its real UI case, all eight persisted-data gates and selected PNG review on the unchanged final grid build. Final completion labels display full words in one column. Earlier rejected iterations remain preserved."
+      },
+      "secondAttempt": {
+        "status": "functional-data-passed-visual-layout-rejected",
+        "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-layout/full-flow-verified.xcresult",
+        "sourceLog": "/tmp/opengym-i18n-20261106/full-flow-en-layout/run.log",
+        "sourceAggregateSHA256": "792d1c537da247d18e9496029010aa71db99d5afbbcf60ad46ec8a9774743013",
+        "fixture": "i18n QA EN Layout 64E9D205",
+        "passedTests": 1,
+        "failedTests": 0,
+        "persistedGatesPassed": 8,
+        "gateOrder": [
+          "plan-saved",
+          "active-one-set",
+          "active-resumed",
+          "training-saved",
+          "history-review",
+          "stats-review",
+          "home-review",
+          "final-persisted"
+        ],
+        "protectedRecordsUnchangedAtAllGates": true,
+        "finalTotalRoutines": 2,
+        "finalTotalWorkouts": 2,
+        "visibleAppLabelsChecked": 217,
+        "rawKeyLeaks": 0,
+        "ChineseLabelsInEnglish": 0,
+        "receipts": {
+          "summary": {
+            "file": "second-attempt-viewthatfits-before-summary.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/summary.json",
+            "bytes": 1016,
+            "sha256": "2608910133f947db3b115aa19c78b7c3e0b2e689b3b2000d45ebf512939714f2"
+          },
+          "observerResults": {
+            "file": "second-attempt-viewthatfits-before-observer-results.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/observer-results.json",
+            "bytes": 20962,
+            "sha256": "3067ff31aa042213a6b93763b05175a6d427d6e118a8c00efe4d76ae672c1471"
+          },
+          "observerLog": {
+            "file": "second-attempt-viewthatfits-before-observer.log",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/observer.log",
+            "bytes": 537,
+            "sha256": "5be30ce5cb633d7ca918c6e4719e7668b6e559a6f3f7378e0d5c73bccdecb8e0"
+          },
+          "completionScreenshot": {
+            "file": "second-attempt-viewthatfits-before-training-saved.png",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/training-saved.png",
+            "bytes": 1028014,
+            "sha256": "e89b2682d5e951b07da2fb6a9c384e96f1d91708cb95786db5b12c7125bd8719",
+            "pixelDimensions": [
+              1398,
+              2034
+            ]
+          },
+          "englishAXCheck": {
+            "file": "second-attempt-viewthatfits-before-english-ax-check.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/english-ax-check.json",
+            "bytes": 3291,
+            "sha256": "f4ba18b14231fb31f0852d288d5b9810f535215feb6f555f77d39f5314629bb4"
+          },
+          "sourceSnapshot": {
+            "file": "source-second-full-flow.json",
+            "source": "/Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/i18n-2026-11-07/source-final.json",
+            "bytes": 19081,
+            "sha256": "62f81a098e30935bedc715f61d3e484fccbab72f91f14bc1f17779d8b41f055d"
+          },
+          "buildReceipt": {
+            "file": "build-second-full-flow.json",
+            "source": "/Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/i18n-2026-11-07/build-final.json",
+            "bytes": 4265,
+            "sha256": "fff1ae7bf9510f2b3a4cad96fadb39eed6621f321fd29abe9a4185fee91b81e6"
+          }
+        },
+        "visualRejection": {
+          "observedBy": "Root review of actual training-saved.png",
+          "reason": "ViewThatFits selected an over-compressed horizontal layout. English completion labels broke into narrower fragments than the first iteration. Data/functional and AX text checks passed, but the visual layout was rejected."
+        }
+      },
+      "firstAttemptAXCheck": {
+        "visibleAppLabelsChecked": 214,
+        "rawKeyLeaks": 0,
+        "ChineseLabelsInEnglish": 0,
+        "receipt": "full-flow-first-attempt-layout-before-english-ax-check.json"
+      },
+      "thirdAttempt": {
+        "status": "failed-verification-tool-timeout-before-training",
+        "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-grid/full-flow-verified.xcresult",
+        "sourceLog": "/tmp/opengym-i18n-20261106/full-flow-en-grid/run.log",
+        "sourceAggregateSHA256": "23041b08f8409f687437172f7283b8f88dee0bf818fc935c99dabdab99cb9c21",
+        "fixture": "i18n QA EN Grid B741CA90",
+        "passedTests": 0,
+        "failedTests": 1,
+        "persistedGatesPassed": 0,
+        "failedPhase": "plan-saved",
+        "failure": "Command '['xcrun', 'simctl', 'get_app_container', 'E8F02659-5D5C-4193-8864-71AF6612DA71', 'ch.opengym.native', 'data']' timed out after 10 seconds",
+        "receipts": {
+          "summary": {
+            "file": "third-attempt-grid-tool-timeout-summary.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-grid/summary.json",
+            "bytes": 1802,
+            "sha256": "2d6bd28c66d8bcbed20666b65f24a330f10d7acb193873aa6d3785ed7b1db044"
+          },
+          "observerResults": {
+            "file": "third-attempt-grid-tool-timeout-observer-results.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-grid/observer-results.json",
+            "bytes": 326,
+            "sha256": "51d084872eb17bf77e2aa93cef723871902081a73d7cd1f84c17a1a62cc13f25"
+          },
+          "observerLog": {
+            "file": "third-attempt-grid-tool-timeout-observer.log",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-grid/observer.log",
+            "bytes": 203,
+            "sha256": "d8df4e2b307e4fdf588d1db8a9f2b3e63b87c069187d5bde61ff03768409afe4"
+          }
+        },
+        "visualEvidence": "No observer screenshot was captured because the app-container query timed out before capture. This is not a visual acceptance or a completed training test.",
+        "postAttemptStateReportedByRoot": {
+          "routines": 3,
+          "workouts": 2,
+          "lang": "en",
+          "active": false
+        },
+        "classification": "The independent verification tool failed to resolve the App data container through official simctl within its 10-second deadline. The failed observer gate does not establish an application translation or training-data failure."
+      },
+      "sourceLogSHA256": "74e494ade5f317986e0e9d8a53ad886d75f08386e691b150b8d68b8926fcf016",
+      "sourceAggregateSHA256": "23041b08f8409f687437172f7283b8f88dee0bf818fc935c99dabdab99cb9c21",
+      "testDurationSeconds": 254.927,
+      "finalAttempt": {
+        "status": "passed",
+        "receipts": {
+          "summary": {
+            "file": "full-flow-summary.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/summary.json",
+            "bytes": 1016,
+            "sha256": "09694b5a46e126377f2441570459e51588ca45c966b574744f3ee10a3a4aa79b"
+          },
+          "observerResults": {
+            "file": "full-flow-observer-results.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/observer-results.json",
+            "bytes": 22128,
+            "sha256": "50fdd6014795c12e5cde8a79fc97ad32941ca55792cf614c1909448a36bfb1fd"
+          },
+          "observerLog": {
+            "file": "full-flow-observer.log",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/observer.log",
+            "bytes": 537,
+            "sha256": "5be30ce5cb633d7ca918c6e4719e7668b6e559a6f3f7378e0d5c73bccdecb8e0"
+          },
+          "englishAXCheck": {
+            "file": "full-flow-english-ax-check.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/english-ax-check.json",
+            "bytes": 3307,
+            "sha256": "ce3198459e0d0ae628917a7b6c1e6adf380770ee7b91834825754987d5a7c2e4"
+          },
+          "finalDataCheck": {
+            "file": "full-flow-final-data-check.json",
+            "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/final-data-check.json",
+            "bytes": 413,
+            "sha256": "e3dc30b8be21c0b11f864594a08d31b8b11a8866cd9224e0081f0ef26ab17637"
+          }
+        },
+        "captures": [
+          {
+            "phase": "plan-saved",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-plan-saved.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/plan-saved.png",
+              "bytes": 354828,
+              "sha256": "20279bf077a7d9b9918fe5363910970b294ba1ec10d10173f77499973af950cd",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:18:43.254379+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-plan-saved-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/A2858FC6-E85E-4CF7-AD6F-0DF09FA603C5.txt",
+              "bytes": 19618,
+              "sha256": "dccb78bea6897093bf0a323828f4b91ae5a0b26d80455a58bf8291da694feece",
+              "exportedFileName": "A2858FC6-E85E-4CF7-AD6F-0DF09FA603C5.txt",
+              "originalAttachmentName": "full-flow-plan-saved-AX_0_F84966D4-A235-4F4A-9222-AF4194E7D89A.txt",
+              "timestamp": 1793985522.936,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "eebada650205fb8c0a1c43bf39ea8942bbbbe37e275c7e351b2c0dee07ec3aba"
+          },
+          {
+            "phase": "active-one-set",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-active-one-set.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/active-one-set.png",
+              "bytes": 549599,
+              "sha256": "68be68b302c7090c034be62da39e1dbc4cb327836d133567eb915a77871bc12b",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:19:10.543983+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-active-one-set-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/CD7B8FCF-BB22-4DD9-9386-1F0B3C249A8A.txt",
+              "bytes": 14636,
+              "sha256": "9f74e3f658c9b8542ca270ce34b691260b9590855b7f8d87ebf28cec12d8af21",
+              "exportedFileName": "CD7B8FCF-BB22-4DD9-9386-1F0B3C249A8A.txt",
+              "originalAttachmentName": "full-flow-active-one-set-AX_0_D4E9DACA-28E6-4D23-BF1C-5D604CED2447.txt",
+              "timestamp": 1793985550.265,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "0e595c04b6bf149f64bfc9c5fd5fad6c2f7f2231a45300163bf4f6afdc3f4882"
+          },
+          {
+            "phase": "active-resumed",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-active-resumed.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/active-resumed.png",
+              "bytes": 548783,
+              "sha256": "1cb6874bf8bd9af1729185ead5d95eae258525663f21bbc8a4600730ad3ee21d",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:19:27.474660+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-active-resumed-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/F6BEA1B6-2857-433F-AC70-263BE122196D.txt",
+              "bytes": 14091,
+              "sha256": "8b46ea064a0b06b7d8eb60cefd4a6b34090b795d3b3d391308b0a9cf1134c44b",
+              "exportedFileName": "F6BEA1B6-2857-433F-AC70-263BE122196D.txt",
+              "originalAttachmentName": "full-flow-active-resumed-AX_0_2538B91D-C00D-4D51-A172-6C565489659E.txt",
+              "timestamp": 1793985567.284,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "0e595c04b6bf149f64bfc9c5fd5fad6c2f7f2231a45300163bf4f6afdc3f4882"
+          },
+          {
+            "phase": "training-saved",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-training-saved.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/training-saved.png",
+              "bytes": 1027891,
+              "sha256": "7aceff5a5015ff1d0145e05e12b1d2d69c02c03232c33903e37680be07300acd",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:19:48.250882+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-training-saved-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/8100D8D1-117E-4563-BFB6-7A5A1C1CA0B0.txt",
+              "bytes": 9162,
+              "sha256": "250f771bac2b28eff04f783f34e5e34b7e275975fbe4c1b944c2f4e38336c5e6",
+              "exportedFileName": "8100D8D1-117E-4563-BFB6-7A5A1C1CA0B0.txt",
+              "originalAttachmentName": "full-flow-training-saved-AX_0_F4301369-F7A1-4524-8C5D-8D91402FBC09.txt",
+              "timestamp": 1793985588.075,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+          },
+          {
+            "phase": "history-review",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-history-review.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/history-review.png",
+              "bytes": 377781,
+              "sha256": "ec77c8ea293849aa5517bf1c2e5b3a3561d12d419ed937f63bfdcb38a02db5df",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:20:11.541285+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-history-review-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/5C9A3832-3D0D-464E-AB1A-0CE09B9E8B88.txt",
+              "bytes": 16878,
+              "sha256": "149ac0ff56018460752e68aa6761837e75ffd7200fad0e6abcd856391f331568",
+              "exportedFileName": "5C9A3832-3D0D-464E-AB1A-0CE09B9E8B88.txt",
+              "originalAttachmentName": "full-flow-history-review-AX_0_29246D56-EA47-4589-9343-8FD19EA8BFDC.txt",
+              "timestamp": 1793985611.245,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+          },
+          {
+            "phase": "stats-review",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-stats-review.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/stats-review.png",
+              "bytes": 597758,
+              "sha256": "efe13ef8429892550cc75ec9e13eda821da8c9fe604d44b899cbc12b492e40d7",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:20:22.292697+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-stats-review-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/0511EFE8-392E-4B9B-BD9D-46CBEFAE828A.txt",
+              "bytes": 16890,
+              "sha256": "b4d868d953a7aa10bd81a566348e69b4c0b166a3a47209a89d8f4d08e3b5653c",
+              "exportedFileName": "0511EFE8-392E-4B9B-BD9D-46CBEFAE828A.txt",
+              "originalAttachmentName": "full-flow-stats-review-AX_0_5225DC4A-70ED-4BA6-9B77-BDC6015FB552.txt",
+              "timestamp": 1793985621.946,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+          },
+          {
+            "phase": "home-review",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-home-review.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/home-review.png",
+              "bytes": 553584,
+              "sha256": "32380d0f3b3ba240bf6df964fca0360834d5b54da848525f8af131f83b91cb62",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:20:57.279257+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-home-review-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/AFB6FA87-BCDF-4900-BCCF-F5CB6C8A429F.txt",
+              "bytes": 45768,
+              "sha256": "2202b84270b56c11a1f7488a3409ef0e1aa0afd5bb540c811d823f577f83f7d8",
+              "exportedFileName": "AFB6FA87-BCDF-4900-BCCF-F5CB6C8A429F.txt",
+              "originalAttachmentName": "full-flow-home-review-AX_0_919E1982-5DED-4AFE-B517-5FD45DBF388E.txt",
+              "timestamp": 1793985656.961,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+          },
+          {
+            "phase": "final-persisted",
+            "sourceBundle": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow-verified.xcresult",
+            "testIdentifier": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+            "screenshot": {
+              "file": "full-flow-final-persisted.png",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/final-persisted.png",
+              "bytes": 314087,
+              "sha256": "51a3630cdbc13d125cb13d6723c14f1c22c1fabbd40d56cd665d55bba8e73b46",
+              "pixelDimensions": [
+                1398,
+                2034
+              ],
+              "observedAt": "2026-11-06T17:21:41.980176+00:00",
+              "captureMethod": "Official simctl screenshot --display=1 after successful persisted-data gate checks"
+            },
+            "accessibilitySnapshot": {
+              "file": "full-flow-final-persisted-AX.txt",
+              "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified/attachments/1774203F-6E78-44E2-8C04-A7AF507F2B5A.txt",
+              "bytes": 17705,
+              "sha256": "6bdcd47b7ddee14b70c3ca2e14e6d3a1a2798b9baf6886ee12776648f1059a8d",
+              "exportedFileName": "1774203F-6E78-44E2-8C04-A7AF507F2B5A.txt",
+              "originalAttachmentName": "full-flow-final-persisted-AX_0_45E854BD-CC33-4400-9C70-499B347AF317.txt",
+              "timestamp": 1793985701.731,
+              "configurationName": "Test Scheme Action",
+              "associatedWithFailure": false,
+              "captureMethod": "XCTest app.debugDescription at the same named checkpoint before observer gate"
+            },
+            "persistedDataSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4"
+          }
+        ],
+        "persistedGatesPassed": 8,
+        "protectedRecordsUnchangedAtAllGates": true,
+        "visibleAppLabelsChecked": 219,
+        "rawKeyLeaks": 0,
+        "ChineseLabelsInEnglish": 0,
+        "systemStepperSuffixes": "Excluded by explicit system Increment/Decrement identifiers; no physical VoiceOver or system-language acceptance inferred.",
+        "finalTrainingFileSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4",
+        "totals": {
+          "routines": 4,
+          "workouts": 3,
+          "completedSets": 9,
+          "active": false,
+          "lang": "en"
+        },
+        "visualReview": {
+          "observedBy": "Root and visual review agent, actual passing fourth-run PNGs",
+          "completion": "Adaptive grid falls back to one column on this Duo window. Duration, Completed sets and Working-set volume display complete words; the earlier fragmented layouts are fixed.",
+          "historyAndStatistics": "Actual English history and statistics captures reviewed without text-layout defects.",
+          "homeReviewBoundary": "full-flow-home-review.png captures the calendar grid at its current scroll position. It is not a home-overview screenshot. en-cold-restart.png provides the earlier unchanged Home overview evidence."
+        },
+        "archive": {
+          "file": "final-flow/archive.json",
+          "source": "/tmp/opengym-i18n-20261106/full-flow-en-verified",
+          "bytes": 5959,
+          "sha256": "553ec4b864b5dcd6597287a88de175c071e3fe2e9b4c52d27491a5dd6f98ee73"
+        }
+      }
+    }
+  },
+  "retainedAttempts": [
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-switch-first.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-switch-first.log",
+      "classification": "Failed: test selected the Home Settings shortcut, leaving a sheet over the tabs."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-switch-tabs.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-switch-tabs.log",
+      "classification": "Failed: selected-tab waiter retained a stale indexed element."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-switch-verified.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-switch-verified.log",
+      "classification": "Failed: test assumed the SF Symbol ID was on the button rather than its child image."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-switch-current.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-switch-current.log",
+      "classification": "Interrupted after a UI-test compile failure; not a valid final run."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-switch-final.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-switch-final.log",
+      "classification": "Failed: test retained an indexed List across a transition."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-switch-stable.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-switch-stable.log",
+      "classification": "Failed: exposed an actual stale Chinese native navigation title after English switch; shared native chrome localization was subsequently fixed."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-hot-verified.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-hot-verified.log",
+      "classification": "Failed: English destination checkpoints passed, but the test scrolling helper rejected the keyboard-reduced viewport."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-verified.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-verified.log",
+      "classification": "Failed: English details and validation passed, but test tried to select a hidden tab while the Duo detail navigation stack was still pushed."
+    },
+    {
+      "bundle": "/tmp/opengym-i18n-20261106/language-return-verified.xcresult",
+      "log": "/tmp/opengym-i18n-20261106/language-return-verified.log",
+      "classification": "Failed: revisiting exercise search retained 0025 and appended another 0025, producing 00250025; search reset subsequently repaired in harness. The root observed the search-revisit screenshot."
+    }
+  ],
+  "testTarget": {
+    "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+    "name": "openGym i18n QA 2026-11-06",
+    "model": "iPhone Duo",
+    "purpose": "Independent localization QA fixture; no original-device data copied into this evidence directory"
+  },
+  "protectedTargets": [
+    "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+    "19DB0773-CCEA-47DC-9DBA-509F09A4D49B"
+  ],
+  "contentBoundaries": [
+    "Existing user names, custom exercises, plans and notes stay verbatim.",
+    "Missing upstream Chinese exercise prose is exposed only through an initially collapsed English-original disclosure.",
+    "System controls and permission panels follow iOS app/system language.",
+    "No physical-device, posture, VoiceOver, permission-dialog, remote-service or PDF runtime acceptance is inferred."
+  ],
+  "handoff": "Complete for the authorized native English/Simplified Chinese implementation and the recorded scoped verification. No product work remains pending. Root will update final docs and run the final evidence-integrity check. Physical devices/postures, external services, PDF runtime, permission panels and physical VoiceOver remain unverified.",
+  "finalStaticReceipts": [
+    "check-grid-accepted.log",
+    "generator-grid-check.log",
+    "body-geometry-accepted.log",
+    "compiled-locales-accepted.json",
+    "build-final.json"
+  ],
+  "updatedAt": "2026-11-06T17:25:11.961331+00:00",
+  "visualNotes": [
+    {
+      "capture": "en-cold-restart.png",
+      "observation": "The Duo system clock is partly clipped in this capture.",
+      "observedBy": "Root visual review",
+      "scope": "System chrome/capture note; app-owned English localization is checked separately. This does not establish every posture or system-chrome layout as accepted."
+    },
+    {
+      "capture": "full-flow-home-review.png",
+      "observation": "The passing final-flow capture shows the calendar grid at a scrolled position; it is not Home overview visual evidence.",
+      "homeOverviewEvidence": "en-cold-restart.png",
+      "observedBy": "Root visual review"
+    }
+  ],
+  "finalSource": {
+    "snapshot": "source-final.json",
+    "aggregateSHA256": "23041b08f8409f687437172f7283b8f88dee0bf818fc935c99dabdab99cb9c21",
+    "firstPassedFlowSnapshot": "source-first-full-flow.json",
+    "firstPassedFlowAggregateSHA256": "07f2b000210515b4ce044e32f0ffc4d52b2b34c17f19dd1b508c5c66b425d3c6",
+    "delta": [
+      {
+        "path": "native/docs/localization-coverage.json",
+        "beforeSHA256": "685c53a3db1a42611790a8fb24e00a175d860d654a7ddad060c40c3aaa3cc409",
+        "afterSHA256": "8b172d480cb4f1b3ee735c51cbd3a25f07995a3ba455a0ed5a8b1eb3d617197a"
+      },
+      {
+        "path": "native/iOS/OpenGymNative/WorkoutControls.swift",
+        "beforeSHA256": "5cb8b5a2b23e60654f773a998bad444d3851722d17db9fff36c37ae6077e3975",
+        "afterSHA256": "1495bda7eb621a18d1f762b2f086d843567539b2a0747beba24ca780b1467b4e"
+      },
+      {
+        "path": "native/iOS/OpenGymNativeUITests/OpenGymNativeUITests.swift",
+        "beforeSHA256": "c3a4ddd15dd4e7fdac05eba0b387a12d4af6e4e5ba34adab0eb66bd6a112f2d5",
+        "afterSHA256": "fbd932e013afca81a40e943b11c6d619d5964645d2978d6cb271b9a61c9474d9"
+      }
+    ],
+    "productDelta": "Completion metrics use an adaptive LazyVGrid (scaled minimum 200 pt), with VStack at accessibility sizes. ViewThatFits iteration was visually rejected. Labels and data unchanged.",
+    "testDelta": "The UI-test fixture guard now restricts the English i18n plan-name prefix to the independent QA device.",
+    "generatedDelta": "Coverage source hashes refreshed; catalog, exercise names and instruction resource bytes unchanged.",
+    "secondPassedFlowSnapshot": "source-second-full-flow.json",
+    "secondPassedFlowAggregateSHA256": "792d1c537da247d18e9496029010aa71db99d5afbbcf60ad46ec8a9774743013",
+    "deltaFromSecond": [
+      {
+        "path": "native/docs/localization-coverage.json",
+        "beforeSHA256": "0d2ee47c38ab5e4f346e6084c41a38465d9eefb0e5b87e5ef445e872305675c9",
+        "afterSHA256": "8b172d480cb4f1b3ee735c51cbd3a25f07995a3ba455a0ed5a8b1eb3d617197a"
+      },
+      {
+        "path": "native/iOS/OpenGymNative/WorkoutControls.swift",
+        "beforeSHA256": "8124ecb20e879b6404ce4afb628d0c168761252bf4316acf2509c669c39ca3b1",
+        "afterSHA256": "1495bda7eb621a18d1f762b2f086d843567539b2a0747beba24ca780b1467b4e"
+      }
+    ]
+  },
+  "verifiedScope": "English/Simplified Chinese native catalog/resources and reviewed App/Core source coverage; actual English/Chinese selected-language UI/restart case; final English local plan/training/review eight-gate flow and selected visual checks on independent i18n QA Duo."
+}

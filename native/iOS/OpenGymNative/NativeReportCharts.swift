@@ -1,12 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SwiftUI
 import Charts
-import UIKit
-import PDFKit
 import OpenGymCore
 
 struct NativeGraphicalReportView:View {
-    @ObservedObject var store:TrainingStore
+    let store: TrainingStore
     @Environment(\.dismiss) private var dismiss
     @State private var kind="4w"
     @State private var from=Calendar.current.date(byAdding:.day,value:-27,to:Date()) ?? Date()
@@ -16,8 +14,7 @@ struct NativeGraphicalReportView:View {
     @State private var includeExercises=true
     @State private var includeDetails=false
     @State private var error:String?
-    @State private var file:URL?
-    @State private var preview=false
+    @State private var file:NativeRenderedDocument?
     @State private var exercisePage=0
     private var range:NativeReportData.Range {NativeReportData.range(kind,from:from,to:to)}
     private var sessions:[NativeReportData.Session] {NativeReportData.sessions(store.backup?.workouts ?? [],in:range)}
@@ -34,8 +31,8 @@ struct NativeGraphicalReportView:View {
                 Section("报告范围") {
                     Picker("日期",selection:$kind){Text("7天").tag("7d");Text("4周").tag("4w");Text("3月").tag("3m");Text("自定义").tag("custom")}.pickerStyle(.segmented)
                     if kind=="custom" {DatePicker("从",selection:$from,in:...Date(),displayedComponents:.date);DatePicker("到",selection:$to,in:...Date(),displayedComponents:.date)}
-                    Text(range.from.formatted(date:.abbreviated,time:.omitted)+" — "+range.to.formatted(date:.abbreviated,time:.omitted))
-                    LabeledContent("已保存训练",value:"\(sessions.count)次")
+                    Text(range.from.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NativeLocalization.locale(nil)))+" — "+range.to.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NativeLocalization.locale(nil))))
+                    LabeledContent("已保存训练",value:NativeLocalization.string("count.workouts \(String(sessions.count))"))
                     Text("包含两端日期；反向范围会调整顺序，不包含未来。") .font(.caption)
                 }
                 Section("选择图表和内容") {
@@ -52,26 +49,38 @@ struct NativeGraphicalReportView:View {
                     let page=min(exercisePage,pages-1)
                     let start=page*16
                     ReportExerciseChart(exercises:Array(exercises.dropFirst(start).prefix(16)))
-                    HStack {Button("上一页"){exercisePage=max(0,page-1)}.disabled(page==0);Spacer();Text("动作图 \(page+1) / \(pages)");Spacer();Button("下一页"){exercisePage=page+1}.disabled(page+1>=pages)}
+                    NativeActionRow {
+                        Button {exercisePage=max(0,page-1)} label: {Text("上一页").nativeActionTarget()}.disabled(page==0).accessibilityIdentifier("report.previousPage")
+                        Text("动作图 \(page+1) / \(pages)")
+                        Button {exercisePage=page+1} label: {Text("下一页").nativeActionTarget()}.disabled(page+1>=pages).accessibilityIdentifier("report.nextPage")
+                    }.buttonStyle(.borderless)
                     Text("预览每页16项；导出包含全部页，超过32页明确要求缩小范围。").font(.caption)
                 }
                 Section {
                     Button("生成并预览图形 PDF"){generate()}.disabled(!includeTraining && !includeWeight && !includeExercises && !includeDetails)
-                    if let error {Text(error).foregroundStyle(.red)}
+                    Button("关闭报告") { dismiss() }.accessibilityIdentifier("report.close")
+                    if let error {Text(NativeLocalization.lookup(error)).foregroundStyle(.red)}
                     Text("PDF仅生成于本机临时目录。分享需你在系统面板另行选择；取消不会发送。") .font(.caption)
                 }
-            }.navigationTitle("图形训练报告")
+            }.nativeNavigationTitle("图形训练报告")
             .toolbar{ToolbarItem(placement:.cancellationAction){Button("关闭"){dismiss()}}}
-            .sheet(isPresented:$preview){NavigationStack{if let file {ReportPDFPreview(url:file).navigationTitle("PDF预览").toolbar{ToolbarItem(placement:.cancellationAction){Button("完成"){preview=false}};ToolbarItem(placement:.confirmationAction){ShareLink(item:file)}}}}}
+            .sheet(item: $file) { NativeDocumentPreview(document: $0) }
         }
     }
     @MainActor private func generate() {
         error=nil
-        var images:[UIImage]=[]
-        func capture<V:View>(_ view:V)throws {
-            let renderer=ImageRenderer(content:VStack(alignment:.leading,spacing:18){Text("openGym 训练报告").font(.title.bold());Text(range.from.formatted(date:.abbreviated,time:.omitted)+" — "+range.to.formatted(date:.abbreviated,time:.omitted));view;Text("本机记录 · 不含完整PR/容量/疲劳模型 · 非医疗建议").font(.caption)}.padding(24).frame(width:555).background(.white).foregroundStyle(.black).environment(\.colorScheme,.light))
-            renderer.scale=2
-            guard let image=renderer.uiImage else{throw GymError.invalidInput("图形无法渲染，请稍后重试；未生成空白报告")};images.append(image)
+        let heading = range.from.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NativeLocalization.locale(nil)))+" — "+range.to.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NativeLocalization.locale(nil)))
+        // Every PDF page is a genuine SwiftUI View. NativeRender draws them
+        // with ImageRenderer into a CoreGraphics PDF context; no UIImage capture,
+        // UIGraphicsPDFRenderer, UIFont, UIColor or PDFKit view is involved.
+        func page<V:View>(_ content:V) -> AnyView {
+            AnyView(VStack(alignment:.leading,spacing:18) {
+                Text("openGym 训练报告").font(.title.bold())
+                Text(heading)
+                content
+                Text("本机记录 · 不含完整PR/容量/疲劳模型 · 非医疗建议").font(.caption)
+            }.padding(24).frame(width:NativeRender.pageSize.width - 40, alignment:.topLeading)
+             .foregroundStyle(.black).environment(\.colorScheme,.light).environment(\.locale,NativeLocalization.locale(nil)))
         }
         do {
             guard !includeExercises || exercises.count<=512 else{throw GymError.invalidInput("动作分布超过32页，请缩小日期范围或关闭该图表；没有静默截断")}
@@ -86,11 +95,12 @@ struct NativeGraphicalReportView:View {
                     }
                 }
             }
-            if includeTraining {try capture(ReportTrainingCharts(sessions:sessions))}
-            if includeWeight {try capture(ReportWeightChart(points:weights,unit:unit))}
+            var pages:[AnyView]=[]
+            if includeTraining {pages.append(page(ReportTrainingCharts(sessions:sessions)))}
+            if includeWeight {pages.append(page(ReportWeightChart(points:weights,unit:unit)))}
             if includeExercises {
-                if exercises.isEmpty {try capture(ReportExerciseChart(exercises:[]))}
-                for start in stride(from:0,to:exercises.count,by:16){try capture(ReportExerciseChart(exercises:Array(exercises[start..<min(start+16,exercises.count)])))}
+                if exercises.isEmpty {pages.append(page(ReportExerciseChart(exercises:[])))}
+                for start in stride(from:0,to:exercises.count,by:16){pages.append(page(ReportExerciseChart(exercises:Array(exercises[start..<min(start+16,exercises.count)]))))}
             }
             var lines:[String]=[]
             if includeDetails {
@@ -102,35 +112,21 @@ struct NativeGraphicalReportView:View {
                             let safe=NativeReportData.safeSetFields(set.raw)
                             let encoded=try JSONEncoder().encode(JSONValue.object(safe))
                             guard encoded.count<=65536 else{throw GymError.invalidInput("单组明细过长，无法安全生成报告；请选择更小范围或关闭明细") }
-                            lines.append("第\(index+1)组："+(String(data:encoded,encoding:.utf8) ?? "无法编码"))
+                            lines.append(NativeLocalization.string("report.rawSet \(String(index+1)) \(String(data:encoded,encoding:.utf8) ?? NativeLocalization.lookup("无法编码"))"))
                         }
                     }
                 }
                 guard lines.count<=10000 else{throw GymError.invalidInput("明细超过10,000行，请缩小报告范围；没有静默截断")}
-                if lines.isEmpty {lines=["该范围没有训练组明细。"]}
+                if lines.isEmpty {lines=[NativeLocalization.lookup("该范围没有训练组明细。")]}
+                pages += try NativeRender.textPages(lines: lines, fontSize: 10,
+                    heading: ["openGym 训练报告", heading],
+                    footer: "本机记录 · 不含完整PR/容量/疲劳模型 · 非医疗建议")
             }
-            let renderer=UIGraphicsPDFRenderer(bounds:CGRect(x:0,y:0,width:595,height:842))
-            let data=renderer.pdfData{context in
-                for image in images {
-                    context.beginPage();let ratio=min(555/image.size.width,780/image.size.height)
-                    image.draw(in:CGRect(x:20,y:30,width:image.size.width*ratio,height:image.size.height*ratio))
-                }
-                if !lines.isEmpty {
-                    context.beginPage();var y:CGFloat=35
-                    for line in lines {
-                        let attributes:[NSAttributedString.Key:Any]=[.font:UIFont.systemFont(ofSize:10),.foregroundColor:UIColor.black]
-                        // Long complex groups are wrapped into manageable chunks instead of clipped.
-                        for chunk in stride(from:0,to:max(line.count,1),by:160).map({offset in String(line.dropFirst(offset).prefix(160))}) {
-                            let text=chunk as NSString
-                            let h=max(18,ceil(text.boundingRect(with:CGSize(width:535,height:750),options:[.usesLineFragmentOrigin,.usesFontLeading],attributes:attributes,context:nil).height)+5)
-                            if y+h>800 {context.beginPage();y=35};text.draw(in:CGRect(x:30,y:y,width:535,height:h),withAttributes:attributes);y+=h
-                        }
-                    }
-                }
-            }
-            let url=FileManager.default.temporaryDirectory.appendingPathComponent("openGym-graph-report-\(UUID().uuidString).pdf")
-            try data.write(to:url,options:.atomic);file=url;preview=true
-        }catch{self.error=error.localizedDescription}
+            guard !pages.isEmpty else { throw GymError.invalidInput("没有可导出的内容，未生成空白报告") }
+            let url=URL.temporaryDirectory.appending(path: "openGym-graph-report-\(UUID().uuidString).pdf")
+            try NativeRender.writePDF(to:url,pages:pages)
+            file=NativeRenderedDocument(url: url, pages: pages)
+        }catch{self.error=NativeLocalization.error(error)}
     }
 }
 private struct ReportExercise:Identifiable {let id:String;let name:String;let sets:Int}
@@ -157,9 +153,4 @@ private struct ReportWeightChart:View {
 private struct ReportExerciseChart:View {
     let exercises:[ReportExercise]
     var body:some View {VStack(alignment:.leading,spacing:12){Text("动作完成工作组").font(.headline);if exercises.isEmpty {Text("该范围没有完成工作组。") }else {Chart(exercises){e in BarMark(x:.value("组",e.sets),y:.value("动作",e.name))}.frame(height:CGFloat(max(100,exercises.count*28)))};Text("不含热身；左右侧分别计，未知肌群不作归类。不是完整负荷或1RM报告。").font(.caption)}}
-}
-private struct ReportPDFPreview:UIViewRepresentable {
-    let url:URL
-    func makeUIView(context:Context)->PDFView {let view=PDFView();view.autoScales=true;view.document=PDFDocument(url:url);return view}
-    func updateUIView(_ view:PDFView,context:Context){if view.document?.documentURL != url{view.document=PDFDocument(url:url)}}
 }

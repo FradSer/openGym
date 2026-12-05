@@ -1,0 +1,760 @@
+[
+  {
+    "phase": "plan-saved",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:25:29.164433+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": null,
+    "trainingFileSHA256": "582699a293f6753169cdf742526f8d43dd591a4dc29482788d8fd62bed7d1bb8",
+    "restDeadline": null,
+    "totalWorkouts": 0,
+    "totalRoutines": 1,
+    "exerciseWeights": null,
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/plan-saved.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "9203f9bbda849e411f49e40859b7372fda134b273388c45543cfe4bffb23fe63"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "active-one-set",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:25:56.511720+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "entries": [
+        {
+          "id": "0025",
+          "note": "",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271
+    },
+    "trainingFileSHA256": "87274c6dca35e77b6e97b2bec754586702ce683a53579212b7fa38db05d55a8f",
+    "restDeadline": 1793928444190.392,
+    "totalWorkouts": 0,
+    "totalRoutines": 1,
+    "exerciseWeights": null,
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/active-one-set.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "f083d41f4f49cc7ab9ad5b734cd917eb82b509551062a3af958a32cfd30961c5"
+    },
+    "restartControl": "simctl terminate succeeded; XCTest requires .notRunning before launching again",
+    "result": "passed"
+  },
+  {
+    "phase": "active-resumed",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:26:13.418915+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "entries": [
+        {
+          "id": "0025",
+          "note": "",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271
+    },
+    "trainingFileSHA256": "87274c6dca35e77b6e97b2bec754586702ce683a53579212b7fa38db05d55a8f",
+    "restDeadline": 1793928444190.392,
+    "totalWorkouts": 0,
+    "totalRoutines": 1,
+    "exerciseWeights": null,
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/active-resumed.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "353828ad113c632288aaadfcedbdce79c7d3292a9db30f58a080a802390725bc"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "training-saved",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:26:31.710739+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "e1prs": [],
+      "end": 1793928388019.23,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928376973.848,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928381140.537,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271,
+      "vol": 600
+    },
+    "trainingFileSHA256": "fa065a6e3172a3df47a7483f3f186ed1e0c0bc2e26047f2f4a7f2868b61e5146",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-06",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/training-saved.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "6e755c679a1f7116f7962659417112fee4d531097b1b577d2b90427573ba98a6"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "history-review",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:26:54.190364+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "e1prs": [],
+      "end": 1793928388019.23,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928376973.848,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928381140.537,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271,
+      "vol": 600
+    },
+    "trainingFileSHA256": "fa065a6e3172a3df47a7483f3f186ed1e0c0bc2e26047f2f4a7f2868b61e5146",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-06",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/history-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "a27f234a9f90fb90e1535df4183c98cf69d86a6574b7d4dc94793143a97b4bd4"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "stats-review",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:27:03.491923+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "e1prs": [],
+      "end": 1793928388019.23,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928376973.848,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928381140.537,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271,
+      "vol": 600
+    },
+    "trainingFileSHA256": "fa065a6e3172a3df47a7483f3f186ed1e0c0bc2e26047f2f4a7f2868b61e5146",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-06",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/stats-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "803d0e5db4e471c6def425b9b2cf39b429d139d63152a2ac337141c8f2633b76"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "home-review",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:27:23.612862+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "e1prs": [],
+      "end": 1793928388019.23,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928376973.848,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928381140.537,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271,
+      "vol": 600
+    },
+    "trainingFileSHA256": "fa065a6e3172a3df47a7483f3f186ed1e0c0bc2e26047f2f4a7f2868b61e5146",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-06",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/home-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "62e4f1879dd495b7fb0176dec46c11d9e49bf9ac920da874de6230b5a8517d75"
+    },
+    "restartControl": "simctl terminate succeeded; XCTest requires .notRunning before launching again",
+    "result": "passed"
+  },
+  {
+    "phase": "final-persisted",
+    "routineName": "Button audit QA 62931204",
+    "observedAt": "2026-11-06T01:28:02.502740+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "name": "Button audit QA 62931204",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-06",
+      "e1prs": [],
+      "end": 1793928388019.23,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793928354190.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928376973.848,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793928381140.537,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "D9B33278-2828-47D7-882D-F8D0AA3984CC",
+      "name": "Button audit QA 62931204",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "E9CB7B5E-E458-4528-8787-D21EBC4675C9",
+      "routineIds": [
+        "E9CB7B5E-E458-4528-8787-D21EBC4675C9"
+      ],
+      "start": 1793928341441.3271,
+      "vol": 600
+    },
+    "trainingFileSHA256": "fa065a6e3172a3df47a7483f3f186ed1e0c0bc2e26047f2f4a7f2868b61e5146",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-06",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-button-audit-20261106/full-flow/final-persisted.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "ac088028140918dbcced6f5cd1e6ce10c50fc6f1012260babecc1dc7d71bfb41"
+    },
+    "result": "passed"
+  }
+]

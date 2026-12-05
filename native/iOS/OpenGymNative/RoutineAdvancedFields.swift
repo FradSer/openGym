@@ -22,7 +22,7 @@ struct RoutineAdvancedEditor: View {
     var body: some View {
         Form {
             Section {
-                Text("配置会按上游字段保存并导出。自动进阶、金字塔配重、热身推算和强化处方执行引擎尚未迁移；核心会拒绝不支持的自动训练，不会伪造建议。").font(.caption).foregroundStyle(.secondary)
+                Text("保存配置后，训练开始时会根据进阶设置与历史记录生成各组目标。动作设置可覆盖例程设置；记录前请核对目标。").font(.caption).foregroundStyle(.secondary)
             }
             Section("进阶与减量") {
                 Picker("策略", selection: text("prog")) {
@@ -34,7 +34,7 @@ struct RoutineAdvancedEditor: View {
                     }
                     if mode == "time" { Text("增加时间").tag("time") }
                 }
-                TextField(mode == "time" ? "递增秒数（0 为默认）" : "递增重量（0 为默认）", value: number("inc"), format: .number).keyboardType(.decimalPad)
+                TextField(LocalizedStringKey(mode == "time" ? "递增秒数（0 为默认）" : "递增重量（0 为默认）"), value: number("inc"), format: .number).keyboardType(.decimalPad)
                 if mode == "reps" {
                     TextField("次数下限", value: number("repsMin", default: entry["reps"]?.number ?? 8), format: .number).keyboardType(.numberPad)
                     TextField("次数上限", value: number("repsMax", default: entry["reps"]?.number ?? 12), format: .number).keyboardType(.numberPad)
@@ -80,11 +80,12 @@ struct RoutineAdvancedEditor: View {
                             }
                             TextField("目标重量（0 为未指定）", value: pyramidNumber("pyramidWeight", at: index, fallback: 0), format: .number).keyboardType(.decimalPad)
                             TextField("组间休息（0 为继承）", value: pyramidNumber("pyramidRest", at: index, fallback: 0), format: .number).keyboardType(.numberPad)
-                            Button("移除此组", role: .destructive) {
+                            Button(role: .destructive) {
                                 for key in ["pyramid", "pyramidWeight", "pyramidRest"] {
                                     var values = draft[key]?.array ?? []; if values.indices.contains(index) { values.remove(at: index) }; draft[key] = .array(values)
                                 }
-                            }
+                            } label: { Text("移除此组").nativeActionTarget() }
+                            .buttonStyle(.borderless)
                         }
                     }
                     Button("增加金字塔组") { var values = pyramid; values.append(.number(10)); draft["pyramid"] = .array(values) }.disabled(pyramid.count >= 10)
@@ -106,20 +107,20 @@ struct RoutineAdvancedEditor: View {
                     }
                 }
             }
-            if let error { Section { Text(error).foregroundStyle(.red) } }
-        }.navigationTitle("高级处方")
+            if let error { Section { Text(NativeLocalization.lookup(error)).foregroundStyle(.red) } }
+        }.nativeNavigationTitle("高级处方")
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { Button("保存") {
-                do { try validate(); if onSave(draft) { dismiss() } } catch { self.error = error.localizedDescription }
+                do { try validate(); if onSave(draft) { dismiss() } } catch { self.error = NativeLocalization.error(error) }
             } }
         }
         .onAppear { if !loaded { draft = entry; loaded = true } }
     }
     private func restControl(_ title: String, seconds: String, off: String) -> some View {
         VStack(alignment: .leading) {
-            Toggle(title + "不计时", isOn: flag(off))
-            if draft[off]?.bool != true { TextField(title + "秒数", value: number(seconds), format: .number).keyboardType(.numberPad) }
+            Toggle(isOn: flag(off)) { Text("rest.offFor \(NativeLocalization.lookup(title))") }
+            if draft[off]?.bool != true { TextField(NativeLocalization.string("rest.secondsFor \(NativeLocalization.lookup(title))"), value: number(seconds), format: .number).keyboardType(.numberPad) }
         }
     }
     private func setPyramid(_ list: [JSONValue]) { draft["pyramid"] = .array(list); draft.removeValue(forKey: "pyramidWeight"); draft.removeValue(forKey: "pyramidRest") }
@@ -134,7 +135,7 @@ struct RoutineAdvancedEditor: View {
     private func validate() throws {
         try SetSemantics.validateModes(entry)
         for key in ["inc","repsMin","repsMax","setsMax","warmupRestSec","sideRestSec","sgRest"] {
-            if let n = draft[key]?.number, !n.isFinite || n < 0 || n > 100_000 { throw GymError.invalidInput("\(key) 必须为有效非负数") }
+            if let n = draft[key]?.number, !n.isFinite || n < 0 || n > 100_000 { throw GymError.invalidInput(NativeLocalization.string("error.nonnegativeField \(NativeLocalization.lookup(["sets":"组数", "reps":"次数", "weight":"重量", "sec":"秒数", "min":"分钟", "speed":"速度", "inc":"递增值", "restSec":"组间休息", "warmupSets":"热身组数", "repsMin":"次数下限", "repsMax":"次数上限", "setsMax":"组数上限", "warmupRestSec":"热身组间", "sideRestSec":"左右侧之间", "sgRest":"每轮休息"][key] ?? key))")) }
         }
         for key in ["warmupRestSec","sideRestSec","sgRest"] {
             if let n = draft[key]?.number, n > 3600 { throw GymError.invalidInput("休息不能超过 3600 秒") }

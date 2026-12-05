@@ -69,3 +69,23 @@ extension TimerTests {
         #expect(WorkoutRepository.sessionEnd(Workout(raw:raw),now:1_810_000)==1_810_000)
     }
 }
+
+extension TimerTests {
+    @Test func supersetGroupRestUsesLongestMemberAndWarmupRules() throws {
+        let repo = try EditingTests().repository()
+        defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let json = #"{"workouts":[],"restSec":90,"warmupRestSec":30,"active":{"id":"w","start":1800000000000,"entries":[{"id":"a","sg":"g","target":{"restSec":180},"sets":[{"w":20,"r":8,"done":false}]},{"id":"b","sg":"g","target":{"restSec":45},"sets":[{"w":20,"r":8,"done":false}]},{"id":"c","target":{"restSec":150,"warmupRestSec":20},"sets":[{"phase":"warmup","w":10,"r":8,"done":false},{"phase":"warmup","w":15,"r":8,"done":false},{"w":20,"r":8,"done":false}]}]}}"#
+        try repo.importBackup(Data(json.utf8))
+        try repo.completeActiveSet(entryIndex: 0, setIndex: 0, now: now)
+        // The superset group [0,1] rests for the longest member, 180 seconds.
+        #expect(repo.restRemaining(now: now) == 180)
+        try repo.completeActiveSet(entryIndex: 2, setIndex: 0, now: now)
+        // Between two ramp sets the exercise's own warm-up rest wins (20), ahead
+        // of the profile's 30; this also proves the profile fallback is wired.
+        #expect(repo.restRemaining(now: now) == 20)
+        try repo.completeActiveSet(entryIndex: 2, setIndex: 1, now: now)
+        // The last ramp set leads into the first work set and uses the work rest.
+        #expect(repo.restRemaining(now: now) == 150)
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "E8F02659-5D5C-4193-8864-71AF6612DA71": {
+    "sha256": "b4b705b05b16660ecc8f1e535605c1b3ed20303dfbd3aad32b9dab3a2f96eb1e",
+    "routines": 3,
+    "workouts": 2,
+    "active": false,
+    "lang": "en",
+    "unit": "kg",
+    "source": "/Users/FradSer/Library/Developer/CoreSimulator/Devices/E8F02659-5D5C-4193-8864-71AF6612DA71/data/Containers/Data/Application/5221828F-C767-4BCF-BF38-7E4F32DB37F9/Library/Application Support/OpenGymNative/training.json",
+    "capturedAt": "2026-11-06T17:17:41.582545+00:00",
+    "appContainerResolution": "Exact-one MCMMetadataIdentifier ch.opengym.native under hard-locked QA device; runner path is not the App."
+  }
+}

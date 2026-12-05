@@ -1,0 +1,9 @@
+[
+  {
+    "phase": "plan-saved",
+    "routineName": "i18n QA EN Grid B741CA90",
+    "observedAt": "2026-11-06T17:10:21.472354+00:00",
+    "result": "failed",
+    "error": "Command '['xcrun', 'simctl', 'get_app_container', 'E8F02659-5D5C-4193-8864-71AF6612DA71', 'ch.opengym.native', 'data']' timed out after 10 seconds"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "E8F02659-5D5C-4193-8864-71AF6612DA71",
+        "deviceName" : "openGym i18n QA 2026-11-06",
+        "modelName" : "iPhone",
+        "osBuildNumber" : "24B91016s",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "OpenGymNative · Built with macOS 27.2",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1793985061.721,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1793984961.576,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertNil failed: \"Command '['xcrun', 'simctl', 'get_app_container', 'E8F02659-5D5C-4193-8864-71AF6612DA71', 'ch.opengym.native', 'data']' timed out after 10 seconds\" - Observer rejected plan-saved: Optional(Command '['xcrun', 'simctl', 'get_app_container', 'E8F02659-5D5C-4193-8864-71AF6612DA71', 'ch.opengym.native', 'data']' timed out after 10 seconds)",
+      "targetName" : "OpenGymNativeUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+      "testIdentifierURL" : "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+      "testName" : "testScheduledRoutineStartsWithPlannedSets()"
+    }
+  ],
+  "title" : "Test - OpenGymNative",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

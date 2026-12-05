@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-06",
+  "kind": "static-button-audit",
+  "runtimeResultsIncluded": false,
+  "inventory": {
+    "before": {
+      "source": "/tmp/opengym-button-audit-20261106/inventory.before.json",
+      "sha256": "32f2f191941dd63c1faa1ecac3ba7d0227fd7873e31b2fe5098c89abd0c96098",
+      "inputRows": 38,
+      "uniqueOriginalFiles": 38,
+      "duplicateFiles": 0,
+      "declarations": {
+        "Button": 402,
+        "NavigationLink": 85,
+        "Menu": 12,
+        "ShareLink": 7,
+        "PhotosPicker": 3,
+        "EditButton": 2,
+        "PasteButton": 0
+      },
+      "totalDeclarations": 511
+    },
+    "after": {
+      "source": "/tmp/opengym-button-audit-20261106/inventory.after.json",
+      "sha256": "4595fce5bb688cee5f4de021a0e52597e3e72e29868611761dab05d2efe2fb9c",
+      "inputRows": 38,
+      "uniqueOriginalFiles": 38,
+      "duplicateFiles": 0,
+      "declarations": {
+        "Button": 404,
+        "NavigationLink": 85,
+        "Menu": 12,
+        "ShareLink": 7,
+        "PhotosPicker": 3,
+        "EditButton": 2,
+        "PasteButton": 0
+      },
+      "totalDeclarations": 513
+    },
+    "delta": {
+      "Button": 2,
+      "totalDeclarations": 2,
+      "reason": "Two system-confirmation actions for replacing an existing generated load stack: destructive Replace and cancel Cancel.",
+      "perFile": [
+        {
+          "file": "native/iOS/OpenGymNative/LoadToolsViews.swift",
+          "before": {
+            "Button": 7,
+            "NavigationLink": 0,
+            "Menu": 0,
+            "ShareLink": 0,
+            "PhotosPicker": 0,
+            "EditButton": 0,
+            "PasteButton": 0
+          },
+          "after": {
+            "Button": 9,
+            "NavigationLink": 0,
+            "Menu": 0,
+            "ShareLink": 0,
+            "PhotosPicker": 0,
+            "EditButton": 0,
+            "PasteButton": 0
+          }
+        }
+      ]
+    }
+  },
+  "countingRules": [
+    "Count source declarations, not runtime ForEach instances or successful taps.",
+    "Deduplicate original normalized file paths. Reviewer groups overlap; do not sum their totals.",
+    "Include Menu/ShareLink/PhotosPicker/EditButton separately. Zero PasteButton declarations contribute zero.",
+    "This inventory is not an inventory of every Picker, Toggle, TextField, gesture or OS-generated control."
+  ],
+  "manualReview": {
+    "groups": [
+      {
+        "group": "Home / Statistics",
+        "reviewedFiles": [
+          "native/iOS/OpenGymNative/HomeWorkoutViews.swift",
+          "native/iOS/OpenGymNative/HomeAuxiliaryViews.swift",
+          "native/iOS/OpenGymNative/HomeVisualViews.swift",
+          "native/iOS/OpenGymNative/HomeVisualData.swift",
+          "native/iOS/OpenGymNative/TrainingActivityViews.swift",
+          "native/iOS/OpenGymNative/TrainingActivityMark.swift",
+          "native/iOS/OpenGymNative/StatsBodyViews.swift",
+          "native/iOS/OpenGymNative/NativeProgressHub.swift"
+        ],
+        "beforeDeclarationCounts": {
+          "Button": 91,
+          "NavigationLink": 26,
+          "Menu": 6,
+          "ShareLink": 1,
+          "PhotosPicker": 2,
+          "EditButton": 0,
+          "PasteButton": 0
+        },
+        "beforeDeclarationTotal": 126,
+        "changedFiles": [
+          "native/iOS/OpenGymNative/HomeWorkoutViews.swift",
+          "native/iOS/OpenGymNative/StatsBodyViews.swift"
+        ],
+        "changesAndReasons": [
+          "Put 44pt interaction/accessibility targets inside weekday, week-arrow, Change workout and weight-action labels, rather than outside Button.",
+          "Use NativeActionRow for weight actions and inline custom-measurement, membership-card and structural-balance actions; preserve borderless isolation, destructive role and reorder bounds.",
+          "Reuse existing localized target-weight/Edit labels and actual value/unit for accessibility.",
+          "Disable an unselected third progress-photo choice at the existing two-photo limit and expose selected traits; selected photos remain deselectable.",
+          "Root additionally uses the native wheel DatePicker only at accessibility text sizes in the bodyweight editor, preserving binding, date range and save action; this static artifact does not verify its rendering."
+        ],
+        "reviewProvenance": "Direct source review by Home/Stats reviewer; additional AX DatePicker repair reported by root and visible in current source."
+      },
+      {
+        "group": "Workout / Plan / Load",
+        "reviewedFiles": [
+          "native/iOS/OpenGymNative/PlanLibraryViews.swift",
+          "native/iOS/OpenGymNative/SessionStartViews.swift",
+          "native/iOS/OpenGymNative/RoutineAdvancedFields.swift",
+          "native/iOS/OpenGymNative/PlanTransfer.swift",
+          "native/iOS/OpenGymNative/LoadToolsViews.swift",
+          "native/iOS/OpenGymNative/WorkoutControls.swift",
+          "native/iOS/OpenGymNative/WorkoutInteractionViews.swift",
+          "native/iOS/OpenGymNative/OpenGymNativeApp.swift"
+        ],
+        "beforeDeclarationCounts": {
+          "Button": 116,
+          "NavigationLink": 25,
+          "Menu": 6,
+          "ShareLink": 1,
+          "PhotosPicker": 0,
+          "EditButton": 2,
+          "PasteButton": 0
+        },
+        "beforeDeclarationTotal": 150,
+        "changedFiles": [
+          "native/iOS/OpenGymNative/PlanLibraryViews.swift",
+          "native/iOS/OpenGymNative/RoutineAdvancedFields.swift",
+          "native/iOS/OpenGymNative/LoadToolsViews.swift",
+          "native/iOS/OpenGymNative/WorkoutControls.swift",
+          "native/iOS/OpenGymNative/WorkoutInteractionViews.swift",
+          "native/iOS/OpenGymNative/OpenGymNativeApp.swift"
+        ],
+        "changesAndReasons": [
+          "Isolate alternative/pyramid/stack Remove and bar-weight presets as borderless controls with label-internal targets, avoiding multiple automatic actions in one Form row.",
+          "Apply nativeActionTarget and accessibility-size NativeActionRow to timer, duration/rest, finish-close, toast, effort chips and workout completion/undo/navigation controls; preserve original callbacks, disabled states and system regularMaterial.",
+          "Preserve selected chip traits and separate accessibility children; permit toast shape and text to grow at AX sizes.",
+          "Give plan sharing a meaningful accessibility label and preserve destructive role for queue restart.",
+          "Keep Generate arithmetic stack and its validation; when replacing an existing stack, present a system confirmation with the generated array captured by presenting:. Replacement is destructive; Cancel only clears the pending proposal. Empty-stack generation still uses the original direct save."
+        ],
+        "reviewProvenance": "Completed Workout/Plan/Load review handoff; eight exact review files. SessionStartViews and PlanTransfer were reviewed but not modified in this button pass."
+      },
+      {
+        "group": "Settings / Admin / Media / FirstRun / Report / Effort",
+        "reviewedFiles": [
+          "native/iOS/OpenGymNative/SettingsCoachViews.swift",
+          "native/iOS/OpenGymNative/NativeAccountLinkView.swift",
+          "native/iOS/OpenGymNative/NativeAccountViews.swift",
+          "native/iOS/OpenGymNative/NativeAdminViews.swift",
+          "native/iOS/OpenGymNative/NativeCoachViews.swift",
+          "native/iOS/OpenGymNative/NativeFirstRunView.swift",
+          "native/iOS/OpenGymNative/NativeMediaViews.swift",
+          "native/iOS/OpenGymNative/NativeHevyImportView.swift",
+          "native/iOS/OpenGymNative/NativePlatformExtras.swift",
+          "native/iOS/OpenGymNative/NativeRenderKit.swift",
+          "native/iOS/OpenGymNative/NativeReportCharts.swift",
+          "native/iOS/OpenGymNative/NativeProgressHub.swift",
+          "native/iOS/OpenGymNative/LoadToolsViews.swift",
+          "native/iOS/OpenGymNative/EffortPickerView.swift"
+        ],
+        "beforeDeclarationCounts": {
+          "Button": 198,
+          "NavigationLink": 34,
+          "Menu": 0,
+          "ShareLink": 5,
+          "PhotosPicker": 1,
+          "EditButton": 0,
+          "PasteButton": 0
+        },
+        "beforeDeclarationTotal": 238,
+        "changedFiles": [
+          "native/iOS/OpenGymNative/NativeMediaViews.swift",
+          "native/iOS/OpenGymNative/NativeAdminViews.swift",
+          "native/iOS/OpenGymNative/NativeReportCharts.swift",
+          "native/iOS/OpenGymNative/EffortPickerView.swift",
+          "native/iOS/OpenGymNative/NativeFirstRunView.swift",
+          "native/iOS/OpenGymNative/SettingsCoachViews.swift"
+        ],
+        "changesAndReasons": [
+          "Isolate caption media actions, admin invitation share/revoke and report paging as independent borderless label targets; reflow action groups at AX sizes.",
+          "Keep media Save notes primary and tappable; use genuine dangerous-action role classification instead of making enable/grant-admin actions look destructive.",
+          "Give Effort plus/minus meaningful labels and independent targets; replace the fixed small value badge with expandable minimum sizing.",
+          "Make first-run link actions real label targets and make the existing onboarding content scrollable with adaptive action layout, preserving steps and actions.",
+          "Preserve native individual Form/List/toolbar behavior and existing system materials; no broad outer-frame or custom-glass replacement."
+        ],
+        "reviewProvenance": "Completed settings-family review handoff; fourteen files reviewed. NativeRenderKit, NativeProgressHub and LoadToolsViews overlap other groups and must not be added twice."
+      },
+      {
+        "group": "Root remainder / native navigation / body map",
+        "reviewedFiles": [
+          "native/iOS/OpenGymNative/NativeStartChooser.swift",
+          "native/iOS/OpenGymNative/NativeRenderKit.swift",
+          "native/iOS/OpenGymNative/BodyMapDiagram.swift",
+          "native/iOS/OpenGymNative/MiniBodyMap.swift"
+        ],
+        "beforeDeclarationCounts": {
+          "Button": 5,
+          "NavigationLink": 0,
+          "Menu": 0,
+          "ShareLink": 1,
+          "PhotosPicker": 0,
+          "EditButton": 0,
+          "PasteButton": 0
+        },
+        "beforeDeclarationTotal": 6,
+        "changedFiles": [],
+        "changesAndReasons": [
+          "Keep NativeStartChooser actions as native List rows and cancellation toolbar controls.",
+          "Keep NativeRenderKit Close and PDF ShareLink in the system toolbar; no forced custom 44pt wrapper for native chrome.",
+          "Preserve BodyMapDiagram/MiniBodyMap rendering and selection; no silhouette replacement or path inflation to manufacture muscle targets. The explorer retains its separate muscle picker/accessibility selection actions."
+        ],
+        "reviewProvenance": "Root-assigned remainder classification, plus read-only source confirmation of current chooser, preview toolbar and original-path rendering. No runtime claim."
+      }
+    ],
+    "deduplicatedReviewedFiles": 31,
+    "deduplicatedBeforeDeclarationTotal": 511,
+    "supportingZeroListedControlFiles": [
+      "native/iOS/OpenGymNative/BodyMapGeometry.swift",
+      "native/iOS/OpenGymNative/DuoAdaptation.swift",
+      "native/iOS/OpenGymNative/HomeSchedule.swift",
+      "native/iOS/OpenGymNative/NativeHealthStyle.swift",
+      "native/iOS/OpenGymNative/NativeLocalization.swift",
+      "native/iOS/OpenGymNative/NativeReportData.swift",
+      "native/iOS/OpenGymNative/SVGPathParser.swift"
+    ],
+    "supportingContext": "Seven zero-listed-control files are inventory/support context, not seven additional interactive screens. NativeHealthStyle was separately inspected as the shared target/layout foundation. Geometry and parser are resource context.",
+    "totalInventoryFiles": 38
+  },
+  "sharedRepair": {
+    "file": "native/iOS/OpenGymNative/NativeHealthStyle.swift",
+    "nativeActionTarget": "Apply only inside custom action labels: minimum 44x44pt plus interaction/accessibility content shapes.",
+    "NativeActionRow": "Horizontal normal-size grouping, vertical leading grouping at accessibility sizes; caller supplies role and style."
+  },
+  "preserved": {
+    "systemChrome": "Native List/Form/toolbar/menu/dialog control behavior remains; native toolbar controls are not indiscriminately replaced or enlarged with external frames.",
+    "dataAndServices": "Existing action callbacks, save/storage contracts, validation, permission requests and service requests are preserved except for the explicit existing-stack replacement confirmation.",
+    "bodyGeometry": {
+      "source": "native/iOS/Resources/BodyMapGeometry.json",
+      "sha256": "8ef4db55601a5c958a6d4a6637fb3591e133cfbe5a72f64673f9826df12f5c06",
+      "rawPathStrings": 333,
+      "views": {
+        "male.front": {
+          "viewBox": "0 95 727 1280",
+          "rawPathStrings": 97
+        },
+        "male.back": {
+          "viewBox": "718 95 727 1280",
+          "rawPathStrings": 70
+        },
+        "female.front": {
+          "viewBox": "0 0 650 1450",
+          "rawPathStrings": 100
+        },
+        "female.back": {
+          "viewBox": "823 0 650 1450",
+          "rawPathStrings": 66
+        }
+      },
+      "upstreamSource": "frontend/src/lib/body-paths.js",
+      "attribution": "Melih Colpan / MuscleMap, MIT; retain native/NOTICE.md.",
+      "evidenceBoundary": "Read-only JSON inspection in this handoff; no parser, sync, build or device test was rerun."
+    }
+  },
+  "appleReferences": [
+    {
+      "title": "Buttons",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+      "appliedTo": "Hit regions, clear action labels, spacing and limited prominent action hierarchy."
+    },
+    {
+      "title": "Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "appliedTo": "Large-text layout, meaningful interface descriptions, selection and accessible interaction targets."
+    },
+    {
+      "title": "Toolbars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+      "appliedTo": "Keep standard system toolbar placement, symbols and action hierarchy."
+    }
+  ],
+  "referenceRetrieval": "Official Apple pages and their Markdown versions read on 2026-11-06; Markdown retrieved read-only after browser text retrieval rejected its content type.",
+  "currentChangedSourceHashes": {
+    "native/iOS/OpenGymNative/EffortPickerView.swift": "7aafde1664365fc5f18bc5c371fc827a354513831d8a916683099a8b254941b6",
+    "native/iOS/OpenGymNative/HomeWorkoutViews.swift": "96c5481f03418c3730378be7baa37c8824d140b82fd799c40de7e63f0a8aeb5c",
+    "native/iOS/OpenGymNative/LoadToolsViews.swift": "50e426ba917f233fe85a6ce39fee3282d017b4cec8fa0df57177883890f683b7",
+    "native/iOS/OpenGymNative/NativeAdminViews.swift": "c352c968cbb94d756518fe9742d1df6369fabff4b9610705a4282765fa2fb3de",
+    "native/iOS/OpenGymNative/NativeFirstRunView.swift": "40584f7b5cf40043b2984de28a40fec0473df7780c1e622923ccd9c2ae047138",
+    "native/iOS/OpenGymNative/NativeHealthStyle.swift": "356ed9c9839df3582c52c9b489430cca56c52bdee6289c929867de330fba1a77",
+    "native/iOS/OpenGymNative/NativeMediaViews.swift": "2b243f598dce23bad5c9aee46b4b56f4810a93ee121a77988a3ce00594fe2826",
+    "native/iOS/OpenGymNative/NativeReportCharts.swift": "be66547d94a1ebc826cc143949c9dec5d70f2be29e082b1dc78e0c5fa0aaba2a",
+    "native/iOS/OpenGymNative/OpenGymNativeApp.swift": "badb79a08809dbde0b516cf365b4b1cfea5d21251f9c79f24f831ac7fe3f046b",
+    "native/iOS/OpenGymNative/PlanLibraryViews.swift": "d84ba83e0fe00911882c65469b61890b9e3643c50156a53cc943ce74770aea16",
+    "native/iOS/OpenGymNative/RoutineAdvancedFields.swift": "330a4648e576d96e32ff753c5b2007f91c6139eba2145a530a5548cb0b9611d0",
+    "native/iOS/OpenGymNative/SettingsCoachViews.swift": "c25807b385ac7b1c5b1f58c3f77bf6c1dedf44e4f9298f3e739a34eeec5ab00d",
+    "native/iOS/OpenGymNative/StatsBodyViews.swift": "e2f07a8014d38f71a2a025bdfbdd408347b902ecdbaaa6bc1c70ed38b5450b22",
+    "native/iOS/OpenGymNative/WorkoutControls.swift": "69840d23429ef0219cd8b0017fb01b9b6d5531a7b668ad15d55bc2ffe94e1cfe",
+    "native/iOS/OpenGymNative/WorkoutInteractionViews.swift": "b7b356385086878c33d0ba2824b67cd75757b7e0e195f5c7807c338fca7a9203"
+  },
+  "sourceSnapshots": [
+    "/tmp/opengym-button-audit-20261106/source-final.json",
+    "/tmp/opengym-button-audit-20261106/source-final-tests.json"
+  ],
+  "limits": [
+    "Static source review and inventory are not proof that all 513 runtime controls were individually exercised.",
+    "Reported risks in mixed automatic-action rows were source-structure findings, not claims of device-reproduced multi-action failures.",
+    "No test/build/device execution was performed to create this artifact. Runtime results, failures, revision mapping, actual window/AX sampling and data receipts must be supplied separately by root.",
+    "No full VoiceOver focus/speech, physical-device posture, background/lock, production-service or real-permission acceptance is implied.",
+    "Do not reuse prior Health-style test passes as acceptance of this button revision.",
+    "Original Duo user-state protection and isolated QA-device data must be documented by root runtime receipts, not inferred from this static JSON."
+  ]
+}

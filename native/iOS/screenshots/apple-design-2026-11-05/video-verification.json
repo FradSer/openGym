@@ -1,0 +1,98 @@
+{
+  "createdAt": "2026-11-05T10:04:01.383Z",
+  "classification": "compressed review copy",
+  "scope": "Entire source packet timeline transcoded without start/end trimming. Raw remains the archival source; this compressed copy is for review.",
+  "transform": {
+    "filter": "scale=932:-2,fps=15",
+    "codec": "libx264",
+    "preset": "fast",
+    "crf": 24,
+    "audio": "removed (-an)",
+    "movflags": "+faststart",
+    "trim": false
+  },
+  "raw": {
+    "path": "/tmp/opengym-apple-design-20261105/full-flow-raw.mp4",
+    "sha256": "77dd817e030e0e423742d2c8c401e36abffad2c27e6b4973b5d13076bafe334e",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1398,
+        "height": 2034,
+        "r_frame_rate": "600/1",
+        "avg_frame_rate": "980400/61859",
+        "duration": "308.778333",
+        "nb_frames": "4902"
+      }
+    ],
+    "format": {
+      "start_time": "0.000000",
+      "duration": "308.778333",
+      "size": "98570889"
+    },
+    "packetTiming": {
+      "count": 4902,
+      "first": {
+        "pts_time": "0.000000",
+        "dts_time": "-4.663333",
+        "duration_time": "4.100000"
+      },
+      "last": {
+        "pts_time": "278.251667",
+        "dts_time": "273.588333",
+        "duration_time": "31.043333"
+      },
+      "maximumEndSeconds": 309.295
+    }
+  },
+  "review": {
+    "path": "/tmp/opengym-apple-design-20261105/full-flow-review.mp4",
+    "sha256": "94d646b8f92bc438ea56168b9e50d415cf75f2c3f221179343daeeac9ffb721d",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 932,
+        "height": 1356,
+        "r_frame_rate": "15/1",
+        "avg_frame_rate": "15/1",
+        "duration": "309.266667",
+        "nb_frames": "4639"
+      }
+    ],
+    "format": {
+      "start_time": "0.000000",
+      "duration": "309.266667",
+      "size": "7186144"
+    },
+    "packetTiming": {
+      "count": 4639,
+      "first": {
+        "pts_time": "0.000000",
+        "dts_time": "-0.133333",
+        "duration_time": "0.066667"
+      },
+      "last": {
+        "pts_time": "309.200000",
+        "dts_time": "309.066667",
+        "duration_time": "0.066667"
+      },
+      "maximumEndSeconds": 309.266667
+    }
+  },
+  "durationComparison": {
+    "rawContainerSeconds": 308.778333,
+    "rawPacketEndSeconds": 309.295,
+    "reviewContainerSeconds": 309.266667,
+    "reviewMinusRawContainerSeconds": 0.4883340000000089,
+    "reviewMinusRawPacketEndSeconds": -0.028333000000031916,
+    "note": "Raw container duration and packet timeline disagree: the final source packet extends to 309.295 seconds although container duration reports 308.778333 seconds. The requested fps=15 filter normalizes the complete packet timeline, yielding 309.266667 seconds. The review is 0.488334 seconds longer than raw container metadata and 0.028333 seconds shorter than the raw packet endpoint, within one 15fps frame. No trim, -ss, -t, or -to was used."
+  }
+}

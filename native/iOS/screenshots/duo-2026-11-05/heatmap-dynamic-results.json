@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-05T04:04:09.232525+00:00",
+  "scope": "Focused testActivityHeatmapAdaptsAndSelectsDays regression only; not the complete 8-test suite or all Duo configurations.",
+  "implementation": {
+    "dateCount": 84,
+    "order": "chronological row-major",
+    "layout": "LazyVGrid adaptive columns from available container width",
+    "minimumTouchTargetPt": 44,
+    "visualMarkerPt": 22,
+    "minimumRowAndColumnSpacingPt": 8,
+    "spacing": "max(8, caption-relative ScaledMetric(base: 8))",
+    "geometryAssertionTolerance": "Touch dimensions >=43pt and row/column gaps >=7pt allow accessibility coordinate rounding.",
+    "selection": "Existing date binding; date and filtered saved-workout count shown below the grid."
+  },
+  "sourceFingerprints": {
+    "native/iOS/OpenGymNative/TrainingActivityViews.swift": "2dc2fab7b3debc0963124afb479323879304f0982966a6af04f103d2675a4b99",
+    "native/iOS/Resources/Localizable.xcstrings": "ba6a40ff62f66ef66ba655252918e1d71c49451c63c9d6319f51b4a4e3c9dc23"
+  },
+  "sourceContinuity": {
+    "appSourceUnchangedBetweenPassingRuns": true,
+    "basis": "App source was frozen before duo-spacing; only the XCTest visibility collector and scrolling were revised for Phone. Source modification times precede both passing receipts. No same-binary claim is made.",
+    "lastModifiedUnix": {
+      "native/iOS/OpenGymNative/TrainingActivityViews.swift": 1793849228.6425784,
+      "native/iOS/Resources/Localizable.xcstrings": 1793848036.9725285
+    }
+  },
+  "testRevisions": {
+    "duo-spacing": {
+      "sha256": "997dd67ba602e2201430104d0c83d78eb90e0657c992a0070e566a1051a220a3",
+      "snapshot": "/tmp/opengym-heatmap-dynamic-20261105/DuoLayoutUITests.before-full-visibility.swift"
+    },
+    "promax-verified": {
+      "sha256": "79033b5a31f87a08e4752d53f125e4cb81a6b7c9399cffd33f48dd3e3fa47636",
+      "source": "native/iOS/OpenGymNativeUITests/DuoLayoutUITests.swift",
+      "change": "Fully exposed cells exclude navigation/tab chrome; begin census with the oldest reachable date; use short overlapping scroll drags. Existing reachability, spacing, ordering, overlap and tap assertions retained."
+    }
+  },
+  "build": {
+    "result": "TEST BUILD SUCCEEDED",
+    "log": "/tmp/opengym-heatmap-dynamic-20261105/spacing-final-build.log",
+    "configuration": "Normal project Debug settings; no per-command architecture override."
+  },
+  "runs": [
+    {
+      "id": "duo-spacing",
+      "testRevision": "duo-spacing",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793849699.436,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793849514.68,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "notes": [
+        {
+          "name": "activity-layout-baseline_0_333D508D-B746-4842-95CD-17FDFACB0C50.txt",
+          "text": "phase=baseline ax5=false width=318.0 fullRowColumns=6 reached=84 appState=4"
+        },
+        {
+          "name": "orientation-landscape-left-geometry_0_8C0B07FF-BB53-4EE9-B156-CE9FAF668CFC.txt",
+          "text": "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 466.0, 678.0) actualWindow=(0.0, 0.0, 466.0, 678.0) screenshotPixels=(466.0, 678.0) status=SKIPPED: unsupported or interface rotation not independently verifiable"
+        },
+        {
+          "name": "activity-rotation-landscape-left-skipped_0_140D880D-D4CA-445A-9BD1-7DC92E87D8A9.txt",
+          "text": "SKIPPED: no independently verified container resize. requested=landscape-left windowBefore=(0.0, 0.0, 466.0, 678.0) windowAfter=(0.0, 0.0, 466.0, 678.0) gridBefore=318.0 gridAfter=318.0"
+        },
+        {
+          "name": "orientation-portrait-geometry_0_A80840F8-17E2-4296-81AF-F6F64C711BB5.txt",
+          "text": "requested=portrait sensor=1 beforeWindow=(0.0, 0.0, 466.0, 678.0) actualWindow=(0.0, 0.0, 466.0, 678.0) screenshotPixels=(466.0, 678.0) status=verified sensor and window aspect"
+        },
+        {
+          "name": "activity-rotation-portrait-skipped_0_BA88A50E-A397-4B7F-BA6E-B039C8E0F41E.txt",
+          "text": "SKIPPED: no independently verified container resize. requested=portrait windowBefore=(0.0, 0.0, 466.0, 678.0) windowAfter=(0.0, 0.0, 466.0, 678.0) gridBefore=318.0 gridAfter=318.0"
+        },
+        {
+          "name": "activity-layout-baseline_0_2C8F7D55-C504-4A87-8ED8-6DB1B4FCB80C.txt",
+          "text": "phase=baseline ax5=true width=318.0 fullRowColumns=4 reached=84 appState=4"
+        },
+        {
+          "name": "orientation-landscape-left-geometry_0_948D3D66-C171-484D-A283-023F099A12E7.txt",
+          "text": "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 466.0, 678.0) actualWindow=(0.0, 0.0, 466.0, 678.0) screenshotPixels=(466.0, 678.0) status=SKIPPED: unsupported or interface rotation not independently verifiable"
+        },
+        {
+          "name": "activity-rotation-landscape-left-skipped_0_606A1EDD-043E-4CB1-9D21-753C3DEEE614.txt",
+          "text": "SKIPPED: no independently verified container resize. requested=landscape-left windowBefore=(0.0, 0.0, 466.0, 678.0) windowAfter=(0.0, 0.0, 466.0, 678.0) gridBefore=318.0 gridAfter=318.0"
+        },
+        {
+          "name": "orientation-portrait-geometry_0_8554996A-2494-412A-8E7A-DE44C638B7B5.txt",
+          "text": "requested=portrait sensor=1 beforeWindow=(0.0, 0.0, 466.0, 678.0) actualWindow=(0.0, 0.0, 466.0, 678.0) screenshotPixels=(466.0, 678.0) status=verified sensor and window aspect"
+        },
+        {
+          "name": "activity-rotation-portrait-skipped_0_2679D7BA-FC00-4A20-8E38-45E1EF925D94.txt",
+          "text": "SKIPPED: no independently verified container resize. requested=portrait windowBefore=(0.0, 0.0, 466.0, 678.0) windowAfter=(0.0, 0.0, 466.0, 678.0) gridBefore=318.0 gridAfter=318.0"
+        }
+      ],
+      "checks": [
+        "84 dates reachable in each font mode",
+        "No target overlap; row-major ordering; minimum target dimensions and spacing",
+        "Oldest/latest date taps and a tap outside the 22pt marker but inside the 44pt target"
+      ],
+      "subchecksSkipped": [
+        "Public landscape and portrait requests did not change window/container size in either font mode; no Duo resize or hinge transition accepted."
+      ],
+      "rawResultBundle": "/tmp/opengym-heatmap-dynamic-20261105/duo-spacing.xcresult"
+    },
+    {
+      "id": "promax-verified",
+      "testRevision": "promax-verified",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+              "deviceName": "iPhone 18 Pro Max",
+              "modelName": "iPhone 18 Pro Max",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793851339.342,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793850832.64,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "notes": [
+        {
+          "name": "activity-layout-baseline_0_A53C51F5-E216-4599-BB35-792E77C840ED.txt",
+          "text": "phase=baseline ax5=false width=376.0 fullRowColumns=7 reached=84 appState=4"
+        },
+        {
+          "name": "orientation-landscape-left-geometry_0_F315FEB0-B73D-49C0-9509-C5BE19474FEF.txt",
+          "text": "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 440.0, 956.0) actualWindow=(-7.316366196280565, 49.926315710501285, 1014.9216208952845, 278.33451715388907) screenshotPixels=(956.0, 440.0) status=verified sensor and window aspect"
+        },
+        {
+          "name": "activity-layout-public-rotation-landscape-left_0_FEBEF4C5-EA2F-4F89-99BD-BE7207D54678.txt",
+          "text": "phase=public-rotation-landscape-left ax5=false width=768.0 fullRowColumns=14 reached=84 appState=4"
+        },
+        {
+          "name": "orientation-portrait-geometry_0_E1CE80BE-77DA-47B3-BD9D-CF1BFC3C9F27.txt",
+          "text": "requested=portrait sensor=1 beforeWindow=(0.0, 0.0, 956.0, 440.0) actualWindow=(57.4865822733124, -8.172542221366202, 252.2551531446965, 1021.7158791522943) screenshotPixels=(440.0, 956.0) status=verified sensor and window aspect"
+        },
+        {
+          "name": "activity-layout-public-rotation-portrait_0_C5665E98-A74A-4CEB-B249-1C62DB3505E4.txt",
+          "text": "phase=public-rotation-portrait ax5=false width=376.0 fullRowColumns=7 reached=84 appState=4"
+        },
+        {
+          "name": "activity-layout-baseline_0_0BE61791-404E-4F34-A4D8-738D78470354.txt",
+          "text": "phase=baseline ax5=true width=376.0 fullRowColumns=5 reached=84 appState=4"
+        },
+        {
+          "name": "orientation-landscape-left-geometry_0_C588C775-32C1-4026-A146-1981F0FFCBE8.txt",
+          "text": "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 440.0, 956.0) actualWindow=(-7.709807470818991, 53.33349676631934, 1018.0589586700041, 266.6307496740517) screenshotPixels=(956.0, 440.0) status=verified sensor and window aspect"
+        },
+        {
+          "name": "activity-layout-public-rotation-landscape-left_0_AAC69457-C09C-4A55-ACAF-EB579DB24603.txt",
+          "text": "phase=public-rotation-landscape-left ax5=true width=768.0 fullRowColumns=11 reached=84 appState=4"
+        },
+        {
+          "name": "orientation-portrait-geometry_0_CC0B5F8A-779A-49BC-BE66-AFC11BABB3CE.txt",
+          "text": "requested=portrait sensor=1 beforeWindow=(0.0, 0.0, 956.0, 440.0) actualWindow=(74.79407048923865, -9.909483542597515, 191.09582562215593, 1034.900181384556) screenshotPixels=(440.0, 956.0) status=verified sensor and window aspect"
+        },
+        {
+          "name": "activity-layout-public-rotation-portrait_0_D4A3553D-61F9-44D2-9940-9DEEB3E72B99.txt",
+          "text": "phase=public-rotation-portrait ax5=true width=376.0 fullRowColumns=5 reached=84 appState=4"
+        }
+      ],
+      "checks": [
+        "84 dates reachable for baseline, landscape and return-to-portrait in each font mode",
+        "Normal columns 7 -> 14 -> 7; AX5 columns 5 -> 11 -> 5",
+        "Grid width 376 -> 768 -> 376pt in each font mode",
+        "Selected date retained through actual width changes without app relaunch inside a font mode",
+        "Oldest/latest date taps and marker-exterior target tap; no overlap; row-major order; minimum target dimensions and spacing"
+      ],
+      "subchecksSkipped": [],
+      "orientationNote": "Raw window frames in orientation attachments can be sampled during animation. XCUIScreen image.size is in points (440x956 -> 956x440 -> 440x956); unedited simctl PNGs are 1320x2868 -> 2868x1320 -> 1320x2868 pixels in each font mode. Subsequent grid census confirms each actual container resize.",
+      "rawResultBundle": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified.xcresult",
+      "liveCaptureDimensions": [
+        {
+          "font": "normal",
+          "phase": "baseline",
+          "pixelDimensions": [
+            1320,
+            2868
+          ],
+          "file": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-baseline-normal.png"
+        },
+        {
+          "font": "normal",
+          "phase": "public-rotation-landscape-left",
+          "pixelDimensions": [
+            2868,
+            1320
+          ],
+          "file": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-public-rotation-landscape-left-normal.png"
+        },
+        {
+          "font": "normal",
+          "phase": "public-rotation-portrait",
+          "pixelDimensions": [
+            1320,
+            2868
+          ],
+          "file": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-public-rotation-portrait-normal.png"
+        },
+        {
+          "font": "AX5",
+          "phase": "baseline",
+          "pixelDimensions": [
+            1320,
+            2868
+          ],
+          "file": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-baseline-AX5.png"
+        },
+        {
+          "font": "AX5",
+          "phase": "public-rotation-landscape-left",
+          "pixelDimensions": [
+            2868,
+            1320
+          ],
+          "file": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-public-rotation-landscape-left-AX5.png"
+        },
+        {
+          "font": "AX5",
+          "phase": "public-rotation-portrait",
+          "pixelDimensions": [
+            1320,
+            2868
+          ],
+          "file": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-public-rotation-portrait-AX5.png"
+        }
+      ]
+    }
+  ],
+  "earlierRuns": [
+    {
+      "id": "live",
+      "status": "failed",
+      "reason": "Operator wide checkpoint timed out while the Mac GUI automation pipe was unavailable. Earlier App revision; not current acceptance."
+    },
+    {
+      "id": "promax-spacing",
+      "status": "failed",
+      "reason": "XCTest invalidActivationPoint when querying isHittable for a partially clipped cell under navigation chrome; not an independently confirmed App tap defect."
+    },
+    {
+      "id": "promax-final",
+      "status": "interrupted",
+      "reason": "Stopped by root after census made no progress from a partly obscured first row. Not counted as a pass. Collector start-point correction led to promax-verified."
+    }
+  ],
+  "captures": [
+    {
+      "file": "heatmap-dynamic-narrow.png",
+      "context": "Duo narrow configuration, normal Dynamic Type",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "a4c30c04bcf8ec0574189bc960c89e505bac2c4795d74a01ec5b0a8ccfb1f77c",
+      "method": "Unedited simctl screenshot --display=1 of a live guest viewport. It is not a stitched full-grid image.",
+      "source": "/tmp/opengym-heatmap-dynamic-20261105/duo-baseline-normal.png"
+    },
+    {
+      "file": "heatmap-dynamic-AX5.png",
+      "context": "Duo narrow configuration, largest accessibility Dynamic Type",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "87fda4fe16d4a6a34536fe65a86600a231c1ba42c1ead078e77fe528eda0ff43",
+      "method": "Unedited simctl screenshot --display=1 of a live guest viewport. It is not a stitched full-grid image.",
+      "source": "/tmp/opengym-heatmap-dynamic-20261105/duo-baseline-AX5.png"
+    },
+    {
+      "file": "heatmap-dynamic-wide.png",
+      "context": "iPhone 18 Pro Max after actual portrait-to-landscape resize, normal Dynamic Type",
+      "pixelDimensions": [
+        2868,
+        1320
+      ],
+      "sha256": "5b6dfff77add5ac2edf6c4e29f7081db13743c26fa55779da80d5735de24b5b2",
+      "method": "Unedited simctl screenshot --display=1 of a live guest viewport. It is not a stitched full-grid image.",
+      "source": "/tmp/opengym-heatmap-dynamic-20261105/promax-verified-public-rotation-landscape-left-normal.png"
+    }
+  ],
+  "preservation": {
+    "duoTrainingStoreByteIdenticalToBefore": true,
+    "trainingStoreSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+    "WorkoutMuscleOverviewByteIdenticalToBefore": true,
+    "catalogChange": "Only one new key; all existing entries unchanged.",
+    "newLocalizationKey": "activity.selectedWorkoutCount %lld",
+    "translatedLocaleCount": 21,
+    "placeholderPerLocale": 1
+  },
+  "finalDuoState": {
+    "launchResult": "ch.opengym.native: 76331",
+    "guestHomeVisibleInNormalDynamicType": true,
+    "rawScreenshot": "/tmp/opengym-heatmap-dynamic-20261105/duo-final-foreground.png",
+    "hostDeviceHubUIRecovered": false
+  },
+  "limitations": [
+    "Duo live folding, partial posture and wide-container transitions were not reverified for this revision: native GUI pipe startup failed even after reset; operator checkpoint timed out.",
+    "Official simctl display-mode request was rejected; it did not resize Duo.",
+    "Phone rotation is separate evidence and does not prove Duo hinge behavior.",
+    "Workouts were empty; non-all muscle filtering, nonzero count/color rendering and changing saved-workout data were not exercised. No training records were created.",
+    "Physical device, VoiceOver, multi-app split-screen and the complete 8-test suite were not verified in this focused regression.",
+    "Black XCUIScreen attachments are not visual evidence. Live PNG captures show a viewport; scrolling content behind system chrome is not proof of permanent clipping."
+  ]
+}

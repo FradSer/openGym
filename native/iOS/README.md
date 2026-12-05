@@ -1,13 +1,15 @@
 # SwiftUI native iOS app
 
-`OpenGymNative.xcodeproj` builds the imported SwiftUI app as a separate iOS 17+ target. The existing Capacitor app remains the supported iOS app; this target is a work in progress and does not share its app container or automatically migrate its data. The native app has six sections: home, plans, history, stats, exercises and settings. See [the coverage audit](../docs/UI-COVERAGE.md) for implementation gaps.
+`OpenGymNative.xcodeproj` builds the SwiftUI app as a separate iOS 17+ target. The existing Capacitor app remains available; this target does not share its app container or automatically migrate its data. The native app has five destinations: Today, Plans, Progress, Exercises and Settings. Progress contains History and Stats; starting or resuming a workout is an explicit action. See [the coverage audit](../docs/UI-COVERAGE.md) for functional gaps and [DESIGN.md](DESIGN.md) for the SwiftUI interface contract.
+
+Body maps preserve all 333 upstream SVG paths and viewBoxes for male/female front/back views in [BodyMapGeometry.json](Resources/BodyMapGeometry.json). A pure SwiftUI `Path` parser renders the geometry from [body-paths.js](../../frontend/src/lib/body-paths.js), derived from Melih Colpan's MuscleMap under MIT; see [NOTICE.md](../../NOTICE.md). The diagrams retain the original outlines and muscle-region mapping.
 
 On macOS, open the Xcode project or build for an installed simulator:
 
 ```sh
 xcodebuild -project native/iOS/OpenGymNative.xcodeproj -scheme OpenGymNative \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,arch=arm64' \
-  CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+  CODE_SIGNING_ALLOWED=NO build
 ```
 
 Run the Swift core and simulator navigation tests from the repository root:
@@ -15,11 +17,15 @@ Run the Swift core and simulator navigation tests from the repository root:
 ```sh
 swift test --package-path native
 xcodebuild -project native/iOS/OpenGymNative.xcodeproj -scheme OpenGymNative \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,arch=arm64' \
-  CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES -parallel-testing-enabled NO test
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+  CODE_SIGNING_ALLOWED=NO -parallel-testing-enabled NO test
 ```
 
 The target uses a separate bundle identifier (`ch.opengym.native`) and does not carry production signing, Associated Domains, HealthKit entitlements, Watch targets, or exercise media. Configure and validate those explicitly before device distribution. [Simulator screenshots](screenshots/) include earlier empty-state captures and `02-home-demo-data.png`, captured on iOS 27.2 with synthetic plans, workouts and bodyweight in an isolated simulator. These are demonstration data, not a user's records; the screenshot does not establish feature parity.
+
+The project sets `ONLY_ACTIVE_ARCH=YES` for Debug, inherited by the app and UI tests. This aligns their architectures with the local Swift package when a specific simulator is selected. Previously, the app also compiled x86_64 while OpenGymCore only provided arm64, causing `built for incompatible target`; a command-line architecture override hid that configuration error. The commands above intentionally use the project's settings. Release retains the platform's full architecture set.
+
+The package and app both target iOS 17. Do not copy modules from `native/.build` into Xcode's simulator products; host and simulator modules are different build artifacts.
 
 ## Original source handoff
 
@@ -29,8 +35,8 @@ The sections below preserve the imported project's implementation notes. Its ori
 1. 在 Xcode 创建 iOS 17+ SwiftUI App。不要保留模板重复的 @main。
 2. 添加本仓库根目录为本地 Swift Package，给 app target 链接 OpenGymCore。
 3. 将 **OpenGymNative/ 下所有 .swift 文件** 加入同一个 app target（不仅 App 文件）。
-4. 将 `Resources/Localizable.xcstrings` 加入App target本地化资源，`Resources/ExerciseNames.json` 加入Copy Bundle Resources；不要把大JSON当Swift源码。静态文案仅真实匹配部分已翻译，见docs/LOCALIZATION.md；缺资源时动作名安全回退英文。
-5. 系统框架包括 SwiftUI、Charts、PhotosUI、Vision、CoreImage、UIKit、AuthenticationServices、MapKit、CoreLocation、AVKit、ImageIO、PDFKit；目前不需要外部 package。
+4. 将 `Resources/Localizable.xcstrings`、`Resources/en.lproj/InfoPlist.strings`、`Resources/zh-Hans.lproj/InfoPlist.strings` 加入App target本地化资源，`Resources/ExerciseNames.json`、`Resources/ExerciseInstructions.json` 加入Copy Bundle Resources；不要把大JSON当Swift源码。中英文资源、动态状态、动作分类与错误共用所选语言；覆盖和上游原文边界见 [LOCALIZATION.md](../docs/LOCALIZATION.md)。
+5. 当前界面使用 SwiftUI、Charts、PhotosUI、MapKit、AVKit；图片/PDF由ImageIO、CoreGraphics与SwiftUI ImageRenderer处理，应用内文档预览显示相同SwiftUI页面，相机由AVFoundation与Vision处理。无UIKit/PDFKit包装视图；UIApplication和授权窗口锚点仅用于系统服务。无需外部UI package。
 6. Build 后进行真机/模拟器验证。源码包当前不带伪造已验证的 .xcodeproj 或签名配置。
 7. 若启用相机、通知或健康等能力，必须先配置对应usage description/entitlement和拒绝流程；不能因存在设置页视为能力已生效。
 
@@ -43,7 +49,13 @@ The sections below preserve the imported project's implementation notes. Its ori
 
 ## 验证级别
 
-The original Linux checks only established Swift syntax and core behavior. The integrated target also built with Xcode 27 and ran a simulator navigation smoke test on iPhone 18 Pro / iOS 27. It has not been validated on a physical device, or for all interactions, permissions, background tasks, notifications, Health, Watch, accessibility, or lock-screen behavior.
+The original Linux checks only established Swift syntax and core behavior. On 2026-11-04, Xcode 27.2 clean and incremental simulator builds passed in the default DerivedData directory, including rebuilding OpenGymCore. The core suite passed 385 tests. Focused UI checks covered Duo content-tab navigation, AX5 tab availability, the iPhone start chooser, and text/graphical report generation, SwiftUI page previews and dismissal. A 14-page long-text PDF check verified complete content and upright rendering. The body/muscle illustrations retain their pre-change shapes, colors and layout.
+
+On 2026-11-05, the Debug architecture mismatch was fixed in the project. Two actual Xcode builds passed, and Xcode showed the app running on iPhone Duo. A fresh DerivedData build for that simulator also passed without architecture or signing overrides. The earlier command-line `ONLY_ACTIVE_ARCH=YES` override had hidden the project configuration defect.
+
+On 2026-11-05, actual Duo simulator folding and rotation exposed and fixed a reserved-region layout loop and an AX5 calendar overlap. The scoped navigation, draft/background, report, calendar and training-persistence checks, their reruns and limitations are recorded in [the Duo acceptance report](../docs/IPHONE-DUO.md). Synthetic training data was removed and the original training file was restored byte for byte.
+
+These checks do not establish full feature parity, physical-camera/hinge behavior, all interactions, permission handling, background tasks, notifications, Health, Watch, accessibility, or lock-screen behavior.
 
 ## 后续验收重点
 - 全导航、返回/取消、sheet重入、键盘遮挡、动态字体、深色/浅色、VoiceOver。

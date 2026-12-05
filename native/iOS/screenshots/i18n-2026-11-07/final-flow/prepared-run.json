@@ -1,0 +1,18 @@
+{
+  "source": "/Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/OpenGymNative_iphonesimulator27.2-arm64.xctestrun",
+  "sourceSHA256": "17e9da0fb27519ce948fed534480e6d7bf444916c633202712a88dbf825e17b8",
+  "configured": "/tmp/opengym-i18n-20261106/full-flow-en-verified/full-flow.xctestrun",
+  "configuredSHA256": "719caa9a7dd99fc88b2ba447c5f52b72e71fad7c65f295b97f3baf82a8621735",
+  "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+  "routineName": "i18n QA EN Verified C492F6A1",
+  "environment": {
+    "OPENGYM_FULL_FLOW_OBSERVER": "1",
+    "OPENGYM_FULL_FLOW_EXPECTED_WORKOUTS": "3",
+    "OPENGYM_FULL_FLOW_EXPECTED_SETS": "9",
+    "OPENGYM_FULL_FLOW_EXPECTED_TODAY": "3",
+    "OPENGYM_FULL_FLOW_NAME": "i18n QA EN Verified C492F6A1"
+  },
+  "selector": "OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+  "baselineSHA256": "b4b705b05b16660ecc8f1e535605c1b3ed20303dfbd3aad32b9dab3a2f96eb1e",
+  "note": "Preparation only. No test or device operation has run."
+}

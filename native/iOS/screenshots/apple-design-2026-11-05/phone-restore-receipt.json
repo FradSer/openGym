@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-11-05T10:00:52.265752+00:00",
+  "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+  "appAlreadyStopped": true,
+  "appLaunchJobs": [],
+  "terminationCommandExit": 3,
+  "terminationCommandMessage": "found nothing to terminate",
+  "baselineSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+  "afterUI_SHA256": "d2a6a8f1e44bfc40c91104b8b4373212ea97156c600e7ad63ffa42c751603b95",
+  "bodyBeforePresent": false,
+  "bodyBefore": null,
+  "bodyAfterPresent": true,
+  "bodyAfter": "male",
+  "onlyAllowedBodyChange": true,
+  "target": "/Users/FradSer/Library/Developer/CoreSimulator/Devices/19DB0773-CCEA-47DC-9DBA-509F09A4D49B/data/Containers/Data/Application/6CFD2734-1719-4B51-BB07-622F0869CAD5/Library/Application Support/OpenGymNative/training.json",
+  "action": "CAS-restored-exact-baseline-bytes",
+  "finalSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+  "exactBaselineRestored": true,
+  "appearanceAfter": "light"
+}

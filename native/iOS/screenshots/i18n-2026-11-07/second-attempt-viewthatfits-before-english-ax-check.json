@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "plan-saved",
+    "visibleAppTextAndButtonLabelsChecked": 23,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/087DCA7A-53B4-476F-ABD2-94B2B58F249A.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "active-one-set",
+    "visibleAppTextAndButtonLabelsChecked": 21,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/27A8A697-6D91-45F6-A54F-44E352D9CA3A.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "active-resumed",
+    "visibleAppTextAndButtonLabelsChecked": 19,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/E2A4E85B-AFF9-48C5-8D51-974DB550133A.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "training-saved",
+    "visibleAppTextAndButtonLabelsChecked": 12,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/E9ED6616-FDB0-4C25-8D87-96438004D791.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "history-review",
+    "visibleAppTextAndButtonLabelsChecked": 17,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/3C2281DF-9761-46E7-A562-A98AC64B2022.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "stats-review",
+    "visibleAppTextAndButtonLabelsChecked": 26,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/E2796894-A39B-4363-A488-CFF24FFF9BEA.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "home-review",
+    "visibleAppTextAndButtonLabelsChecked": 79,
+    "systemStepperSuffixesExcluded": 0,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/20B645CD-DE40-4062-A464-F564EFDADD45.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  },
+  {
+    "phase": "final-persisted",
+    "visibleAppTextAndButtonLabelsChecked": 20,
+    "systemStepperSuffixesExcluded": 4,
+    "rawKeyLeaks": 0,
+    "ChineseLabelsInEnglish": 0,
+    "source": "/tmp/opengym-i18n-20261106/full-flow-en-layout/attachments/E90E0528-D9F2-47D8-8209-C55BE4B36CF1.txt",
+    "scope": "Visible StaticText/Button labels in main-window bounds; no system/VoiceOver acceptance inferred."
+  }
+]

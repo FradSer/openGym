@@ -5,8 +5,8 @@ public enum DeviceLinkRouteError: Error, LocalizedError {
     case invalidURL, invalidCode
     public var errorDescription: String? {
         switch self {
-        case .invalidURL: return "不是受支持的 openGym HTTPS 设备链接。链接不得包含用户凭据、片段、重复或未知参数。"
-        case .invalidCode: return "设备码格式无效；需要 12 位设备码（可含空格或连字符）。"
+        case .invalidURL: return GymLocalization.string("不是受支持的 openGym HTTPS 设备链接。链接不得包含用户凭据、片段、重复或未知参数。")
+        case .invalidCode: return GymLocalization.string("设备码格式无效；需要 12 位设备码（可含空格或连字符）。")
         }
     }
 }

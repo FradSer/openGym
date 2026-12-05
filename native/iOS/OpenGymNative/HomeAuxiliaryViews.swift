@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SwiftUI
-import UIKit
+import CoreGraphics
 import OpenGymCore
 
 struct HomePlanningSection: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     let date: Date
     @State private var showActive = false
     private var planned: [String] { HomeSchedule.effective(store.backup,date:date) }
@@ -19,13 +19,15 @@ struct HomePlanningSection: View {
                 }
             }
             if store.backup?.active != nil { NavigationLink("继续进行中的训练") { ActiveWorkoutView() } }
-            if !HomeSchedule.queueIDs(store.backup).isEmpty {
-                DisclosureGroup("轮转进度") {
-                    ForEach(HomeSchedule.queueIDs(store.backup),id:\.self) { id in
-                        Label(HomeSchedule.routines(store.backup).first {$0["id"]?.string == id}?["name"]?.string ?? id,
-                              systemImage:HomeSchedule.done(id,store.backup) ? "checkmark.circle.fill" : "circle")
+            if let queue = HomeSchedule.queueView(store.backup) {
+                DisclosureGroup(queue.label.isEmpty ? NativeLocalization.lookup("轮转进度") : queue.label) {
+                    ForEach(queue.items,id:\.id) { item in
+                        Label(item.name,
+                              systemImage:item.state == "done" ? "checkmark.circle.fill" : item.state == "next" ? "arrow.right.circle.fill" : item.state == "pinned" ? "calendar" : "circle")
+                        .foregroundStyle(item.state == "next" ? Color.accentColor : Color.secondary)
                     }
-                    Text("按已完成训练判断，不将进行中训练算作完成。这里不自动改写轮转队列。").font(.caption).foregroundStyle(.secondary)
+                    let tally = HomeSchedule.weekTally(store.backup)
+                    Text("本周 \(tally.done) / \(tally.planned)；按已完成训练判断，不将进行中训练算作完成。这里不自动改写轮转队列。").font(.caption).foregroundStyle(.secondary)
                 }
             }
             NavigationLink("编辑日程") { PlansView() }
@@ -34,7 +36,7 @@ struct HomePlanningSection: View {
 }
 
 struct HomeGoalsSection: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     @State private var editing = false
     @State private var target = ""
     @State private var dir = "hold"
@@ -43,10 +45,10 @@ struct HomeGoalsSection: View {
     @State private var high = ""
     var body: some View {
         Section("体重目标") {
-            if let goal = store.backup?.raw["targetW"]?.number { LabeledContent("目标体重",value:String(format:"%.1f %@",goal,store.backup?.unit ?? "kg")) }
+            if let goal = store.backup?.raw["targetW"]?.number { LabeledContent("目标体重",value:"\((goal).formatted(.number.precision(.fractionLength(1)).grouping(.never))) \(store.backup?.unit ?? "kg")") }
             else { Text("尚未设置目标体重").foregroundStyle(.secondary) }
             if let goal = store.backup?.raw["rateGoal"]?.object {
-                LabeledContent("每周变化范围",value:(goal["dir"]?.string ?? "") + " · " + String(goal["lo"]?.number ?? 0) + "–" + String(goal["hi"]?.number ?? 0) + " " + (goal["by"]?.string == "w" ? store.backup?.unit ?? "kg" : "%"))
+                LabeledContent("每周变化范围",value:NativeLocalization.string("goal.rateRange \(NativeLocalization.lookup(["lose":"减少", "gain":"增加", "hold":"维持"][goal["dir"]?.string ?? ""] ?? "方向")) \(String(goal["lo"]?.number ?? 0)) \(String(goal["hi"]?.number ?? 0)) \(goal["by"]?.string == "w" ? store.backup?.unit ?? "kg" : "%")"))
             }
             Button("编辑目标") {
                 target = store.backup?.raw["targetW"]?.number.map {String($0)} ?? ""
@@ -68,7 +70,7 @@ struct HomeGoalsSection: View {
                     Picker("方向",selection:$dir) {Text("减少").tag("lose");Text("增加").tag("gain");Text("维持").tag("hold")}
                     Picker("单位",selection:$by) {Text("体重百分比").tag("%");Text(store.backup?.unit ?? "kg").tag("w")}
                     if dir != "hold" {TextField("下限",text:$low).keyboardType(.decimalPad)}
-                    TextField(dir == "hold" ? "允许正负范围" : "上限",text:$high).keyboardType(.decimalPad)
+                    TextField(LocalizedStringKey(dir == "hold" ? "允许正负范围" : "上限"),text:$high).keyboardType(.decimalPad)
                     Button("保存变化范围") {
                         guard let hi = Double(high),hi.isFinite,hi > 0,hi <= 1000, let lo = Double(dir == "hold" ? "0" : low),lo.isFinite,lo >= 0,lo <= hi else {store.error = "范围无效；上限须大于0且不小于下限。";return}
                         let value:JSONValue = .object(["dir":.string(dir),"by":.string(by),"lo":.number(lo),"hi":.number(hi)])
@@ -76,13 +78,13 @@ struct HomeGoalsSection: View {
                     }
                     Button("移除变化范围",role:.destructive) {if store.perform({try $0.setValue(key:"rateGoal",value:.null)}) {editing = false}}
                 }
-            }.navigationTitle("目标").toolbar {Button("取消") {editing = false}} }
+            }.nativeNavigationTitle("目标").toolbar {Button("取消") {editing = false}} }
         }
     }
 }
 
 struct DayNoteEditor: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     let date: Date
     @State private var tag = ""
@@ -94,12 +96,12 @@ struct DayNoteEditor: View {
         Form {
             Text(homeDay(date)).font(.headline)
             if !allowed {Text("未来日期不可填写缺席说明。").foregroundStyle(.secondary)}
-            Picker("标签",selection:$tag) {ForEach(tags,id:\.0) {Text($0.1).tag($0.0)}}.disabled(!allowed)
+            Picker("标签",selection:$tag) {ForEach(tags,id:\.0) {Text(LocalizedStringKey($0.1)).tag($0.0)}}.disabled(!allowed)
             TextEditor(text:$text).frame(minHeight:130).disabled(!allowed)
             Text("\(text.count)/500").font(.caption).foregroundStyle(text.count > 500 ? .red : .secondary)
             Button("保存") {write(clear:false)}.disabled(!allowed || text.count > 500)
             Button("移除备注",role:.destructive) {write(clear:true)}.disabled(!allowed)
-        }.navigationTitle("日期备注").toolbar {Button("取消") {dismiss()}}
+        }.nativeNavigationTitle("日期备注").toolbar {Button("取消") {dismiss()}}
         .onAppear {
             guard !loaded else {return};loaded = true
             let old = store.backup?.raw["dayNotes"]?.object?[homeDay(date)]?.object ?? [:]
@@ -116,15 +118,15 @@ private func ordinaryVolume(_ workout:Workout) -> Double {
     workout.entries.filter(\.isEditable).flatMap(\.sets).filter {$0.done && !$0.isWarmup && $0.isEditable}.reduce(0) {$0 + ($1.weight ?? 0)*Double($1.reps ?? 0)}
 }
 private func durationText(_ workout:Workout) -> String {
-    guard let start = workout.start,let end = workout.end,start.isFinite,end.isFinite,end >= start else {return "时间不完整"}
-    return String(format:"%.0f 分钟",(end-start)/60_000)
+    guard let start = workout.start,let end = workout.end,start.isFinite,end.isFinite,end >= start else {return NativeLocalization.lookup("duration.incomplete")}
+    return NativeLocalization.string("duration.minutes \(((end-start)/60_000).formatted(.number.precision(.fractionLength(0)).grouping(.never)))")
 }
 
 struct WorkoutShareView: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     let workout: Workout
     @State private var file: URL?
-    @State private var image: UIImage?
+    @State private var image: CGImage?
     @State private var rendering = false
     private var card: some View {
         VStack(alignment:.leading,spacing:16) {
@@ -134,7 +136,7 @@ struct WorkoutShareView: View {
             HStack {
                 VStack(alignment:.leading) {Text("\(workout.completedSetCount)").font(.title.bold());Text("完成组").font(.caption)}
                 Spacer()
-                VStack(alignment:.trailing) {Text(String(format:"%.0f",ordinaryVolume(workout))).font(.title.bold());Text((store.backup?.unit ?? "kg")+"·次 普通组容量").font(.caption)}
+                VStack(alignment:.trailing) {Text((ordinaryVolume(workout)).formatted(.number.precision(.fractionLength(0)).grouping(.never))).font(.title.bold());Text("workout.share.volumeUnit \(store.backup?.unit ?? "kg")").font(.caption)}
             }
             Divider()
             ForEach(Array(workout.entries.prefix(10).enumerated()),id:\.offset) { _,entry in
@@ -142,31 +144,31 @@ struct WorkoutShareView: View {
             }
             if workout.entries.count > 10 {Text("另有 \(workout.entries.count-10) 个动作未在卡片列出").font(.caption)}
             Text("容量仅普通工作组，不含自重/辅助等折算。未计算新PR。").font(.caption2).foregroundStyle(.secondary)
-        }.padding(28).frame(width:390).background(Color.white).foregroundStyle(Color.black).environment(\.colorScheme,.light)
+        }.padding(28).frame(width:390).background(Color.white).foregroundStyle(Color.black).environment(\.colorScheme,.light).environment(\.locale, NativeLocalization.locale(nil))
     }
     var body: some View {
         ScrollView {
             VStack(spacing:18) {
                 card
                 Text("只导出这次训练的名称、日期、时长、组数、容量与动作名称；不含备注、体重、照片或会员卡。分享前请检查预览。").font(.caption).foregroundStyle(.secondary).padding(.horizontal)
-                Button(rendering ? "正在生成…" : "生成分享图片",systemImage:"photo") {render()}.disabled(rendering)
-                if let image {Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:390).accessibilityLabel("实际生成的分享图片")}
+                Button(LocalizedStringKey(rendering ? "正在生成…" : "生成分享图片"),systemImage:"photo") {render()}.disabled(rendering)
+                if let image {Image(decorative: image, scale: 2).resizable().scaledToFit().frame(maxWidth:390).accessibilityLabel("实际生成的分享图片")}
                 if let file {ShareLink("分享PNG图片",item:file)}
             }.padding(.vertical)
-        }.navigationTitle("分享训练")
+        }.nativeNavigationTitle("分享训练")
     }
     @MainActor private func render() {
         rendering = true;defer {rendering = false};file = nil;image = nil
         let renderer = ImageRenderer(content:card);renderer.scale = 2
-        guard let rendered = renderer.uiImage,let data = rendered.pngData() else {store.error = "图片渲染失败，尚未生成可分享文件。";return}
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("openGym-workout-"+UUID().uuidString+".png")
+        guard let rendered = renderer.cgImage,let data = NativeRender.png(rendered) else {store.error = "图片渲染失败，尚未生成可分享文件。";return}
+        let url = URL.temporaryDirectory.appending(path: "openGym-workout-"+UUID().uuidString+".png")
         do {try data.write(to:url,options:.atomic);image = rendered;file = url}
-        catch {store.error = "分享图片写入失败："+error.localizedDescription}
+        catch {store.error = NativeLocalization.string("error.shareImage \(NativeLocalization.error(error))")}
     }
 }
 
 struct WorkoutFinishExtras: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     let workout: Workout
     @State private var entryIndex = 0
     @State private var routineID = ""
@@ -182,7 +184,7 @@ struct WorkoutFinishExtras: View {
         Section("已保存训练总结") {
             LabeledContent("时长",value:durationText(workout))
             LabeledContent("完成组",value:String(workout.completedSetCount))
-            LabeledContent("普通工作组容量",value:String(format:"%.1f %@·次",ordinaryVolume(workout),store.backup?.unit ?? "kg"))
+            LabeledContent("普通工作组容量",value:NativeLocalization.string("workout.volume \((ordinaryVolume(workout)).formatted(.number.precision(.fractionLength(1)).grouping(.never))) \(store.backup?.unit ?? "kg")"))
             Text("容量未做复杂组、自重及辅助器械折算；新PR/进阶建议未计算，不声称创纪录。").font(.caption).foregroundStyle(.secondary)
             NavigationLink("生成分享卡片") {WorkoutShareView(workout:workout)}
         }
@@ -192,7 +194,7 @@ struct WorkoutFinishExtras: View {
                 Picker("动作",selection:$entryIndex) {ForEach(Array(workout.entries.enumerated()),id:\.offset) { index,entry in Text(ExerciseCatalogue.name(entry.id,backup:store.backup)).tag(index)}}
                 Picker("例程",selection:$routineID) {
                     Text("请选择例程").tag("")
-                    ForEach(Array(routines.enumerated()),id:\.offset) { _,routine in Text(routine["name"]?.string ?? "例程").tag(routine["id"]?.string ?? "")}
+                    ForEach(Array(routines.enumerated()),id:\.offset) { _,routine in Text(routine["name"]?.string ?? NativeLocalization.lookup("例程")).tag(routine["id"]?.string ?? "")}
                 }
                 Button("保留到例程") {confirmKeep = true}.disabled(routineID.isEmpty || !workout.entries.indices.contains(entryIndex))
                 if saved {Label("动作已加入例程",systemImage:"checkmark.circle.fill")}

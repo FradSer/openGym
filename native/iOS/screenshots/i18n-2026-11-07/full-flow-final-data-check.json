@@ -1,0 +1,13 @@
+{
+  "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+  "metadataIdentity": "ch.opengym.native",
+  "finalTrainingFileSHA256": "a5908394bfda0073fdc94993afc2f9524c759c7ba257d5da2c5b465d80c450b4",
+  "matchesLastPersistedGate": true,
+  "routines": 4,
+  "workouts": 3,
+  "completedSets": 9,
+  "active": false,
+  "lang": "en",
+  "allEightProtectedRecordGatesPassed": true,
+  "originalDuoAndPhoneWereNotTargets": true
+}

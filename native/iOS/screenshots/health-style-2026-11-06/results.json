@@ -1,0 +1,522 @@
+{
+  "date": "2026-11-06",
+  "scope": "Health-inspired native visual redesign and focused simulator verification on the frozen source files. Not a full app, all-posture or physical-device audit.",
+  "design": {
+    "selected": "A: clear metrics, category SF Symbols, localized halos and opaque cards",
+    "alternatives": [
+      "B: dense metric dashboard",
+      "C: illustration-led interface"
+    ],
+    "rationale": "A preserves native training actions and readable recorded data.",
+    "references": [
+      "https://images.apple.com/newsroom/2026/11/redesigned-health-app-expands-language-support/",
+      "https://developer.apple.com/sf-symbols/",
+      "https://developer.apple.com/design/human-interface-guidelines/materials"
+    ],
+    "surfaces": [
+      "Today",
+      "Plans and targets",
+      "Active workout and saved summary",
+      "Progress: History and Stats",
+      "Exercises and details",
+      "Settings and preference pages"
+    ],
+    "preserved": [
+      "Five system destinations and all existing data contracts",
+      "Adaptive 84-day short bars, independent 44pt targets and 8pt spacing",
+      "All 333 upstream body paths and original four viewBoxes"
+    ]
+  },
+  "build": {
+    "result": "Passed",
+    "toolchain": "Xcode 27.2 (27B52), Swift 6.4.2, iOS Simulator SDK 27.2",
+    "log": "/tmp/opengym-health-design-20261106/build-search-final.log",
+    "architectureOrSigningOverrides": false
+  },
+  "finalUITests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "bundles": [
+      {
+        "name": "duo-detail-verified",
+        "bundle": "/tmp/opengym-health-design-20261106/duo-detail-verified.xcresult",
+        "directory": "/tmp/opengym-health-design-20261106/collected-final/duo-detail-verified",
+        "completed": true,
+        "status": "completed",
+        "result": "Passed",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "count": 1,
+        "expectedFailures": 0,
+        "attachmentStatus": "exported",
+        "attachmentCount": 14,
+        "pngCount": 7
+      },
+      {
+        "name": "duo-dark-final",
+        "bundle": "/tmp/opengym-health-design-20261106/duo-dark-final.xcresult",
+        "directory": "/tmp/opengym-health-design-20261106/collected-final/duo-dark-final",
+        "completed": true,
+        "status": "completed",
+        "result": "Passed",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "count": 3,
+        "expectedFailures": 0,
+        "attachmentStatus": "exported",
+        "attachmentCount": 19,
+        "pngCount": 9
+      },
+      {
+        "name": "phone-full-flow",
+        "bundle": "/tmp/opengym-health-design-20261106/phone-home1/full-flow-verified.xcresult",
+        "directory": "/tmp/opengym-health-design-20261106/collected-final/phone-full-flow",
+        "completed": true,
+        "status": "completed",
+        "result": "Passed",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "count": 1,
+        "expectedFailures": 0,
+        "attachmentStatus": "exported",
+        "attachmentCount": 17,
+        "pngCount": 8
+      }
+    ],
+    "screenshotsLocale": "zh_CN via launch arguments; no stored language change",
+    "duoScope": [
+      "Light read-only plan, targets, saved workout, exercise 0025 search and detail, body explorer, appearance preferences",
+      "Dark normal-size activity guide, legend, today selection and exact date summary",
+      "Dark AX5 seven weekday reachability and native navigation",
+      "Dark AX5 five tabs plus Progress History and Stats captures"
+    ]
+  },
+  "phoneFullFlow": {
+    "result": "Passed",
+    "durationSeconds": 729.168,
+    "durationNote": "Includes automation waits and evidence capture; not a normal UI performance measurement.",
+    "routineName": "Phone Health home QA 65E19DB0",
+    "prescription": {
+      "sets": 3,
+      "reps": 10,
+      "weightKg": 20,
+      "progression": "off",
+      "volumeKgReps": 600
+    },
+    "coldRestarts": 2,
+    "completedSetUndoRedo": true,
+    "checkpoints": [
+      {
+        "phase": "plan-saved",
+        "result": "passed",
+        "trainingFileSHA256": "91579959e391ef27fd9e4661f9120666b83587a2e5321aa24fb5aaf724221993"
+      },
+      {
+        "phase": "active-one-set",
+        "result": "passed",
+        "trainingFileSHA256": "8597d119b9fc39fe17d50b0eb3dbbcfc44884b6a1a3ee1ac4c75baeaa2fb7b14"
+      },
+      {
+        "phase": "active-resumed",
+        "result": "passed",
+        "trainingFileSHA256": "8597d119b9fc39fe17d50b0eb3dbbcfc44884b6a1a3ee1ac4c75baeaa2fb7b14"
+      },
+      {
+        "phase": "training-saved",
+        "result": "passed",
+        "trainingFileSHA256": "1a1ae996956c9879ce8bafdc67848134b9b490e7e28c213c93ab281d0679177a"
+      },
+      {
+        "phase": "history-review",
+        "result": "passed",
+        "trainingFileSHA256": "1a1ae996956c9879ce8bafdc67848134b9b490e7e28c213c93ab281d0679177a"
+      },
+      {
+        "phase": "stats-review",
+        "result": "passed",
+        "trainingFileSHA256": "1a1ae996956c9879ce8bafdc67848134b9b490e7e28c213c93ab281d0679177a"
+      },
+      {
+        "phase": "home-review",
+        "result": "passed",
+        "trainingFileSHA256": "1a1ae996956c9879ce8bafdc67848134b9b490e7e28c213c93ab281d0679177a"
+      },
+      {
+        "phase": "final-persisted",
+        "result": "passed",
+        "trainingFileSHA256": "1a1ae996956c9879ce8bafdc67848134b9b490e7e28c213c93ab281d0679177a"
+      }
+    ],
+    "existingPlansAndHistoryPreservedAtEveryGate": true
+  },
+  "state": {
+    "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E": {
+      "beforeSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4",
+      "afterSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4",
+      "beforeRoutines": 2,
+      "beforeWorkouts": 2,
+      "afterRoutines": 2,
+      "afterWorkouts": 2,
+      "active": false
+    },
+    "19DB0773-CCEA-47DC-9DBA-509F09A4D49B": {
+      "beforeSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+      "afterSHA256": "1a1ae996956c9879ce8bafdc67848134b9b490e7e28c213c93ab281d0679177a",
+      "beforeRoutines": 0,
+      "beforeWorkouts": 0,
+      "afterRoutines": 4,
+      "afterWorkouts": 3,
+      "active": false
+    }
+  },
+  "handoff": {
+    "duoAppearance": "light",
+    "duoTextSize": "Normal: relaunched without AX5 argument and visually inspected",
+    "duoLaunchLocale": "zh_CN for QA view; stored language preference remains unchanged",
+    "duoScreen": "Today; fresh screenshot inspected",
+    "phoneQAData": "Four clearly named QA plans and three QA workouts retained for review; original store was empty."
+  },
+  "resourceChecks": {
+    "bodyGeometry": {
+      "mode": "check",
+      "source": "frontend/src/lib/body-paths.js",
+      "resource": "native/iOS/Resources/BodyMapGeometry.json",
+      "sourceSHA256": "6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642",
+      "views": [
+        {
+          "body": "male",
+          "side": "front",
+          "viewBox": "0 95 727 1280",
+          "parts": 21,
+          "paths": 97
+        },
+        {
+          "body": "male",
+          "side": "back",
+          "viewBox": "718 95 727 1280",
+          "parts": 16,
+          "paths": 70
+        },
+        {
+          "body": "female",
+          "side": "front",
+          "viewBox": "0 0 650 1450",
+          "parts": 21,
+          "paths": 100
+        },
+        {
+          "body": "female",
+          "side": "back",
+          "viewBox": "823 0 650 1450",
+          "parts": 14,
+          "paths": 66
+        }
+      ],
+      "totalPaths": 333
+    },
+    "localization": "JSON/schema/exact-source round-trip passed: 159 upstream, 209 native manual, 340 extracted keys; 18 exercise-name packs. Existing 1501 unmatched and 28 ambiguous source candidates remain untranslated.",
+    "diffCheck": "Passed"
+  },
+  "sourceHashes": {
+    "native/iOS/OpenGymNative/SessionStartViews.swift": "c0316fa6c743ae858545c4d93f0aa2a04a1978360d059a637bc1745091ea3b6a",
+    "native/iOS/OpenGymNative/NativeLocalization.swift": "1270f09fb53c129d68f1c1b60e932a372bd8ff9f762842f645d896874c76a54c",
+    "native/iOS/OpenGymNative/SettingsCoachViews.swift": "3c240207bb482c3435e76a9248bc2ba12f59e5d71418dd341f1cf60a5556e108",
+    "native/iOS/OpenGymNative/WorkoutControls.swift": "749ce15d94eda12ae0e23734e8906be7cf5a541a09b08d29262ad72b32a87c8c",
+    "native/iOS/OpenGymNative/NativeFirstRunView.swift": "7e33ad42c7ee0fb9d9f91007c1e85fe508b2ee93ce2be8ef387428312e1b948d",
+    "native/iOS/OpenGymNative/NativeReportData.swift": "38b08c488d83c096af55ca10aedd0822e109b2e8a9f7008cad7bf8912d3b248c",
+    "native/iOS/OpenGymNative/NativeAccountLinkView.swift": "5307421023445fa3d943b5087c7e9ceea58005e516ed4a773bfc947393cafc09",
+    "native/iOS/OpenGymNative/ExerciseCatalogue.swift": "9ec3a31a737d703ad9d870a3ac785fd3fe94c2bedb60b16bf548a98c6acc6b03",
+    "native/iOS/OpenGymNative/NativeReportCharts.swift": "8093e690b3cf467f42b26485b5ee6a7eaebd36876d4d0b48dd2dcf0b67275667",
+    "native/iOS/OpenGymNative/TrainingActivityViews.swift": "408e03f865a37a5fe677cabf6d5ab013862a88bafeb6e34eef83ca2eafddc9e1",
+    "native/iOS/OpenGymNative/DuoAdaptation.swift": "b1431588d3fe0e673a3b9b6da0296094a32491a94407af3720fb8e80841be8c7",
+    "native/iOS/OpenGymNative/TrainingActivityMark.swift": "91bb453eccedaaec4aa106965b1aee2adacdf24f5bcf0e00d21c68cfe63741f4",
+    "native/iOS/OpenGymNative/LoadToolsViews.swift": "c9c9e2af318fb944c97826c366b9a2333157022b862300298b0f8c29ef54cdbf",
+    "native/iOS/OpenGymNative/NativeRenderKit.swift": "6831f2fe90835b4cc3643013309af300a320ab46b833995cde2cd5c5930a7254",
+    "native/iOS/OpenGymNative/OpenGymNativeApp.swift": "c42408e378cd7593cd2a2874300d2acd10aaec9fd458b7dc116c2c7a538c033e",
+    "native/iOS/OpenGymNative/PlanTransfer.swift": "d19c843e3778fa65159693603066a4ca2353940f2133ab5fae195f74a8ef01a7",
+    "native/iOS/OpenGymNative/HomeWorkoutViews.swift": "61203ff13ea41e4b5d9dd1a7959882af42459cd7a818aee30ad436834f1c3de9",
+    "native/iOS/OpenGymNative/EffortPickerView.swift": "99b08006b378f3ae97b41300f509c3cf2ee71fb815985ae6e40563f02f560446",
+    "native/iOS/OpenGymNative/HomeAuxiliaryViews.swift": "da94d8e2c6daf7a40f2e40712880fcd96fc7f3831956dd5c1e07e227a5ff997e",
+    "native/iOS/OpenGymNative/StatsBodyViews.swift": "11228d2e4023d75b56e5bafe8939c0b34a182bdc6de183c84533936f7d050bfc",
+    "native/iOS/OpenGymNative/NativeAccountViews.swift": "6b7928349bfc5c2027274c40d7c3fb8c7100c8cb5ca49056a2c6604a5f7c4b58",
+    "native/iOS/OpenGymNative/NativePlatformExtras.swift": "176904b060f12647323e2fc143a8c7475c9dafe56f934b0d0d38cac575a90f3c",
+    "native/iOS/OpenGymNative/NativeHealthStyle.swift": "666d048e44bfac993972bd10339d3c6386d146311c8df42b1a5e09b95e75e888",
+    "native/iOS/OpenGymNative/BodyMapDiagram.swift": "2a407eabd6e9ffac427f48fd29b95c9ff9bf3cc398e5c27db922af856aef3e5d",
+    "native/iOS/OpenGymNative/HomeSchedule.swift": "2316338bc242234284f54f488dbfdf08156fa9c3c460e7dab41a8ea99af7ea40",
+    "native/iOS/OpenGymNative/SVGPathParser.swift": "88a801d31cbce131594ad23712f1c72cbb6c7a6f4bac261c93ce787827632951",
+    "native/iOS/OpenGymNative/NativeMediaViews.swift": "a7af31044192260c1f347c24aa61690183d6935758aea08d6a97980a0babaf5e",
+    "native/iOS/OpenGymNative/BodyMapGeometry.swift": "8d0ef2a3db050cd89e6da6587d0f540b039ab127be2ce4cd6031b2ae7f950110",
+    "native/iOS/OpenGymNative/NativeStartChooser.swift": "403f73f04e0055df0a594be35999c3f503d996023a93cc4bcdb0faa7005227be",
+    "native/iOS/OpenGymNative/HomeVisualViews.swift": "c6f3155d8345d57d8272933df069e2dfa896ffd0a3d783a1ff458e9d9a19246b",
+    "native/iOS/OpenGymNative/NativeProgressHub.swift": "e12bbd382a925c8d67f23a659df7582e7ca9b16d36cf433b322ce4139992a047",
+    "native/iOS/OpenGymNative/PlanLibraryViews.swift": "37b2b8ae1092971d4504e3a688dd6c87c23800aac73f9e88cd6a8be4f479a4bd",
+    "native/iOS/OpenGymNative/WorkoutInteractionViews.swift": "5837345526d037214497c127c49192cc55e366a7245d0377c95c501fcc7e6498",
+    "native/iOS/OpenGymNative/NativeAdminViews.swift": "b2fd4d396149eb8f58f775665cc39950aac9cb1a8b4f011df1fc35432481d2ac",
+    "native/iOS/OpenGymNative/NativeCoachViews.swift": "aa20c5ad7ebb8b93cd9cb6e0e69f3937b32ee706f3ad6dce1bdf03ec6a073201",
+    "native/iOS/OpenGymNative/HomeVisualData.swift": "d91bbccf359542be59130ede1f027c418e152f5495998487e1f6b8cb06c56385",
+    "native/iOS/OpenGymNative/MiniBodyMap.swift": "50db76ea6ca3379c6f9d81557856eacb1f2d2b3862290d6186cdf8cacbdcde5e",
+    "native/iOS/OpenGymNative/RoutineAdvancedFields.swift": "aca30061c4ee82bb318fc832e436f2a7fe1af96a8922b489d3826d140cc3ac87",
+    "native/iOS/OpenGymNative/NativeHevyImportView.swift": "4c4e26dac15c4d7cc9e9e02228bc9ebe129e68a80e4be77bd14dca54d8cf706b",
+    "native/iOS/OpenGymNativeUITests/OpenGymNativeUITests.swift": "f7ff559e579c71befae40b886eb9eaf8a97f827bdcc0d1bc27380afecc592636",
+    "native/iOS/OpenGymNativeUITests/ScreenshotCaptureUITests.swift": "8b802fb9b243e3bca6016fe532e604887589996870b6a0fed7583bcd93f82378",
+    "native/iOS/OpenGymNativeUITests/DuoLayoutUITests.swift": "bbed08f574ab3f8a5c5ca7bbbe6dc10d52a78df08daf5b941d98a62d9d2829e9",
+    "native/iOS/Resources/Localizable.xcstrings": "f73219951d638a5182e8d32e6550624c5b0661eb8b89d5266cc2cd6294128a8b",
+    "native/iOS/Resources/BodyMapGeometry.json": "8ef4db55601a5c958a6d4a6637fb3591e133cfbe5a72f64673f9826df12f5c06"
+  },
+  "screenshots": [
+    {
+      "file": "duo-appearance-preferences-read-only-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "baf5341efcdf1d72baa55d8313479fadf918639def48e9e00eb62693c653f58c"
+    },
+    {
+      "file": "duo-body-explorer-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "a9d9c76b5dbc1079abb7351d1066c7ab04398fa5d1a92abf558a105a102e3e0b"
+    },
+    {
+      "file": "duo-exercise-detail-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "a085965aa7eec6f5897d7f74ec4310139555101d00ce859e9d13a50b940309a4"
+    },
+    {
+      "file": "duo-exercise-search-0025-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "47870e0aaaf7158e7727853cdce207e7dee89185730dece7e9f4770eb5c9109d"
+    },
+    {
+      "file": "duo-exercises-dark-AX5.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "71920eb0bcd22989d1c29325ca3f461b7d19f0c15cc1204ca0802293ca2a9b50"
+    },
+    {
+      "file": "duo-frequency-overview-dark.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "d6b3c2987dbcbadc4da240a2906eeb915c75cf604cc5f414615cfde863a2812c"
+    },
+    {
+      "file": "duo-frequency-selection-dark.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "c2bded9327a6c81b6ee8a431a3d1a019c71dfd1afae38cbd96b5532d01cd0777"
+    },
+    {
+      "file": "duo-plans-dark-AX5.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "5bf3bf76cae24c5480b0e802c1d32d09dd578c636fde2415ef41daf580aae158"
+    },
+    {
+      "file": "duo-progress-history-dark-AX5.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "e5b2e58d57024284bbf5552bbef00180d6e2f9cef9d28a121de9b97378f74e32"
+    },
+    {
+      "file": "duo-progress-statistics-dark-AX5.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "55f107ae0f107d71439c4c8d55a0a5a8f2fb26db09dfd6eed57da2397856875b"
+    },
+    {
+      "file": "duo-routine-detail-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "f4a1d885de4a6b1eb87adcc0483d1a6f668b494af9da15a1dfc0d478c6a7c88f"
+    },
+    {
+      "file": "duo-routine-targets-read-only-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "133e6f7a398f80fc6a44c6bc768017306e4e37a22fdea72559c85e55205a9fd1"
+    },
+    {
+      "file": "duo-saved-workout-read-only-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "126632a8cf309cc676f04aebfc45e1acaf3c2587fc0e8e8d50904d4693fb91c5"
+    },
+    {
+      "file": "duo-settings-dark-AX5.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "f3e9f52dfdfd253a058131685de6767775b2e703ec6dc9015a582fc978dfbd36"
+    },
+    {
+      "file": "duo-today-dark-AX5.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "a0fbb92f62d7b1d35c0179f7c7ea5cdc0afd61513b7246c19dc7a78389405654"
+    },
+    {
+      "file": "duo-today-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "acb23dac3ba2dd965247efd9e0e470019cc8c5eb66224cde358a21478cc5234e"
+    },
+    {
+      "file": "duo-today-system-language-light.png",
+      "pixels": [
+        1398,
+        2034
+      ],
+      "sha256": "c0d7a67a7f613cc4b37bb0a312891041db4f57ca37994520424514d652841a2e"
+    },
+    {
+      "file": "phone-active-resumed-light.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "f00f1705c4cb312fc4d99b179f7716ad44784cac3ebf5fab8944e290af8bd5ab"
+    },
+    {
+      "file": "phone-home-review-light.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "4084fe2c66629160d0d94a7910c3e47f7cdf7433f8d0fe15d511e634a0103aa3"
+    },
+    {
+      "file": "phone-stats-review-light.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "8ef9cda5e9e70b5225d8908e911b368517d077f7a531b13532dcd9edf4201fa9"
+    },
+    {
+      "file": "phone-training-saved-light.png",
+      "pixels": [
+        1320,
+        2868
+      ],
+      "sha256": "543d2cbbad40d6085303a45fc8ce840db8c69523d15286337fd037c02646ab11"
+    }
+  ],
+  "earlierAttempts": [
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/full-flow-verified.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Initial alert Create did not execute"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/phone-sequential1/full-flow-verified.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Alert failure reproduced without concurrent simulator input"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/phone-repaired1/full-flow-verified.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Restoring the original trigger style did not resolve the alert"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/phone-sheet1/full-flow-verified.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Created plan passed; Start was not fully exposed before test tap"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/phone-start1/full-flow-verified.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Data checks at save passed; host screenshot exceeded 10 seconds"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/phone-evidence1/full-flow-verified.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "First six gates passed; test selected nested horizontal Home scroller"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/duo-light.xcresult",
+      "result": "Failed",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Top-level captures passed; detail route used ambiguous same-name navigation"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/duo-light-sheet.xcresult",
+      "result": "Failed",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Read-only proof omitted the actual system Toolbar BackButton"
+    },
+    {
+      "bundle": "/tmp/opengym-health-design-20261106/duo-detail-final.xcresult",
+      "result": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observation": "Search drawer was not exposed by the original test path"
+    }
+  ],
+  "limits": [
+    "No new 84-date census on this revision; only the frequency overview and selection were rerun.",
+    "No new physical hinge, posture or rotation transition acceptance.",
+    "No physical device, VoiceOver focus, iPad, background/lock-screen, permission, external-display or cloud-service acceptance.",
+    "Reduce Transparency behavior was inspected in code; no separate runtime reduced-transparency pass.",
+    "The native Health appearance adds no medical measurements or readiness scores."
+  ],
+  "rawEvidenceRoot": "/tmp/opengym-health-design-20261106"
+}

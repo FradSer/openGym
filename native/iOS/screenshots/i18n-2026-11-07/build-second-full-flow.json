@@ -1,0 +1,77 @@
+{
+  "capturedAt": "2026-11-06T17:04:17.961829+00:00",
+  "status": "TEST BUILD SUCCEEDED",
+  "sourceLog": "/tmp/opengym-i18n-20261106/build-final-i18n.log",
+  "sourceLogSHA256": "ee64abcbac4edaf10c346f022418ed286ea2638ba475517a772ab9624272e23c",
+  "sourceLogBytes": 82709,
+  "commandLine": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project native/iOS/OpenGymNative.xcodeproj -scheme OpenGymNative -configuration Debug -destination \"platform=iOS Simulator,id=E8F02659-5D5C-4193-8864-71AF6612DA71\" build-for-testing",
+  "buildResultMarker": "** TEST BUILD SUCCEEDED **",
+  "logTail": [
+    "/Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/Debug-iphonesimulator/OpenGymNativeUITests-Runner.app: replacing existing signature",
+    "",
+    "PruneExplicitPrecompiledModules /Users/FradSer/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules",
+    "",
+    "PruneExplicitPrecompiledModules /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules",
+    "",
+    "PruneExplicitPrecompiledModules /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Intermediates.noindex/ExplicitPrecompiledModules",
+    "",
+    "** TEST BUILD SUCCEEDED **",
+    ""
+  ],
+  "sourceSnapshot": "source-final.json",
+  "sourceAggregateSHA256": "792d1c537da247d18e9496029010aa71db99d5afbbcf60ad46ec8a9774743013",
+  "deltaFromFirstPassedFlow": [
+    {
+      "path": "native/docs/localization-coverage.json",
+      "beforeSHA256": "685c53a3db1a42611790a8fb24e00a175d860d654a7ddad060c40c3aaa3cc409",
+      "afterSHA256": "0d2ee47c38ab5e4f346e6084c41a38465d9eefb0e5b87e5ef445e872305675c9"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/WorkoutControls.swift",
+      "beforeSHA256": "5cb8b5a2b23e60654f773a998bad444d3851722d17db9fff36c37ae6077e3975",
+      "afterSHA256": "8124ecb20e879b6404ce4afb628d0c168761252bf4316acf2509c669c39ca3b1"
+    },
+    {
+      "path": "native/iOS/OpenGymNativeUITests/OpenGymNativeUITests.swift",
+      "beforeSHA256": "c3a4ddd15dd4e7fdac05eba0b387a12d4af6e4e5ba34adab0eb66bd6a112f2d5",
+      "afterSHA256": "fbd932e013afca81a40e943b11c6d619d5964645d2978d6cb271b9a61c9474d9"
+    }
+  ],
+  "localizedResourcesByteIdentity": [
+    {
+      "path": "native/iOS/Resources/Localizable.xcstrings",
+      "beforeSHA256": "80b88a56871d16e8243f7f3dcdb5e307265848aae3b61af7c262e7aecc00e053",
+      "afterSHA256": "80b88a56871d16e8243f7f3dcdb5e307265848aae3b61af7c262e7aecc00e053",
+      "unchanged": true
+    },
+    {
+      "path": "native/iOS/Resources/ExerciseNames.json",
+      "beforeSHA256": "a730855e8c269f9cee9f5ffe9aa9f016f81d810655cfe271c974bf609eee47b3",
+      "afterSHA256": "a730855e8c269f9cee9f5ffe9aa9f016f81d810655cfe271c974bf609eee47b3",
+      "unchanged": true
+    },
+    {
+      "path": "native/iOS/Resources/ExerciseInstructions.json",
+      "beforeSHA256": "a71a6078958dbd5b4c858e53567620a4141ed5938862285e07d705a88d336412",
+      "afterSHA256": "a71a6078958dbd5b4c858e53567620a4141ed5938862285e07d705a88d336412",
+      "unchanged": true
+    }
+  ],
+  "compiledLocalesByteIdentity": [
+    {
+      "locale": "en",
+      "path": "/Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/Debug-iphonesimulator/OpenGymNative.app/en.lproj/Localizable.strings",
+      "sha256": "8dac04f560c387c28269e3c68a01b6bd3a541fbd21dece9648c55815211086c9",
+      "acceptedSHA256": "8dac04f560c387c28269e3c68a01b6bd3a541fbd21dece9648c55815211086c9",
+      "unchanged": true
+    },
+    {
+      "locale": "zh-Hans",
+      "path": "/Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/Debug-iphonesimulator/OpenGymNative.app/zh-Hans.lproj/Localizable.strings",
+      "sha256": "ca86ca23f70eb4fc72cbcc861e271fb85fc2b869d044d16f48b77fbbae1bb362",
+      "acceptedSHA256": "ca86ca23f70eb4fc72cbcc861e271fb85fc2b869d044d16f48b77fbbae1bb362",
+      "unchanged": true
+    }
+  ],
+  "runtimeBoundary": "The successful final build and matching compiled strings do not prove the second post-layout UI/data flow; that run remains pending."
+}

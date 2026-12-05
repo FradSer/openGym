@@ -1,0 +1,32 @@
+{
+  "catalogAtUITestCaptureSHA256": "28ac256013a3ea869f1fdb17e5e30194abcf2dde9c5d8d8a6291b3998599ee74",
+  "catalogObservedAfterTestsSHA256": "49b147853eb505e820ef861eebb5cddb5d716d253c71f6b7d74775d92193201d",
+  "wholeCatalogChangedAfterCapture": true,
+  "featureKeysMatchCompiledTables": true,
+  "verifiedLanguages": [
+    "en",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "featureValues": {
+    "en": {
+      "activity.frequencyGuide": "Each mark is one day. Select a date to see the exact workout count.",
+      "activity.frequencyLegend": "Workouts per day: a dash means zero; bars show one, two, or three or more.",
+      "activity.countingDetails": "How workouts are counted",
+      "activity.countingExplanation": "Muscle filters include primary and secondary targets from the exercise catalogue. A workout counts when it has a completed exercise for the selected muscle. This shows frequency, not intensity or recovery."
+    },
+    "zh-Hans": {
+      "activity.frequencyGuide": "每格一天。点选日期，查看当天的准确训练次数。",
+      "activity.frequencyLegend": "每日训练次数：横线为零次，短柱依次表示一次、两次、三次及以上。",
+      "activity.countingDetails": "统计口径",
+      "activity.countingExplanation": "肌群筛选包含动作目录中的主要及次要肌群，按有对应已完成动作的训练次数计数，不代表强度或恢复建议。"
+    },
+    "zh-Hant": {
+      "activity.frequencyGuide": "每格一天。點選日期，查看當天的準確訓練次數。",
+      "activity.frequencyLegend": "每日訓練次數：橫線為零次，短柱依次表示一次、兩次、三次及以上。",
+      "activity.countingDetails": "統計口徑",
+      "activity.countingExplanation": "肌群篩選包含動作目錄中的主要及次要肌群，按有對應已完成動作的訓練次數計數，不代表強度或恢復建議。"
+    }
+  },
+  "scope": "Other catalog edits were preserved. No source or author was inferred for those changes; the four feature strings still match the tested build in all three languages."
+}

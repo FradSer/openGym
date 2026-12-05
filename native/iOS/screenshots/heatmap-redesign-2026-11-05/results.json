@@ -1,0 +1,194 @@
+{
+  "started": "2026-11-05",
+  "completed": "2026-11-06",
+  "scope": "Native 12-week training-frequency marker redesign only",
+  "design": {
+    "selected": "Short activity bars",
+    "alternatives": [
+      "Quiet outlined squares: still a heavy anonymous grid",
+      "Calendar date numerals: clearer dates but more text density across 84 days"
+    ],
+    "encoding": {
+      "0": "Quiet secondary dash",
+      "1": "8pt bar",
+      "2": "15pt bar",
+      "3+": "22pt bar; exact count remains in selected summary and full date accessibility label"
+    },
+    "selectedDate": "Separate 32pt light tint background with thin outline",
+    "layout": "Existing adaptive 84-day grid, at least 44pt independent targets and 8pt scaled spacing",
+    "guide": "Legend before grid; counting explanation available in a disclosure"
+  },
+  "build": {
+    "result": "TEST BUILD SUCCEEDED",
+    "log": "/tmp/opengym-heatmap-redesign-20261105/build-overview-fixed.log",
+    "architectureOrSigningOverrides": false
+  },
+  "UI": {
+    "device": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+    "LightOverview": {
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+              "deviceName": "iPhone 18 Pro Max",
+              "modelName": "iPhone 18 Pro Max",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793893809.934,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793893699.784,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "scope": "Title/guide/legend visible together, today selected by touch, correct date in summary",
+      "caseDurationSeconds": 59.24
+    },
+    "DarkGrid": {
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+              "deviceName": "iPhone 18 Pro Max",
+              "modelName": "iPhone 18 Pro Max",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793894198.611,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793893938.655,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "scope": "Normal and AX5, all 84 dates, row-major order, reachable controls, >=44pt targets, >=8pt configured gaps, selection and target-corner taps",
+      "caseDurationSeconds": 252.622,
+      "geometry": [
+        "phase=baseline ax5=true width=376.0 fullRowColumns=5 reached=84 appState=4",
+        "phase=baseline ax5=false width=376.0 fullRowColumns=7 reached=84 appState=4"
+      ],
+      "publicRotation": "Explicitly skipped; no resize/hinge acceptance in this run"
+    }
+  },
+  "componentStates": {
+    "file": "production-states.png",
+    "scope": "macOS ImageRenderer directly compiled the production SwiftUI types; illustrative counts 0/1/2/3/7, selected and unselected, light/dark",
+    "increasedContrast": "Component environment simulated through SDK preview hook; not a device settings check",
+    "deviceTrainingDataSeeded": false
+  },
+  "data": {
+    "QADeviceTrainingBeforeSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+    "QADeviceTrainingAfterSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+    "QADeviceTrainingUnchangedByteForByte": true,
+    "QADeviceAppearanceRestored": "light",
+    "Duo": "Active workout observed; no install, launch, terminate, UI driving or training-data write to Duo"
+  },
+  "priorAttempt": {
+    "summary": "/tmp/opengym-heatmap-redesign-20261105/light-overview-summary.json",
+    "result": "Failed",
+    "cause": "Overview helper stopped with legend partially behind tab bar. Added a short reveal of the actual legend; production unchanged, rerun passed."
+  },
+  "sourceFingerprints": "source-fingerprints.json",
+  "rawEvidenceDirectory": "/tmp/opengym-heatmap-redesign-20261105",
+  "limitations": [
+    "Only this feature was checked; not a full app regression",
+    "Phone app data is empty; nonzero day and selection combinations are also shown in the explicitly illustrative production-component rendering",
+    "No new Duo runtime, physical hinge, device, VoiceOver, rotation, backend, timer or workout-completion acceptance",
+    "Duo keeps its current running app while a workout is active; the redesigned binary was installed only on the QA phone",
+    "The whole string catalog changed after UI capture; all four feature keys still match the compiled app in English, Simplified Chinese and Traditional Chinese. Other catalog edits were preserved and not included in this feature acceptance."
+  ],
+  "evidence": {
+    "dark-AX5-geometry.txt": {
+      "bytes": 74,
+      "sha256": "f11590e6c12596151ea8a155b88e5aef9f7c5788e9fea56bbe525d908b2146e6"
+    },
+    "light-overview-fixed-summary.json": {
+      "bytes": 1016,
+      "sha256": "c6b6773245977152aff6d86fdef0815d46b1fa0b3e385e3202b9bb0129e9479b"
+    },
+    "source-fingerprints.json": {
+      "bytes": 498,
+      "sha256": "792f4500009f19a53faae32a239f368e9fee0e22ffec192f1a45e131a3c297ad"
+    },
+    "feature-localization-verification.json": {
+      "bytes": 2098,
+      "sha256": "cb0eb081f0b79bbffdaa993483677f87938a9c51797cad57e8daae302cb30352"
+    },
+    "light-selected-date.png": {
+      "bytes": 448532,
+      "sha256": "f64a04ead8ec88697ce99257f3833061ea4336aa5b4de2ec958604986c706dd2"
+    },
+    "production-states.png": {
+      "bytes": 167232,
+      "sha256": "451a6dfd30f7473a547696ba0ba71ea98e44da240aa01084092c37ce2f3d5571"
+    },
+    "dark-normal.png": {
+      "bytes": 461646,
+      "sha256": "e9b68bec2424c20d84b69e5699a549a4262fc5fbf0e0814640941a19929375d0"
+    },
+    "light-guide-and-legend.png": {
+      "bytes": 520193,
+      "sha256": "5bdcf912bd3c2ab6c2ca6c0d337ca0c8a0347e624969711897d86384f088c822"
+    },
+    "dark-normal-geometry.txt": {
+      "bytes": 75,
+      "sha256": "09756d23210618ce6f7492d19e12bcc37c3a6eebe021886566fcc1f8d4d5a194"
+    },
+    "variants.png": {
+      "bytes": 189535,
+      "sha256": "d6f19b95e494aa136bc7b685f8dd613fda59405b03845b03bb3f7a7c56021502"
+    },
+    "dark-AX5.png": {
+      "bytes": 371140,
+      "sha256": "a392bd81ed20b3a574e4a2ebb4d957be0ae5ea7024bca167750ab71d5367f770"
+    },
+    "dark-census-summary.json": {
+      "bytes": 1016,
+      "sha256": "8fec7da2b3f96713c759b535efc4dc04a90116ed802a54b622991905dd2c8a7d"
+    }
+  },
+  "localizationVerification": "feature-localization-verification.json"
+}

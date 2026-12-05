@@ -9,12 +9,12 @@ public struct ExternalCSVPreview:Equatable,Sendable {
         return Array(Set(rows.map{$0[index]})).sorted()
     }
     public static func parse(_ data:Data)throws->Self {
-        guard data.count<=10*1024*1024,var text=String(data:data,encoding:.utf8) else{throw GymError.invalidInput("CSV 必须为 UTF-8 且不超过 10 MiB")}
+        guard data.count<=10*1024*1024,var text=String(data:data,encoding:.utf8) else{throw GymError.invalidInput(GymLocalization.string("CSV 必须为 UTF-8 且不超过 10 MiB"))}
         if text.hasPrefix("\u{FEFF}"){text.removeFirst()}
         var records:[[String]]=[];var row:[String]=[];var field="";var quoted=false;var closed=false
         var i=text.startIndex
         func emitField(){row.append(field);field="";closed=false}
-        func emitRow()throws{emitField();if !(row.count==1 && row[0].isEmpty){records.append(row)};row=[];guard records.count<=100_001 else{throw GymError.invalidInput("CSV 行数超过限制")}}
+        func emitRow()throws{emitField();if !(row.count==1 && row[0].isEmpty){records.append(row)};row=[];guard records.count<=100_001 else{throw GymError.invalidInput(GymLocalization.string("CSV 行数超过限制"))}}
         while i<text.endIndex {
             let c=text[i];let next=text.index(after:i)
             if quoted {
@@ -22,14 +22,14 @@ public struct ExternalCSVPreview:Equatable,Sendable {
                 else{field.append(c)}
             } else if c==","{emitField()}
             else if c=="\n" || c=="\r\n" || c=="\r"{try emitRow()}
-            else if c=="\""{guard field.isEmpty,!closed else{throw GymError.invalidInput("CSV 引号位置无效")};quoted=true}
-            else{guard !closed else{throw GymError.invalidInput("CSV 闭合引号之后出现额外字符")};field.append(c)}
+            else if c=="\""{guard field.isEmpty,!closed else{throw GymError.invalidInput(GymLocalization.string("CSV 引号位置无效"))};quoted=true}
+            else{guard !closed else{throw GymError.invalidInput(GymLocalization.string("CSV 闭合引号之后出现额外字符"))};field.append(c)}
             i=next
         }
-        guard !quoted else{throw GymError.invalidInput("CSV 引号未闭合")}
+        guard !quoted else{throw GymError.invalidInput(GymLocalization.string("CSV 引号未闭合"))}
         if !field.isEmpty || !row.isEmpty || closed {try emitRow()}
-        guard let headers=records.first,!headers.isEmpty,headers.allSatisfy({!$0.isEmpty}),Set(headers).count==headers.count else{throw GymError.invalidInput("CSV 缺少唯一表头")}
-        let rows=Array(records.dropFirst());guard rows.allSatisfy({$0.count==headers.count}) else{throw GymError.invalidInput("CSV 列数与表头不一致")}
+        guard let headers=records.first,!headers.isEmpty,headers.allSatisfy({!$0.isEmpty}),Set(headers).count==headers.count else{throw GymError.invalidInput(GymLocalization.string("CSV 缺少唯一表头"))}
+        let rows=Array(records.dropFirst());guard rows.allSatisfy({$0.count==headers.count}) else{throw GymError.invalidInput(GymLocalization.string("CSV 列数与表头不一致"))}
         return .init(headers:headers,rows:rows)
     }
 }

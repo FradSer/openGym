@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "F7D48930-B977-4CBC-9CFF-9AFCB5FF1087",
+        "deviceName" : "openGym Buttons QA 2026-11-06",
+        "modelName" : "iPhone",
+        "osBuildNumber" : "24B91016s",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "OpenGymNative · Built with macOS 27.2",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1793929895.745,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1793929815.839,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Failed to tap \"取消\" Button: No matches found for Elements matching predicate '\"取消\" IN identifiers' from input {(\n    Button, identifier: 'BackButton',\n    Button, identifier: 'house.fill', label: '今日',\n    Button, identifier: 'calendar', label: '计划',\n    Button, identifier: 'chart.xyaxis.line', label: '进展',\n    Button, identifier: 'dumbbell.fill', label: '动作', Selected,\n    Button, identifier: 'gearshape.fill', label: '设置',\n    Button, label: '替换配重档位',\n    Button, label: '保存此动作杆重',\n    Button, label: '移除',\n    Button, identifier: 'loadTools.stack.add', label: '添加',\n    Button, identifier: 'loadTools.stack.generate', label: '生成等差档位',\n    Button, label: '含义、按输入',\n    Button, identifier: 'Decrement', label: '10 个档位, 减量', value: 10,\n    Button, identifier: 'Increment', label: '10 个档位, 增量', value: 10\n)}\nPossibly caused by runtime issues:\nAutomation type mismatch: computed Other from legacy attributes vs Button from modern attribute. Input attributes and values: {\n    \"XC_kAXXCAttributeAutomationType\" = 9;\n    \"XC_kAXXCAttributeElementBaseType\" = \"_UIButtonBarButton\";\n    \"XC_kAXXCAttributeElementType\" = \"_UIButtonBarButton\";\n    \"XC_kAXXCAttributeTraits\" = 8724152320;\n}\nSee test report attachments for more detail.",
+      "targetName" : "OpenGymNativeUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "DuoLayoutUITests/testLoadButtonsAndReplacementCancel()",
+      "testIdentifierURL" : "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/DuoLayoutUITests/testLoadButtonsAndReplacementCancel",
+      "testName" : "testLoadButtonsAndReplacementCancel()"
+    }
+  ],
+  "title" : "Test - OpenGymNative",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

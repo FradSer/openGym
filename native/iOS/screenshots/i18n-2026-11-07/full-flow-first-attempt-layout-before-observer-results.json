@@ -1,0 +1,768 @@
+[
+  {
+    "phase": "plan-saved",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:55:51.712703+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": null,
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "a7d9ca102e614482073a88e43654947ccf1276bf0c0a6ae4eed2022890920b1c",
+    "restDeadline": null,
+    "totalWorkouts": 0,
+    "totalRoutines": 1,
+    "exerciseWeights": null,
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/plan-saved.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "61ff20a3261fb25856e65f915f24d4d6083dcc4ac1b3db3525032d0969697f3e"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "active-one-set",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:56:18.638466+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "entries": [
+        {
+          "id": "0025",
+          "note": "",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "7f17872ecc8abfd1e4f2cc3e97980ce74701d5fa8d4a657337e5ea96d231c815",
+    "restDeadline": 1793984266096.208,
+    "totalWorkouts": 0,
+    "totalRoutines": 1,
+    "exerciseWeights": null,
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/active-one-set.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "f231e2b66b87b45261c78c3d5c46828bc6be60384a36866ef7407f8edc84c48d"
+    },
+    "restartControl": "Official simctl terminate succeeded; XCTest must require .notRunning before relaunch",
+    "result": "passed"
+  },
+  {
+    "phase": "active-resumed",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:56:35.498832+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "entries": [
+        {
+          "id": "0025",
+          "note": "",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "done": false,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "7f17872ecc8abfd1e4f2cc3e97980ce74701d5fa8d4a657337e5ea96d231c815",
+    "restDeadline": 1793984266096.208,
+    "totalWorkouts": 0,
+    "totalRoutines": 1,
+    "exerciseWeights": null,
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/active-resumed.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "5df3ccfe69d89dd7b3c6af62d0539fc43323b5534c12fbbb95a2cf8f0b6d32d8"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "training-saved",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:56:56.570047+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "e1prs": [],
+      "end": 1793984212661.3,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984198379.591,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984203346.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574,
+      "vol": 600
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "04421c4fc73f4960bfe842a231501cbf59ca1e20348af6e0ff4ec4b7f79331c7",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-07",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/training-saved.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "5aff0bd261b9e8e65c459d02c9a7176bb6683e7554984cdb6bab6f7686d6b160"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "history-review",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:57:19.745978+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "e1prs": [],
+      "end": 1793984212661.3,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984198379.591,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984203346.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574,
+      "vol": 600
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "04421c4fc73f4960bfe842a231501cbf59ca1e20348af6e0ff4ec4b7f79331c7",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-07",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/history-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "fd2bef9657dc75739ce640d222e21c5fc6a689a082865f365d615c048ae83e60"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "stats-review",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:57:30.179916+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "e1prs": [],
+      "end": 1793984212661.3,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984198379.591,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984203346.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574,
+      "vol": 600
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "04421c4fc73f4960bfe842a231501cbf59ca1e20348af6e0ff4ec4b7f79331c7",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-07",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/stats-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "fe1ae334916474e8c61bc28a63f1aaa9715dad0ada3a99767b1287e19af6c06c"
+    },
+    "result": "passed"
+  },
+  {
+    "phase": "home-review",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:58:06.068418+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "e1prs": [],
+      "end": 1793984212661.3,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984198379.591,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984203346.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574,
+      "vol": 600
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "04421c4fc73f4960bfe842a231501cbf59ca1e20348af6e0ff4ec4b7f79331c7",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-07",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/home-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "cd07554acb23d98c9ad8306125fc56f38876c20f72eab14e4a0643bd2df431f7"
+    },
+    "restartControl": "Official simctl terminate succeeded; XCTest must require .notRunning before relaunch",
+    "result": "passed"
+  },
+  {
+    "phase": "final-persisted",
+    "routineName": "i18n QA EN 8C17B302",
+    "observedAt": "2026-11-06T16:58:47.979651+00:00",
+    "routine": {
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0025",
+          "mode": "reps",
+          "note": "",
+          "reps": 10,
+          "sets": 3,
+          "side": false,
+          "subs": [],
+          "warmupSets": 0,
+          "weight": 20
+        }
+      ],
+      "id": "67734666-7440-4D06-9E10-3097A29464F9",
+      "name": "i18n QA EN 8C17B302",
+      "prog": "off"
+    },
+    "workout": {
+      "bw": null,
+      "d": "2026-11-07",
+      "e1prs": [],
+      "end": 1793984212661.3,
+      "entries": [
+        {
+          "id": "0025",
+          "planned": {
+            "reps": 10,
+            "sets": 3,
+            "weight": 20
+          },
+          "sets": [
+            {
+              "at": 1793984176096.208,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984198379.591,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            },
+            {
+              "at": 1793984203346.392,
+              "done": true,
+              "mode": "reps",
+              "r": 10,
+              "w": 20
+            }
+          ],
+          "target": {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          },
+          "topW": 20
+        }
+      ],
+      "id": "F02009EB-B92B-463B-B2BD-9D6E04267249",
+      "name": "i18n QA EN 8C17B302",
+      "prs": [
+        "0025"
+      ],
+      "routineId": "67734666-7440-4D06-9E10-3097A29464F9",
+      "routineIds": [
+        "67734666-7440-4D06-9E10-3097A29464F9"
+      ],
+      "start": 1793984162130.574,
+      "vol": 600
+    },
+    "selectedLanguage": "en",
+    "trainingFileSHA256": "04421c4fc73f4960bfe842a231501cbf59ca1e20348af6e0ff4ec4b7f79331c7",
+    "restDeadline": null,
+    "totalWorkouts": 1,
+    "totalRoutines": 1,
+    "exerciseWeights": {
+      "0025": {
+        "d": "2026-11-07",
+        "w": 20
+      }
+    },
+    "nativeSetTimer": null,
+    "screenshot": {
+      "file": "/tmp/opengym-i18n-20261106/full-flow-en/final-persisted.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "sha256": "edf403bd321f29e36b7281bdf0dc51783d28f4d58f6e8763835bab205a45d0df"
+    },
+    "result": "passed"
+  }
+]

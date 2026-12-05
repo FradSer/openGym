@@ -11,18 +11,19 @@ func homeIDs(_ value: JSONValue?) -> [String] { value?.array?.compactMap(\.strin
 /// Read-only port of queue.js done/pin/next and history.js effectiveRoutineIds, not a queue writer.
 enum HomeSchedule {
     static func routines(_ backup:OpenGymBackup?) -> [[String:JSONValue]] { homeObjects(backup?.raw["routines"]) }
+    /// queue.js queueOf / queueDone / queueRemaining: normalized ids, DONE RULE,
+    /// strict mode and the dated name clause are implemented in OpenGymCore.
     static func queueIDs(_ backup:OpenGymBackup?) -> [String] {
-        let valid = Set(routines(backup).compactMap {$0["id"]?.string}); var seen = Set<String>()
-        return homeIDs(backup?.raw["queue"]?.object?["ids"]).filter { valid.contains($0) && seen.insert($0).inserted }
+        WorkoutFlow.queueOf(backup?.raw ?? [:])?.ids ?? []
     }
     static func done(_ id:String,_ backup:OpenGymBackup?) -> Bool {
-        guard let q = backup?.raw["queue"]?.object, let since = q["since"]?.number else { return false }
-        let starts = q["startsOn"]?.string ?? homeDay(Date(timeIntervalSince1970:since/1000))
-        let name = routines(backup).first {$0["id"]?.string == id}?["name"]?.string
-        return (backup?.workouts ?? []).contains { w in
-            let ids = homeIDs(w.raw["routineIds"] ?? w.raw["routineId"])
-            return ids.contains(id) && ((w.start ?? 0) >= since || (q["strict"]?.bool != true && w.date >= starts && name.map { w.name.components(separatedBy:" + ").contains($0) } == true))
-        }
+        WorkoutFlow.queueDone(backup?.raw ?? [:]).contains(id)
+    }
+    static func queueView(_ backup:OpenGymBackup?, today:String?=nil) -> WorkoutFlow.QueueView? {
+        WorkoutFlow.queueView(backup?.raw ?? [:], today:today ?? homeDay(Date()))
+    }
+    static func weekTally(_ backup:OpenGymBackup?, today:String?=nil) -> (done:Int,planned:Int) {
+        WorkoutFlow.weekTally(backup?.raw ?? [:], today:today ?? homeDay(Date()))
     }
     static func effective(_ backup:OpenGymBackup?,date:Date,today:Date=Date()) -> [String] {
         let iso = homeDay(date), todayISO = homeDay(today)
@@ -35,10 +36,12 @@ enum HomeSchedule {
         if let override, !isPin, known.contains(override) { return [override] }
         let weekday = String(Calendar(identifier:.gregorian).component(.weekday,from:date)-1)
         var own = homeIDs(raw["week"]?.object?[weekday]).filter {known.contains($0)}
-        let q = raw["queue"]?.object ?? [:]
-        let starts = q["startsOn"]?.string ?? homeDay(Date(timeIntervalSince1970:(q["since"]?.number ?? 0)/1000))
+        let q = WorkoutFlow.queueOf(raw)
+        let starts = q?.startsOn ?? homeDay(Date(timeIntervalSince1970:(raw["queue"]?.object?["since"]?.number ?? 0)/1000))
         let on = max(todayISO,starts)
         var next: String?
+        // A per-date pin names a session on its own day even in strict mode; the
+        // strict flag only disables the dated *name* clause for DONE RULE.
         if let override, isPin, remaining.contains(override) { next = override }
         else if iso == on {
             let pins = plan.compactMap { day,value -> (String,String)? in guard day >= todayISO, let id = value.string, remaining.contains(id) else {return nil};return(day,id) }.sorted {$0.0 < $1.0}

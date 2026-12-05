@@ -5,6 +5,7 @@ import CoreTransferable
 import UniformTypeIdentifiers
 import AVKit
 import ImageIO
+import CoreGraphics
 import OpenGymCore
 
 
@@ -13,9 +14,9 @@ struct NativeSelectedPhoto:Transferable {
     static var transferRepresentation:some TransferRepresentation {
         FileRepresentation(importedContentType:.image) {received in
             let values=try received.file.resourceValues(forKeys:[.fileSizeKey,.isRegularFileKey])
-            guard values.isRegularFile==true,let size=values.fileSize,size>0,size<=LocalMediaLibrary.maxBytes else{throw GymError.invalidInput("照片文件超过50MiB或不是普通文件")}
+            guard values.isRegularFile==true,let size=values.fileSize,size>0,size<=LocalMediaLibrary.maxBytes else{throw GymError.invalidInput(NativeLocalization.string("照片文件超过50MiB或不是普通文件"))}
             let bytes=try LocalMediaLibrary.readBounded(received.file,limit:LocalMediaLibrary.maxBytes)
-            guard bytes.count<=LocalMediaLibrary.maxBytes else{throw GymError.invalidInput("照片文件读取时变大")}
+            guard bytes.count<=LocalMediaLibrary.maxBytes else{throw GymError.invalidInput(NativeLocalization.string("照片文件读取时变大"))}
             return NativeSelectedPhoto(data:bytes)
         }
     }
@@ -23,16 +24,16 @@ struct NativeSelectedPhoto:Transferable {
 
 struct NativeWorkoutMediaView:View {
     let workoutID:String
-    var body:some View{NativeLocalMediaView(owner:"workout:"+workoutID).navigationTitle("训练照片与视频")}
+    var body:some View{NativeLocalMediaView(owner:"workout:"+workoutID).nativeNavigationTitle("训练照片与视频")}
 }
 struct NativeExerciseMediaView:View {
     let exerciseID:String
-    var body:some View{NativeLocalMediaView(owner:"exercise:"+exerciseID).navigationTitle("自定义动作媒体")}
+    var body:some View{NativeLocalMediaView(owner:"exercise:"+exerciseID).nativeNavigationTitle("自定义动作媒体")}
 }
 
 /// Local-only renderer/editor. Existing upstream media stays untouched and is never downloaded.
 private struct NativeLocalMediaView:View {
-    @EnvironmentObject private var store:TrainingStore
+    @Environment(TrainingStore.self) private var store
     let owner:String
     @State private var library:LocalMediaLibrary?
     @State private var items:[LocalMediaItem]=[]
@@ -77,15 +78,21 @@ private struct NativeLocalMediaView:View {
                         Button{viewing=item}label:{
                             HStack {
                                 LocalMediaThumbnail(library:library,item:item).frame(width:84,height:84).clipped()
-                                VStack(alignment:.leading){Text(item.kind=="video" ? "视频":"照片");if items.first?.id==item.id{Text("封面").font(.caption)};Text(item.caption.isEmpty ? "点按预览":item.caption).lineLimit(2).font(.caption)}
+                                VStack(alignment:.leading){Text(LocalizedStringKey(item.kind=="video" ? "视频":"照片"));if items.first?.id==item.id{Text("封面").font(.caption)};Text(item.caption.isEmpty ? NativeLocalization.lookup("点按预览"):item.caption).lineLimit(2).font(.caption)}
                                 Spacer();Image(systemName:"chevron.right")
                             }
                         }.buttonStyle(.plain)
-                        HStack {
-                            Button("设为封面"){run{try $0.setCover(id:item.id)}}.disabled(items.first?.id==item.id || busy)
-                            Button("替换"){replacing=item.id;importing=true}.disabled(busy || !ownerExists)
-                            Button("移除",role:.destructive){deleting=item}.disabled(busy)
-                        }.font(.caption)
+                        NativeActionRow {
+                            Button {run{try $0.setCover(id:item.id)}} label: {
+                                Text("设为封面").nativeActionTarget()
+                            }.disabled(items.first?.id==item.id || busy)
+                            Button {replacing=item.id;importing=true} label: {
+                                Text("替换").nativeActionTarget()
+                            }.disabled(busy || !ownerExists)
+                            Button(role:.destructive) {deleting=item} label: {
+                                Text("移除").nativeActionTarget()
+                            }.disabled(busy)
+                        }.buttonStyle(.borderless)
                     }
                 }
                 if ownerExists && hasRoom {
@@ -100,13 +107,13 @@ private struct NativeLocalMediaView:View {
         .task{open();guideURL=store.backup?.raw["customEx"]?.array?.first(where:{$0.object?["id"]?.string==ownerID})?.object?["url"]?.string ?? ""}
         .onAppear{active=true}
         .onDisappear{active=false;operationID=UUID();operation?.cancel();operation=nil;busy=false}
-        .onChange(of:photo){_,item in guard let item else{return};operation?.cancel();let ticket=UUID();operationID=ticket;busy=true;operation=Task{defer{if operationID==ticket{busy=false;photo=nil}};do{guard let selected=try await item.loadTransferable(type:NativeSelectedPhoto.self) else{throw GymError.invalidInput("照片读取失败")};try Task.checkCancellation();guard active else{return};try saveImage(selected.data,replacing:nil)}catch{if !Task.isCancelled{self.error=error.localizedDescription}}}}
+        .onChange(of:photo){_,item in guard let item else{return};operation?.cancel();let ticket=UUID();operationID=ticket;busy=true;operation=Task{defer{if operationID==ticket{busy=false;photo=nil}};do{guard let selected=try await item.loadTransferable(type:NativeSelectedPhoto.self) else{throw GymError.invalidInput(NativeLocalization.string("照片读取失败"))};try Task.checkCancellation();guard active else{return};try saveImage(selected.data,replacing:nil)}catch{if !Task.isCancelled{self.error=NativeLocalization.error(error)}}}}
         .fileImporter(isPresented:$importing,allowedContentTypes:[.image,.movie],allowsMultipleSelection:false){result in
             guard active else{return}
             let replace=replacing;replacing=nil
             switch result {
-            case .success(let urls):guard let url=urls.first else{return};operation?.cancel();let ticket=UUID();operationID=ticket;busy=true;operation=Task{defer{if operationID==ticket{busy=false}};do{try await ingest(url,replacing:replace)}catch{if !Task.isCancelled{self.error=error.localizedDescription}}}
-            case .failure(let failure):error=failure.localizedDescription
+            case .success(let urls):guard let url=urls.first else{return};operation?.cancel();let ticket=UUID();operationID=ticket;busy=true;operation=Task{defer{if operationID==ticket{busy=false}};do{try await ingest(url,replacing:replace)}catch{if !Task.isCancelled{self.error=NativeLocalization.error(error)}}}
+            case .failure(let failure):error=NativeLocalization.error(failure)
             }
         }
         .sheet(item:$viewing){item in NavigationStack{LocalMediaViewer(library:library,item:item){caption in run{try $0.setCaption(id:item.id,text:caption)}}}}
@@ -117,35 +124,35 @@ private struct NativeLocalMediaView:View {
     }
     private func saveGuide(){
         let text=guideURL.trimmingCharacters(in:.whitespacesAndNewlines)
-        guard text.isEmpty || (text.count<=2048 && URL(string:text)?.scheme=="https" && URL(string:text)?.host != nil && URL(string:text)?.user==nil && URL(string:text)?.password==nil) else{error="请输入不带账号密码的HTTPS链接";return}
-        guard var current=store.backup?.raw["customEx"]?.array?.first(where:{$0.object?["id"]?.string==ownerID})?.object else{error="动作已不存在";return}
+        guard text.isEmpty || (text.count<=2048 && URL(string:text)?.scheme=="https" && URL(string:text)?.host != nil && URL(string:text)?.user==nil && URL(string:text)?.password==nil) else{error=NativeLocalization.string("请输入不带账号密码的HTTPS链接");return}
+        guard var current=store.backup?.raw["customEx"]?.array?.first(where:{$0.object?["id"]?.string==ownerID})?.object else{error=NativeLocalization.string("动作已不存在");return}
         if text.isEmpty{current.removeValue(forKey:"url")}else{current["url"] = .string(text)}
         if store.perform({try $0.upsert(collection:"customEx",item:current)}){guideURL=text;error=nil}
     }
-    private func open(){do{var root=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("OpenGymNative/LocalMedia",isDirectory:true);let opened=try LocalMediaLibrary(directory:root);var policy=URLResourceValues();policy.isExcludedFromBackup=true;try root.setResourceValues(policy);library=opened;reload()}catch{self.error=error.localizedDescription}}
+    private func open(){do{var root=URL.applicationSupportDirectory.appending(path: "OpenGymNative/LocalMedia", directoryHint: .isDirectory);let opened=try LocalMediaLibrary(directory:root);var policy=URLResourceValues();policy.isExcludedFromBackup=true;try root.setResourceValues(policy);library=opened;reload()}catch{self.error=NativeLocalization.error(error)}}
     private func reload(){items=library?.list(owner:owner) ?? []}
-    @discardableResult private func run(_ body:(LocalMediaLibrary)throws->Void)->Bool{guard let library else{return false};do{try body(library);reload();error=nil;return true}catch{self.error=error.localizedDescription;return false}}
+    @discardableResult private func run(_ body:(LocalMediaLibrary)throws->Void)->Bool{guard let library else{return false};do{try body(library);reload();error=nil;return true}catch{self.error=NativeLocalization.error(error);return false}}
     private func saveImage(_ bytes:Data,replacing:String?)throws {
         let jpeg=try NativePhotoCodec.jpeg(bytes);try Task.checkCancellation()
-        guard ownerExists,let library else{throw GymError.invalidInput("对应记录已不存在或媒体库未就绪")}
+        guard ownerExists,let library else{throw GymError.invalidInput(NativeLocalization.string("对应记录已不存在或媒体库未就绪"))}
         try library.add(owner:owner,data:jpeg,kind:"image",replacing:replacing);reload();error=nil
     }
     private func ingest(_ url:URL,replacing:String?)async throws {
         let accessed=url.startAccessingSecurityScopedResource();defer{if accessed{url.stopAccessingSecurityScopedResource()}}
         let attrs=try url.resourceValues(forKeys:[.fileSizeKey,.isRegularFileKey,.contentTypeKey])
-        guard attrs.isRegularFile==true,let size=attrs.fileSize,size>0,size<=LocalMediaLibrary.maxBytes else{throw GymError.invalidInput("文件须为普通文件且不超过50MiB")}
+        guard attrs.isRegularFile==true,let size=attrs.fileSize,size>0,size<=LocalMediaLibrary.maxBytes else{throw GymError.invalidInput(NativeLocalization.string("文件须为普通文件且不超过50MiB"))}
         let data=try LocalMediaLibrary.readBounded(url,limit:LocalMediaLibrary.maxBytes);try Task.checkCancellation()
         if attrs.contentType?.conforms(to:.image)==true {try saveImage(data,replacing:replacing);return}
-        guard data.count>=12,String(data:data.subdata(in:4..<8),encoding:.ascii)=="ftyp" else{throw GymError.invalidInput("仅接受MP4/MOV视频")}
-        let temporary=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".mp4")
+        guard data.count>=12,String(data:data.subdata(in:4..<8),encoding:.ascii)=="ftyp" else{throw GymError.invalidInput(NativeLocalization.string("仅接受MP4/MOV视频"))}
+        let temporary=URL.temporaryDirectory.appending(path: UUID().uuidString+".mp4")
         try data.write(to:temporary,options:.atomic);defer{try? FileManager.default.removeItem(at:temporary)}
         let asset=AVURLAsset(url:temporary)
         let duration=try await asset.load(.duration).seconds
-        guard duration.isFinite,duration>0,duration<=180 else{throw GymError.invalidInput("视频须不超过180秒")}
+        guard duration.isFinite,duration>0,duration<=180 else{throw GymError.invalidInput(NativeLocalization.string("视频须不超过180秒"))}
         let generator=AVAssetImageGenerator(asset:asset);generator.appliesPreferredTrackTransform=true;generator.maximumSize=CGSize(width:1024,height:1024)
         let frame=try await generator.image(at:.zero).image
-        guard let poster=UIImage(cgImage:frame).jpegData(compressionQuality:0.85) else{throw GymError.invalidInput("视频封面生成失败")}
-        try Task.checkCancellation();guard ownerExists,let library else{throw GymError.invalidInput("对应记录已不存在")}
+        guard let poster=NativeRender.jpeg(frame,quality:0.85) else{throw GymError.invalidInput(NativeLocalization.string("视频封面生成失败"))}
+        try Task.checkCancellation();guard ownerExists,let library else{throw GymError.invalidInput(NativeLocalization.string("对应记录已不存在"))}
         try library.add(owner:owner,data:data,kind:"video",poster:poster,duration:duration,replacing:replacing);reload();error=nil
     }
 }
@@ -165,11 +172,16 @@ private struct LocalMediaOwnerThumbnail:View {
     var body:some View {
         Group {
             if let item{LocalMediaThumbnail(library:library,item:item)}
-            else{Image(systemName:"photo").foregroundStyle(.secondary).accessibilityLabel("没有本机封面")}
+            else {
+                Image(systemName: owner.hasPrefix("workout:") ? "figure.strengthtraining.traditional" : "photo")
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(owner.hasPrefix("workout:") ? NativeHealthTone.training.color : Color.secondary)
+                    .accessibilityLabel("没有本机封面")
+            }
         }.task(id:owner) {
             item=nil;library=nil
             do {
-                let root=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:false).appendingPathComponent("OpenGymNative/LocalMedia",isDirectory:true)
+                let root=URL.applicationSupportDirectory.appending(path: "OpenGymNative/LocalMedia", directoryHint: .isDirectory)
                 guard FileManager.default.fileExists(atPath:root.path) else{return}
                 let opened=try LocalMediaLibrary(directory:root)
                 try Task.checkCancellation();library=opened;item=opened.list(owner:owner).first
@@ -180,15 +192,15 @@ private struct LocalMediaOwnerThumbnail:View {
 struct LocalMediaThumbnail:View {
     let library:LocalMediaLibrary?
     let item:LocalMediaItem
-    @State private var preview:UIImage?
+    @State private var preview:CGImage?
     var body:some View {
         Group {
-            if let preview{Image(uiImage:preview).resizable().scaledToFill().overlay(alignment:.bottomTrailing){if item.kind=="video"{Image(systemName:"play.circle.fill").foregroundStyle(.white).padding(4)}}}
+            if let preview{Image(decorative:preview,scale:1).resizable().scaledToFill().overlay(alignment:.bottomTrailing){if item.kind=="video"{Image(systemName:"play.circle.fill").foregroundStyle(.white).padding(4)}}}
             else{Image(systemName:item.kind=="video" ? "video.slash":"photo.badge.exclamationmark").resizable().scaledToFit().foregroundStyle(.secondary).padding()}
         }.task(id:item.id) {
             preview=nil
             guard let library,let url=try? library.url(for:item,poster:item.kind=="video") else{return}
-            let loaded=UIImage(contentsOfFile:url.path)
+            let loaded=NativeRender.cgImage(contentsOfFile:url.path)
             guard !Task.isCancelled else{return};preview=loaded
         }
     }
@@ -207,8 +219,10 @@ private struct LocalMediaViewer:View {
             else{LocalMediaThumbnail(library:library,item:item).scaledToFit()}
             TextField("说明（最多500字）",text:$caption,axis:.vertical).padding()
             if saveFailed{Text("保存失败，说明草稿仍保留；请关闭后查看错误或重试。").foregroundStyle(.red)}
-            Button("保存说明"){if saveCaption(caption){dismiss()}else{saveFailed=true}}.disabled(caption.count>500)
-        }.padding().navigationTitle("本机预览").toolbar{ToolbarItem(placement:.cancellationAction){Button("关闭"){dismiss()}}}
+            Button {if saveCaption(caption){dismiss()}else{saveFailed=true}} label: {
+                Text("保存说明").nativeActionTarget()
+            }.buttonStyle(.borderedProminent).disabled(caption.count>500)
+        }.padding().nativeNavigationTitle("本机预览").toolbar{ToolbarItem(placement:.cancellationAction){Button("关闭"){dismiss()}}}
         .onAppear{caption=item.caption;if item.kind=="video",let url=try? library?.url(for:item){player=AVPlayer(url:url)}}
         .onDisappear{player?.pause();player=nil}
     }
@@ -216,9 +230,9 @@ private struct LocalMediaViewer:View {
 
 enum NativePhotoCodec {
     static func jpeg(_ bytes:Data)throws->Data {
-        guard bytes.count<=LocalMediaLibrary.maxBytes,let source=CGImageSourceCreateWithData(bytes as CFData,nil),let props=CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString:Any],let width=props[kCGImagePropertyPixelWidth] as? NSNumber,let height=props[kCGImagePropertyPixelHeight] as? NSNumber,width.doubleValue>0,height.doubleValue>0,width.doubleValue*height.doubleValue<=40_000_000 else{throw GymError.invalidInput("图片无法识别或超过4000万像素")}
+        guard bytes.count<=LocalMediaLibrary.maxBytes,let source=CGImageSourceCreateWithData(bytes as CFData,nil),let props=CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString:Any],let width=props[kCGImagePropertyPixelWidth] as? NSNumber,let height=props[kCGImagePropertyPixelHeight] as? NSNumber,width.doubleValue>0,height.doubleValue>0,width.doubleValue*height.doubleValue<=40_000_000 else{throw GymError.invalidInput(NativeLocalization.string("图片无法识别或超过4000万像素"))}
         let options:[CFString:Any]=[kCGImageSourceCreateThumbnailFromImageAlways:true,kCGImageSourceThumbnailMaxPixelSize:2048,kCGImageSourceCreateThumbnailWithTransform:true]
-        guard let cg=CGImageSourceCreateThumbnailAtIndex(source,0,options as CFDictionary),let jpeg=UIImage(cgImage:cg).jpegData(compressionQuality:0.88) else{throw GymError.invalidInput("图片编码失败")}
+        guard let cg=CGImageSourceCreateThumbnailAtIndex(source,0,options as CFDictionary),let jpeg=NativeRender.jpeg(cg,quality:0.88) else{throw GymError.invalidInput(NativeLocalization.string("图片编码失败"))}
         return jpeg
     }
 }

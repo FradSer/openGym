@@ -1,0 +1,149 @@
+Attributes: Application, 0x113501400, pid: 84181, label: 'openGym Native'
+Element subtree:
+ →Application, 0x113501400, pid: 84181, label: 'openGym Native'
+    Window (Main), 0x113501540, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1135017c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x113502e40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x113502f80, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x1135030c0, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x113503200, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x113503340, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x1135035c0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x113503700, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x113503840, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x113503980, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x113503ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x113503c00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x113503d40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x113503e80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x113501680, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x113500140, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'i18n QA EN Verified C492F6A1'
+                              StaticText, 0x113500280, {{20.0, 37.7}, {240.7, 20.7}}, label: 'i18n QA EN Verified C492F6A1'
+                            Other, 0x1135003c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x113500500, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x113500640, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x113500a00, {{0.0, 0.0}, {466.0, 678.0}}
+                                    CollectionView, 0x113500780, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x1135008c0, {{-20.0, -1274.0}, {570.0, 1469.3}}
+                                      Other, 0x113503480, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x113500b40, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x113500c80, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Cell, 0x113500dc0, {{20.0, 82.0}, {362.0, 95.7}}
+                                        Other, 0x113500f00, {{20.0, 82.0}, {362.0, 95.7}}
+                                          Other, 0x1135012c0, {{20.0, 82.0}, {362.0, 95.7}}
+                                            Other, 0x113501040, {{20.0, 82.0}, {362.0, 95.7}}
+                                              Other, 0x113501180, {{20.0, 82.0}, {362.0, 95.7}}
+                                                Other, 0x113cfa440, {{20.0, 82.0}, {362.0, 95.7}}
+                                        Other, 0x113cfb200, {{20.0, 82.0}, {362.0, 95.7}}
+                                          Other, 0x113cf9680, {{20.0, 82.0}, {362.0, 95.7}}
+                                            Other, 0x113cf97c0, {{20.0, 82.0}, {362.0, 95.7}}
+                                              Image, 0x113cf9900, {{17.7, 79.3}, {100.7, 101.0}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                              Image, 0x113cf9a40, {{114.3, 100.3}, {19.7, 19.7}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                              StaticText, 0x113cf9b80, {{114.3, 100.3}, {150.3, 19.7}}, label: 'Completed sets'
+                                              StaticText, 0x113cf9cc0, {{112.0, 125.0}, {18.7, 33.7}}, label: '1'
+                                      Other, 0x113cf9e00, {{-20.0, 195.3}, {570.0, 266.3}}
+                                      Cell, 0x113cf9f40, {{20.0, 195.3}, {362.0, 46.0}}
+                                        Other, 0x113cfa080, {{20.0, 195.3}, {362.0, 46.0}}
+                                        Other, 0x113cfa1c0, {{20.0, 195.3}, {362.0, 46.0}}
+                                          Other, 0x113cfa300, {{20.0, 195.3}, {362.0, 46.0}}
+                                            Other, 0x113cfbac0, {{20.0, 195.3}, {362.0, 46.0}}
+                                              StaticText, 0x11361ca00, {{20.0, 195.3}, {362.0, 46.0}}, label: 'Rest'
+                                              Image, 0x11361cb40, {{40.0, 205.3}, {26.0, 26.0}}, identifier: 'timer', label: 'Timer'
+                                      Cell, 0x11361cc80, {{20.0, 241.3}, {362.0, 52.3}}
+                                        Other, 0x11361cdc0, {{20.0, 241.3}, {362.0, 52.3}}
+                                          Other, 0x11361cf00, {{20.0, 241.3}, {362.0, 52.3}}
+                                        Other, 0x11361d040, {{20.0, 241.3}, {362.0, 52.3}}
+                                          Other, 0x11361d180, {{20.0, 241.3}, {362.0, 52.3}}
+                                            Other, 0x11361d2c0, {{20.0, 241.3}, {362.0, 52.3}}
+                                              StaticText, 0x11361d400, {{20.0, 241.3}, {362.0, 52.3}}, label: 'Rest, 72 sec'
+                                              StaticText, 0x11361d7c0, {{40.0, 257.3}, {34.0, 20.3}}, label: 'Rest'
+                                      Cell, 0x11361f340, {{20.0, 293.7}, {362.0, 74.0}}
+                                        Other, 0x11361f5c0, {{20.0, 293.7}, {362.0, 74.0}}
+                                          Other, 0x11361f700, {{20.0, 293.7}, {362.0, 74.0}}
+                                        Other, 0x11361f840, {{20.0, 293.7}, {362.0, 74.0}}
+                                          Other, 0x11361f980, {{20.0, 293.7}, {362.0, 74.0}}
+                                            Other, 0x11361fac0, {{20.0, 293.7}, {362.0, 74.0}}
+                                              Other, 0x11361fc00, {{40.0, 308.7}, {226.7, 44.0}}
+                                                Button, 0x11361fd40, {{40.0, 308.7}, {96.7, 44.0}}, label: 'Set rest time'
+                                                Button, 0x11361fe80, {{148.7, 308.7}, {62.0, 44.0}}, label: '+30 sec'
+                                                Button, 0x11361f480, {{222.7, 308.7}, {44.0, 44.0}}, label: 'Skip'
+                                      Other, 0x11361c000, {{40.0, 292.7}, {322.0, 1.0}}
+                                      Cell, 0x11361c140, {{20.0, 367.7}, {362.0, 76.3}}
+                                        Other, 0x11361c3c0, {{20.0, 367.7}, {362.0, 76.3}}
+                                          Other, 0x11361c280, {{20.0, 367.7}, {362.0, 76.3}}
+                                        Other, 0x11361c500, {{20.0, 367.7}, {362.0, 76.3}}
+                                          Other, 0x11361c8c0, {{20.0, 367.7}, {362.0, 76.3}}
+                                            Other, 0x11361c780, {{20.0, 367.7}, {362.0, 76.3}}
+                                              StaticText, 0x113cfc000, {{20.0, 367.7}, {362.0, 76.3}}, label: 'An in-app alert appears when rest ends; the screen does not flash. Alerts are not guaranteed while locked or in the background. Skipping does not complete any set.'
+                                      Other, 0x113cfc140, {{40.0, 366.7}, {322.0, 1.0}}
+                                      Other, 0x113cfc280, {{-20.0, 461.3}, {570.0, 392.3}}
+                                      Cell, 0x113cfc3c0, {{20.0, 461.3}, {362.0, 46.0}}
+                                        Other, 0x113cfc500, {{20.0, 461.3}, {362.0, 46.0}}
+                                        Other, 0x113cfc640, {{20.0, 461.3}, {362.0, 46.0}}
+                                          Other, 0x113cfc780, {{20.0, 461.3}, {362.0, 46.0}}
+                                            Other, 0x113cfc8c0, {{20.0, 461.3}, {362.0, 46.0}}
+                                              StaticText, 0x113cfca00, {{20.0, 461.3}, {362.0, 46.0}}, label: 'barbell bench press'
+                                              Image, 0x113cfcb40, {{40.0, 471.3}, {26.0, 26.0}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                      Cell, 0x113cfcc80, {{20.0, 507.3}, {362.0, 74.7}}
+                                        Other, 0x113cfcdc0, {{20.0, 507.3}, {362.0, 74.7}}
+                                          Other, 0x113cfcf00, {{20.0, 507.3}, {362.0, 74.7}}
+                                        Other, 0x113cfd040, {{20.0, 507.3}, {362.0, 74.7}}
+                                          Other, 0x113cfd180, {{20.0, 507.3}, {362.0, 74.7}}
+                                            Other, 0x113cfd2c0, {{20.0, 507.3}, {362.0, 74.7}}
+                                              Button, 0x113cfd400, {{41.7, 522.3}, {171.7, 44.7}}, label: 'Set 1, 20 kg × 10 reps'
+                                                StaticText, 0x113cfd540, {{75.3, 522.3}, {39.0, 20.3}}, label: 'Set 1'
+                                                Image, 0x113cfd680, {{41.7, 534.7}, {20.0, 20.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                                Image, 0x113cfd7c0, {{206.3, 538.7}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                StaticText, 0x113cfd900, {{75.3, 546.7}, {117.3, 20.3}}, label: '20 kg × 10 reps'
+                                              Button, 0x113cfda40, {{231.7, 522.7}, {130.3, 44.0}}, label: 'Undo completion'
+                                      Cell, 0x113cfdb80, {{20.0, 582.0}, {362.0, 74.7}}
+                                        Other, 0x113cfdcc0, {{20.0, 582.0}, {362.0, 74.7}}
+                                          Other, 0x113cfde00, {{20.0, 582.0}, {362.0, 74.7}}
+                                        Other, 0x113cfdf40, {{20.0, 582.0}, {362.0, 74.7}}
+                                          Other, 0x113cfe080, {{20.0, 582.0}, {362.0, 74.7}}
+                                            Other, 0x113cfe1c0, {{20.0, 582.0}, {362.0, 74.7}}
+                                              Button, 0x113cfe300, {{41.7, 597.0}, {228.0, 44.7}}, label: 'Set 2, 20 kg × 10 reps'
+                                                StaticText, 0x113cfe440, {{75.3, 597.0}, {41.3, 20.3}}, label: 'Set 2'
+                                                Image, 0x113cfe580, {{41.7, 609.3}, {20.0, 20.0}}, identifier: 'circle', label: 'Circle'
+                                                Image, 0x113cfe6c0, {{262.7, 613.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                StaticText, 0x113cfe800, {{75.3, 621.3}, {117.3, 20.3}}, label: '20 kg × 10 reps'
+                                              Button, 0x113cfe940, {{288.0, 597.3}, {74.0, 44.0}}, label: 'Complete'
+                                      Other, 0x113cfea80, {{75.3, 581.0}, {286.7, 1.0}}
+                                      Cell, 0x113cfebc0, {{20.0, 656.7}, {362.0, 74.7}}
+                                        Other, 0x113cfed00, {{20.0, 656.7}, {362.0, 74.7}}
+                                          Other, 0x113cfee40, {{20.0, 656.7}, {362.0, 74.7}}
+                                        Other, 0x113cfef80, {{20.0, 656.7}, {362.0, 74.7}}
+                                          Other, 0x113cff0c0, {{20.0, 656.7}, {362.0, 74.7}}
+                                            Other, 0x113cff200, {{20.0, 656.7}, {362.0, 74.7}}
+                                              Button, 0x113cff340, {{41.7, 671.7}, {228.0, 44.7}}, label: 'Set 3, 20 kg × 10 reps'
+                                                StaticText, 0x113cff480, {{75.3, 671.7}, {41.7, 20.3}}, label: 'Set 3'
+                                                Image, 0x113cff5c0, {{41.7, 684.0}, {20.0, 20.0}}, identifier: 'circle', label: 'Circle'
+                                                Image, 0x113cff700, {{262.7, 688.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                                StaticText, 0x113cff840, {{75.3, 696.0}, {117.3, 20.3}}, label: '20 kg × 10 reps'
+                                              Button, 0x113cff980, {{288.0, 672.0}, {74.0, 44.0}}, label: 'Complete'
+                                      Other, 0x113cffac0, {{75.3, 655.7}, {286.7, 1.0}}
+                                      Other, 0x113cffc00, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 3页', value: 0%
+                                        Other, 0x113cffd40, {{460.0, 85.0}, {3.0, 256.0}}
+                                      Other, 0x113cffe80, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 3页', value: 0%
+                                        Other, 0x113d5c000, {{460.0, 85.0}, {3.0, 256.0}}
+                Other, 0x113d5c140, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x113d5c280, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x113d5c3c0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x113d5c500, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x113d5c640, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x113d5c780, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x113d5c8c0, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x113d5ca00, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x113d5cb40, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x113d5cc80, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x113d5cdc0, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                  Other, 0x113d5cf00, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x113d5d040, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x113d5d180, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x113501400, pid: 84181, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x113d5d2c0, pid: 84181, label: 'openGym Native'
+  }

@@ -1,41 +1,47 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SwiftUI
-import Combine
-import UIKit
+import Observation
 import UniformTypeIdentifiers
 import OpenGymCore
 
 @main
 struct OpenGymNativeApp: App {
-    @StateObject private var store = TrainingStore()
+    @State private var store = TrainingStore()
     var body: some Scene {
-        WindowGroup { NativeRootView().environmentObject(store).environment(\.locale,NativeLocalization.locale(store.backup?.raw["lang"]?.string)) }
+        WindowGroup {
+            NativeRootView()
+                .environment(store)
+                .environment(\.locale,NativeLocalization.locale(store.backup?.raw["lang"]?.string))
+                .duoCoverAccessory()
+        }
     }
 }
 
 /// UI state changes only after the repository has persisted the operation.
 @MainActor
-final class TrainingStore: ObservableObject {
-    @Published private(set) var backup: OpenGymBackup?
-    @Published var error: String?
-    @Published var saveNotice:UUID?
-    @Published private(set) var ready = false
-    private(set) var repository: WorkoutRepository?
+@Observable
+final class TrainingStore {
+    private(set) var backup: OpenGymBackup?
+    var error: String?
+    var saveNotice:UUID?
+    private(set) var ready = false
+    @ObservationIgnored private(set) var repository: WorkoutRepository?
 
     init() { reload() }
 
     func reload() {
+        NativeLocalization.configure(language: backup?.raw["lang"]?.string)
         do {
-            let directory = try FileManager.default.url(for: .applicationSupportDirectory,
-                in: .userDomainMask, appropriateFor: nil, create: true)
-                .appendingPathComponent("OpenGymNative", isDirectory: true)
+            let directory = URL.applicationSupportDirectory
+                .appending(path: "OpenGymNative", directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            repository = try WorkoutRepository(fileURL: directory.appendingPathComponent("training.json"))
+            repository = try WorkoutRepository(fileURL: directory.appending(path: "training.json"))
             backup = repository?.state.backup
+            NativeLocalization.configure(language: backup?.raw["lang"]?.string)
             ready = true
         } catch {
             ready = false
-            self.error = "无法读取本地训练数据。原文件未被重置。\n\(error.localizedDescription)"
+            self.error = NativeLocalization.string("无法读取本地训练数据。原文件未被重置。\n\(NativeLocalization.error(error))")
         }
     }
 
@@ -45,10 +51,11 @@ final class TrainingStore: ObservableObject {
         do {
             try operation(repository)
             backup = repository.state.backup
+            NativeLocalization.configure(language: backup?.raw["lang"]?.string)
             saveNotice=UUID()
             return true
         } catch {
-            self.error = error.localizedDescription
+            self.error = NativeLocalization.error(error)
             return false
         }
     }
@@ -75,12 +82,17 @@ struct BackupFile: FileDocument {
 }
 
 struct TrainingHome: View {
-    @EnvironmentObject private var store: TrainingStore
-    @State private var selectedTab = 0
+    private enum Destination: Hashable { case today, plans, progress, exercises, settings }
+    @Environment(TrainingStore.self) private var store
+    @State private var selectedTab = Destination.today
     @State private var showSettings = false
     @State private var showStartWorkout = false
     @State private var showActiveWorkout = false
-    @State private var plannedRoutineIDs: [String] = []
+    /// Width of the active fold/camera reserved region. The system supplies the
+    /// fold geometry; only a standard `safeAreaPadding` is applied. No pose or
+    /// device-model branch exists, so folding keeps every tab and navigation
+    /// stack because `selectedTab` lives outside any conditional.
+    @State private var reservedRegionWidth: CGFloat = 0
     private var colorScheme: ColorScheme? {
         switch store.backup?.raw["theme"]?.string { case "dark": return .dark; case "light": return .light; default: return nil }
     }
@@ -95,53 +107,49 @@ struct TrainingHome: View {
         default: return .blue
         }
     }
-    var body: some View {
+    @ViewBuilder private var compactLayout: some View {
         TabView(selection: $selectedTab) {
             NavigationStack {
                 HomeDashboardView(showSettings: $showSettings, showStartWorkout: $showStartWorkout, showActiveWorkout: $showActiveWorkout)
             }
-            .tabItem { Label("Home", systemImage: "house") }
-            .tag(0)
+            .tabItem { Label("app.tab.today", systemImage: "house.fill") }
+            .tag(Destination.today)
 
             NavigationStack {
                 PlansView()
             }
-            .tabItem { Label("Plan", systemImage: "calendar") }
-            .tag(1)
-
-            Color.clear
-                .tabItem { Label("Start", systemImage: "play.circle.fill") }
-                .tag(2)
+            .tabItem { Label("app.tab.plans", systemImage: "calendar") }
+            .tag(Destination.plans)
 
             NavigationStack {
-                NativeStatsView(store: store)
+                NativeProgressHub(store: store)
             }
-            .tabItem { Label("Stats", systemImage: "chart.bar") }
-            .tag(3)
+            .tabItem { Label("app.tab.progress", systemImage: "chart.xyaxis.line") }
+            .tag(Destination.progress)
 
             NavigationStack {
                 ExerciseLibraryView()
             }
-            .tabItem { Label("Exercises", systemImage: "dumbbell") }
-            .tag(4)
-        }
-        .onChange(of: selectedTab) { oldTab, newTab in
-            if newTab == 2 {
-                selectedTab = oldTab == 2 ? 0 : oldTab
-                if store.backup?.active != nil {
-                    showActiveWorkout = true
-                } else {
-                    let planned = HomeSchedule.effective(store.backup, date: Date())
-                    if planned.isEmpty {
-                        showStartWorkout = true
-                    } else if store.backup?.raw["weighIn"]?.bool == false {
-                        if store.perform({ try $0.startRoutines(ids: planned) }) { showActiveWorkout = true }
-                    } else {
-                        plannedRoutineIDs = planned
-                    }
-                }
+            .tabItem { Label("app.tab.exercises", systemImage: "dumbbell.fill") }
+            .tag(Destination.exercises)
+
+            NavigationStack {
+                NativeSettingsView(store: store)
             }
+            .tabItem { Label("app.tab.settings", systemImage: "gearshape.fill") }
+            .tag(Destination.settings)
         }
+    }
+
+    /// A single system `TabView` in every pose, matching the zero-Duo-code
+    /// `DuoReference` app. The system docks the tab bar on the vertical edge,
+    /// insets content from the hinge, and keeps navigation state across folding.
+    /// There is no pose branch, custom sidebar or split arrangement here.
+    var body: some View {
+        compactLayout
+        .duoSystemTabBar()
+        .duoReservedRegions(reservedRegionWidth)
+        .duoRegionReader(width: $reservedRegionWidth)
         .overlay(alignment: .top) { NativeSaveToast() }
         .preferredColorScheme(colorScheme)
         .tint(accent)
@@ -153,15 +161,6 @@ struct TrainingHome: View {
                             Button("完成") { showSettings = false }
                         }
                     }
-            }
-        }
-        .sheet(isPresented: Binding(get: { !plannedRoutineIDs.isEmpty }, set: { if !$0 { plannedRoutineIDs = [] } }), onDismiss: {
-            if store.backup?.active != nil { showActiveWorkout = true }
-        }) {
-            NativeSessionWeighIn { weight in
-                guard !plannedRoutineIDs.isEmpty, store.perform({ try $0.startRoutines(ids: plannedRoutineIDs, bodyweight: weight) }) else { return false }
-                plannedRoutineIDs = []
-                return true
             }
         }
         .sheet(isPresented: $showStartWorkout, onDismiss: {
@@ -176,12 +175,12 @@ struct TrainingHome: View {
         }
         .alert("操作未完成", isPresented: Binding(get: { store.error != nil }, set: { if !$0 { store.error = nil } })) {
             Button("好", role: .cancel) { store.error = nil }
-        } message: { Text(store.error ?? "请重试") }
+        } message: { Text(store.error.map { NativeLocalization.lookup($0) } ?? NativeLocalization.string("请重试")) }
     }
 }
 
 struct StartWorkoutView: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var exerciseIDs = ""
@@ -203,23 +202,21 @@ struct StartWorkoutView: View {
         NavigationStack {
             Form {
                 if let error = store.error {
-                    Section("操作未完成") { Text(error).foregroundStyle(.red) }
+                    Section("操作未完成") { Text(NativeLocalization.lookup(error)).foregroundStyle(.red) }
                 }
                 Section("训练") { TextField("训练名称", text: $name) }
-                Section {
-                    TextField("动作 ID，每行一个", text: $exerciseIDs, axis: .vertical)
-                        .lineLimit(3...8).textInputAutocapitalization(.never).autocorrectionDisabled()
-                } header: { Text("动作") } footer: {
-                    Text("从动作库选择，或输入原备份中的动作 ID。")
-                }
-                Section {
-                    Button("从动作库添加", systemImage: "magnifyingglass") { pickExercise = true }
+                Section("动作") {
                     ForEach(Array(ids.enumerated()), id: \.offset) { _, id in Text(ExerciseCatalogue.name(id, backup: store.backup)) }
-                    Text("每次操作保存成功后更新界面。可以关闭应用后继续。")
+                    Button("从动作库添加", systemImage: "magnifyingglass") { pickExercise = true }
+                    DisclosureGroup("workout.enterExerciseIDs") {
+                        TextField("动作 ID，每行一个", text: $exerciseIDs, axis: .vertical)
+                            .lineLimit(3...8).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        Text("从动作库选择，或输入原备份中的动作 ID。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
-                    .font(.footnote).foregroundStyle(.secondary)
             }
-            .navigationTitle("新训练").navigationBarTitleDisplayMode(.inline)
+            .nativeNavigationTitle("新训练").navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $pickExercise) {
                 WorkoutExercisePickerSheet { item in
                     if let id = item["id"]?.string { exerciseIDs += (exerciseIDs.isEmpty ? "" : "\n") + id }
@@ -240,7 +237,7 @@ struct StartWorkoutView: View {
 }
 
 struct ActiveWorkoutView: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var confirmFinish = false
     @State private var confirmCancel = false
@@ -266,34 +263,31 @@ struct ActiveWorkoutView: View {
                 ScrollViewReader { proxy in
                 List {
                     NativeSeasonDecoration(backup:store.backup,workout:true)
+                    Section {
+                        HStack(spacing: 16) {
+                            NativeHealthHero(systemName: "figure.strengthtraining.traditional", size: 56)
+                            NativeHealthMetric(title: "完成组数", value: workout.completedSetCount.formatted(), systemName: "checkmark.circle.fill")
+                        }
+                        .padding(.vertical, 4)
+                        .listRowBackground(NativeHealthCardBackground(tone: .training))
+                        .listRowSeparator(.hidden)
+                    }
                     SetTimerSection()
                     if store.backup?.raw["wc"]?.object?["exerciseChips"]?.bool == true {
                         NativeWorkoutChips(workout:workout,selected:selectedEntry){index in selectedEntry=index;withAnimation{proxy.scrollTo("entry-\(index)",anchor:.top)}}
                     }
                     if store.backup?.raw["wc"]?.object?["muscleMap"]?.bool == true {WorkoutMuscleOverview(workout:workout)}
-                    Section {
-                        NativeRestControls()
-                        NavigationLink("训练即时设置"){NativeWorkoutPreferences()}
-                        Picker("训练布局", selection: Binding(get: { workout.raw["workoutView"]?.string ?? store.backup?.raw["workoutView"]?.string ?? "list" }, set: { layout in _ = store.perform { try $0.setWorkoutLayout(layout) } })) {
-                            Text("卡片").tag("cards"); Text("列表").tag("list"); Text("紧凑").tag("compact")
+                    if store.remaining(at: .now) > 0 {
+                        Section { NativeRestControls() } header: {
+                            NativeHealthSectionLabel(title: "workout.rest", systemName: "timer", tone: .strength)
                         }
-                        Toggle("专注单个动作", isOn: $focus)
-                        if (focus || layout(workout) == "cards") && !workout.entries.isEmpty {
-                            Picker("当前动作", selection: $selectedEntry) {
-                                ForEach(Array(workout.entries.enumerated()), id: \.offset) { index, entry in
-                                    Text(ExerciseCatalogue.name(entry.id, backup: store.backup)).tag(index)
-                                }
-                            }
-                        }
-                    } footer: { Text("计时使用保存的截止时间；未实现后台提醒、Live Activity 和自动超级组推进。") }
-                    if !workout.entries.isEmpty {
+                    }
+                    if workout.entries.count > 1 {
                         Section {
-                            HStack {
-                                Button("上个动作"){move(-1,workout:workout);withAnimation{proxy.scrollTo("entry-\(selectedEntry)",anchor:.top)}}.disabled(selectedEntry==0)
-                                Spacer()
+                            NativeActionRow {
+                                Button {move(-1,workout:workout);withAnimation{proxy.scrollTo("entry-\(selectedEntry)",anchor:.top)}} label: {Text("上个动作").nativeActionTarget()}.disabled(selectedEntry==0)
                                 Text("\(selectedEntry+1) / \(workout.entries.count)").monospacedDigit()
-                                Spacer()
-                                Button("下个动作"){move(1,workout:workout);withAnimation{proxy.scrollTo("entry-\(selectedEntry)",anchor:.top)}}.disabled(selectedEntry>=workout.entries.count-1)
+                                Button {move(1,workout:workout);withAnimation{proxy.scrollTo("entry-\(selectedEntry)",anchor:.top)}} label: {Text("下个动作").nativeActionTarget()}.disabled(selectedEntry>=workout.entries.count-1)
                             }.buttonStyle(.borderless)
                             if focus || layout(workout) == "cards" {Text("左右滑动可切换动作；不会自动完成组或推进超级组。").font(.caption)}
                         }
@@ -309,41 +303,48 @@ struct ActiveWorkoutView: View {
                                 }
                                 if !collapsed {
                                 ForEach(Array(entry.sets.enumerated()), id: \.offset) { setIndex, set in
-                                    VStack(alignment: .leading, spacing: 8) {
-                                        HStack {
-                                            NavigationLink {
-                                                SetEditorView(entryIndex: entryIndex, setIndex: setIndex, initial: set.raw, target: entry.raw["target"]?.object ?? [:])
-                                            } label: {
-                                                VStack(alignment: .leading) {
-                                                    Text("第 \(setIndex + 1) 组")
-                                                    SetSummary(set: set, unit: store.backup?.unit ?? "kg", target: entry.raw["target"]?.object ?? [:])
-                                                }
-                                            }
-                                            if !set.done {
-                                                Button(set.raw["sides"] == nil ? "完成" : "双侧完成") {
-                                                    store.perform { try $0.completeActiveSet(entryIndex: entryIndex, setIndex: setIndex) }
-                                                }.buttonStyle(.borderless).frame(minHeight: 44)
-                                            } else {
-                                                Button("撤销完成"){_ = store.perform{try $0.uncompleteActiveSet(entryIndex:entryIndex,setIndex:setIndex)}}.buttonStyle(.borderless)
-                                            }
-                                            if !set.done, ["time","cardio"].contains(SetSemantics.mode(set.raw,target:entry.raw["target"]?.object ?? [:])) {
-                                                Button("开始计时"){_ = store.perform{try $0.beginSetTimer(entryIndex:entryIndex,setIndex:setIndex)}}.buttonStyle(.borderless)
-                                            }
-                                        }
-                                    }
+                                    ActiveWorkoutSetRow(entryIndex: entryIndex, setIndex: setIndex, set: set,
+                                                        target: entry.raw["target"]?.object ?? [:])
                                 }
                                 }
                                 NavigationLink("添加组") { SetEditorView(entryIndex: entryIndex, setIndex: nil, initial: ["mode": .string(SetSemantics.mode([:], target: entry.raw["target"]?.object ?? [:])), "w": .number(0), "r": .number(8)]) }
                                 NavigationLink("动作备注与排序") { ActiveEntryEditor(entryIndex: entryIndex) }
-                            } header: { Text(ExerciseCatalogue.name(entry.id, backup: store.backup)) }
+                            } header: {
+                                HStack(spacing: 8) {
+                                    NativeHealthIcon(systemName: "dumbbell.fill", tone: .strength, size: 26)
+                                    Text(ExerciseCatalogue.name(entry.id, backup: store.backup))
+                                        .font(.headline).foregroundStyle(.primary)
+                                }.textCase(nil)
+                            }
                             .id("entry-\(entryIndex)")
                         }
                     }
                     AddRoutineSection()
                     Section {
+                        DisclosureGroup("workout.displayOptions") {
+                            NavigationLink("训练即时设置"){NativeWorkoutPreferences()}
+                            Picker("训练布局", selection: Binding(get: { workout.raw["workoutView"]?.string ?? store.backup?.raw["workoutView"]?.string ?? "list" }, set: { layout in _ = store.perform { try $0.setWorkoutLayout(layout) } })) {
+                                Text("卡片").tag("cards"); Text("列表").tag("list"); Text("紧凑").tag("compact")
+                            }
+                            Toggle("专注单个动作", isOn: $focus)
+                            if (focus || layout(workout) == "cards") && !workout.entries.isEmpty {
+                                Picker("workout.currentExercise", selection: $selectedEntry) {
+                                    ForEach(Array(workout.entries.enumerated()), id: \.offset) { index, entry in Text(ExerciseCatalogue.name(entry.id, backup: store.backup)).tag(index) }
+                                }
+                            }
+                            NativeRestControls()
+                            Text("计时使用保存的截止时间；未实现后台提醒、Live Activity 和自动超级组推进。")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    Section {
                         Button("添加动作", systemImage: "plus") { showPicker = true }
                         Button("训练名称与备注") { editSession = true }
-                        Button("结束并保存训练") { confirmFinish = true }
+                        Button { confirmFinish = true } label: {
+                            Text("结束并保存训练").frame(maxWidth:.infinity,minHeight:44)
+                        }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("workout.finish")
                         Button("放弃这次训练", role: .destructive) { confirmCancel = true }
                     }
                 }
@@ -368,7 +369,10 @@ struct ActiveWorkoutView: View {
         .sheet(item: $completedWorkout, onDismiss: { dismiss() }) { workout in
             NavigationStack {
                 WorkoutCompletionView(workout: workout)
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { completedWorkout = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) {
+                        Button("app.action.done") { completedWorkout = nil }
+                            .accessibilityIdentifier("workout.summary.done")
+                    } }
             }
         }
         .confirmationDialog("结束这次训练？", isPresented: $confirmFinish, titleVisibility: .visible) {
@@ -388,6 +392,56 @@ struct ActiveWorkoutView: View {
     }
 }
 
+/// The editor remains the same navigation destination when large text moves actions below it.
+private struct ActiveWorkoutSetRow: View {
+    @Environment(TrainingStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let entryIndex: Int
+    let setIndex: Int
+    let set: WorkoutSet
+    let target: [String: JSONValue]
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 16))
+    }
+
+    var body: some View {
+        layout {
+            NavigationLink {
+                SetEditorView(entryIndex: entryIndex, setIndex: setIndex, initial: set.raw, target: target)
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: set.done ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(set.done ? Color.green : Color.secondary)
+                        .font(.title3).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("第 \(setIndex + 1) 组").font(.headline)
+                        SetSummary(set: set, unit: store.backup?.unit ?? "kg", target: target)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            if !set.done {
+                Button {
+                    _ = store.perform { try $0.completeActiveSet(entryIndex: entryIndex, setIndex: setIndex) }
+                } label: {Text(set.raw["sides"] == nil ? LocalizedStringKey("workout.set.complete") : LocalizedStringKey("双侧完成")).nativeActionTarget()}.buttonStyle(.borderless)
+            } else {
+                Button {
+                    _ = store.perform { try $0.uncompleteActiveSet(entryIndex: entryIndex, setIndex: setIndex) }
+                } label: {Text("workout.set.undo").nativeActionTarget()}.buttonStyle(.borderless)
+            }
+            if !set.done, ["time", "cardio"].contains(SetSemantics.mode(set.raw, target: target)) {
+                Button {
+                    _ = store.perform { try $0.beginSetTimer(entryIndex: entryIndex, setIndex: setIndex) }
+                } label: {Text("开始计时").nativeActionTarget()}.buttonStyle(.borderless)
+            }
+        }
+    }
+}
+
 struct SetSummary: View {
     let set: WorkoutSet
     let unit: String
@@ -397,7 +451,7 @@ struct SetSummary: View {
 }
 
 struct WorkoutReadView: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     let workout: Workout
     @Environment(\.dismiss) private var dismiss
     @State private var confirmDelete = false
@@ -409,24 +463,25 @@ struct WorkoutReadView: View {
     var body: some View {
         List {
             Section {
-                NavigationLink("分享训练卡片"){WorkoutShareView(workout:current)}
-                NavigationLink("本次训练照片与视频"){NativeWorkoutMediaView(workoutID:current.id)}
-                Button("编辑这次记录") { editHistory = true }
-                Button("重复这次训练") {if store.backup?.raw["weighIn"]?.bool == false{_ = repeatNow(nil)}else{weighing=true}}
-                    .disabled(store.backup?.active != nil)
-                Button("删除历史记录", role: .destructive) { confirmDelete = true }
-            }
-            Section {
+                VStack(alignment: .leading, spacing: 16) {
+                    NativeHealthHero(systemName: "figure.strengthtraining.traditional", size: 88)
+                        .frame(maxWidth: .infinity)
+                    Text(current.name).font(.title2.bold())
+                    NativeHealthMetric(title: "完成组数", value: current.completedSetCount.formatted(),
+                                       systemName: "checkmark.circle.fill")
+                }
+                .padding(.vertical, 8)
+                .listRowBackground(NativeHealthCardBackground(tone: .training))
+                .listRowSeparator(.hidden)
                 LabeledContent("日期", value: current.date)
-                LabeledContent("完成组数", value: "\(current.completedSetCount)")
                 if let start = current.start, let end = current.end, end >= start {
-                    LabeledContent("时长", value: "\(Int((end - start) / 60000)) 分钟")
+                    LabeledContent("时长", value: NativeLocalization.string("\(String(Int((end - start) / 60000))) 分钟"))
                 }
                 if let note = current.raw["note"]?.string, !note.isEmpty { Text(note) }
             }
             WorkoutMuscleOverview(workout:current)
             ForEach(Array(current.entries.enumerated()), id: \.offset) { _, entry in
-                Section(ExerciseCatalogue.name(entry.id, backup: store.backup)) {
+                Section {
                     if workout.raw["workoutView"]?.string != "compact", let note = entry.raw["note"]?.string, !note.isEmpty { Text(note).foregroundStyle(.secondary) }
                                 if let group = entry.raw["sg"]?.string, !group.isEmpty { Label("超级组："+group,systemImage:"link").font(.caption) }
                     ForEach(Array(entry.sets.enumerated()), id: \.offset) { index, set in
@@ -434,10 +489,29 @@ struct WorkoutReadView: View {
                             Text("\(index + 1)").foregroundStyle(.secondary).monospacedDigit()
                             SetSummary(set: set, unit: store.backup?.unit ?? "kg", target: entry.raw["target"]?.object ?? [:])
                             Spacer()
-                            if set.done { Image(systemName: "checkmark").accessibilityLabel("已完成") }
+                            if set.done { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).accessibilityLabel("已完成") }
                         }
                     }
+                } header: {
+                    HStack(spacing: 8) {
+                        NativeHealthIcon(systemName: "dumbbell.fill", tone: .strength, size: 26)
+                        Text(ExerciseCatalogue.name(entry.id, backup: store.backup))
+                            .font(.headline).foregroundStyle(.primary)
+                    }.textCase(nil)
                 }
+            }
+            Section {
+                NavigationLink { WorkoutShareView(workout: current) } label: {
+                    Label("分享训练卡片", systemImage: "square.and.arrow.up")
+                }
+                NavigationLink { NativeWorkoutMediaView(workoutID: current.id) } label: {
+                    Label("本次训练照片与视频", systemImage: "photo.on.rectangle")
+                }
+                Button("编辑这次记录", systemImage: "square.and.pencil") { editHistory = true }
+                Button("重复这次训练", systemImage: "arrow.clockwise") {
+                    if store.backup?.raw["weighIn"]?.bool == false { _ = repeatNow(nil) } else { weighing = true }
+                }.disabled(store.backup?.active != nil)
+                Button("删除历史记录", role: .destructive) { confirmDelete = true }
             }
         }
         .navigationTitle(current.name).navigationBarTitleDisplayMode(.inline)

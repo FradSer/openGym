@@ -1,0 +1,16 @@
+device=iPhone 18 Pro (81B98F06-CC86-4149-9E99-D5A65E1BFE3E)
+language=zh-Hans locale=zh_CN
+onboarding: skip button not present (already completed)
+tabbar direct buttons: 'Home', 'Plan', 'Start', 'Stats', '更多'
+home: tapped tab 'Home'
+home: wrote /Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/iphone-2026-11-04/home.png (246473 bytes)
+plan: tapped tab 'Plan'
+plan: wrote /Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/iphone-2026-11-04/plan.png (252351 bytes)
+stats: tapped tab 'Stats'
+stats: wrote /Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/iphone-2026-11-04/stats.png (289315 bytes)
+exercises: selected via More list row 'Exercises'
+exercises: wrote /Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/iphone-2026-11-04/exercises.png (239217 bytes)
+history: selected via More list row 'History'
+history: wrote /Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/iphone-2026-11-04/history.png (192647 bytes)
+settings: selected via More list row 'Settings'
+settings: wrote /Users/FradSer/Developer/FradSer/openGym/native/iOS/screenshots/iphone-2026-11-04/settings.png (247155 bytes)

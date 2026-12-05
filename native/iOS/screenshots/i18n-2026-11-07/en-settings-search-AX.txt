@@ -1,0 +1,157 @@
+Attributes: Application, 0x10e9397c0, pid: 65636, label: 'openGym Native'
+Element subtree:
+ →Application, 0x10e9397c0, pid: 65636, label: 'openGym Native'
+    Window (Main), 0x10e93a080, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10e93bd40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10ea9af80, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10ea9b700, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x10ea992c0, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x10ea99180, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x10ea99540, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x10ea99680, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x10ea98b40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x10ea98c80, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x10ea98f00, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10ea9ad00, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10ea9bac0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10ea9bc00, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x10ea99a40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x10ea99cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x10ea9a580, {{0.0, 24.0}, {466.0, 112.0}}, identifier: 'Settings'
+                              StaticText, 0x10633b480, {{20.0, 31.0}, {110.3, 34.0}}, label: 'Settings'
+                              SearchField, 0x10633a1c0, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Search settings', placeholderValue: 'Search settings'
+                                Image, 0x10f8c83c0, {{32.0, 94.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: '搜索'
+                            Other, 0x10f8c8500, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x10f8c8000, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x10f8c8780, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10f8c8280, {{0.0, 0.0}, {466.0, 678.0}}
+                                    CollectionView, 0x10f8c88c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x10f8c8a00, {{-20.0, -1220.0}, {570.0, 1484.0}}
+                                      Other, 0x10f8c8b40, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x10f8c8140, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x10f8c8640, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Cell, 0x10fad8a00, {{20.0, 136.0}, {362.0, 110.3}}
+                                        Other, 0x10fad8b40, {{20.0, 136.0}, {362.0, 110.3}}
+                                          Other, 0x10fad8dc0, {{20.0, 136.0}, {362.0, 110.3}}
+                                            Other, 0x10fad8f00, {{20.0, 136.0}, {362.0, 110.3}}
+                                              Other, 0x10fad9040, {{20.0, 136.0}, {362.0, 110.3}}
+                                                Other, 0x10fad9180, {{20.0, 136.0}, {362.0, 110.3}}
+                                        Other, 0x10fad9400, {{20.0, 136.0}, {362.0, 110.3}}
+                                          Other, 0x10fad9540, {{20.0, 136.0}, {362.0, 110.3}}
+                                            Other, 0x10fad9680, {{20.0, 136.0}, {362.0, 110.3}}
+                                              Image, 0x10fad97c0, {{17.7, 140.7}, {100.7, 101.0}}, identifier: 'externaldrive.fill', label: 'External Hard Drive, Filled'
+                                              StaticText, 0x10fad9900, {{112.0, 139.0}, {167.3, 20.3}}, label: 'Stored on this device'
+                                              StaticText, 0x10fad9a40, {{112.0, 165.3}, {224.7, 78.0}}, label: 'Preferences are included in your backup. Server connections are optional and require an explicit action.'
+                                      Other, 0x10fad9b80, {{-20.0, 264.0}, {570.0, 375.7}}
+                                      Cell, 0x10fada1c0, {{20.0, 264.0}, {362.0, 46.0}}
+                                        Other, 0x10fada300, {{20.0, 264.0}, {362.0, 46.0}}
+                                        Other, 0x10fada440, {{20.0, 264.0}, {362.0, 46.0}}
+                                          Other, 0x10fada580, {{20.0, 264.0}, {362.0, 46.0}}
+                                            Other, 0x10fada6c0, {{20.0, 264.0}, {362.0, 46.0}}
+                                              StaticText, 0x10fadbc00, {{20.0, 264.0}, {362.0, 46.0}}, label: 'Training preferences'
+                                              Image, 0x10fadbe80, {{40.0, 274.0}, {26.0, 26.0}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                      Cell, 0x10fadbd40, {{20.0, 310.0}, {362.0, 78.0}}
+                                        Other, 0x10fadbac0, {{20.0, 310.0}, {362.0, 78.0}}
+                                          Other, 0x10fadad00, {{20.0, 310.0}, {362.0, 78.0}}
+                                        Other, 0x10fadb480, {{20.0, 310.0}, {362.0, 78.0}}
+                                          Other, 0x10fadb5c0, {{20.0, 310.0}, {362.0, 78.0}}
+                                            Other, 0x10fadb700, {{20.0, 310.0}, {362.0, 78.0}}
+                                              Button, 0x10fadb980, {{20.0, 310.0}, {362.0, 78.0}}, identifier: 'settings.page.workout', label: 'Workout'
+                                                Image, 0x10fadb840, {{40.0, 333.0}, {32.0, 32.0}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                                StaticText, 0x10fadae40, {{84.0, 338.8}, {64.3, 20.3}}, label: 'Workout'
+                                                Image, 0x10fadaf80, {{352.7, 343.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                      Cell, 0x10fadb0c0, {{20.0, 388.0}, {362.0, 78.0}}
+                                        Other, 0x10fadb200, {{20.0, 388.0}, {362.0, 78.0}}
+                                          Other, 0x10fadb340, {{20.0, 388.0}, {362.0, 78.0}}
+                                        Other, 0x10fadabc0, {{20.0, 388.0}, {362.0, 78.0}}
+                                          Other, 0x10fada940, {{20.0, 388.0}, {362.0, 78.0}}
+                                            Other, 0x10fadaa80, {{20.0, 388.0}, {362.0, 78.0}}
+                                              Button, 0x10fada800, {{20.0, 388.0}, {362.0, 78.0}}, identifier: 'settings.page.alerts', label: 'Timer alerts'
+                                                Image, 0x10fad9f40, {{40.0, 411.0}, {32.0, 32.0}}, identifier: 'speaker.wave.2', label: 'Volume High'
+                                                StaticText, 0x10fada080, {{84.0, 416.8}, {90.3, 20.3}}, label: 'Timer alerts'
+                                                Image, 0x10fad9cc0, {{352.7, 421.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                      Other, 0x10fad9e00, {{84.0, 387.0}, {278.0, 1.0}}
+                                      Cell, 0x10fad92c0, {{20.0, 466.0}, {362.0, 78.0}}
+                                        Other, 0x10fad8c80, {{20.0, 466.0}, {362.0, 78.0}}
+                                          Other, 0x10f78c000, {{20.0, 466.0}, {362.0, 78.0}}
+                                        Other, 0x10f78c140, {{20.0, 466.0}, {362.0, 78.0}}
+                                          Other, 0x10f78c280, {{20.0, 466.0}, {362.0, 78.0}}
+                                            Other, 0x10f78c3c0, {{20.0, 466.0}, {362.0, 78.0}}
+                                              Button, 0x10f78c500, {{20.0, 466.0}, {362.0, 78.0}}, identifier: 'settings.page.reminders', label: 'Workout reminders'
+                                                Image, 0x10f78c640, {{40.0, 489.0}, {32.0, 32.0}}, identifier: 'bell', label: 'Notifications'
+                                                StaticText, 0x10f78c780, {{84.0, 494.8}, {145.0, 20.3}}, label: 'Workout reminders'
+                                                Image, 0x10f78c8c0, {{352.7, 499.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                      Other, 0x10f78ca00, {{84.0, 465.0}, {278.0, 1.0}}
+                                      Cell, 0x10f78cb40, {{20.0, 544.0}, {362.0, 78.0}}
+                                        Other, 0x10f78cc80, {{20.0, 544.0}, {362.0, 78.0}}
+                                          Other, 0x10f78cdc0, {{20.0, 544.0}, {362.0, 78.0}}
+                                        Other, 0x10f78cf00, {{20.0, 544.0}, {362.0, 78.0}}
+                                          Other, 0x10f78d040, {{20.0, 544.0}, {362.0, 78.0}}
+                                            Other, 0x10f78d180, {{20.0, 544.0}, {362.0, 78.0}}
+                                              Button, 0x10f78d2c0, {{20.0, 544.0}, {362.0, 78.0}}, identifier: 'settings.page.advanced', label: 'Workout adjustments'
+                                                Image, 0x10f78d400, {{40.0, 567.0}, {32.0, 32.0}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                                StaticText, 0x10f78d540, {{84.0, 572.8}, {162.0, 20.3}}, label: 'Workout adjustments'
+                                                Image, 0x10f78d680, {{352.7, 577.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                      Other, 0x10f78d7c0, {{84.0, 543.0}, {278.0, 1.0}}
+                                      Other, 0x10f78d900, {{-20.0, 639.3}, {570.0, 375.7}}
+                                      Cell, 0x10f78da40, {{20.0, 639.3}, {362.0, 46.0}}
+                                        Other, 0x10f78db80, {{20.0, 639.3}, {362.0, 46.0}}
+                                        Other, 0x10f78dcc0, {{20.0, 639.3}, {362.0, 46.0}}
+                                          Other, 0x10f78de00, {{20.0, 639.3}, {362.0, 46.0}}
+                                            Other, 0x10f78df40, {{20.0, 639.3}, {362.0, 46.0}}
+                                              StaticText, 0x10f78e080, {{20.0, 639.3}, {362.0, 46.0}}, label: 'Appearance and language'
+                                              Image, 0x10f78e1c0, {{40.0, 649.3}, {26.0, 26.0}}, identifier: 'paintpalette.fill', label: 'Paint Palette, Filled'
+                                      Other, 0x10f78e300, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 4页', value: 0%
+                                        Other, 0x10f78e440, {{460.0, 85.0}, {3.0, 208.3}}
+                                      Other, 0x10f78e580, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 4页', value: 0%
+                                        Other, 0x10f78e6c0, {{460.0, 85.0}, {3.0, 208.3}}
+                Other, 0x10f78e800, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10f78e940, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x10f78ea80, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10f78ebc0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10f78ed00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10f78ee40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10f78ef80, {{394.0, 392.0}, {48.0, 262.0}}
+                              Other, 0x10f78f0c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                Other, 0x10f78f200, {{394.0, 392.0}, {48.0, 262.0}}
+                                  Other, 0x10f78f340, {{394.0, 392.0}, {48.0, 262.0}}
+                                    Other, 0x10f78f480, {{394.0, 392.0}, {48.0, 262.0}}
+                                      Other, 0x10f78f5c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x10f78f700, {{394.0, 392.0}, {44.0, 58.0}}
+                                        Other, 0x10f78f840, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Button, 0x10f78f980, {{396.0, 394.0}, {44.0, 58.0}}, identifier: 'house.fill', label: 'Today'
+                                            Image, 0x10f78fac0, {{401.3, 409.0}, {33.3, 28.0}}, identifier: 'house.fill', label: '主页'
+                                          Button, 0x10f78fc00, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'calendar', label: 'Plans'
+                                            Image, 0x10f78fd40, {{403.7, 460.3}, {29.0, 25.0}}, identifier: 'calendar', label: '日历'
+                                          Button, 0x10f78fe80, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'chart.xyaxis.line', label: 'Progress'
+                                            Image, 0x10f8c4000, {{402.7, 510.0}, {30.7, 25.7}}, identifier: 'chart.xyaxis.line', label: '带趋势线的XY轴'
+                                          Button, 0x10f8c4140, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'dumbbell.fill', label: 'Exercises'
+                                            Image, 0x10f8c4280, {{400.7, 562.3}, {35.0, 21.0}}, identifier: 'dumbbell.fill', label: '哑铃，实心'
+                                          Button, 0x10f8c43c0, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'gearshape.fill', label: 'Settings', Selected
+                                            Image, 0x10f8c4500, {{404.0, 609.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: '齿轮形状，实心'
+                                        Other, 0x10f8c4640, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x10f8c4780, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Other, 0x10f8c48c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                            Other, 0x10f8c4a00, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x10f8c4b40, {{394.0, 392.0}, {48.0, 262.0}}
+                                                Other, 0x10f8c4c80, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x10f8c4dc0, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x10f8c4f00, {{396.0, 594.0}, {44.0, 58.0}}
+                                          Other, 0x10f8c5040, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x10f8c5180, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x10f8c52c0, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x10f8c5400, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x10f8c5540, {{396.0, 594.0}, {44.0, 58.0}}
+                                                  Other, 0x10f8c5680, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x10f8c57c0, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x10f8c5900, {{396.0, 594.0}, {44.0, 58.0}}
+    Window, 0x10f8c5a40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10f8c5b80, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10f8c5cc0, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x10e9397c0, pid: 65636, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x10f8c5e00, pid: 65636, label: 'openGym Native'
+  }

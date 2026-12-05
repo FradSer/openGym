@@ -7,13 +7,13 @@ import FoundationNetworking
 public enum HevyResource:String,CaseIterable,Sendable {
     case templates="exercise_templates", workouts, routines, body="body_measurements"
     public var pageSize:Int {self == .templates ? 100 : 10}
-    public var title:String {switch self {case .templates:"动作模板";case .workouts:"训练历史";case .routines:"训练计划";case .body:"身体测量"}}
+    public var title:String {switch self {case .templates:GymLocalization.string("动作模板");case .workouts:GymLocalization.string("训练历史");case .routines:GymLocalization.string("训练计划");case .body:GymLocalization.string("身体测量")}}
 }
 public enum HevyImportContract {
     /// Pinned host/path: no user URL, cross-origin redirect, or API key in URL/log.
     public static func request(resource:HevyResource,page:Int,key:String)throws -> URLRequest {
         let secret=key.trimmingCharacters(in:.whitespacesAndNewlines)
-        guard !secret.isEmpty,secret.count<=4096,!secret.unicodeScalars.contains(where:{$0.value<32 || $0.value==127}),page>=1,page<=10000 else{throw GymError.invalidInput("API key 或页码无效")}
+        guard !secret.isEmpty,secret.count<=4096,!secret.unicodeScalars.contains(where:{$0.value<32 || $0.value==127}),page>=1,page<=10000 else{throw GymError.invalidInput(GymLocalization.string("API key 或页码无效"))}
         var url=URLComponents(string:"https://api.hevyapp.com/v1/\(resource.rawValue)")!
         url.queryItems=[URLQueryItem(name:"page",value:String(page)),URLQueryItem(name:"pageSize",value:String(resource.pageSize))]
         var request=URLRequest(url:url.url!);request.httpMethod="GET";request.setValue(secret,forHTTPHeaderField:"api-key");request.setValue("application/json",forHTTPHeaderField:"Accept");request.timeoutInterval=45
@@ -21,14 +21,14 @@ public enum HevyImportContract {
     }
     public static func decode(data:Data,status:Int,resource:HevyResource,page:Int)throws -> HevyPage {
         guard (200...299).contains(status) else {
-            let reason=status==401 || status==403 ? "API key 被拒绝" : status==429 ? "触发限流；请稍后主动重试" : "HTTP \(status)"
-            throw GymError.invalidInput("Hevy：\(reason)。未完成区间不能视为已覆盖。")
+            let reason=status==401 || status==403 ? GymLocalization.string("API key 被拒绝") : status==429 ? GymLocalization.string("触发限流；请稍后主动重试") : "HTTP \(status)"
+            throw GymError.invalidInput(GymLocalization.string("Hevy：\(String(describing: reason))。未完成区间不能视为已覆盖。"))
         }
-        guard data.count<=2*1024*1024 else{throw GymError.invalidInput("单页超过 2 MiB；读取未完成")}
+        guard data.count<=2*1024*1024 else{throw GymError.invalidInput(GymLocalization.string("单页超过 2 MiB；读取未完成"))}
         let value=try JSONDecoder().decode(JSONValue.self,from:data)
         guard let o=value.object,let count=o["page_count"]?.number,count.rounded()==count,count>=0,count<=10000,
-              let items=o[resource.rawValue]?.array,items.allSatisfy({$0.object != nil}),items.count<=resource.pageSize,page<=max(1,Int(count)),count != 0 || items.isEmpty,!items.isEmpty || page==max(1,Int(count)) else{throw GymError.invalidInput("Hevy 分页格式、数量或提前空页无效；读取未完成")}
-        if let reported=o["page"]?.number,reported != Double(page){throw GymError.invalidInput("Hevy 返回了错误页码")}
+              let items=o[resource.rawValue]?.array,items.allSatisfy({$0.object != nil}),items.count<=resource.pageSize,page<=max(1,Int(count)),count != 0 || items.isEmpty,!items.isEmpty || page==max(1,Int(count)) else{throw GymError.invalidInput(GymLocalization.string("Hevy 分页格式、数量或提前空页无效；读取未完成"))}
+        if let reported=o["page"]?.number,reported != Double(page){throw GymError.invalidInput(GymLocalization.string("Hevy 返回了错误页码"))}
         return HevyPage(resource:resource,page:page,pageCount:max(1,Int(count)),items:items)
     }
 }
@@ -46,8 +46,8 @@ public struct HevyPageCollection:Sendable {
     public var complete:Bool {pageCount == completedPages && completedPages>0}
     public init(resource:HevyResource){self.resource=resource}
     public mutating func append(_ page:HevyPage)throws {
-        guard page.resource==resource,page.page==completedPages+1,pageCount==nil || pageCount==page.pageCount else{throw GymError.invalidInput("分页顺序/总数发生变化；请从头读取以免遗漏")}
-        guard items.count+page.items.count<=100000 else{throw GymError.invalidInput("预览数量超过 100000；剩余未覆盖")}
+        guard page.resource==resource,page.page==completedPages+1,pageCount==nil || pageCount==page.pageCount else{throw GymError.invalidInput(GymLocalization.string("分页顺序/总数发生变化；请从头读取以免遗漏"))}
+        guard items.count+page.items.count<=100000 else{throw GymError.invalidInput(GymLocalization.string("预览数量超过 100000；剩余未覆盖"))}
         items.append(contentsOf:page.items);completedPages=page.page;pageCount=page.pageCount
     }
 }

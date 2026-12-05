@@ -1,0 +1,37 @@
+Before fix: actual half-open rotation caused repeated zero-width layout.
+
+2026-11-05 02:56:49.928 Df OpenGymNative[41550:313e771] [ch.opengym.native:DuoQA] geometry size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (455.5, -82.0, 40.0, 669.0), margins: EdgeInsets(top: 0.0, leading: 20.0, bottom: 0.0, trailing: 20.0), isActive: true), ReservedRegion(id: ID(), kind: occlusion,
+frame: (0.0, -82.0, 124.0, 84.0), margins: EdgeInsets(top: 0.0, leading: 0.0, bottom: 0.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:56:49.951 Df OpenGymNative[41550:313e771] [ch.opengym.native:DuoQA] geometry size=(0.0, 500.5) safeArea=EdgeInsets(top: 249.25, leading: 334.5, bottom: 201.25, trailing: 334.5) active=[]
+2026-11-05 02:56:49.996 Df OpenGymNative[41550:313e771] [ch.opengym.native:DuoQA] geometry size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (0.0, 373.5, 669.0, 40.0), margins: EdgeInsets(top: 20.0, leading: 0.0, bottom: 20.0, trailing: 0.0), isActive: true), ReservedRegion(id: ID(), kind: occlusion,
+frame: (585.0, -82.0, 84.0, 124.0), margins: EdgeInsets(top: 0.0, leading: 0.0, bottom: 0.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:56:50.022 Df OpenGymNative[41550:313e771] [ch.opengym.native:DuoQA] geometry size=(0.0, 500.5) safeArea=EdgeInsets(top: 249.25, leading: 334.5, bottom: 201.25, trailing: 334.5) active=[]
+2026-11-05 02:56:50.046 Df OpenGymNative[41550:313e771] [ch.opengym.native:DuoQA] geometry size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (0.0, 373.5, 669.0, 40.0), margins: EdgeInsets(top: 20.0, leading: 0.0, bottom: 20.0, trailing: 0.0), isActive: true), ReservedRegion(id: ID(), kind: occlusion,
+frame: (585.0, -82.0, 84.0, 124.0), margins: EdgeInsets(top: 0.0, leading: 0.0, bottom: 0.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:56:50.069 Df OpenGymNative[41550:313e771] [ch.opengym.native:DuoQA] geometry size=(0.0, 500.5) safeArea=EdgeInsets(top: 249.25, leading: 334.5, bottom: 201.25, trailing: 334.5) active=[]
+
+After fix: stable geometry while reserved regions arrive and change.
+
+2026-11-05 02:59:28.582 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] geometry appliedWidth=40.000000 size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (0.0, 373.5, 669.0, 40.0), margins: EdgeInsets(top: 20.0, leading: 0.0, bottom: 20.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:59:28.624 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] hinge=partiallyOpen degrees=128.636368
+2026-11-05 02:59:34.550 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] hinge=partiallyOpen degrees=128.636368
+2026-11-05 02:59:34.572 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] geometry appliedWidth=124.000000 size=(867.0, 635.0) safeArea=EdgeInsets(top: 0.0, leading: 0.0, bottom: 34.0, trailing: 84.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (455.5, 0.0, 40.0, 669.0), margins: EdgeInsets(top: 0.0, leading: 20.0, bottom: 0.0, trailing: 20.0), isActive: true), ReservedRegion(id: ID(), kind: occlusion,
+frame: (0.0, 0.0, 124.0, 84.0), margins: EdgeInsets(top: 0.0, leading: 0.0, bottom: 0.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:59:34.579 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] geometry appliedWidth=124.000000 size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (455.5, -82.0, 40.0, 669.0), margins: EdgeInsets(top: 0.0, leading: 20.0, bottom: 0.0, trailing: 20.0), isActive: true), ReservedRegion(id: ID(), kind: occlusion,
+frame: (0.0, -82.0, 124.0, 84.0), margins: EdgeInsets(top: 0.0, leading: 0.0, bottom: 0.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:59:34.579 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] geometry appliedWidth=124.000000 size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (0.0, 373.5, 669.0, 40.0), margins: EdgeInsets(top: 20.0, leading: 0.0, bottom: 20.0, trailing: 0.0), isActive: true), ReservedRegion(id: ID(), kind: occlusion,
+frame: (585.0, -82.0, 84.0, 124.0), margins: EdgeInsets(top: 0.0, leading: 0.0, bottom: 0.0, trailing: 0.0), isActive: true)]
+2026-11-05 02:59:34.863 Df OpenGymNative[52261:3144d7e] [ch.opengym.native:DuoQA] geometry appliedWidth=40.000000 size=(669.0, 835.0) safeArea=EdgeInsets(top: 82.0, leading: 0.0, bottom: 34.0, trailing: 0.0) active=[ReservedRegion(id: ID(), kind: division,
+frame: (0.0, 373.5, 669.0, 40.0), margins: EdgeInsets(top: 20.0, leading: 0.0, bottom: 20.0, trailing: 0.0), isActive: true)]
+
+Observed closed and fully-open SDK states.
+
+2026-11-05 03:04:49.224 Df OpenGymNative[67337:314cfde] [ch.opengym.native:DuoQA] hinge=closed degrees=0.000000
+2026-11-05 03:05:18.519 Df OpenGymNative[67337:314cfde] [ch.opengym.native:DuoQA] hinge=fullyOpen degrees=180.000000

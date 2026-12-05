@@ -1,0 +1,193 @@
+Attributes: Application, 0x111bb2940, pid: 68361, label: 'openGym Native'
+Element subtree:
+ →Application, 0x111bb2940, pid: 68361, label: 'openGym Native'
+    Window (Main), 0x111bb03c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111bb0000, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111bb0140, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x111bb0280, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x111bb21c0, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x111bb2300, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x111bb2440, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x111bb2580, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x111bb26c0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x111bb2800, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x111bb3480, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x111bb35c0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x111bb3700, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x111bb3840, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x111b5c140, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x111b5d900, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x111b5de00, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Today'
+                              StaticText, 0x111b5db80, {{20.0, 31.0}, {78.7, 34.0}}, label: 'Today'
+                            Other, 0x111b5c8c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x111b5da40, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x111b5ee40, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x111b5dcc0, {{0.0, 0.0}, {466.0, 678.0}}
+                                    ScrollView, 0x111b5ca00, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'home.dashboardScrollView'
+                                      Other, 0x111b5d400, {{0.0, 0.0}, {466.0, 678.0}}
+                                        Other, 0x111b5d180, {{0.0, 0.0}, {466.0, 122.0}}
+                                      Other, 0x111b5d540, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x1118b9900, {{0.0, 82.0}, {382.0, 1954.0}}
+                                        StaticText, 0x1118ba800, {{16.0, 82.0}, {151.3, 18.0}}, label: 'Saturday, November 7'
+                                        ScrollView, 0x1118bb700, {{16.0, 116.0}, {350.0, 120.7}}
+                                          Other, 0x1118bb5c0, {{16.0, 116.0}, {432.0, 120.7}}
+                                            Button, 0x1118bbac0, {{16.0, 116.0}, {136.0, 120.7}}, identifier: 'home.highlight.history', label: '0, Workouts'
+                                              Other, 0x1118bad00, {{16.0, 116.0}, {136.0, 120.7}}
+                                              Image, 0x111820280, {{30.0, 130.0}, {32.0, 32.0}}, identifier: 'figure.strengthtraining.traditional', label: 'Figure Doing Traditional Strength Training'
+                                              StaticText, 0x111821f40, {{30.0, 172.0}, {14.3, 26.3}}, label: '0'
+                                              StaticText, 0x111821180, {{30.0, 208.3}, {53.7, 14.3}}, label: 'Workouts'
+                                            Button, 0x111822d00, {{164.0, 116.0}, {136.0, 120.7}}, identifier: 'home.highlight.plans', label: '0, Plans'
+                                              Other, 0x111f83d40, {{164.0, 116.0}, {136.0, 120.7}}
+                                              Image, 0x111f83e80, {{178.0, 130.0}, {32.0, 32.0}}, identifier: 'list.bullet.clipboard.fill', label: 'Bulleted List On A Clipboard, Filled'
+                                              StaticText, 0x111f82300, {{178.0, 172.0}, {14.3, 26.3}}, label: '0'
+                                              StaticText, 0x111f82440, {{178.0, 208.3}, {30.7, 14.3}}, label: 'Plans'
+                                            Button, 0x111f82580, {{312.0, 116.0}, {136.0, 120.7}}, identifier: 'home.highlight.weight', label: '—, Body weight'
+                                              Other, 0x111f826c0, {{312.0, 116.0}, {136.0, 120.7}}
+                                              Image, 0x111f82800, {{326.0, 130.0}, {32.0, 32.0}}, identifier: 'scalemass.fill', label: 'Scale For Weighing Mass, Filled'
+                                              StaticText, 0x111f82940, {{326.0, 172.0}, {19.3, 26.3}}, label: '—'
+                                              StaticText, 0x111f82a80, {{326.0, 208.3}, {70.0, 14.3}}, label: 'Body weight'
+                                        StaticText, 0x111f82bc0, {{120.0, 294.7}, {79.3, 24.0}}, label: 'Rest day'
+                                        Button, 0x111bafe80, {{32.0, 360.7}, {318.0, 58.0}}, identifier: 'home.startWorkout', label: 'Start workout'
+                                          StaticText, 0x111bae800, {{32.0, 360.7}, {318.0, 58.0}}, label: 'Start workout'
+                                          Image, 0x111bae940, {{130.0, 383.0}, {12.7, 14.0}}, identifier: 'play.fill', label: 'Play'
+                                        Button, 0x111baea80, {{32.0, 466.7}, {44.0, 44.0}}, identifier: 'home.calendar.previousWeek', label: 'Previous week'
+                                        StaticText, 0x111bafd40, {{155.2, 479.7}, {71.7, 18.0}}, identifier: 'home.calendar.weekLabel', label: 'This week'
+                                        Button, 0x111bad040, {{306.0, 466.7}, {44.0, 44.0}}, identifier: 'home.calendar.nextWeek', label: 'Next week'
+                                        Button, 0x111baf980, {{32.0, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: 'Mon, 2'
+                                          StaticText, 0x111bafac0, {{42.9, 522.7}, {23.7, 13.3}}, label: 'Mon'
+                                          StaticText, 0x110b86bc0, {{50.2, 549.0}, {9.0, 18.0}}, label: '2'
+                                        Button, 0x110bdbd40, {{77.3, 522.7}, {45.7, 62.3}}, identifier: 'home.weekstrip', label: 'Tue, 3'
+                                          StaticText, 0x110bdbc00, {{90.1, 522.7}, {20.0, 13.3}}, label: 'Tue'
+                                          StaticText, 0x110bdbe80, {{95.5, 549.0}, {9.3, 18.0}}, label: '3'
+                                        Button, 0x110bd9e00, {{123.0, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: 'Wed, 4'
+                                          StaticText, 0x110bda300, {{133.4, 522.7}, {24.3, 13.3}}, label: 'Wed'
+                                          StaticText, 0x110bd9b80, {{140.7, 549.0}, {9.7, 18.0}}, label: '4'
+                                        Button, 0x110bdbac0, {{168.3, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: 'Thu, 5'
+                                          StaticText, 0x110bda800, {{180.5, 522.7}, {21.0, 13.3}}, label: 'Thu'
+                                          StaticText, 0x110bda6c0, {{186.3, 549.0}, {9.3, 18.0}}, label: '5'
+                                        Button, 0x110bd9f40, {{213.7, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: 'Fri, 6'
+                                          StaticText, 0x110bda080, {{229.3, 522.7}, {14.3, 13.3}}, label: 'Fri'
+                                          StaticText, 0x110bd9cc0, {{231.8, 549.0}, {9.3, 18.0}}, label: '6'
+                                        Button, 0x110bda580, {{259.0, 522.7}, {45.7, 62.3}}, identifier: 'home.weekstrip', label: 'Sat, 7'
+                                          StaticText, 0x111bb7d40, {{272.7, 522.7}, {18.3, 13.3}}, label: 'Sat'
+                                          StaticText, 0x111bb5900, {{277.5, 549.0}, {8.7, 18.0}}, label: '7'
+                                        Button, 0x111bb5a40, {{304.7, 522.7}, {45.3, 62.3}}, identifier: 'home.weekstrip', label: 'Sun, 8'
+                                          StaticText, 0x111bb7e80, {{316.8, 522.7}, {21.0, 13.3}}, label: 'Sun'
+                                          StaticText, 0x111bb7c00, {{322.5, 549.0}, {9.7, 18.0}}, label: '8'
+                                        Button, 0x111bb7ac0, {{16.0, 617.0}, {350.0, 67.7}}, label: 'At the gym, Check in'
+                                          Other, 0x111bb5e00, {{16.0, 617.0}, {350.0, 67.7}}
+                                          Image, 0x111bb5cc0, {{32.0, 635.0}, {32.0, 32.0}}, identifier: 'qrcode', label: 'Qr Code'
+                                          StaticText, 0x111f84780, {{78.0, 633.0}, {59.3, 13.3}}, label: 'At the gym'
+                                          StaticText, 0x111f84b40, {{78.0, 648.3}, {69.0, 20.3}}, label: 'Check in'
+                                          Image, 0x111f84280, {{341.3, 644.3}, {7.7, 13.3}}, identifier: 'chevron.right', label: 'Forward'
+                                        StaticText, 0x111f84c80, {{74.0, 722.5}, {98.7, 20.3}}, label: 'Body weight'
+                                        Button, 0x111f84000, {{32.0, 760.7}, {71.0, 44.0}}, identifier: 'home.weight.log', label: 'Log'
+                                          StaticText, 0x111f84140, {{32.0, 760.7}, {71.0, 44.0}}, label: 'Log'
+                                          Image, 0x111f84500, {{44.0, 776.3}, {12.7, 12.7}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x111f848c0, {{32.0, 822.7}, {290.3, 38.0}}, label: 'No weigh-ins yet. Log your weight to start the curve.'
+                                        StaticText, 0x111f84a00, {{71.0, 918.7}, {128.0, 24.0}}, label: '0 week streak'
+                                        Other, 0x111f843c0, {{32.0, 958.7}, {318.0, 1025.7}}, identifier: 'activity.heatmap'
+                                          StaticText, 0x111f85040, {{32.0, 958.7}, {255.0, 42.3}}, label: 'Training frequency over the last 12 weeks'
+                                          Button, 0x111f84640, {{32.0, 1009.0}, {116.3, 44.0}}, identifier: 'activity.muscleFilter', label: 'Filter by muscle', value: All workouts
+                                            Button, 0x111f84f00, {{32.0, 1009.0}, {116.3, 44.0}}
+                                              StaticText, 0x111f84dc0, {{32.0, 1020.8}, {93.0, 20.3}}, label: 'All workouts'
+                                              Image, 0x1121e9040, {{135.0, 1023.0}, {11.3, 16.0}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                                          StaticText, 0x1121e8780, {{32.0, 1061.0}, {297.3, 30.3}}, identifier: 'activity.guide', label: 'Each mark is one day. Select a date to see the exact workout count.'
+                                          Other, 0x1121e8280, {{62.7, 1103.3}, {258.3, 40.3}}, identifier: 'activity.legend', label: 'Workouts per day: a dash means zero; bars show one, two, or three or more.'
+                                            Other, 0x1121e83c0, {{227.3, 1110.3}, {9.0, 15.0}}
+                                            Other, 0x1121e8c80, {{308.7, 1103.3}, {9.0, 22.0}}
+                                            Other, 0x1121e8dc0, {{62.7, 1123.3}, {12.0, 2.0}}
+                                            Other, 0x1121e88c0, {{145.7, 1117.3}, {9.0, 8.0}}
+                                            StaticText, 0x1121e8a00, {{64.9, 1129.3}, {7.7, 14.3}}, label: '0'
+                                            StaticText, 0x1121e8640, {{146.4, 1129.3}, {7.7, 14.3}}, label: '1'
+                                            StaticText, 0x1121ebac0, {{227.9, 1129.3}, {7.7, 14.3}}, label: '2'
+                                            StaticText, 0x1121e9f40, {{305.6, 1129.3}, {15.3, 14.3}}, label: '3+'
+                                          Other, 0x1121e9b80, {{32.0, 1155.7}, {318.0, 96.0}}, identifier: 'activity.grid'
+                                            Button, 0x1121e9cc0, {{32.0, 1155.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-16', label: 'Sunday, August 16, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121e8f00, {{32.0, 1155.7}, {46.3, 44.0}}
+                                            Button, 0x1121e92c0, {{86.3, 1155.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-17', label: 'Monday, August 17, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121e9400, {{86.3, 1155.7}, {46.3, 44.0}}
+                                            Button, 0x1121e9180, {{140.7, 1155.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-18', label: 'Tuesday, August 18, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121e9a40, {{140.7, 1155.7}, {46.3, 44.0}}
+                                            Button, 0x1121ebd40, {{195.0, 1155.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-19', label: 'Wednesday, August 19, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121ebc00, {{195.0, 1155.7}, {46.3, 44.0}}
+                                            Button, 0x1121eb5c0, {{249.3, 1155.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-20', label: 'Thursday, August 20, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121eb980, {{249.3, 1155.7}, {46.3, 44.0}}
+                                            Button, 0x1121e9e00, {{303.7, 1155.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-21', label: 'Friday, August 21, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121eb200, {{303.7, 1155.7}, {46.3, 44.0}}
+                                            Button, 0x1121ead00, {{32.0, 1207.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-22', label: 'Saturday, August 22, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121eb0c0, {{32.0, 1207.7}, {46.3, 44.0}}
+                                            Button, 0x1121ebe80, {{86.3, 1207.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-23', label: 'Sunday, August 23, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121eb700, {{86.3, 1207.7}, {46.3, 44.0}}
+                                            Button, 0x1121eb840, {{140.7, 1207.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-24', label: 'Monday, August 24, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121eb340, {{140.7, 1207.7}, {46.3, 44.0}}
+                                            Button, 0x1121ea1c0, {{195.0, 1207.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-25', label: 'Tuesday, August 25, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121e97c0, {{195.0, 1207.7}, {46.3, 44.0}}
+                                            Button, 0x1121ea800, {{249.3, 1207.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-26', label: 'Wednesday, August 26, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121ea940, {{249.3, 1207.7}, {46.3, 44.0}}
+                                            Button, 0x1121eaa80, {{303.7, 1207.7}, {46.3, 44.0}}, identifier: 'activity.day.2026-08-27', label: 'Thursday, August 27, 2026; Workouts: 0', value: Not selected
+                                              Other, 0x1121ea440, {{303.7, 1207.7}, {46.3, 44.0}}
+                                          StaticText, 0x1121eabc0, {{32.0, 1900.0}, {82.7, 40.0}}, identifier: 'activity.selection', label: 'Nov 7, 2026, Workouts: 0'
+                                            StaticText, 0x1121ea6c0, {{32.0, 1900.0}, {82.3, 18.0}}, label: 'Nov 7, 2026'
+                                            StaticText, 0x1121e9900, {{32.0, 1922.0}, {82.7, 18.0}}, label: 'Workouts: 0'
+                                          Button, 0x1121e9540, {{32.0, 1956.0}, {318.0, 28.3}}, label: 'How workouts are counted'
+                                            StaticText, 0x1121e9680, {{32.0, 1956.0}, {318.0, 28.3}}, label: 'How workouts are counted'
+                                            Image, 0x1121e8b40, {{342.3, 1964.0}, {7.0, 12.0}}, identifier: 'collapsed'
+                                      Other, 0x1121e8500, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 4页', value: 0%
+                                        Other, 0x1121eae40, {{460.0, 85.0}, {3.0, 174.0}}
+                                      Other, 0x1121eaf80, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 4页', value: 0%
+                                        Other, 0x1121ea580, {{460.0, 85.0}, {3.0, 174.0}}
+                Other, 0x1121ea080, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x1121ea300, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x1121eb480, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x111f7c000, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x111f7c3c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x111f7c280, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x111f7cdc0, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x111f7c780, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x111f7c8c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x111f7c500, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x111f7c640, {{399.0, 179.0}, {38.0, 38.0}}, label: 'Settings'
+                        Other, 0x111f7ca00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x111f7cb40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x111f7d040, {{394.0, 392.0}, {48.0, 262.0}}
+                              Other, 0x111f7d680, {{394.0, 392.0}, {48.0, 262.0}}
+                                Other, 0x111f7d400, {{394.0, 392.0}, {48.0, 262.0}}
+                                  Other, 0x111f7d540, {{394.0, 392.0}, {48.0, 262.0}}
+                                    Other, 0x111f7cc80, {{394.0, 392.0}, {48.0, 262.0}}
+                                      Other, 0x111f7cf00, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x111f7c140, {{394.0, 392.0}, {44.0, 58.0}}
+                                        Other, 0x111f7d180, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Button, 0x111f7d2c0, {{396.0, 394.0}, {44.0, 58.0}}, identifier: 'house.fill', label: 'Today', Selected
+                                            Image, 0x111f7e1c0, {{401.3, 409.0}, {33.3, 28.0}}, identifier: 'house.fill', label: '主页'
+                                          Button, 0x111f7e080, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'calendar', label: 'Plans'
+                                            Image, 0x111f7de00, {{403.7, 460.3}, {29.0, 25.0}}, identifier: 'calendar', label: '日历'
+                                          Button, 0x111f7df40, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'chart.xyaxis.line', label: 'Progress'
+                                            Image, 0x111f7da40, {{402.7, 510.0}, {30.7, 25.7}}, identifier: 'chart.xyaxis.line', label: '带趋势线的XY轴'
+                                          Button, 0x111f7dcc0, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'dumbbell.fill', label: 'Exercises'
+                                            Image, 0x111f7db80, {{400.7, 562.3}, {35.0, 21.0}}, identifier: 'dumbbell.fill', label: '哑铃，实心'
+                                          Button, 0x111f7d900, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'gearshape.fill', label: 'Settings'
+                                            Image, 0x111f7d7c0, {{404.0, 609.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: '齿轮形状，实心'
+                                        Other, 0x112651180, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x1126512c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Other, 0x112651540, {{394.0, 392.0}, {48.0, 262.0}}
+                                            Other, 0x112651680, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x1126517c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                                Other, 0x112651900, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x112651b80, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x112651cc0, {{396.0, 394.0}, {44.0, 58.0}}
+                                          Other, 0x112651e00, {{396.0, 394.0}, {44.0, 58.0}}
+                                            Other, 0x112651f40, {{396.0, 394.0}, {44.0, 58.0}}
+                                            Other, 0x112652080, {{396.0, 394.0}, {44.0, 58.0}}
+                                              Other, 0x1126521c0, {{396.0, 394.0}, {44.0, 58.0}}
+                                                Other, 0x112652300, {{396.0, 394.0}, {44.0, 58.0}}
+                                                  Other, 0x112652940, {{396.0, 394.0}, {44.0, 58.0}}
+                                                Other, 0x112652a80, {{396.0, 394.0}, {44.0, 58.0}}
+                                              Other, 0x112652bc0, {{396.0, 394.0}, {44.0, 58.0}}
+Path to element:
+ →Application, 0x111bb2940, pid: 68361, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x112650dc0, pid: 68361, label: 'openGym Native'
+  }

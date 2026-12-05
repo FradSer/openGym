@@ -3,11 +3,12 @@ import SwiftUI
 import Charts
 import PhotosUI
 import Vision
-import VisionKit
 import AVFoundation
+import CoreImage
 import CoreImage.CIFilterBuiltins
-import UIKit
-import PDFKit
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
 import OpenGymCore
 
 @MainActor private func bodyRows(_ store: TrainingStore, _ key: String) -> [[String: JSONValue]] {
@@ -24,13 +25,14 @@ private func dayDate(_ string: String) -> Date { parsedDay(string) ?? Date() }
 private struct StatPoint: Identifiable { var id: String; var date: Date; var value: Double; var series = "" }
 
 struct NativeStatsView: View {
-    @ObservedObject var store: TrainingStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .body) private var chartHeight: CGFloat = 190
+    let store: TrainingStore
     @State private var days = 30
     @State private var selectedExercise = ""
     @State private var metric = "volume"
     @State private var setMetric: PerSetProgress.Metric = .weight
-    @State private var reportURL: URL?
-    @State private var showReport = false
+    @State private var reportURL: NativeRenderedDocument?
     @State private var showGraphReport = false
     private let metrics = [("volume","容量"),("top","最大重量"),("e1rm","估算1RM"),("relative","1RM/体重"),("max","Max组次数"),("effort","平均RIR"),("weekly","每周组数"),("sets","每组次数")]
     private var workouts: [Workout] {
@@ -42,13 +44,13 @@ struct NativeStatsView: View {
     private var ids: [String] { Array(Set(workouts.flatMap(\.entries).map(\.id))).sorted() }
     private var metricUnit: String {
         switch metric {
-        case "volume": (store.backup?.unit ?? "kg") + "·次"
+        case "volume": NativeLocalization.string("volume.unit \(store.backup?.unit ?? "kg")")
         case "top", "e1rm": store.backup?.unit ?? "kg"
-        case "relative": "倍体重"
-        case "max": "次"
-        case "sets": setMetric == .reps ? "次" : (store.backup?.unit ?? "kg")
+        case "relative": NativeLocalization.lookup("倍体重")
+        case "max": NativeLocalization.lookup("次")
+        case "sets": setMetric == .reps ? NativeLocalization.lookup("次") : (store.backup?.unit ?? "kg")
         case "effort": "RIR"
-        case "weekly": "组"
+        case "weekly": NativeLocalization.lookup("组")
         default: ""
         }
     }
@@ -57,7 +59,7 @@ struct NativeStatsView: View {
             guard !selectedExercise.isEmpty else { return [] }
             return PerSetProgress.points(workouts: workouts.sorted { $0.date < $1.date }, exerciseID: selectedExercise, metric: setMetric, formula: store.backup?.raw["oneRmFormula"]?.string ?? "epley").compactMap { point in
                 guard let date = parsedDay(point.date) else { return nil }
-                return StatPoint(id: point.workoutID + ":" + String(point.number), date: date, value: point.value, series: "第 \(point.number) 组")
+                return StatPoint(id: point.workoutID + ":" + String(point.number), date: date, value: point.value, series: NativeLocalization.string("progress.series.set \(String(point.number))"))
             }
         }
         if metric == "weekly" {
@@ -115,92 +117,189 @@ struct NativeStatsView: View {
     var body: some View {
         List {
             Section {
-                Picker("时间范围", selection: $days) { Text("1月").tag(30); Text("3月").tag(90); Text("1年").tag(365); Text("全部").tag(0) }.pickerStyle(.segmented)
-                LabeledContent("训练次数", value: "\(workouts.count)")
-                LabeledContent("完成组数", value: "\(workouts.reduce(0) { $0 + $1.completedSetCount })")
-                LabeledContent("范围", value: days == 0 ? "全部历史" : "最近 \(days) 天")
-            }
-            Section("训练趋势") {
-                Picker("指标", selection: $metric) { ForEach(metrics,id:\.0) { Text($0.1).tag($0.0) } }
-                Text("单位：" + metricUnit + "；日期无效的记录不纳入趋势。").font(.caption).foregroundStyle(.secondary)
-                Picker("动作", selection: $selectedExercise) { Text("全部动作").tag(""); ForEach(ids, id: \.self) { Text(ExerciseCatalogue.name($0, backup: store.backup)).tag($0) } }
-                if metric == "sets" {
-                    Picker("每组指标", selection: $setMetric) {
-                        Text("重量").tag(PerSetProgress.Metric.weight)
-                        Text("次数").tag(PerSetProgress.Metric.reps)
-                        Text("估算 1RM").tag(PerSetProgress.Metric.oneRM)
-                    }.pickerStyle(.segmented)
-                    Text("最多显示前五个普通工作组；其他组类型暂未纳入。请先选择动作。")
-                        .font(.caption).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 20) {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        Menu { rangePicker } label: {
+                            pickerLabel("progress.range.label", value: Text(LocalizedStringKey(rangeKey)))
+                        }
+                        .accessibilityLabel("progress.range.label")
+                        .accessibilityValue(Text(LocalizedStringKey(rangeKey)))
+                    } else {
+                        rangePicker.pickerStyle(.segmented)
+                    }
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 20) { summaryMetrics }
+                    } else {
+                        HStack(alignment: .top, spacing: 24) { summaryMetrics }
+                    }
+                    LabeledContent("范围", value: days == 0 ? NativeLocalization.lookup("全部历史") : NativeLocalization.string("progress.recentDays \(String(days))"))
+                        .font(.subheadline).foregroundStyle(.secondary)
                 }
-                if points.isEmpty { ContentUnavailableView("暂无训练记录", systemImage: "chart.xyaxis.line") }
-                else { Chart(points) { p in
-                    if metric == "sets" { LineMark(x:.value("日期",p.date),y:.value(metricUnit,p.value)).foregroundStyle(by:.value("组",p.series)); PointMark(x:.value("日期",p.date),y:.value(metricUnit,p.value)).foregroundStyle(by:.value("组",p.series)) }
-                    else { BarMark(x: .value("日期", p.date), y: .value(metrics.first { $0.0 == metric }?.1 ?? "值", p.value)) }
-                }.frame(height: 190) }
-                Text("力量指标需先选择动作；只计算已确认普通负重含义，排除自重/辅助及 each/total 哑铃含义。1RM使用Epley且≤12次；相对体重使用当次或此前最近体重。Max只读failure组；每次平均RIR至少5条评分（RPE转10−RPE）。这些是有边界的计算，不是完整上游算法。")
-                    .font(.caption).foregroundStyle(.secondary)
+                .padding(.vertical, 8)
+                .listRowBackground(NativeHealthCardBackground(tone: .training))
+                .listRowSeparator(.hidden)
             }
-            Section("身体记录") {
-                NavigationLink("体重") { NativeBodyweightView(store: store) }
-                NavigationLink("围度与身体成分") { NativeMeasurementsView(store: store) }
-                NavigationLink("进度照片") { NativeProgressPhotosView(store: store) }
-            }
-            Section("训练分布") {
-                NavigationLink("肌群平衡、恢复与力量") { NativeRecoveryView(store:store) }
-                NavigationLink("探索肌群") { NativeMusclesView(store: store) }
-                NavigationLink("动作训练分布") { NativeTrainingDistributionView(store: store, workouts: workouts) }
-                NavigationLink("结构平衡参考") { NativeStructuralBalanceView(store: store) }
-                NavigationLink("会员卡") { NativeCheckInView(store: store) }
-            }
-        }.navigationTitle("统计")
-        .toolbar { Menu("导出报告",systemImage:"doc.richtext") { Button("图形报告与日期范围") { showGraphReport=true }; Button("当前指标文字PDF") { makeReport() } } }
-        .sheet(isPresented:$showGraphReport){NativeGraphicalReportView(store:store)}
-        .sheet(isPresented:$showReport) {
-            NavigationStack {
-                if let reportURL {
-                    NativePDFPreview(url:reportURL).navigationTitle("训练报告预览").toolbar {
-                        ToolbarItem(placement:.cancellationAction) { Button("完成") { showReport = false } }
-                        ToolbarItem(placement:.confirmationAction) { ShareLink(item:reportURL) }
+            Section {
+                Menu {
+                    Picker("指标", selection: $metric) {
+                        ForEach(metrics, id: \.0) { Text(LocalizedStringKey($0.1)).tag($0.0) }
+                    }
+                } label: {
+                    pickerLabel("指标", value: Text(LocalizedStringKey(metrics.first { $0.0 == metric }?.1 ?? "容量")))
+                }
+                Menu {
+                    Picker("动作", selection: $selectedExercise) {
+                        Text("全部动作").tag("")
+                        ForEach(ids, id: \.self) { Text(ExerciseCatalogue.name($0, backup: store.backup)).tag($0) }
+                    }
+                } label: {
+                    pickerLabel("动作", value: selectedExercise.isEmpty ? Text("全部动作") : Text(ExerciseCatalogue.name(selectedExercise, backup: store.backup)))
+                }
+                if metric == "sets" {
+                    Menu {
+                        Picker("每组指标", selection: $setMetric) {
+                            Text("重量").tag(PerSetProgress.Metric.weight)
+                            Text("次数").tag(PerSetProgress.Metric.reps)
+                            Text("估算 1RM").tag(PerSetProgress.Metric.oneRM)
+                        }
+                    } label: {
+                        pickerLabel("每组指标", value: Text(LocalizedStringKey(setMetric == .weight ? "重量" : setMetric == .reps ? "次数" : "估算 1RM")))
                     }
                 }
+                if selectedExercise.isEmpty && !["volume", "weekly", "max", "effort"].contains(metric) {
+                    ContentUnavailableView("progress.selectExercise.title", systemImage: "dumbbell",
+                                           description: Text("progress.selectExercise.message"))
+                } else if points.isEmpty {
+                    ContentUnavailableView("progress.trend.empty.title", systemImage: "chart.xyaxis.line",
+                                           description: Text("progress.trend.empty.message"))
+                }
+                else { Chart(points) { p in
+                    if metric == "sets" { LineMark(x:.value("日期",p.date),y:.value(metricUnit,p.value)).foregroundStyle(by:.value("组",p.series)); PointMark(x:.value("日期",p.date),y:.value(metricUnit,p.value)).foregroundStyle(by:.value("组",p.series)) }
+                    else { BarMark(x: .value("日期", p.date), y: .value(NativeLocalization.lookup(metrics.first { $0.0 == metric }?.1 ?? "值"), p.value)) }
+                }.frame(height: chartHeight).accessibilityIdentifier("progress.chart") }
+                Text("progress.chart.unit \(metricUnit)")
+                    .font(.caption).foregroundStyle(.secondary)
+                DisclosureGroup("progress.calculation") {
+                    Text("progress.calculation.invalidDates")
+                    if metric == "sets" {
+                        Text("最多显示前五个普通工作组；其他组类型暂未纳入。请先选择动作。")
+                    }
+                    Text("力量指标需先选择动作；只计算已确认普通负重含义，排除自重/辅助及 each/total 哑铃含义。1RM使用Epley且≤12次；相对体重使用当次或此前最近体重。Max只读failure组；每次平均RIR至少5条评分（RPE转10−RPE）。这些是有边界的计算，不是完整上游算法。")
+                }
+                .font(.caption).foregroundStyle(.secondary)
+                .accessibilityIdentifier("progress.calculation")
+            } header: {
+                NativeHealthSectionLabel(title: "训练趋势", systemName: "chart.xyaxis.line", tone: .strength)
             }
-        }
+            Section {
+                NavigationLink { NativeBodyweightView(store: store) } label: {
+                    destinationLabel("体重", systemName: "scalemass.fill", tone: .body)
+                }
+                NavigationLink { NativeMeasurementsView(store: store) } label: {
+                    destinationLabel("围度与身体成分", systemName: "ruler", tone: .body)
+                }
+                NavigationLink { NativeProgressPhotosView(store: store) } label: {
+                    destinationLabel("进度照片", systemName: "photo.on.rectangle", tone: .progress)
+                }
+            } header: {
+                NativeHealthSectionLabel(title: "身体记录", systemName: "figure.stand", tone: .body)
+            }
+            Section {
+                NavigationLink { NativeRecoveryView(store: store) } label: {
+                    destinationLabel("肌群平衡、恢复与力量", systemName: "figure.strengthtraining.traditional", tone: .training)
+                }
+                NavigationLink { NativeMusclesView(store: store) } label: {
+                    destinationLabel("探索肌群", systemName: "figure.arms.open", tone: .body)
+                }
+                NavigationLink { NativeTrainingDistributionView(store: store, workouts: workouts) } label: {
+                    destinationLabel("动作训练分布", systemName: "chart.bar.fill", tone: .progress)
+                }
+                NavigationLink { NativeStructuralBalanceView(store: store) } label: {
+                    destinationLabel("结构平衡参考", systemName: "scale.3d", tone: .strength)
+                }
+                NavigationLink { NativeCheckInView(store: store) } label: {
+                    destinationLabel("会员卡", systemName: "qrcode", tone: .library)
+                }
+            } header: {
+                NativeHealthSectionLabel(title: "训练分布", systemName: "chart.bar.xaxis", tone: .progress)
+            }
+        }.nativeNavigationTitle("统计")
+        .listStyle(.insetGrouped)
+        .toolbar { Menu("导出报告",systemImage:"doc.richtext") { Button("图形报告与日期范围") { showGraphReport=true }; Button("当前指标文字PDF") { makeReport() } } }
+        .sheet(isPresented:$showGraphReport){NativeGraphicalReportView(store:store)}
+        .sheet(item: $reportURL) { NativeDocumentPreview(document: $0) }
         .onChange(of: days) { _, _ in if !ids.contains(selectedExercise) { selectedExercise = "" } }
     }
-    private func makeReport() {
-        let title = metrics.first { $0.0 == metric }?.1 ?? "训练"
-        var lines = ["openGym 原生训练报告", "生成：" + dayString(Date()), "范围：" + (days == 0 ? "全部" : "最近 \(days) 天"), "指标：" + title + "（" + metricUnit + "）", "动作：" + (selectedExercise.isEmpty ? "全部" : ExerciseCatalogue.name(selectedExercise,backup:store.backup)), "训练次数：\(workouts.count)", "以下为本机记录计算；简化算法，不是医疗建议。", ""]
-        lines += points.map { dayString($0.date) + "  " + $0.series + "  " + String(format:"%.2f",$0.value) + " " + metricUnit }
-        lines += ["", "边界：普通组；力量排除辅助/自重与哑铃含义转换。", "1RM：Epley≤12次；RIR：至少5条评分。", "照片和敏感会员卡不包含在本报告。"]
-        let renderer = UIGraphicsPDFRenderer(bounds:CGRect(x:0,y:0,width:595,height:842))
-        let data = renderer.pdfData { context in
-            var y: CGFloat = 50
-            context.beginPage()
-            for line in lines {
-                let text = String(line.prefix(1000)) as NSString
-                let attributes: [NSAttributedString.Key:Any] = [.font:UIFont.systemFont(ofSize:12),.foregroundColor:UIColor.black]
-                let measured = text.boundingRect(with:CGSize(width:515,height:720),options:[.usesLineFragmentOrigin,.usesFontLeading],attributes:attributes,context:nil)
-                let height = max(22,ceil(measured.height)+10)
-                if y + height > 790 { context.beginPage(); y = 50 }
-                text.draw(in:CGRect(x:40,y:y,width:515,height:height),withAttributes:attributes)
-                y += height
-            }
-        }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("openGym-report-" + UUID().uuidString + ".pdf")
-        do { try data.write(to:url,options:.atomic); reportURL = url; showReport = true }
-        catch { store.error = "报告保存失败：" + error.localizedDescription }
+    @ViewBuilder private var summaryMetrics: some View {
+        NativeHealthMetric(title: "训练次数", value: String(workouts.count),
+                           systemName: "figure.strengthtraining.traditional", tone: .training)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("progress.metric.workouts")
+        NativeHealthMetric(title: "完成组数", value: String(workouts.reduce(0) { $0 + $1.completedSetCount }),
+                           systemName: "checkmark.rectangle.stack.fill", tone: .strength)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("progress.metric.sets")
     }
-}
-
-private struct NativePDFPreview: UIViewRepresentable {
-    let url: URL
-    func makeUIView(context: Context) -> PDFView { let view = PDFView(); view.autoScales = true; view.document = PDFDocument(url:url); return view }
-    func updateUIView(_ view: PDFView, context: Context) { if view.document?.documentURL != url { view.document = PDFDocument(url:url) } }
+    private func destinationLabel(_ title: LocalizedStringKey, systemName: String, tone: NativeHealthTone) -> some View {
+        HStack(spacing: 12) {
+            NativeHealthIcon(systemName: systemName, tone: tone)
+            Text(title).foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(minHeight: 44)
+    }
+    private var rangePicker: some View {
+        Picker("progress.range.label", selection: $days) {
+            Text("progress.range.30days").tag(30)
+            Text("progress.range.90days").tag(90)
+            Text("progress.range.1year").tag(365)
+            Text("progress.range.all").tag(0)
+        }
+        .accessibilityIdentifier("progress.range")
+    }
+    private var rangeKey: String {
+        switch days {
+        case 30: "progress.range.30days"
+        case 90: "progress.range.90days"
+        case 365: "progress.range.1year"
+        default: "progress.range.all"
+        }
+    }
+    private func pickerLabel(_ title: LocalizedStringKey, value: Text) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(title).foregroundStyle(.primary)
+            Spacer(minLength: 0)
+            value.foregroundStyle(.tint)
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.caption).foregroundStyle(.secondary).accessibilityHidden(true)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+    }
+    @MainActor private func makeReport() {
+        let title = metrics.first { $0.0 == metric }?.1 ?? "训练"
+        var lines = [NativeLocalization.lookup("openGym 原生训练报告"),
+                     NativeLocalization.string("report.generated \(dayString(Date()))"),
+                     NativeLocalization.string("report.range \(days == 0 ? NativeLocalization.lookup("全部") : NativeLocalization.string("progress.recentDays \(String(days))"))"),
+                     NativeLocalization.string("report.metric \(NativeLocalization.lookup(title)) \(metricUnit)"),
+                     NativeLocalization.string("report.exercise \(selectedExercise.isEmpty ? NativeLocalization.lookup("全部") : ExerciseCatalogue.name(selectedExercise,backup:store.backup))"),
+                     NativeLocalization.string("report.workouts \(String(workouts.count))"),
+                     NativeLocalization.lookup("以下为本机记录计算；简化算法，不是医疗建议。"), ""]
+        lines += points.map { dayString($0.date) + "  " + $0.series + "  " + ($0.value).formatted(.number.precision(.fractionLength(2)).grouping(.never)) + " " + metricUnit }
+        lines += ["", NativeLocalization.lookup("边界：普通组；力量排除辅助/自重与哑铃含义转换。"), NativeLocalization.lookup("1RM：Epley≤12次；RIR：至少5条评分。"), NativeLocalization.lookup("照片和敏感会员卡不包含在本报告。")]
+        let url = URL.temporaryDirectory.appending(path: "openGym-report-" + UUID().uuidString + ".pdf")
+        do {
+            let pages = try NativeRender.textPages(lines: lines)
+            try NativeRender.writePDF(to: url, pages: pages)
+            reportURL = NativeRenderedDocument(url: url, pages: pages)
+        }
+        catch { store.error = NativeLocalization.string("error.reportSave \(NativeLocalization.error(error))") }
+    }
 }
 
 struct NativeBodyweightView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var editing = false
     @State private var date = Date()
     @State private var value = ""
@@ -216,16 +315,26 @@ struct NativeBodyweightView: View {
             }
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                 Button { originalDate = row["d"]?.string; date = dayDate(originalDate ?? ""); value = row["w"]?.number.map { String($0) } ?? ""; editing = true } label: {
-                    LabeledContent(row["d"]?.string ?? "", value: String(format: "%.1f %@", row["w"]?.number ?? 0, store.backup?.unit ?? "kg"))
+                    LabeledContent(row["d"]?.string ?? "", value: "\((row["w"]?.number ?? 0).formatted(.number.precision(.fractionLength(1)).grouping(.never))) \(store.backup?.unit ?? "kg")")
                 }.swipeActions { Button("删除", role: .destructive) { deletion = row["d"]?.string } }
             }
-        }.navigationTitle("体重")
+        }.nativeNavigationTitle("体重")
         .toolbar { Button("记录", systemImage: "plus") { originalDate = nil; date = Date(); value = ""; editing = true } }
         .sheet(isPresented: $editing) {
             NavigationStack { Form {
-                DatePicker("日期", selection: $date, in: ...Date(), displayedComponents: .date)
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("日期")
+                        DatePicker("日期", selection: $date, in: ...Date(), displayedComponents: .date)
+                            .datePickerStyle(.wheel)
+                            .labelsHidden()
+                            .accessibilityLabel("日期")
+                    }
+                } else {
+                    DatePicker("日期", selection: $date, in: ...Date(), displayedComponents: .date)
+                }
                 TextField("体重 (\(store.backup?.unit ?? "kg"))", text: $value).keyboardType(.decimalPad)
-            }.navigationTitle(originalDate == nil ? "记录体重" : "编辑体重")
+            }.nativeNavigationTitle(originalDate == nil ? "记录体重" : "编辑体重")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("取消") { editing = false } }
                     ToolbarItem(placement: .confirmationAction) { Button("保存", action: save).disabled(Double(value).map { !$0.isFinite || $0 <= 0 || $0 > 1000 } ?? true) }
@@ -251,7 +360,7 @@ private struct MeasurementField: Identifiable {
     static let builtins: [(String,String)] = [("neck","颈围"),("shoulders","肩围"),("chest","胸围"),("waist","腰围"),("hips","臀围"),("abdomen","腹围"),("upperArmLeft","左上臂"),("upperArmRight","右上臂"),("forearmLeft","左前臂"),("forearmRight","右前臂"),("wristLeft","左腕"),("wristRight","右腕"),("thighLeft","左大腿"),("thighRight","右大腿"),("calfLeft","左小腿"),("calfRight","右小腿"),("ankleLeft","左踝"),("ankleRight","右踝"),("bodyFat","体脂")]
 }
 struct NativeMeasurementsView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var editing = false
     @State private var managing = false
     @State private var date = Date()
@@ -266,7 +375,7 @@ struct NativeMeasurementsView: View {
     @State private var customDeletion: String?
     private var rows: [[String: JSONValue]] { bodyRows(store, "measurements").sorted { ($0["d"]?.string ?? "") < ($1["d"]?.string ?? "") } }
     private var fields: [MeasurementField] {
-        var result = MeasurementField.builtins.map { MeasurementField(id: $0.0, label: $0.1, unit: $0.0 == "bodyFat" ? "%" : store.backup?.unit == "lb" ? "in" : "cm") }
+        var result = MeasurementField.builtins.map { MeasurementField(id: $0.0, label: NativeLocalization.lookup($0.1), unit: $0.0 == "bodyFat" ? "%" : store.backup?.unit == "lb" ? "in" : "cm") }
         for row in bodyRows(store,"customMeasurements") {
             if let id = row["id"]?.string { result.append(MeasurementField(id:"other:"+id,label:row["name"]?.string ?? id,unit:row["unit"]?.string ?? (store.backup?.unit == "lb" ? "in" : "cm"))) }
         }
@@ -323,10 +432,10 @@ struct NativeMeasurementsView: View {
             }
             ForEach(Array(rows.reversed().enumerated()), id: \.offset) { _, row in
                 Button { begin(row) } label: {
-                    VStack(alignment: .leading) { Text(row["d"]?.string ?? ""); if !conflicts(row).isEmpty { Label("含单位类型冲突值，原样保留，未纳入趋势",systemImage:"exclamationmark.triangle").font(.caption) }; Text(fields.compactMap { f in rawValue(row, f).map { "\(f.label) \(String(format: "%.1f", display($0, f.unit))) \(f.unit)" } }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary) }
+                    VStack(alignment: .leading) { Text(row["d"]?.string ?? ""); if !conflicts(row).isEmpty { Label("含单位类型冲突值，原样保留，未纳入趋势",systemImage:"exclamationmark.triangle").font(.caption) }; Text(fields.compactMap { f in rawValue(row, f).map { "\(f.label) \((display($0, f.unit)).formatted(.number.precision(.fractionLength(1)).grouping(.never))) \(f.unit)" } }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary) }
                 }.swipeActions { Button("删除", role: .destructive) { deletion = row["d"]?.string } }
             }
-        }.navigationTitle("围度与身体成分")
+        }.nativeNavigationTitle("围度与身体成分")
         .toolbar { Button("管理", systemImage: "slider.horizontal.3") { managing = true }; Button("记录", systemImage: "plus") { begin(nil) } }
         .sheet(isPresented: $editing) {
             NavigationStack { Form {
@@ -334,7 +443,7 @@ struct NativeMeasurementsView: View {
                 if let originalDate, let source = rows.first(where:{$0["d"]?.string == originalDate}), !conflicts(source).isEmpty {
                     Section("单位类型冲突 · 只读保留") {
                         ForEach(Array(conflicts(source).enumerated()),id:\.offset) { _,item in
-                            Text((item["name"]?.string ?? "历史值") + ": 原始 value=" + String(item["value"]?.number ?? 0) + " [unit 标记 " + (item["unit"]?.string ?? "未知") + "]")
+                            Text("measurement.rawValue \(item["name"]?.string ?? NativeLocalization.lookup("历史值")) \(String(item["value"]?.number ?? 0)) \(item["unit"]?.string ?? NativeLocalization.lookup("未知"))")
                         }
                         Text("历史值单位类型与当前定义冲突，不会显示成当前单位，也不会重写；请保留原备份后在原应用核实。") .font(.caption)
                     }
@@ -344,9 +453,9 @@ struct NativeMeasurementsView: View {
                     let conflicting = conflicts(source).contains { "other:" + ($0["id"]?.string ?? "") == field.id }
                     return !conflicting && (enabled.contains(field.id) || customEnabled(field) || !(inputs[field.id] ?? "").isEmpty)
                 }) { f in
-                    HStack { Text(f.label); TextField(f.unit, text: Binding(get: { inputs[f.id] ?? "" }, set: { inputs[f.id] = $0 })).keyboardType(.decimalPad).multilineTextAlignment(.trailing); Text(f.unit == "none" ? "" : f.unit).foregroundStyle(.secondary) }
+                    HStack { Text(f.label); TextField(f.unit == "none" ? NativeLocalization.lookup("无单位") : f.unit, text: Binding(get: { inputs[f.id] ?? "" }, set: { inputs[f.id] = $0 })).keyboardType(.decimalPad).multilineTextAlignment(.trailing); Text(f.unit == "none" ? "" : f.unit).foregroundStyle(.secondary) }
                 }
-            }.navigationTitle("记录测量").toolbar {
+            }.nativeNavigationTitle("记录测量").toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { editing = false } }
                 ToolbarItem(placement: .confirmationAction) { Button("保存", action: save) }
             } }
@@ -356,7 +465,7 @@ struct NativeMeasurementsView: View {
                 Section("显示指标") { ForEach(fields.filter { !$0.id.hasPrefix("other:") }) { f in Toggle(f.label, isOn: Binding(get: { enabled.contains(f.id) }, set: { on in var next = enabled.filter { $0 != f.id }; if on { next.append(f.id) }; _ = store.perform { try $0.setValue(key: "measurementEnabled", value: .array(next.map(JSONValue.string))) } })) } }
                 Section("新增自定义指标") {
                     TextField("名称", text: $customName)
-                    Picker("单位", selection: $customUnit) { ForEach(["cm","in","%","kg","lb","none"], id: \.self) { Text($0).tag($0) } }
+                    Picker("单位", selection: $customUnit) { ForEach(["cm","in","%","kg","lb","none"], id: \.self) { Text($0 == "none" ? NativeLocalization.lookup("无单位") : $0).tag($0) } }
                     Button("添加") { addCustom() }.disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 Section("已有自定义指标") {
@@ -365,18 +474,24 @@ struct NativeMeasurementsView: View {
                             VStack(alignment:.leading) {
                                 Toggle(definition["name"]?.string ?? id,isOn:Binding(get:{definition["enabled"]?.bool != false},set:{ updateCustom(id,field:"enabled",value:.bool($0)) }))
                                 Picker("显示单位",selection:Binding(get:{definition["unit"]?.string ?? "cm"},set:{ updateCustom(id,field:"unit",value:.string($0)) })) {
-                                    ForEach(allowedUnits(id),id:\.self) { Text($0).tag($0) }
+                                    ForEach(allowedUnits(id),id:\.self) { Text($0 == "none" ? NativeLocalization.lookup("无单位") : $0).tag($0) }
                                 }
-                                HStack {
-                                    Button("重命名") { renameID = id; renameText = definition["name"]?.string ?? "" }
-                                    Button("删除定义",role:.destructive) { customDeletion = id }
+                                NativeActionRow {
+                                    Button { renameID = id; renameText = definition["name"]?.string ?? "" } label: {
+                                        Text("重命名").nativeActionTarget()
+                                    }
+                                    .accessibilityIdentifier("measurements.rename." + id)
+                                    Button(role: .destructive) { customDeletion = id } label: {
+                                        Text("删除定义").nativeActionTarget()
+                                    }
+                                    .accessibilityIdentifier("measurements.deleteDefinition." + id)
                                 }.buttonStyle(.borderless)
                             }
                         }
                     }
                     Text("已有值以原始类型保存，只允许同类型单位转换。删除定义不会删除历史值，旧记录仍可查看和编辑。") .font(.caption)
                 }
-            }.navigationTitle("测量选项").toolbar { Button("完成") { managing = false } }
+            }.nativeNavigationTitle("测量选项").toolbar { Button("完成") { managing = false } }
                 .alert("重命名指标",isPresented:Binding(get:{renameID != nil},set:{if !$0 { renameID = nil }})) {
                     TextField("名称",text:$renameText)
                     Button("取消",role:.cancel) { renameID = nil }
@@ -417,7 +532,7 @@ struct NativeMeasurementsView: View {
             let text = (inputs[field.id] ?? "").trimmingCharacters(in: .whitespaces)
             var value: JSONValue = .null
             if !text.isEmpty {
-                guard let n = Double(text), n.isFinite, n >= 0, n <= 100_000, (field.unit != "%" || n <= 100), (n > 0 || ["%","none"].contains(field.unit)) else { store.error = "\(field.label) 的数值无效。"; return }
+                guard let n = Double(text), n.isFinite, n >= 0, n <= 100_000, (field.unit != "%" || n <= 100), (n > 0 || ["%","none"].contains(field.unit)) else { store.error = NativeLocalization.string("measurement.invalid \(field.label)"); return }
                 value = .number(field.unit == "in" ? n * 2.54 : field.unit == "lb" ? n / 2.2046226218 : n); count += 1
             }
             if field.id.hasPrefix("other:") {
@@ -439,7 +554,7 @@ struct NativeMeasurementsView: View {
 }
 
 struct NativeProgressPhotosView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var picks: [PhotosPickerItem] = []
     @State private var date = Date()
     @State private var busy = false
@@ -450,10 +565,10 @@ struct NativeProgressPhotosView: View {
     @State private var comparing = false
     @State private var compareFraction = 0.5
     @State private var deletion: String?
-    private var indexIssue: String? { do { _ = try ProgressPhotoIndex.validated(store.backup?.raw["nativeProgressPhotos"]); return nil } catch { return error.localizedDescription } }
+    private var indexIssue: String? { do { _ = try ProgressPhotoIndex.validated(store.backup?.raw["nativeProgressPhotos"]); return nil } catch { return NativeLocalization.error(error) } }
     private var rows: [[String: JSONValue]] { ((try? ProgressPhotoIndex.validated(store.backup?.raw["nativeProgressPhotos"])) ?? []).sorted { ($0["d"]?.string ?? "") > ($1["d"]?.string ?? "") } }
     private func root() throws -> URL {
-        var base = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true).appendingPathComponent("OpenGymNative/photos", isDirectory: true)
+        var base = URL.applicationSupportDirectory.appending(path: "OpenGymNative/photos", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         var policy = URLResourceValues(); policy.isExcludedFromBackup = true
         try base.setResourceValues(policy)
@@ -464,22 +579,22 @@ struct NativeProgressPhotosView: View {
         let referenced = Set(rows.compactMap { $0["id"]?.string })
         return files.filter { $0.pathExtension == "trash" && UUID(uuidString: $0.deletingPathExtension().lastPathComponent) != nil && !referenced.contains($0.deletingPathExtension().lastPathComponent) }
     }
-    private func image(_ row: [String: JSONValue]) -> UIImage? {
-        guard let id = row["id"]?.string, UUID(uuidString: id) != nil, let path = try? root().appendingPathComponent(id + ".jpg") else { return nil }
-        return UIImage(contentsOfFile: path.path)
+    private func image(_ row: [String: JSONValue]) -> CGImage? {
+        guard let id = row["id"]?.string, UUID(uuidString: id) != nil, let path = try? root().appending(path: id + ".jpg") else { return nil }
+        return NativeRender.cgImage(contentsOfFile: path.path)
     }
     var body: some View {
         List {
             Section {
-                if let indexIssue { Text(indexIssue).foregroundStyle(.orange) }
+                if let indexIssue { Text(NativeLocalization.lookup(indexIssue)).foregroundStyle(.orange) }
                 DatePicker("照片日期", selection: $date, in: ...Date(), displayedComponents: .date)
-                PhotosPicker(selection: $picks, maxSelectionCount: 8, matching: .images) { Label(busy ? "正在保存…" : "选择照片", systemImage: "photo.badge.plus") }.disabled(busy || indexIssue != nil)
+                PhotosPicker(selection: $picks, maxSelectionCount: 8, matching: .images) { Label(LocalizedStringKey(busy ? "正在保存…" : "选择照片"), systemImage: "photo.badge.plus") }.disabled(busy || indexIssue != nil)
                 Text("照片保存在本机并排除系统备份；迁移须另行保留照片目录。JSON 备份不含图片字节；原 openGym 服务器照片暂不下载。本地新照片使用独立 nativeProgressPhotos 索引，不覆盖旧媒体。") .font(.caption).foregroundStyle(.secondary)
                 if selected.count == 2 { Button("对比所选两张") { comparing = true } }
                 if !trashFiles.isEmpty {
                     Button("重试清理 \(trashFiles.count) 个待删除文件") {
                         do { for file in trashFiles { try FileManager.default.removeItem(at: file) }; store.reload() }
-                        catch { store.error = "仍有待删除照片文件：" + error.localizedDescription }
+                        catch { store.error = NativeLocalization.string("error.photoCleanupPending \(NativeLocalization.error(error))") }
                     }
                 }
             }
@@ -489,13 +604,17 @@ struct NativeProgressPhotosView: View {
                     if selected.contains(id) { selected.removeAll { $0 == id } } else if selected.count < 2 { selected.append(id) }
                 } label: {
                     HStack {
-                        if let photo = image(row) { Image(uiImage: photo).resizable().scaledToFit().frame(height: 160) }
+                        if let photo = image(row) { Image(decorative: photo, scale: 1).resizable().scaledToFit().frame(height: 160) }
                         else { Label("本机图片缺失", systemImage: "photo.badge.exclamationmark") }
                         VStack { Text(row["d"]?.string ?? ""); if selected.contains(id) { Image(systemName: "checkmark.circle.fill") } }
                     }
-                }.swipeActions { Button("删除", role: .destructive) { deletion = id } }
+                }
+                .disabled(selected.count == 2 && !selected.contains(id))
+                .accessibilityAddTraits(selected.contains(id) ? .isSelected : [])
+                .accessibilityIdentifier("photos.select." + id)
+                .swipeActions { Button("删除", role: .destructive) { deletion = id } }
             }
-        }.navigationTitle("进度照片")
+        }.nativeNavigationTitle("进度照片")
         .onAppear { visible = true }
         .onDisappear { visible = false; operationID = UUID(); operation?.cancel(); operation = nil; busy = false; picks = [] }
         .onChange(of: picks) { _, values in
@@ -512,8 +631,8 @@ struct NativeProgressPhotosView: View {
                    let before = image(a), let after = image(b) {
                     GeometryReader { geometry in
                         ZStack(alignment: .leading) {
-                            Image(uiImage: after).resizable().scaledToFit().frame(width: geometry.size.width, height: geometry.size.height)
-                            Image(uiImage: before).resizable().scaledToFit().frame(width: geometry.size.width, height: geometry.size.height)
+                            Image(decorative: after, scale: 1).resizable().scaledToFit().frame(width: geometry.size.width, height: geometry.size.height)
+                            Image(decorative: before, scale: 1).resizable().scaledToFit().frame(width: geometry.size.width, height: geometry.size.height)
                                 .mask(alignment: .leading) { Rectangle().frame(width: geometry.size.width * compareFraction) }
                             Rectangle().fill(.white).frame(width: 2).offset(x: geometry.size.width * compareFraction)
                         }.clipped()
@@ -523,30 +642,30 @@ struct NativeProgressPhotosView: View {
                 }
                 ForEach(selected, id: \.self) { id in
                     if let row = rows.first(where: { $0["id"]?.string == id }), let photo = image(row) {
-                        VStack { Text(row["d"]?.string ?? "").font(.headline); Image(uiImage: photo).resizable().scaledToFit() }.padding()
+                        VStack { Text(row["d"]?.string ?? "").font(.headline); Image(decorative: photo, scale: 1).resizable().scaledToFit() }.padding()
                     }
                 }
-            }.navigationTitle("前后对比").toolbar { Button("完成") { comparing = false } } }
+            }.nativeNavigationTitle("前后对比").toolbar { Button("完成") { comparing = false } } }
         }
         .confirmationDialog("永久删除这张本机照片？", isPresented: Binding(get: { deletion != nil }, set: { if !$0 { deletion = nil } })) {
             Button("删除", role: .destructive) {
                 guard indexIssue == nil, let id = deletion, UUID(uuidString: id) != nil else { return }
                 do {
-                    let path = try root().appendingPathComponent(id + ".jpg")
-                    let trash = try root().appendingPathComponent(id + ".trash")
+                    let path = try root().appending(path: id + ".jpg")
+                    let trash = try root().appending(path: id + ".trash")
                     let hadFile = FileManager.default.fileExists(atPath: path.path)
                     if hadFile { try FileManager.default.moveItem(at: path, to: trash) }
                     if store.perform({ try $0.setValue(key: "nativeProgressPhotos", value: .array(rows.filter { $0["id"]?.string != id }.map(JSONValue.object))) }) {
                         selected.removeAll { $0 == id }; deletion = nil
                         if hadFile {
                             do { try FileManager.default.removeItem(at: trash) }
-                            catch { store.error = "照片索引已移除，但文件清理失败。请使用重试清理按钮：" + trash.lastPathComponent }
+                            catch { store.error = NativeLocalization.string("error.photoCleanupRetry \(trash.lastPathComponent)") }
                         }
                     } else if hadFile {
                         do { try FileManager.default.moveItem(at: trash, to: path) }
-                        catch { store.error = "删除未完成且图片回滚失败。文件保留于 " + trash.path + "；不要清理该文件，请先恢复。" }
+                        catch { store.error = NativeLocalization.string("error.photoRollback \(trash.path)") }
                     }
-                } catch { store.error = "图片未删除，索引保留，可重试：" + error.localizedDescription }
+                } catch { store.error = NativeLocalization.string("error.photoDelete \(NativeLocalization.error(error))") }
             }
         }
     }
@@ -563,21 +682,21 @@ struct NativeProgressPhotosView: View {
                 let data = try NativePhotoCodec.jpeg(selected.data)
                 try Task.checkCancellation()
                 // No suspension between validating the snapshot and committing one image/index pair.
-                let id = UUID().uuidString; let path = try root().appendingPathComponent(id + ".jpg"); try data.write(to: path, options: .atomic)
+                let id = UUID().uuidString; let path = try root().appending(path: id + ".jpg"); try data.write(to: path, options: .atomic)
                 var next = rows; next.append(["id": .string(id), "d": .string(dayString(date)), "format": .string("jpeg")])
                 if !store.perform({ try $0.setValue(key: "nativeProgressPhotos", value: .array(next.map(JSONValue.object))) }) {
                     do { try FileManager.default.removeItem(at: path) }
-                    catch { store.error = "记录保存失败且图片清理失败：" + path.lastPathComponent + "。请保留此提示，文件仍在本机。" }
+                    catch { store.error = NativeLocalization.string("error.photoSaveCleanup \(path.lastPathComponent)") }
                     return
                 }
                 expectedBackup = store.backup
-            } catch { if !Task.isCancelled, visible, operationID == ticket { store.error = error.localizedDescription }; return }
+            } catch { if !Task.isCancelled, visible, operationID == ticket { store.error = NativeLocalization.error(error) }; return }
         }
     }
 }
 
 struct NativeCheckInView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var pick: PhotosPickerItem?
     @State private var label = ""
     @State private var value = ""
@@ -589,7 +708,7 @@ struct NativeCheckInView: View {
     @State private var busy = false
     @State private var deletion: String?
     private var cards: [[String: JSONValue]] { bodyRows(store, "gymCards") }
-    private func barcode(_ text: String, format: String) -> UIImage? {
+    private func barcode(_ text: String, format: String) -> CGImage? {
         guard !text.isEmpty, text.utf8.count <= 4096 else { return nil }
         let normalized = format.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) }
         let output: CIImage?
@@ -612,44 +731,54 @@ struct NativeCheckInView: View {
         let scale = max(1,min(8,floor(1600 / max(output.extent.width,output.extent.height))))
         guard output.extent.width <= 4096, output.extent.height <= 4096 else { return nil }
         let raster = output.transformed(by:CGAffineTransform(scaleX:scale,y:scale))
-        guard let cg = CIContext().createCGImage(raster,from:raster.extent) else { return nil }; return UIImage(cgImage:cg)
+        return CIContext().createCGImage(raster,from:raster.extent)
     }
     var body: some View {
         List {
             Section { Text("保存原代码内容、名称及格式，不保存原会员卡照片。支持QR、Code128（ASCII）、PDF417/Aztec（Latin-1）原格式显示；EAN/UPC等不伪转QR。扫码新增仍限上游支持的QR；任何门禁可用性需真机验证。") .font(.caption).foregroundStyle(.secondary) }
             ForEach(Array(cards.enumerated()), id: \.offset) { index, card in
                 VStack(alignment: .leading) {
-                    Text(card["label"]?.string ?? "会员卡").font(.headline)
-                    if let image = barcode(card["value"]?.string ?? "",format:card["fmt"]?.string ?? "qrcode") { Image(uiImage: image).interpolation(.none).resizable().scaledToFit().frame(maxHeight: 260).padding().background(.white) }
+                    Text(card["label"]?.string ?? NativeLocalization.lookup("会员卡")).font(.headline)
+                    if let image = barcode(card["value"]?.string ?? "",format:card["fmt"]?.string ?? "qrcode") { Image(decorative: image, scale: 1).interpolation(.none).resizable().scaledToFit().frame(maxHeight: 260).padding().background(.white) }
                     else { Label("此条码类型/编码暂不支持显示，不会转换为二维码", systemImage: "exclamationmark.triangle") }
-                    Text("格式：" + (card["fmt"]?.string ?? "qrcode")).font(.caption).foregroundStyle(.secondary)
-                    HStack {
-                        Button("使用此卡") { _ = store.perform { try $0.setValue(key: "lastGymCardId", value: card["id"] ?? .null) } }
-                        Button("编辑") { scanSession = UUID(); editingID = card["id"]?.string; format = card["fmt"]?.string ?? "qrcode"; label = card["label"]?.string ?? ""; value = card["value"]?.string ?? ""; editing = true }
-                        Button("上移") { move(index, -1) }.disabled(index == 0)
-                        Button("下移") { move(index, 1) }.disabled(index == cards.count - 1)
+                    Text("gymCard.format \(card["fmt"]?.string ?? "qrcode")").font(.caption).foregroundStyle(.secondary)
+                    NativeActionRow {
+                        Button { _ = store.perform { try $0.setValue(key: "lastGymCardId", value: card["id"] ?? .null) } } label: {
+                            Text("使用此卡").nativeActionTarget()
+                        }
+                        Button { scanSession = UUID(); editingID = card["id"]?.string; format = card["fmt"]?.string ?? "qrcode"; label = card["label"]?.string ?? ""; value = card["value"]?.string ?? ""; editing = true } label: {
+                            Text("编辑").nativeActionTarget()
+                        }
+                        Button { move(index, -1) } label: {
+                            Text("上移").nativeActionTarget()
+                        }.disabled(index == 0)
+                        Button { move(index, 1) } label: {
+                            Text("下移").nativeActionTarget()
+                        }.disabled(index == cards.count - 1)
                     }.buttonStyle(.borderless)
                     if store.backup?.raw["lastGymCardId"] == card["id"] { Label("上次使用", systemImage: "checkmark.circle").font(.caption) }
                 }.swipeActions { Button("删除", role: .destructive) { deletion = card["id"]?.string } }
             }
-        }.navigationTitle("会员卡")
+        }.nativeNavigationTitle("会员卡")
         .toolbar { Button("添加", systemImage: "plus") { scanSession = UUID(); editingID = nil; format = "qrcode"; value = ""; label = ""; editing = true } }
         .sheet(isPresented: $editing) {
             NavigationStack { Form {
                 TextField("会员卡名称", text: $label)
-                PhotosPicker(selection: $pick, matching: .images) { Text(busy ? "正在识别…" : "从照片识别二维码") }.disabled(busy)
+                PhotosPicker(selection: $pick, matching: .images) { Label(LocalizedStringKey(busy ? "正在识别…" : "从照片识别二维码"), systemImage: "qrcode.viewfinder") }.disabled(busy)
                 Button("相机扫描二维码", systemImage: "camera") { Task { await openCamera() } }.disabled(busy)
-                if let image = barcode(value,format:format), !value.isEmpty { Image(uiImage: image).interpolation(.none).resizable().scaledToFit().frame(height: 200).padding().background(.white) }
-                Text("不允许手输代码，避免错误门禁码。相机不可用或未获授权时，仍可从照片识别。") .font(.caption)
+                if let image = barcode(value,format:format), !value.isEmpty { Image(decorative: image, scale: 1).interpolation(.none).resizable().scaledToFit().frame(height: 200).padding().background(.white) }
+                Text("不允许手输代码，避免错误门禁码。相机未获授权或不可用时，仍可从照片识别。") .font(.caption)
             }.fullScreenCover(isPresented: $scanning) {
                 NavigationStack {
-                    NativeQRScanner(onFound: { found in
+                    NativeCameraQRView { found in
                         guard editing, scanning else { return }; value = found; format = "qrcode"; scanning = false
-                    }, onError: { message in store.error = message; scanning = false })
-                    .navigationTitle("扫描二维码")
+                    } onError: { message in
+                        store.error = message; scanning = false
+                    }
+                    .nativeNavigationTitle("扫描二维码")
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("取消") { scanning = false } } }
                 }
-            }.navigationTitle(editingID == nil ? "添加会员卡" : "编辑会员卡").toolbar {
+            }.nativeNavigationTitle(editingID == nil ? "添加会员卡" : "编辑会员卡").toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { editing = false; pick = nil } }
                 ToolbarItem(placement: .confirmationAction) { Button("保存", action: save).disabled(value.isEmpty || busy) }
             } }
@@ -663,7 +792,7 @@ struct NativeCheckInView: View {
     private func save() {
         let id = editingID ?? UUID().uuidString
         guard editingID == nil || cards.contains(where: { $0["id"]?.string == id }) else { store.error = "此会员卡已被移除。"; return }
-        var card = cards.first { $0["id"]?.string == id } ?? [:]; card["id"] = .string(id); card["label"] = .string(label.isEmpty ? "会员卡" : label); card["value"] = .string(value); card["fmt"] = .string(format)
+        var card = cards.first { $0["id"]?.string == id } ?? [:]; card["id"] = .string(id); card["label"] = .string(label.isEmpty ? NativeLocalization.lookup("会员卡") : label); card["value"] = .string(value); card["fmt"] = .string(format)
         var next = cards
         if let index = next.firstIndex(where: { $0["id"]?.string == id }) { next[index] = card } else { next.append(card) }
         if store.perform({ try $0.setValue(key: "gymCards", value: .array(next.map(JSONValue.object))) }) { editing = false; pick = nil }
@@ -671,7 +800,6 @@ struct NativeCheckInView: View {
     @MainActor private func openCamera() async {
         let session = scanSession
         guard Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil else { store.error = "此构建未配置相机用途说明，请先补齐 Info.plist；可从照片识别。"; return }
-        guard DataScannerViewController.isSupported else { store.error = "此设备不支持实时识码，可从照片识别。"; return }
         let permitted: Bool
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized: permitted = true
@@ -679,7 +807,7 @@ struct NativeCheckInView: View {
         default: permitted = false
         }
         guard editing, session == scanSession else { return }
-        guard permitted, DataScannerViewController.isAvailable else { store.error = "相机未获授权或暂不可用。可到系统设置修改权限，也可从照片识别。"; return }
+        guard permitted else { store.error = "相机未获授权或暂不可用。可到系统设置修改权限，也可从照片识别。"; return }
         scanning = true
     }
     @MainActor private func scan(_ item: PhotosPickerItem?) async {
@@ -690,12 +818,172 @@ struct NativeCheckInView: View {
             try VNImageRequestHandler(data: data).perform([request])
             guard let found = request.results?.compactMap(\.payloadStringValue).first, !found.isEmpty else { throw GymError.invalidInput("未识别到二维码") }
             guard editing, session == scanSession else { return }; value = found; format = "qrcode"
-        } catch { if editing, session == scanSession { store.error = error.localizedDescription } }
+        } catch { if editing, session == scanSession { store.error = NativeLocalization.error(error) } }
+    }
+}
+
+/// A live camera viewfinder built entirely from SwiftUI views. `AVCaptureSession`
+/// delivers frames as `CGImage`s, which SwiftUI `Image(decorative:)` renders;
+/// Vision detects QR codes in the same buffer. There is no UIView, no
+/// UIViewControllerRepresentable and no DataScannerViewController. Camera
+/// permission is requested by the caller before this view is shown.
+private struct NativeCameraQRView: View {
+    @StateObject private var camera = NativeCameraQRCapture()
+    @Environment(\.scenePhase) private var scenePhase
+    let onFound: (String) -> Void
+    let onError: (String) -> Void
+
+    var body: some View {
+        GeometryReader { geometry in
+            Group {
+                if let frame = camera.frame {
+                    Image(decorative: frame, scale: 1)
+                        .resizable().scaledToFill()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(.white.opacity(0.8), lineWidth: 2)
+                                .frame(width: min(240, geometry.size.width * 0.8), height: min(240, geometry.size.height * 0.8))
+                        }
+                } else {
+                    ContentUnavailableView("正在启动相机", systemImage: "camera")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }
+        }
+        .background(.black)
+        .task(id: scenePhase) {
+            camera.onFound = onFound
+            camera.onError = onError
+            if scenePhase == .active { camera.start() } else { camera.stop() }
+        }
+        .onDisappear { camera.stop() }
+    }
+}
+
+/// Only published view state lives on the main actor. Capture configuration,
+/// session startup/shutdown, image conversion and Vision run on one serial queue.
+@MainActor
+private final class NativeCameraQRCapture: ObservableObject {
+    @Published private(set) var frame: CGImage?
+    var onFound: ((String) -> Void)?
+    var onError: ((String) -> Void)?
+    private var active = false
+    private var generation = UUID()
+    private var worker: NativeCameraQRWorker?
+
+    func start() {
+        guard !active else { return }
+        active = true
+        generation = UUID()
+        let ticket = generation
+        let worker = NativeCameraQRWorker { [weak self] image, payload, failure in
+            Task { @MainActor [weak self] in
+                guard let self, self.active, self.generation == ticket else { return }
+                if let image { self.frame = image }
+                if let failure { self.stop(); self.onError?(failure) }
+                else if let payload { self.stop(); self.onFound?(payload) }
+            }
+        }
+        self.worker = worker
+        worker.start()
+    }
+
+    func stop() {
+        active = false
+        generation = UUID()
+        frame = nil
+        worker?.stop()
+        worker = nil
+    }
+}
+
+/// All mutable capture state is confined to `queue`. The delegate and queued
+/// operations retain this owner until shutdown completes; no UIKit view is used.
+private final class NativeCameraQRWorker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
+    private let queue = DispatchQueue(label: "opengym.qr.camera")
+    private let session = AVCaptureSession()
+    private let output = AVCaptureVideoDataOutput()
+    private let context = CIContext()
+    private let update: @Sendable (CGImage?, String?, String?) -> Void
+    private var rotation: AVCaptureDevice.RotationCoordinator?
+    private var rotationObservation: NSKeyValueObservation?
+    private var finished = false
+
+    init(update: @escaping @Sendable (CGImage?, String?, String?) -> Void) { self.update = update }
+
+    func start() {
+        queue.async { [self] in
+            guard !finished else { return }
+            do {
+                guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
+                    throw GymError.invalidInput("此设备没有可用的相机")
+                }
+                let input = try AVCaptureDeviceInput(device: device)
+                session.beginConfiguration()
+                if session.canSetSessionPreset(.vga640x480) { session.sessionPreset = .vga640x480 }
+                guard session.canAddInput(input), session.canAddOutput(output) else {
+                    session.commitConfiguration()
+                    throw GymError.invalidInput("无法连接相机输入或输出")
+                }
+                session.addInput(input)
+                output.alwaysDiscardsLateVideoFrames = true
+                output.setSampleBufferDelegate(self, queue: queue)
+                session.addOutput(output)
+                let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: nil)
+                rotation = coordinator
+                setRotation(coordinator.videoRotationAngleForHorizonLevelCapture)
+                rotationObservation = coordinator.observe(\.videoRotationAngleForHorizonLevelCapture, options: [.new]) { [weak self] _, change in
+                    guard let self, let angle = change.newValue else { return }
+                    self.queue.async { [self] in if !self.finished { self.setRotation(angle) } }
+                }
+                session.commitConfiguration()
+                session.startRunning()
+            } catch {
+                shutdown()
+                update(nil, nil, NativeLocalization.string("error.cameraStart \(NativeLocalization.error(error))"))
+            }
+        }
+    }
+
+    private func setRotation(_ angle: CGFloat) {
+        let quarterTurn = (angle / 90).rounded() * 90
+        guard let connection = output.connection(with: .video), connection.isVideoRotationAngleSupported(quarterTurn) else { return }
+        connection.videoRotationAngle = quarterTurn
+    }
+
+    func stop() { queue.async { [self] in shutdown() } }
+
+    private func shutdown() {
+        finished = true
+        rotationObservation = nil
+        rotation = nil
+        output.setSampleBufferDelegate(nil, queue: nil)
+        if session.isRunning { session.stopRunning() }
+    }
+
+    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard !finished, let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        let image = CIImage(cvPixelBuffer: pixelBuffer)
+        let cgImage = context.createCGImage(image, from: image.extent)
+        let request = VNDetectBarcodesRequest()
+        request.symbologies = [.qr]
+        do {
+            try VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:]).perform([request])
+            if let payload = request.results?.compactMap(\.payloadStringValue).first(where: { !$0.isEmpty }) {
+                shutdown()
+                update(nil, payload, nil)
+            } else { update(cgImage, nil, nil) }
+        } catch {
+            shutdown()
+            update(nil, nil, NativeLocalization.string("error.qrRecognition \(NativeLocalization.error(error))"))
+        }
     }
 }
 
 struct NativeTrainingDistributionView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     var workouts: [Workout]
     @State private var muscle = "全部"
     private var catalogue: [[String: JSONValue]] { ExerciseCatalogue.exercises(backup: store.backup) }
@@ -710,24 +998,24 @@ struct NativeTrainingDistributionView: View {
     }
     var body: some View {
         List {
-            Picker("目标肌肉", selection: $muscle) { Text("全部").tag("全部"); ForEach(muscles, id: \.self) { Text($0).tag($0) } }
+            Picker("目标肌肉", selection: $muscle) { Text("全部").tag("全部"); ForEach(muscles, id: \.self) { Text(NativeLocalization.taxonomy($0)).tag($0) } }
             Text("按动作主要目标肌肉筛选已完成工作组。没有将次要肌肉权重、疲劳/恢复模型或计划量伪装成简单计数。") .font(.caption).foregroundStyle(.secondary)
             Chart(Array(counts.prefix(15)), id: \.id) { row in BarMark(x: .value("组数", row.count), y: .value("动作", ExerciseCatalogue.name(row.id, backup: store.backup))) }.frame(height: max(140, CGFloat(min(counts.count, 15)) * 35))
-            ForEach(counts, id: \.id) { row in LabeledContent(ExerciseCatalogue.name(row.id, backup: store.backup), value: "\(row.count) 组") }
+            ForEach(counts, id: \.id) { row in LabeledContent(ExerciseCatalogue.name(row.id, backup: store.backup), value: NativeLocalization.string("count.sets \(String(row.count))")) }
             if muscle != "全部" {
                 Section("训练该肌肉的动作") {
                     ForEach(Array(catalogue.filter { $0["tg"]?.string == muscle }.prefix(100).enumerated()), id: \.offset) { _, ex in
-                        VStack(alignment: .leading) { Text(ex["n"]?.string ?? ""); Text(ex["eq"]?.string ?? "").font(.caption).foregroundStyle(.secondary) }
+                        VStack(alignment: .leading) { Text(ExerciseCatalogue.name(ex["id"]?.string ?? "", backup: store.backup)); Text(NativeLocalization.taxonomy(ex["eq"]?.string ?? "")).font(.caption).foregroundStyle(.secondary) }
                     }
                     Text("显示最多100项；完整搜索和添加例程请到动作库。") .font(.caption)
                 }
             }
-        }.navigationTitle("动作与肌肉")
+        }.nativeNavigationTitle("动作与肌肉")
     }
 }
 
 struct NativeStructuralBalanceView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var editingRole: String?
     @State private var replacement = ""
     private var templates: [[String: JSONValue]] { NativeBalanceTables.values }
@@ -770,41 +1058,45 @@ struct NativeStructuralBalanceView: View {
         return values.max()
     }
     private func result(_ role: [String: JSONValue]) -> String {
-        guard let current = best(role) else { return "无可安全计算的普通组数据" }
+        guard let current = best(role) else { return NativeLocalization.lookup("无可安全计算的普通组数据") }
         let mode = role["evaluationMode"]?.string ?? ""
         let female = store.backup?.raw["body"]?.string == "female"
         let target = (female ? role[mode == "rep-count" ? "repsTargetFemale" : "targetPctFemale"]?.number : nil) ?? role[mode == "rep-count" ? "repsTarget" : "targetPct"]?.number ?? 0
-        if mode == "rep-count" { return String(format: "%.0f / %.0f 次", current, target) }
+        if mode == "rep-count" { return NativeLocalization.string("balance.reps \((current).formatted(.number.precision(.fractionLength(0)).grouping(.never))) \((target).formatted(.number.precision(.fractionLength(0)).grouping(.never)))") }
         var anchor: Double?
         if mode == "bodyweight-ratio" {
             if let w = bodyRows(store, "bodyweight").sorted(by: { ($0["d"]?.string ?? "") < ($1["d"]?.string ?? "") }).last?["w"]?.number { anchor = store.backup?.unit == "lb" ? w / 2.2046226218 : w }
         } else if let id = role["anchorRoleId"]?.string, let reference = roles.first(where: { $0["id"]?.string == id }) { anchor = best(reference) }
         else { anchor = current }
-        guard let anchor, anchor > 0 else { return "缺少基准动作或体重" }
-        return String(format: "估算 %.1f%% / 参考 %.0f%%", current / anchor * 100, target)
+        guard let anchor, anchor > 0 else { return NativeLocalization.lookup("缺少基准动作或体重") }
+        return NativeLocalization.string("balance.percentage \((current / anchor * 100).formatted(.number.precision(.fractionLength(1)).grouping(.never))) \((target).formatted(.number.precision(.fractionLength(0)).grouping(.never)))")
     }
     var body: some View {
         List {
             Picker("参考表", selection: Binding(get: { selected }, set: { value in _ = store.perform { try $0.setValue(key: "balanceTemplate", value: .string(value)) } })) {
-                ForEach(Array(templates.enumerated()), id: \.offset) { _, template in Text(template["label"]?.string ?? "").tag(template["id"]?.string ?? "") }
+                ForEach(Array(templates.enumerated()), id: \.offset) { _, template in Text(NativeLocalization.lookup(template["label"]?.string ?? "")).tag(template["id"]?.string ?? "") }
             }
             Text("沿用上游公开参考表，当前只估算支持的普通组；不对自重负重、辅助器械、单侧组做错误评分。不提供诊断或损伤风险判断，非上游完整算法。") .font(.caption).foregroundStyle(.secondary)
             ForEach(Array(roles.enumerated()), id: \.offset) { _, role in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(role["label"]?.string ?? "").font(.headline)
+                    Text(NativeLocalization.lookup(role["label"]?.string ?? "")).font(.headline)
                     Text(ids(role).map { ExerciseCatalogue.name($0, backup: store.backup) }.joined(separator: " / ")).font(.caption)
                     Text(result(role)).monospacedDigit()
-                    HStack {
-                        Button("更换动作") { editingRole = key(role); replacement = ids(role).first ?? "" }
-                        Button("恢复默认") { setOverride(key(role), nil) }
+                    NativeActionRow {
+                        Button { editingRole = key(role); replacement = ids(role).first ?? "" } label: {
+                            Text("更换动作").nativeActionTarget()
+                        }
+                        Button { setOverride(key(role), nil) } label: {
+                            Text("恢复默认").nativeActionTarget()
+                        }
                     }.buttonStyle(.borderless)
                 }
             }
-        }.navigationTitle("结构平衡参考")
+        }.nativeNavigationTitle("结构平衡参考")
         .sheet(isPresented: Binding(get: { editingRole != nil }, set: { if !$0 { editingRole = nil } })) {
             NavigationStack { Form {
-                Picker("动作", selection: $replacement) { ForEach(Array(ExerciseCatalogue.exercises(backup: store.backup).enumerated()), id: \.offset) { _, ex in Text(ex["n"]?.string ?? "").tag(ex["id"]?.string ?? "") } }
-            }.navigationTitle("选择参考动作").toolbar {
+                Picker("动作", selection: $replacement) { ForEach(Array(ExerciseCatalogue.exercises(backup: store.backup).enumerated()), id: \.offset) { _, ex in Text(ExerciseCatalogue.name(ex["id"]?.string ?? "", backup: store.backup)).tag(ex["id"]?.string ?? "") } }
+            }.nativeNavigationTitle("选择参考动作").toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { editingRole = nil } }
                 ToolbarItem(placement: .confirmationAction) { Button("保存") { if let key = editingRole { setOverride(key, replacement) }; editingRole = nil }.disabled(replacement.isEmpty) }
             } }
@@ -822,48 +1114,22 @@ private enum NativeBalanceTables {
 }
 
 private struct MuscleRegion: Identifiable {
-    let id: String; let label: String; let x: Double; let y: Double; let width: Double; let height: Double; let back: Bool
+    let id: String
+    let label: String
     static let all: [Self] = [
-        .init(id:"trapezius",label:"斜方肌",x:0.5,y:0.23,width:0.25,height:0.08,back:true),
-        .init(id:"deltoids",label:"肩",x:0.24,y:0.29,width:0.13,height:0.10,back:false),
-        .init(id:"chest",label:"胸",x:0.5,y:0.31,width:0.33,height:0.10,back:false),
-        .init(id:"upper-back",label:"上背",x:0.5,y:0.34,width:0.32,height:0.14,back:true),
-        .init(id:"serratus",label:"前锯肌",x:0.70,y:0.39,width:0.11,height:0.10,back:false),
-        .init(id:"biceps",label:"肱二",x:0.22,y:0.41,width:0.12,height:0.12,back:false),
-        .init(id:"triceps",label:"肱三",x:0.22,y:0.41,width:0.12,height:0.12,back:true),
-        .init(id:"forearm",label:"前臂",x:0.15,y:0.55,width:0.10,height:0.12,back:false),
-        .init(id:"abs",label:"腹肌",x:0.50,y:0.46,width:0.20,height:0.17,back:false),
-        .init(id:"obliques",label:"腹斜",x:0.31,y:0.47,width:0.12,height:0.14,back:false),
-        .init(id:"lower-back",label:"下背",x:0.50,y:0.48,width:0.25,height:0.13,back:true),
-        .init(id:"gluteal",label:"臀",x:0.50,y:0.60,width:0.34,height:0.11,back:true),
-        .init(id:"quadriceps",label:"股四头",x:0.35,y:0.69,width:0.18,height:0.17,back:false),
-        .init(id:"hamstring",label:"腘绳肌",x:0.35,y:0.72,width:0.17,height:0.15,back:true),
-        .init(id:"adductors",label:"内收",x:0.60,y:0.68,width:0.13,height:0.12,back:false),
-        .init(id:"hip-flexors",label:"髋屈",x:0.50,y:0.57,width:0.30,height:0.06,back:false),
-        .init(id:"calves",label:"小腿",x:0.65,y:0.87,width:0.14,height:0.13,back:true),
-        .init(id:"tibialis",label:"胫前",x:0.35,y:0.87,width:0.13,height:0.13,back:false)
+        .init(id:"trapezius",label:"斜方肌"), .init(id:"deltoids",label:"肩"),
+        .init(id:"chest",label:"胸"), .init(id:"upper-back",label:"上背"),
+        .init(id:"serratus",label:"前锯肌"), .init(id:"biceps",label:"肱二"),
+        .init(id:"triceps",label:"肱三"), .init(id:"forearm",label:"前臂"),
+        .init(id:"abs",label:"腹肌"), .init(id:"obliques",label:"腹斜"),
+        .init(id:"lower-back",label:"下背"), .init(id:"gluteal",label:"臀"),
+        .init(id:"quadriceps",label:"股四头"), .init(id:"hamstring",label:"腘绳肌"),
+        .init(id:"adductors",label:"内收"), .init(id:"hip-flexors",label:"髋屈"),
+        .init(id:"calves",label:"小腿"), .init(id:"tibialis",label:"胫前")
     ]
 }
-private struct NativeBodyOutline: Shape {
-    func path(in r: CGRect) -> Path {
-        var p = Path()
-        func rect(_ x: Double,_ y: Double,_ w: Double,_ h: Double) -> CGRect { CGRect(x:r.width*x,y:r.height*y,width:r.width*w,height:r.height*h) }
-        p.addEllipse(in:rect(0.40,0.02,0.20,0.15))
-        p.addRoundedRect(in:rect(0.45,0.16,0.10,0.09),cornerSize:CGSize(width:12,height:12))
-        p.addRoundedRect(in:rect(0.28,0.23,0.44,0.37),cornerSize:CGSize(width:35,height:35))
-        p.addRoundedRect(in:rect(0.16,0.27,0.12,0.24),cornerSize:CGSize(width:18,height:18))
-        p.addRoundedRect(in:rect(0.72,0.27,0.12,0.24),cornerSize:CGSize(width:18,height:18))
-        p.addRoundedRect(in:rect(0.09,0.48,0.12,0.19),cornerSize:CGSize(width:16,height:16))
-        p.addRoundedRect(in:rect(0.79,0.48,0.12,0.19),cornerSize:CGSize(width:16,height:16))
-        p.addRoundedRect(in:rect(0.27,0.57,0.22,0.23),cornerSize:CGSize(width:22,height:22))
-        p.addRoundedRect(in:rect(0.51,0.57,0.22,0.23),cornerSize:CGSize(width:22,height:22))
-        p.addRoundedRect(in:rect(0.29,0.78,0.17,0.21),cornerSize:CGSize(width:18,height:18))
-        p.addRoundedRect(in:rect(0.54,0.78,0.17,0.21),cornerSize:CGSize(width:18,height:18))
-        return p
-    }
-}
 struct NativeMusclesView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var back = false
     @State private var selected = "chest"
     private static let aliases: [String:String] = ["abs":"abs","pectorals":"chest","biceps":"biceps","glutes":"gluteal","delts":"deltoids","triceps":"triceps","upper back":"upper-back","lats":"upper-back","calves":"calves","quads":"quadriceps","forearms":"forearm","hamstrings":"hamstring","spine":"lower-back","traps":"trapezius","adductors":"adductors","serratus anterior":"serratus","abductors":"gluteal","levator scapulae":"trapezius","shoulders":"deltoids","deltoids":"deltoids","rear deltoids":"deltoids","rotator cuff":"deltoids","quadriceps":"quadriceps","core":"abs","abdominals":"abs","lower abs":"abs","chest":"chest","upper chest":"chest","hip flexors":"hip-flexors","obliques":"obliques","lower back":"lower-back","rhomboids":"upper-back","trapezius":"trapezius","back":"upper-back","latissimus dorsi":"upper-back","brachialis":"biceps","soleus":"calves","shins":"tibialis","wrists":"forearm","wrist flexors":"forearm","wrist extensors":"forearm","grip muscles":"forearm","groin":"adductors","inner thighs":"adductors"]
@@ -883,77 +1149,30 @@ struct NativeMusclesView: View {
         List {
             Section {
                 Picker("视角",selection:$back) { Text("正面").tag(false); Text("背面").tag(true) }.pickerStyle(.segmented)
-                GeometryReader { g in
-                    ZStack {
-                        NativeBodyOutline().fill(Color.secondary.opacity(0.15))
-                        ForEach(MuscleRegion.all.filter { $0.back == back }) { region in
-                            Button { selected = region.id } label: {
-                                Text(region.label).font(.caption2).minimumScaleFactor(0.6).lineLimit(1)
-                                    .frame(width:g.size.width*region.width,height:g.size.height*region.height)
-                                    .background(selected == region.id ? Color.accentColor : Color.accentColor.opacity(0.2),in:Capsule())
-                                    .foregroundStyle(selected == region.id ? Color.white : Color.primary)
-                            }.buttonStyle(.plain).position(x:g.size.width*region.x,y:g.size.height*region.y)
-                                .accessibilityLabel("选择" + region.label)
-                        }
+                BodyMapDiagram(bodyStyle:store.backup?.raw["body"]?.string ?? "male",back:back,selected:selected,onSelect:{selected=$0})
+                    .frame(maxWidth:.infinity).frame(height:400)
+                    .accessibilityValue(NativeLocalization.lookup(MuscleRegion.all.first(where:{$0.id==selected})?.label ?? selected))
+                    .accessibilityActions {
+                        ForEach(MuscleRegion.all) {region in Button(NativeLocalization.string("bodymap.select \(NativeLocalization.lookup(region.label))")){selected=region.id}}
                     }
-                }.frame(height:400)
-                Text("原创示意图用于选择肌群，不是医学解剖图；左右对称肌群统一筛选。") .font(.caption).foregroundStyle(.secondary)
-                Picker("肌群",selection:$selected) { ForEach(MuscleRegion.all) { Text($0.label).tag($0.id) } }
+                Text("bodymap.explorer.caption").font(.caption).foregroundStyle(.secondary)
+                Picker("肌群",selection:$selected) { ForEach(MuscleRegion.all) { Text(LocalizedStringKey($0.label)).tag($0.id) } }
             }
             Section("相关动作（\(matches.count)）") {
                 ForEach(Array(matches.enumerated()),id:\.offset) { _,ex in
                     if let id = ex["id"]?.string {
-                        NavigationLink { ExerciseDetailView(exerciseID:id).environmentObject(store) } label: {
-                            VStack(alignment:.leading) { Text(ex["n"]?.string ?? id); Text(ex["eq"]?.string ?? "").font(.caption).foregroundStyle(.secondary) }
+                        NavigationLink { ExerciseDetailView(exerciseID:id).environment(store) } label: {
+                            VStack(alignment:.leading) { Text(ExerciseCatalogue.name(id, backup: store.backup)); Text(NativeLocalization.taxonomy(ex["eq"]?.string ?? "")).font(.caption).foregroundStyle(.secondary) }
                         }
                     }
                 }
             }
-        }.navigationTitle("探索肌群")
-    }
-}
-
-/// Native system camera surface embedded in SwiftUI; no web content or automatic URL opening.
-private struct NativeQRScanner: UIViewControllerRepresentable {
-    let onFound: (String) -> Void
-    let onError: (String) -> Void
-    func makeCoordinator() -> Coordinator { Coordinator(onFound: onFound, onError: onError) }
-    func makeUIViewController(context: Context) -> DataScannerViewController {
-        let scanner = DataScannerViewController(recognizedDataTypes: [.barcode(symbologies: [.qr])], qualityLevel: .balanced,
-            recognizesMultipleItems: false, isHighFrameRateTrackingEnabled: false, isPinchToZoomEnabled: true,
-            isGuidanceEnabled: true, isHighlightingEnabled: true)
-        scanner.delegate = context.coordinator
-        let coordinator = context.coordinator
-        Task { @MainActor in
-            guard !coordinator.finished else { return }
-            do { try scanner.startScanning() }
-            catch { coordinator.finished = true; coordinator.onError("相机扫描无法启动：" + error.localizedDescription) }
-        }
-        return scanner
-    }
-    func updateUIViewController(_ controller: DataScannerViewController, context: Context) {}
-    static func dismantleUIViewController(_ controller: DataScannerViewController, coordinator: Coordinator) {
-        coordinator.finished = true; controller.stopScanning(); controller.delegate = nil
-    }
-    @MainActor final class Coordinator: NSObject, DataScannerViewControllerDelegate {
-        let onFound: (String) -> Void; let onError: (String) -> Void; var finished = false
-        init(onFound: @escaping (String) -> Void, onError: @escaping (String) -> Void) { self.onFound = onFound; self.onError = onError }
-        func dataScanner(_ dataScanner: DataScannerViewController, didAdd addedItems: [RecognizedItem], allItems: [RecognizedItem]) {
-            guard !finished else { return }
-            for item in addedItems {
-                if case .barcode(let barcode) = item, let text = barcode.payloadStringValue, !text.isEmpty {
-                    finished = true; dataScanner.stopScanning(); onFound(text); return
-                }
-            }
-        }
-        func dataScanner(_ dataScanner: DataScannerViewController, becameUnavailableWithError error: DataScannerViewController.ScanningUnavailable) {
-            guard !finished else { return }; finished = true; dataScanner.stopScanning(); onError("相机扫描暂不可用，请重试或选择照片。")
-        }
+        }.nativeNavigationTitle("探索肌群")
     }
 }
 
 struct NativeRecoveryView: View {
-    @ObservedObject var store: TrainingStore
+    let store: TrainingStore
     @State private var section = "balance"
     @State private var days = 7
     @State private var selected = "chest"
@@ -992,23 +1211,23 @@ struct NativeRecoveryView: View {
             Picker("时间范围",selection:$days) { Text("7天").tag(7); Text("30天").tag(30); Text("90天").tag(90); Text("全部").tag(0) }.pickerStyle(.segmented)
             if section == "balance" {
                 Section("肌群相关工作组") {
-                    Chart(distribution,id:\.0) { item in BarMark(x:.value("记录组数",item.1),y:.value("肌群",MuscleRegion.all.first {$0.id == item.0}?.label ?? item.0)) }.frame(height:450)
+                    Chart(distribution,id:\.0) { item in BarMark(x:.value("记录组数",item.1),y:.value("肌群",NativeLocalization.lookup(MuscleRegion.all.first {$0.id == item.0}?.label ?? item.0))) }.frame(height:450)
                     Text("统计相关动作的已完成工作组；主要和次要肌群均计1，不做上游0.4次要权重或计划量对照。多个肌群可引用同一组，不能相加当总组数。") .font(.caption).foregroundStyle(.secondary)
                 }
             }
-            Picker("查看肌群",selection:$selected) { ForEach(MuscleRegion.all) { Text($0.label).tag($0.id) } }
+            Picker("查看肌群",selection:$selected) { ForEach(MuscleRegion.all) { Text(LocalizedStringKey($0.label)).tag($0.id) } }
             if section == "recovery" {
                 Section("恢复") {
-                    LabeledContent("最近有记录的训练",value:exposures.first?.workout.date ?? "该范围无记录")
-                    LabeledContent("疲劳百分比",value:"模型未移植，不提供估计")
-                    LabeledContent("恢复倒计时",value:"模型未移植，不提供估计")
+                    LabeledContent("最近有记录的训练",value:exposures.first?.workout.date ?? NativeLocalization.lookup("该范围无记录"))
+                    LabeledContent("疲劳百分比",value:NativeLocalization.lookup("模型未移植，不提供估计"))
+                    LabeledContent("恢复倒计时",value:NativeLocalization.lookup("模型未移植，不提供估计"))
                     Text("记录存在不等于尚未恢复；无记录也不等于完全恢复。仅显示你记录的日期和训练量，不以0%或绿灯代替缺失模型。") .font(.caption).foregroundStyle(.secondary)
                 }
             }
             if section == "strength" {
                 Section("力量记录") {
-                    LabeledContent("最近训练",value:exposures.first?.workout.date ?? "该范围无记录")
-                    LabeledContent("保留力量等级",value:"模型未移植，不提供估计")
+                    LabeledContent("最近训练",value:exposures.first?.workout.date ?? NativeLocalization.lookup("该范围无记录"))
+                    LabeledContent("保留力量等级",value:NativeLocalization.lookup("模型未移植，不提供估计"))
                     Text("下方为历史原始组，不使用未经移植的衰减、相对强度或能力模型生成等级。可在统计主页面选择单个动作查看有边界的1RM估算。") .font(.caption).foregroundStyle(.secondary)
                 }
             }
@@ -1019,19 +1238,19 @@ struct NativeRecoveryView: View {
             }
             Section("原始训练明细（\(exposures.count)条）") {
                 ForEach(exposures) { exposure in
-                    NavigationLink { ExerciseDetailView(exerciseID:exposure.exercise.id).environmentObject(store) } label: {
+                    NavigationLink { ExerciseDetailView(exerciseID:exposure.exercise.id).environment(store) } label: {
                         VStack(alignment:.leading,spacing:4) {
                             Text(ExerciseCatalogue.name(exposure.exercise.id,backup:store.backup)).font(.headline)
                             Text(exposure.workout.date + " · " + exposure.workout.name).font(.caption)
                             Text("\(exposure.sets.count) 个完成工作组").font(.caption)
                             if section == "strength", exposure.exercise.isEditable {
-                                Text(exposure.sets.map { String(format:"%.1f",$0.weight ?? 0) + " " + (store.backup?.unit ?? "kg") + " × " + String($0.reps ?? 0) }.joined(separator:" / ")).font(.caption).foregroundStyle(.secondary)
+                                Text(exposure.sets.map { ($0.weight ?? 0).formatted(.number.precision(.fractionLength(1)).grouping(.never)) + " " + (store.backup?.unit ?? "kg") + " × " + String($0.reps ?? 0) }.joined(separator:" / ")).font(.caption).foregroundStyle(.secondary)
                             }
                         }
                     }
                 }
                 if exposures.isEmpty { Text("所选肌群和范围没有匹配的已完成工作组。") }
             }
-        }.navigationTitle("肌群训练状态")
+        }.nativeNavigationTitle("肌群训练状态")
     }
 }

@@ -1,0 +1,396 @@
+{
+  "date": "2026-11-05",
+  "scope": "Native SwiftUI interface revision and upstream body geometry; selected local simulator checks, not a complete product audit",
+  "designDecision": {
+    "candidates": [
+      {
+        "approach": "Retain seven destinations",
+        "tradeoff": "Familiar destinations but overflow hides pages and a Start tab has no stable page"
+      },
+      {
+        "approach": "Five stable destinations with History and Statistics in Progress",
+        "selected": true,
+        "tradeoff": "Explicit Start/Resume action; fewer top-level switches while keeping planning, exercise lookup and review separate"
+      },
+      {
+        "approach": "Merge planning and exercises into four destinations",
+        "tradeoff": "Fewer tabs but mixes catalogue lookup and plan editing"
+      }
+    ]
+  },
+  "implementation": [
+    "System Today, Plans, Progress, Exercises and Settings destinations",
+    "Training actions and generated set values before configuration",
+    "Saved workout figures before additional summaries",
+    "Progressive disclosure in plans, exercise filters and settings",
+    "Independent localized 30/90-day range labels",
+    "Exact upstream male/female front/back SVG paths, shared by mini maps and interactive exploration"
+  ],
+  "build": {
+    "result": "TEST BUILD SUCCEEDED",
+    "log": "/tmp/opengym-apple-design-20261105/build-capture-helper.log",
+    "project": "native/iOS/OpenGymNative.xcodeproj",
+    "scheme": "OpenGymNative",
+    "destination": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+    "architectureOrSigningOverrides": false
+  },
+  "uiRuns": {
+    "DuoFullFlow": {
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793872648.807,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793872405.311,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "caseDurationSeconds": 230.492,
+      "checkpoints": [
+        {
+          "phase": "plan-saved",
+          "result": "passed",
+          "stateSHA256": "4eaa10eac183d20ab0afe4745c1fde6a813abd21bfc1ba8fd27a67cd087dbd41"
+        },
+        {
+          "phase": "active-one-set",
+          "result": "passed",
+          "stateSHA256": "865087077af029d20debfc3bd55f1fcade1a10f9b1ce9942c085988a64f7bb51"
+        },
+        {
+          "phase": "active-resumed",
+          "result": "passed",
+          "stateSHA256": "865087077af029d20debfc3bd55f1fcade1a10f9b1ce9942c085988a64f7bb51"
+        },
+        {
+          "phase": "training-saved",
+          "result": "passed",
+          "stateSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4"
+        },
+        {
+          "phase": "history-review",
+          "result": "passed",
+          "stateSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4"
+        },
+        {
+          "phase": "stats-review",
+          "result": "passed",
+          "stateSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4"
+        },
+        {
+          "phase": "home-review",
+          "result": "passed",
+          "stateSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4"
+        },
+        {
+          "phase": "final-persisted",
+          "result": "passed",
+          "stateSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4"
+        }
+      ],
+      "prescription": "3 sets x 10 reps x 20 kg; explicit routine progression off; 600 kg-reps",
+      "coldRestarts": 2,
+      "sourceFingerprints": "final-source-fingerprints.json"
+    },
+    "DuoFinalVisual": {
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 3,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793873298.975,
+        "passedTests": 3,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793872946.616,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 3
+      },
+      "scope": "Upstream male front/back and related-exercise filtering; 84-date heatmap normal/AX5; six actual destination/Progress-page captures",
+      "heatmap": {
+        "containerWidth": 318,
+        "normalColumns": 6,
+        "AX5Columns": 4,
+        "reachedDatesEach": 84,
+        "minimumTapTarget": 44,
+        "minimumConfiguredSpacing": 8,
+        "AXRoundingSpacingAssertionMinimum": 7
+      },
+      "actualWindow": [
+        466,
+        678
+      ],
+      "hingeState": "not re-established in this revision",
+      "DuoPublicResize": "SKIPPED: sensor requests did not change the actual container"
+    },
+    "PhoneDark": {
+      "summary": "phone-verification.json",
+      "passed": 2,
+      "failed": 0,
+      "actualSettledWindows": [
+        [
+          440,
+          956
+        ],
+        [
+          956,
+          440
+        ]
+      ],
+      "scope": "Five destinations and both Progress pages; four body diagrams and real related-exercise filtering",
+      "portraitVisuals": "accepted",
+      "landscapeVisuals": "Rejected screenshot capture artifacts; AX geometry and interaction evidence only",
+      "upsideDown": "SKIPPED subcheck; not counted in XCTest skipped-test total"
+    }
+  },
+  "preservedData": {
+    "previousRoutinesUnchanged": true,
+    "previousWorkoutsUnchanged": true,
+    "routinesAfter": 2,
+    "workoutsAfter": 2,
+    "activeAfter": null,
+    "newQAName": "Duo Apple design QA 8D54E27A",
+    "newQARoutineID": "2A8D78C7-628E-44BE-9A24-3ADD6BD3F268",
+    "newQAWorkoutID": "4BC34982-6F90-4DF4-9A92-56D09D23BB3E",
+    "finalTrainingSHA256": "b409987dc92054ab00481313493e9665da21b3f4d572dd89461fa989c624e9b4",
+    "readonlyFinalUIKeptTrainingBytes": true,
+    "PhoneExactBaselineRestored": true
+  },
+  "failedOrInterruptedEvidence": [
+    {
+      "run": "/tmp/opengym-apple-design-20261105/duo-design.xcresult",
+      "result": "2 passed, 1 failed",
+      "cause": "Body-test helper selected a missing Table when its real CollectionView was not isHittable; helper repaired and actual body/filter test rerun passed"
+    },
+    {
+      "run": "/tmp/opengym-apple-design-20261105/full-flow.xcresult",
+      "result": "1 failed",
+      "cause": "Fixed-load fixture inherited default linear progression from existing history, generating 22.5 kg. Existing behavior preserved; surfaced target-adjustment explanation, explicitly selected progression Off through UI, reran all eight checkpoints",
+      "cleanup": "trial1.cleanup.json"
+    }
+  ],
+  "video": {
+    "reviewFile": "full-flow.mp4",
+    "classification": "Complete compressed review copy; raw VFR timestamps normalized to 15 fps, not byte-for-byte video",
+    "receipt": "video-verification.json",
+    "rawPath": "/tmp/opengym-apple-design-20261105/full-flow-raw.mp4"
+  },
+  "limitations": [
+    "Selected simulator UI cases only; no claim that the complete suite or all app features passed",
+    "No new Duo hinge/host-GUI transition, physical-device, VoiceOver, permission, cloud-service, lock-screen or external-display acceptance",
+    "Phone landscape screenshots were rejected as visual evidence; actual AX window/navigation coverage remains separate",
+    "Legacy untranslated strings and raw exercise metadata remain; no full-localization claim",
+    "QA plan/workout are intentionally retained beside the prior QA records; no raw backup or credentials copied into this evidence directory"
+  ],
+  "evidenceFiles": {
+    "duo-activity-layout-baseline-AX5.png": {
+      "bytes": 185083,
+      "sha256": "c07e9a2a2150b83063165f5c88111791c759a5e1301adfa919123b8c97c2787b"
+    },
+    "duo-activity-layout-baseline-normal.png": {
+      "bytes": 234117,
+      "sha256": "5b11cda9a7ebc4e1af0df3790b4bed728adc24ddaf366898d4bcb7ec923405e3"
+    },
+    "duo-bodymap-biceps-related-exercises.png": {
+      "bytes": 278931,
+      "sha256": "e5e0da144a13f72667af065ee46c5a7b9655615546d45471a296a6a793985d44"
+    },
+    "duo-bodymap-male-back.png": {
+      "bytes": 270901,
+      "sha256": "29c043e3fa15f8d6e6b1bb8fddab07cfbca0a588da219fe1949f1224b9180fb8"
+    },
+    "duo-bodymap-male-front.png": {
+      "bytes": 287477,
+      "sha256": "f6092c47b75a223418de01efb6eed33b3c80457f0821fbe73aad68d82019ff7a"
+    },
+    "duo-design-summary.json": {
+      "bytes": 1560,
+      "sha256": "08efd9fb15e908313019fbfd592f9aff52d6047bcce349c3e15a6563021e1121"
+    },
+    "duo-exercises.png": {
+      "bytes": 278925,
+      "sha256": "fcb9b2a86f6a85cfe3d183fdcafa2a21810f090cf297e8ca9dc7616920bc5707"
+    },
+    "duo-final-home.png": {
+      "bytes": 324630,
+      "sha256": "12416cc16ac7e55d2cbb71835a014d8f42cc5def5c5150576c3876c8d961e076"
+    },
+    "duo-final-visual-summary.json": {
+      "bytes": 1000,
+      "sha256": "849517fdcd4114a0fdd6f3b78f8b2c0272a6d086a400cbcab65ed4ed29e487fe"
+    },
+    "duo-heatmap-AX5-geometry.txt": {
+      "bytes": 74,
+      "sha256": "5958cf09884a55fd4f116b3297abdc10be40c037f91426b614991cf804594020"
+    },
+    "duo-heatmap-normal-geometry.txt": {
+      "bytes": 75,
+      "sha256": "3aacf761afd6418d0086e91ba1ff4c6b59e0229437789970100d6f71dd5e9d7d"
+    },
+    "duo-plans.png": {
+      "bytes": 239913,
+      "sha256": "9cdc28bc500edd73c7f1988833f5d83383814d0e8ef330c977bf700d3ddbd909"
+    },
+    "duo-progress-history.png": {
+      "bytes": 214629,
+      "sha256": "7bf831884adfc8d52c8287f6b619045df5b23c9bb73b39b8076b9405ffb69527"
+    },
+    "duo-progress-statistics.png": {
+      "bytes": 202337,
+      "sha256": "26150e8b4be0738015a24070e125b6f2f123fb31a5d2d3188cf2697bd47c17ad"
+    },
+    "duo-settings.png": {
+      "bytes": 272631,
+      "sha256": "8ebe91c802078250e67fd245c671e452a797ac7a86160a77f098b3d0bf022513"
+    },
+    "duo-today.png": {
+      "bytes": 275838,
+      "sha256": "04879b94aa17f3132b99f298518d1f768a996f4f83ce0c7a86129c26f599f0ec"
+    },
+    "final-source-fingerprints.json": {
+      "bytes": 5123,
+      "sha256": "a3ab46e1fa85f0e19de01e652c14ed97565672fa1f471ca1c024758fe6d3707d"
+    },
+    "full-flow-active-resumed.png": {
+      "bytes": 300632,
+      "sha256": "ba5cd6b33974d2ecbbcf22cbb5b6e9ff5f70f1a9cf96cd33feab7e18620d2d28"
+    },
+    "full-flow-history-review.png": {
+      "bytes": 362732,
+      "sha256": "3837fd6b993b7dba3a808d77631fc2254888d8c1df14122c086daa499917f4b3"
+    },
+    "full-flow-home-review.png": {
+      "bytes": 264425,
+      "sha256": "c6ab538f5ad689ad96ca38df93740c640d185a8c110eca6631a315db69916524"
+    },
+    "full-flow-stats-review.png": {
+      "bytes": 231590,
+      "sha256": "648c06fa9ca21d27c83fdac919685f43438a1504ed27f30d2967d6d8fe35c042"
+    },
+    "full-flow-training-saved.png": {
+      "bytes": 282056,
+      "sha256": "09031ba67d7aad0be4a02ea4a282c59b81b5a695f49b05099e8b51f2acccfb0c"
+    },
+    "full-flow-verified-summary.json": {
+      "bytes": 1000,
+      "sha256": "465ec6cd4719b9bc3bb5abe4bfbc9d961ff21372f81cad14e8588899444b306c"
+    },
+    "full-flow.mp4": {
+      "bytes": 7186144,
+      "sha256": "94d646b8f92bc438ea56168b9e50d415cf75f2c3f221179343daeeac9ffb721d"
+    },
+    "phone-dark-exercises.png": {
+      "bytes": 284237,
+      "sha256": "aaa5c1a955ae30461a33a58fe750b0b1408063b78974a9cb9e77c2520bd8ef2d"
+    },
+    "phone-dark-female-back.png": {
+      "bytes": 307777,
+      "sha256": "cf84993f9024fad6aeb483b2327c8aeacae371d50dafe2fa81f180b8d2a57a57"
+    },
+    "phone-dark-female-front.png": {
+      "bytes": 332838,
+      "sha256": "e3c1f4ef232384a568ac79697f9fdf6e49518aea371180f99525672d17d16eac"
+    },
+    "phone-dark-history.png": {
+      "bytes": 177802,
+      "sha256": "8ce7e44d5c6860e8a7f0abfe5cfc12e43bfbc6225641aefe8f1cd27d3b771c23"
+    },
+    "phone-dark-home.png": {
+      "bytes": 238332,
+      "sha256": "8708b19fb10e74622112e84662740eedef7658be16952d18c87cfe9100df953a"
+    },
+    "phone-dark-male-back.png": {
+      "bytes": 337953,
+      "sha256": "4fdb92c1bfa1377094449610e57d0c1a0a29aadb4895aa46984c19242e8c5ee1"
+    },
+    "phone-dark-male-front.png": {
+      "bytes": 359077,
+      "sha256": "2b97589a548646d8ed76cbd313d2998413e80f3e17a01bc3a8b74472165dfd82"
+    },
+    "phone-dark-plan.png": {
+      "bytes": 165033,
+      "sha256": "844d0f5264b24cf599a51f8e8e3c8b88a66a892ca19d900c16a6e547fae5cb43"
+    },
+    "phone-dark-settings.png": {
+      "bytes": 277762,
+      "sha256": "1cf1f61d86d5ea27f80b65fdc386b19b34617ac21d61082f5683dede346cbeb7"
+    },
+    "phone-dark-stats.png": {
+      "bytes": 215116,
+      "sha256": "ade7420e52aebe1a672c97a7613eb1100577535083d6b2ed1b26719a22da45d2"
+    },
+    "phone-restore-receipt.json": {
+      "bytes": 995,
+      "sha256": "89a75b2da49c0f86fa62a13b3ee40c5db626143e7f9a2d8e7443de3896655a40"
+    },
+    "phone-verification.json": {
+      "bytes": 19847,
+      "sha256": "aaf08394562a00fcb963d62e4081f2bf08a625f5eda4d547edfa6eac1a0a3bcc"
+    },
+    "static-verification.json": {
+      "bytes": 7644,
+      "sha256": "3d6e0a1dd2f2ada804bd3ae563f128084c9059e50ca5f47881be9efac4336c00"
+    },
+    "trial1.cleanup.json": {
+      "bytes": 434,
+      "sha256": "344ea53194b108205f5d2d6a531213c511106e14d947c585de89b3d699646c76"
+    },
+    "video-verification.json": {
+      "bytes": 3100,
+      "sha256": "a397e8988fcd21e42d84e365f780c3cfc92a8f12ddb97df0b9a94e3c52721fe4"
+    }
+  },
+  "rawEvidenceDirectory": "/tmp/opengym-apple-design-20261105"
+}

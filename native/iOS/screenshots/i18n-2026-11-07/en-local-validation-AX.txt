@@ -1,0 +1,233 @@
+Attributes: Application, 0x110babc00, pid: 65636, label: 'openGym Native'
+Element subtree:
+ →Application, 0x110babc00, pid: 65636, label: 'openGym Native'
+    Window (Main), 0x110babd40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x110babe80, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x110ba9180, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x110ba8b40, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x110ba8c80, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x110ba8dc0, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x110ba8f00, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x110ba9040, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x110ba9a40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x110ba9b80, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x110ba9cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x110ba9e00, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x110ba9f40, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x110baa080, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x110baa1c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x110baa300, {{0.0, 0.0}, {466.0, 678.0}}
+                            NavigationBar, 0x110baa440, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Load tools'
+                            Other, 0x110baa580, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x110baa6c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x110baa800, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x110baa940, {{0.0, 0.0}, {466.0, 678.0}}
+                                    CollectionView, 0x110baaa80, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x110baabc0, {{-20.0, -680.3}, {570.0, 860.0}}
+                                      Cell, 0x110baad00, {{20.0, -59.0}, {362.0, 76.3}}
+                                        Other, 0x110baae40, {{20.0, -59.0}, {362.0, 76.3}}
+                                          Other, 0x10f8c4500, {{20.0, -59.0}, {362.0, 76.3}}
+                                        Other, 0x10f8c4c80, {{20.0, -59.0}, {362.0, 76.3}}
+                                          Other, 0x110b8f340, {{20.0, -59.0}, {362.0, 76.3}}
+                                            Other, 0x110b8d400, {{20.0, -59.0}, {362.0, 76.3}}
+                                              StaticText, 0x110b8c140, {{20.0, -59.0}, {362.0, 76.3}}, label: 'No custom inventory is set, including a timestamp-only entry. The upstream default is six pairs of each plate; enter your actual inventory.'
+                                      Cell, 0x110b8c280, {{20.0, 17.3}, {362.0, 92.3}}
+                                        Other, 0x110b8c3c0, {{20.0, 17.3}, {362.0, 92.3}}
+                                          Other, 0x110b8c500, {{20.0, 17.3}, {362.0, 92.3}}
+                                        Other, 0x110b8c640, {{20.0, 17.3}, {362.0, 92.3}}
+                                          Other, 0x110b8c780, {{20.0, 17.3}, {362.0, 92.3}}
+                                            Other, 0x110b8c8c0, {{20.0, 17.3}, {362.0, 92.3}}
+                                              StaticText, 0x110b8ca00, {{20.0, 17.3}, {362.0, 92.3}}, label: 'Plates are allocated in pairs from largest to smallest, with any unallocated weight shown. This does not guarantee the best solution for every inventory combination.'
+                                      Other, 0x110b8cb40, {{40.0, 16.0}, {322.0, 1.0}}
+                                      Cell, 0x110b8cc80, {{20.0, 109.7}, {362.0, 52.3}}
+                                        Other, 0x110b8cdc0, {{20.0, 109.7}, {362.0, 52.3}}
+                                          Other, 0x110b8cf00, {{20.0, 109.7}, {362.0, 52.3}}
+                                        Other, 0x110b8d040, {{20.0, 109.7}, {362.0, 52.3}}
+                                          Other, 0x110b8d180, {{20.0, 109.7}, {362.0, 52.3}}
+                                            Other, 0x110b8d2c0, {{20.0, 109.7}, {362.0, 52.3}}
+                                              Button, 0x110b8ebc0, {{20.0, 109.7}, {362.0, 52.3}}, label: 'Save bar weight for this exercise'
+                                      Other, 0x110b8ed00, {{40.0, 108.7}, {322.0, 1.0}}
+                                      Other, 0x110b8ee40, {{-20.0, 179.3}, {570.0, 396.0}}
+                                      Cell, 0x110b8ef80, {{20.0, 179.3}, {362.0, 40.3}}
+                                        Other, 0x110b8f0c0, {{20.0, 179.3}, {362.0, 40.3}}
+                                        Other, 0x110b8f200, {{20.0, 179.3}, {362.0, 40.3}}
+                                          Other, 0x10633a1c0, {{20.0, 179.3}, {362.0, 40.3}}
+                                            Other, 0x110b6b840, {{20.0, 179.3}, {362.0, 40.3}}
+                                              StaticText, 0x10f78da40, {{20.0, 179.3}, {362.0, 40.3}}, label: 'Machine increments for this exercise'
+                                      Cell, 0x10f78d680, {{20.0, 219.7}, {362.0, 52.3}}
+                                        Other, 0x110b76440, {{20.0, 219.7}, {362.0, 52.3}}
+                                          Other, 0x110b76580, {{20.0, 219.7}, {362.0, 52.3}}
+                                        Other, 0x110b766c0, {{20.0, 219.7}, {362.0, 52.3}}
+                                          Other, 0x110bd4000, {{20.0, 219.7}, {362.0, 52.3}}
+                                            Other, 0x110bd4140, {{20.0, 219.7}, {362.0, 52.3}}
+                                              TextField, 0x110bd4280, {{40.0, 235.0}, {322.0, 22.0}}, identifier: 'loadTools.stack.draft', placeholderValue: 'New increment', value: 0, Keyboard Focused
+                                      Cell, 0x110bd43c0, {{20.0, 272.0}, {362.0, 52.3}}
+                                        Other, 0x110bd4500, {{20.0, 272.0}, {362.0, 52.3}}
+                                          Other, 0x110bd4640, {{20.0, 272.0}, {362.0, 52.3}}
+                                        Other, 0x110bd4780, {{20.0, 272.0}, {362.0, 52.3}}
+                                          Other, 0x110bd48c0, {{20.0, 272.0}, {362.0, 52.3}}
+                                            Other, 0x110bd4a00, {{20.0, 272.0}, {362.0, 52.3}}
+                                              Button, 0x110bd4b40, {{20.0, 272.0}, {362.0, 52.3}}, identifier: 'loadTools.stack.add', label: 'Add'
+                                      Other, 0x110bd4c80, {{40.0, 271.0}, {322.0, 1.0}}
+                                      Cell, 0x110bd4dc0, {{20.0, 324.3}, {362.0, 52.3}}
+                                        Other, 0x110bd4f00, {{20.0, 324.3}, {362.0, 52.3}}
+                                          Other, 0x110bd5040, {{20.0, 324.3}, {362.0, 52.3}}
+                                        Other, 0x110bd5180, {{20.0, 324.3}, {362.0, 52.3}}
+                                          Other, 0x110bd52c0, {{20.0, 324.3}, {362.0, 52.3}}
+                                            Other, 0x110bd5400, {{20.0, 324.3}, {362.0, 52.3}}
+                                              TextField, 0x110bd5540, {{40.0, 339.7}, {157.0, 22.0}}, placeholderValue: 'Start', value: 5
+                                              TextField, 0x110bd5680, {{205.0, 339.7}, {157.0, 22.0}}, placeholderValue: 'Step', value: 5
+                                      Other, 0x110bd57c0, {{40.0, 323.3}, {322.0, 1.0}}
+                                      Cell, 0x110bd5900, {{20.0, 376.7}, {362.0, 52.3}}
+                                        Other, 0x110bd5a40, {{20.0, 376.7}, {362.0, 52.3}}
+                                          Other, 0x110bd5b80, {{20.0, 376.7}, {362.0, 52.3}}
+                                        Other, 0x110bd5cc0, {{20.0, 376.7}, {362.0, 52.3}}
+                                          Other, 0x110bd5e00, {{20.0, 376.7}, {362.0, 52.3}}
+                                            Other, 0x110bd5f40, {{20.0, 376.7}, {362.0, 52.3}}
+                                              Stepper, 0x110bd6080, {{40.0, 387.0}, {322.0, 32.0}}, label: 'Weight levels: 10', value: 10
+                                                Button, 0x110bd61c0, {{268.0, 387.0}, {47.0, 32.0}}, identifier: 'Decrement', label: 'Weight levels: 10, 减量', value: 10
+                                                Button, 0x110bd6300, {{315.0, 387.0}, {47.0, 32.0}}, identifier: 'Increment', label: 'Weight levels: 10, 增量', value: 10
+                                              StaticText, 0x110bd6440, {{40.0, 392.7}, {127.7, 20.3}}, label: 'Weight levels: 10'
+                                      Other, 0x110bd6580, {{40.0, 375.7}, {322.0, 1.0}}
+                                      Cell, 0x110bd66c0, {{20.0, 429.0}, {362.0, 52.3}}
+                                        Other, 0x110bd6800, {{20.0, 429.0}, {362.0, 52.3}}
+                                          Other, 0x110bd6940, {{20.0, 429.0}, {362.0, 52.3}}
+                                        Other, 0x110bd6a80, {{20.0, 429.0}, {362.0, 52.3}}
+                                          Other, 0x110bd6bc0, {{20.0, 429.0}, {362.0, 52.3}}
+                                            Other, 0x110bd6d00, {{20.0, 429.0}, {362.0, 52.3}}
+                                              Button, 0x110bd6e40, {{20.0, 429.0}, {362.0, 52.3}}, identifier: 'loadTools.stack.generate', label: 'Generate evenly spaced increments'
+                                      Other, 0x110bd6f80, {{40.0, 428.0}, {322.0, 1.0}}
+                                      Cell, 0x110bd70c0, {{20.0, 481.3}, {362.0, 76.3}}
+                                        Other, 0x110bd7200, {{20.0, 481.3}, {362.0, 76.3}}
+                                          Other, 0x110bd7340, {{20.0, 481.3}, {362.0, 76.3}}
+                                        Other, 0x110bd7480, {{20.0, 481.3}, {362.0, 76.3}}
+                                          Other, 0x110bd75c0, {{20.0, 481.3}, {362.0, 76.3}}
+                                            Other, 0x110bd7700, {{20.0, 481.3}, {362.0, 76.3}}
+                                              StaticText, 0x110bd7840, {{20.0, 481.3}, {362.0, 76.3}}, label: 'Save only the machine’s actual weight levels. Level snapping for automatic progression, warm-ups, and drop sets has not been ported yet.'
+                                      Other, 0x110bd7980, {{40.0, 480.3}, {322.0, 1.0}}
+                                      Other, 0x110bd7ac0, {{-20.0, 575.3}, {570.0, 1561.0}}
+                                      Cell, 0x110bd7c00, {{20.0, 575.3}, {362.0, 40.3}}
+                                        Other, 0x110bd7d40, {{20.0, 575.3}, {362.0, 40.3}}
+                                        Other, 0x110bd7e80, {{20.0, 575.3}, {362.0, 40.3}}
+                                          Other, 0x110bd8000, {{20.0, 575.3}, {362.0, 40.3}}
+                                            Other, 0x110bd8140, {{20.0, 575.3}, {362.0, 40.3}}
+                                              StaticText, 0x110bd8280, {{20.0, 575.3}, {362.0, 40.3}}, label: 'Default dumbbell load meaning'
+                                      Cell, 0x110bd83c0, {{20.0, 615.7}, {362.0, 52.3}}
+                                        Other, 0x110bd8500, {{20.0, 615.7}, {362.0, 52.3}}
+                                          Other, 0x110bd8640, {{20.0, 615.7}, {362.0, 52.3}}
+                                        Other, 0x110bd8780, {{20.0, 615.7}, {362.0, 52.3}}
+                                          Other, 0x110bd88c0, {{20.0, 615.7}, {362.0, 52.3}}
+                                            Other, 0x110bd8a00, {{20.0, 615.7}, {362.0, 52.3}}
+                                              Button, 0x110bd8b40, {{40.0, 624.7}, {322.0, 34.3}}, label: 'Meaning, As entered'
+                                                StaticText, 0x110bd8c80, {{263.0, 631.7}, {82.7, 20.3}}, label: 'As entered'
+                                              StaticText, 0x110bd8dc0, {{40.0, 631.7}, {65.3, 20.3}}, label: 'Meaning'
+                                      Cell, 0x110bd8f00, {{20.0, 668.0}, {362.0, 92.3}}
+                                        Other, 0x110bd9040, {{20.0, 668.0}, {362.0, 92.3}}
+                                          Other, 0x110bd9180, {{20.0, 668.0}, {362.0, 92.3}}
+                                        Other, 0x110bd92c0, {{20.0, 668.0}, {362.0, 92.3}}
+                                          Other, 0x110bd9400, {{20.0, 668.0}, {362.0, 92.3}}
+                                            Other, 0x110bd9540, {{20.0, 668.0}, {362.0, 92.3}}
+                                              StaticText, 0x110bd9680, {{20.0, 668.0}, {362.0, 92.3}}, label: 'This changes the default meaning for future entries without rewriting existing records. The current volume chart does not fully convert per-dumbbell or combined loads.'
+                                      Other, 0x110bd97c0, {{40.0, 667.0}, {322.0, 1.0}}
+                                      Other, 0x110bd9900, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 3页', value: 88%
+                                        Other, 0x110bd9a40, {{460.0, 383.7}, {3.0, 193.3}}
+                                      Other, 0x110bd9b80, {{433.0, 82.0}, {30.0, 537.0}}, label: '垂直滚动条, 3页', value: 88%
+                                        Other, 0x110bd9cc0, {{460.0, 383.7}, {3.0, 193.3}}
+                Other, 0x110bd9e00, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x110bd9f40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x110bda080, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x110bda1c0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x110bda300, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x110bda440, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x110bda580, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x110bda6c0, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x110bda800, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x110bda940, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x110bdaa80, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                        Other, 0x110bdabc0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x110bdad00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x110bdae40, {{394.0, 392.0}, {48.0, 262.0}}
+                              Other, 0x110bdaf80, {{394.0, 392.0}, {48.0, 262.0}}
+                                Other, 0x110bdb0c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                  Other, 0x110bdb200, {{394.0, 392.0}, {48.0, 262.0}}
+                                    Other, 0x110bdb340, {{394.0, 392.0}, {48.0, 262.0}}
+                                      Other, 0x110bdb480, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x110bdb5c0, {{394.0, 392.0}, {44.0, 58.0}}
+                                        Other, 0x110bdb700, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Button, 0x110bdb840, {{396.0, 394.0}, {44.0, 58.0}}, identifier: 'house.fill', label: 'Today'
+                                            Image, 0x110bdb980, {{401.3, 409.0}, {33.3, 28.0}}, identifier: 'house.fill', label: '主页'
+                                          Button, 0x110bdbac0, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'calendar', label: 'Plans'
+                                            Image, 0x110bdbc00, {{403.7, 460.3}, {29.0, 25.0}}, identifier: 'calendar', label: '日历'
+                                          Button, 0x110bdbd40, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'chart.xyaxis.line', label: 'Progress'
+                                            Image, 0x110bdbe80, {{402.7, 510.0}, {30.7, 25.7}}, identifier: 'chart.xyaxis.line', label: '带趋势线的XY轴'
+                                          Button, 0x110be8000, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'dumbbell.fill', label: 'Exercises', Selected
+                                            Image, 0x110be8140, {{400.7, 562.3}, {35.0, 21.0}}, identifier: 'dumbbell.fill', label: '哑铃，实心'
+                                          Button, 0x110be8280, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'gearshape.fill', label: 'Settings'
+                                            Image, 0x110be83c0, {{404.0, 609.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: '齿轮形状，实心'
+                                        Other, 0x110be8500, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x110be8640, {{394.0, 392.0}, {48.0, 262.0}}
+                                          Other, 0x110be8780, {{394.0, 392.0}, {48.0, 262.0}}
+                                            Other, 0x110be88c0, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x110be8a00, {{394.0, 392.0}, {48.0, 262.0}}
+                                                Other, 0x110be8b40, {{394.0, 392.0}, {48.0, 262.0}}
+                                              Other, 0x110be8c80, {{394.0, 392.0}, {48.0, 262.0}}
+                                        Other, 0x110be8dc0, {{396.0, 544.0}, {44.0, 58.0}}
+                                          Other, 0x110be8f00, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x110be9040, {{396.0, 544.0}, {44.0, 58.0}}
+                                            Other, 0x110be9180, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x110be92c0, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x110be9400, {{396.0, 544.0}, {44.0, 58.0}}
+                                                  Other, 0x110be9540, {{396.0, 544.0}, {44.0, 58.0}}
+                                                Other, 0x110be9680, {{396.0, 544.0}, {44.0, 58.0}}
+                                              Other, 0x110be97c0, {{396.0, 544.0}, {44.0, 58.0}}
+      Other, 0x110be9900, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x110be9a40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x110be9b80, {{0.0, 0.0}, {466.0, 678.0}}
+        Alert, 0x110be9cc0, {{31.0, 246.0}, {320.0, 152.0}}, label: 'Action not completed'
+          Other, 0x110be9e00, {{31.0, 246.0}, {320.0, 152.0}}
+            Other, 0x110be9f40, {{31.0, 246.0}, {320.0, 152.0}}
+              Other, 0x110bea080, {{31.0, 246.0}, {320.0, 152.0}}
+              Other, 0x110bea1c0, {{31.0, 246.0}, {320.0, 152.0}}
+                ScrollView, 0x110bea300, {{31.0, 246.0}, {320.0, 72.0}}
+                  Other, 0x110bea440, {{31.0, 246.0}, {320.0, 72.0}}
+                    StaticText, 0x110bea580, {{61.0, 268.0}, {260.0, 20.3}}, label: 'Action not completed'
+                    StaticText, 0x110bea6c0, {{61.0, 295.7}, {260.0, 18.0}}, label: 'Invalid increment weight'
+                  Other, 0x110bea800, {{31.0, 316.0}, {320.0, 2.0}}
+                  Other, 0x110bea940, {{318.0, 246.0}, {30.0, 72.0}}, label: '垂直滚动条, 1页', value: 0%
+                    Other, 0x110beaa80, {{345.0, 207.0}, {3.0, 36.0}}
+                  Other, 0x110beabc0, {{31.0, 285.0}, {320.0, 30.0}}, label: '水平滚动条, 1页', value: 0%
+                    Other, 0x110bead00, {{-8.0, 312.0}, {36.0, 3.0}}
+                  Other, 0x110beae40, {{318.0, 246.0}, {30.0, 72.0}}, label: '垂直滚动条, 1页', value: 0%
+                    Other, 0x110beaf80, {{345.0, 207.0}, {3.0, 36.0}}
+                  Other, 0x110beb0c0, {{31.0, 285.0}, {320.0, 30.0}}, label: '水平滚动条, 1页', value: 0%
+                    Other, 0x110beb200, {{-8.0, 312.0}, {36.0, 3.0}}
+                ScrollView, 0x110beb340, {{31.0, 318.0}, {320.0, 80.0}}
+                  Other, 0x110beb480, {{31.0, 318.0}, {320.0, 80.0}}
+                    Other, 0x110beb5c0, {{47.0, 334.0}, {288.0, 48.0}}
+                      Button, 0x110beb700, {{47.0, 334.0}, {288.0, 48.0}}, label: 'OK'
+                  Other, 0x110beb840, {{318.0, 318.0}, {30.0, 80.0}}, label: '垂直滚动条, 1页', value: 0%
+                    Other, 0x110beb980, {{345.0, 408.0}, {3.0, 7.0}}
+                  Other, 0x110bebac0, {{31.0, 365.0}, {320.0, 30.0}}, label: '水平滚动条, 1页', value: 0%
+                    Other, 0x110bebc00, {{121.0, 392.0}, {7.0, 3.0}}
+                  Other, 0x110bebd40, {{318.0, 318.0}, {30.0, 80.0}}, label: '垂直滚动条, 1页', value: 0%
+                    Other, 0x110bebe80, {{345.0, 408.0}, {3.0, 7.0}}
+                  Other, 0x110bf0000, {{31.0, 365.0}, {320.0, 30.0}}, label: '水平滚动条, 1页', value: 0%
+                    Other, 0x110bf0140, {{121.0, 392.0}, {7.0, 3.0}}
+          Other, 0x110bf0280, {{31.0, 246.0}, {320.0, 152.0}}
+            Other, 0x110bf03c0, {{31.0, 246.0}, {320.0, 152.0}}
+              Other, 0x110bf0500, {{31.0, 246.0}, {320.0, 152.0}}
+                Other, 0x110bf0640, {{31.0, 246.0}, {320.0, 152.0}}
+                  Other, 0x110bf0780, {{31.0, 246.0}, {320.0, 152.0}}
+                    Other, 0x110bf08c0, {{31.0, 246.0}, {466.0, 678.0}}
+                Other, 0x110bf0a00, {{31.0, 246.0}, {320.0, 152.0}}
+                  Other, 0x110bf0b40, {{31.0, 246.0}, {466.0, 678.0}}
+    Window, 0x110bf0c80, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x110bf0dc0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x110bf0f00, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x110babc00, pid: 65636, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x110bf1040, pid: 65636, label: 'openGym Native'
+  }

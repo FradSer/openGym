@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-06",
+  "task": "Native Apple Health-style button audit",
+  "designBasis": "Apple HIG Buttons, Accessibility and Toolbars; shared app DESIGN.md. No Interfaces connector was exposed in this session.",
+  "staticAudit": "static-audit-results.json",
+  "countingBoundary": "Original 38-file inventory: 402 Button / 511 interaction declarations; final 404 Button / 513 declarations after two replacement-confirmation actions. This is source coverage, not 513 runtime clicks.",
+  "device": {
+    "udid": "F7D48930-B977-4CBC-9CFF-9AFCB5FF1087",
+    "name": "openGym Buttons QA 2026-11-06",
+    "type": "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo",
+    "runtime": "iOS 27.2 (24B91016s)",
+    "windowPoints": [
+      466,
+      678
+    ],
+    "scope": "Independent QA simulator; no hinge or orientation transition was driven in this revision."
+  },
+  "checks": {
+    "buildForTesting": "Passed with project defaults; no architecture/signing overrides",
+    "localization": "PASS localization JSON/schema/exact-source round-trip: 159 upstream keys, 0 retained upstream keys, 213 native manual keys, 340 other extracted keys; 18 exercise-name packs. 1501 unmatched and 28 ambiguous source candidates remain untranslated.",
+    "bodyGeometry": {
+      "mode": "check",
+      "source": "frontend/src/lib/body-paths.js",
+      "resource": "native/iOS/Resources/BodyMapGeometry.json",
+      "sourceSHA256": "6b30b4c4bbb69ce64d871c97f97d0fd4f2ac8863770b739afacb6fc7527a8642",
+      "views": [
+        {
+          "body": "male",
+          "side": "front",
+          "viewBox": "0 95 727 1280",
+          "parts": 21,
+          "paths": 97
+        },
+        {
+          "body": "male",
+          "side": "back",
+          "viewBox": "718 95 727 1280",
+          "parts": 16,
+          "paths": 70
+        },
+        {
+          "body": "female",
+          "side": "front",
+          "viewBox": "0 0 650 1450",
+          "parts": 21,
+          "paths": 100
+        },
+        {
+          "body": "female",
+          "side": "back",
+          "viewBox": "823 0 650 1450",
+          "parts": 14,
+          "paths": 66
+        }
+      ],
+      "totalPaths": 333
+    },
+    "diffCheck": "Passed"
+  },
+  "focusedCases": [
+    {
+      "method": "testScheduledRoutineStartsWithPlannedSets",
+      "caseResult": "Passed",
+      "durationSeconds": 230.229,
+      "scope": "UI-created fixed-load plan; complete/undo/redo; 3x10x20 kg; save and History/Stats/Home review; two process restarts; eight independent storage gates",
+      "source": "source-freeze.json; before the isolated bodyweight-date AX fix",
+      "bundleSummary": "full-flow/summary.json",
+      "bundleResult": "Passed",
+      "bundleCounts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "rawLog": "/tmp/opengym-button-audit-20261106/full-flow/run.log"
+    },
+    {
+      "method": "testCustomActionTargetsAndWeekEdges",
+      "caseResult": "Passed",
+      "durationSeconds": 75.606,
+      "scope": "Light normal/AX5; custom targets >=44pt and actual edge taps; independent previous/next week actions; weight navigation and disabled empty Save; three native date wheels within actual AX window",
+      "source": "Final App source; later changes are only load-test locators/preflight reuse",
+      "bundleSummary": "buttons-final-summary.json",
+      "bundleResult": "Failed",
+      "bundleCounts": {
+        "passedTests": 1,
+        "failedTests": 1,
+        "skippedTests": 0
+      },
+      "rawLog": "/tmp/opengym-button-audit-20261106/buttons-final.log"
+    },
+    {
+      "method": "testCaptureTabScreenshots",
+      "caseResult": "Passed",
+      "durationSeconds": 41.996,
+      "scope": "Dark AX5: actual system navigation and screenshots of five destinations and both Progress sections; current viewport review only",
+      "source": "Final App source; ScreenshotCaptureUITests unchanged",
+      "bundleSummary": "load-and-dark-summary.json",
+      "bundleResult": "Failed",
+      "bundleCounts": {
+        "passedTests": 1,
+        "failedTests": 1,
+        "skippedTests": 0
+      },
+      "rawLog": "/tmp/opengym-button-audit-20261106/load-and-dark-verified.log"
+    },
+    {
+      "method": "testLoadButtonsAndReplacementCancel",
+      "caseResult": "Passed",
+      "durationSeconds": 53.323,
+      "scope": "Normal text dark Duo; 15/20 kg preset edge taps >=44pt and independent values; native replacement popover dismissed via its observed dismiss region; unique 10 kg fixture and all training data unchanged",
+      "source": "source-final-tests.json",
+      "bundleSummary": "load-popover-summary.json",
+      "bundleResult": "Passed",
+      "bundleCounts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "rawLog": "/tmp/opengym-button-audit-20261106/load-popover-verified.log"
+    }
+  ],
+  "caseCountBoundary": "Four distinct focused cases have passing receipts from separate selected runs. Two mixed bundles also contain earlier load-test failures and remain Failed; this is not a single green 4-test suite or whole-app runtime audit.",
+  "fullFlowGates": {
+    "passed": 8,
+    "total": 8,
+    "results": "full-flow-observer-results.json"
+  },
+  "productIssueFoundInRendering": {
+    "issue": "Default bodyweight DatePicker clipped its label and full date at AX5 in the actual narrow Form",
+    "repair": "Only accessibility Dynamic Type uses the native three-column wheel; date binding, range and save behavior stay the same",
+    "before": "pre-date-fix-button-weight-disabled-AX5-true.png",
+    "after": "button-weight-disabled-AX5-true.png",
+    "limits": "The wheels were visible and frame-checked; selecting other dates was not exercised."
+  },
+  "retainedFailedAttempts": [
+    {
+      "bundle": "targets-light.xcresult",
+      "failure": "Test assumed offscreen lazy-loaded weekday AX nodes already existed. Added stable week-label identifier; actual week change and 44pt assertions retained."
+    },
+    {
+      "bundle": "buttons-final.xcresult",
+      "failure": "Load test waited for an offscreen lazy tools row before scrolling. Target case passed; scroll-before-existence repaired only the test."
+    },
+    {
+      "bundle": "load-and-dark-verified.xcresult",
+      "failure": "Load test read an offscreen lazy bar field before revealing it. Dark capture case passed; test now reveals the actual field before checking each value."
+    },
+    {
+      "bundle": "load-verified.xcresult",
+      "failure": "Test assumed a Cancel button; this Duo uses a native popover dismiss region. It wrote one 10 kg QA fixture, never confirmed Replace. Fixture retained; exact host preflight protected all other state before reuse."
+    }
+  ],
+  "persistence": {
+    "F7D48930-B977-4CBC-9CFF-9AFCB5FF1087": {
+      "sha256": "bd5d5e0e6933a75280420dcd9f0a7e008f6f3c68aa51783a8bf6f583d75c8ec7",
+      "byteEqualTo": "/tmp/opengym-button-audit-20261106/stack-reuse.before.json",
+      "routines": 1,
+      "workouts": 1,
+      "active": false
+    },
+    "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E": {
+      "sha256": "a33037a1217b1c4a41371d7b4799872c651aa85081da031578e64fa3408ba754",
+      "byteEqualTo": "/tmp/opengym-button-audit-20261106/6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E.before.json",
+      "routines": 5,
+      "workouts": 2,
+      "active": true
+    }
+  },
+  "qaFixturePreflight": "stack-reuse-preflight.json",
+  "qaEndState": "1 QA plan, 1 saved workout, active=false, stackWeights[0025]=10 kg. Original Duo remains 5 plans / 2 workouts / active=true, training bytes unchanged. Previous Phone not targeted. QA appearance restored to light and relaunched with normal text arguments.",
+  "sourceBoundaries": {
+    "fullFlow": "source-freeze.json",
+    "dateFixAndTargetCheck": "source-final.json",
+    "finalAppAndTestFiles": "source-final-tests.json",
+    "changeAfterFullFlow": "Only bodyweight date presentation and UI-test source changed; full-flow receipt does not itself validate the subsequent date presentation."
+  },
+  "visualReview": "Actual PNGs viewed for the target checks, date fix, load popover and six dark destination views. Scroll content beyond captured viewports is not visual coverage. Settings AX5 information card is tall; no button clipping observed in captured views.",
+  "notExercised": [
+    "Every runtime instance of the source declarations",
+    "Live admin, cloud/service, permission, share-recipient and destructive operations",
+    "VoiceOver focus or spoken output",
+    "Physical hardware, new hinge/orientation matrix, background/lockscreen, external display/AirPlay"
+  ],
+  "rawEvidenceRoot": "/tmp/opengym-button-audit-20261106",
+  "artifacts": [
+    {
+      "file": "button-week-AX5-false.png",
+      "sha256": "4de8bd57127428dae33da6a5cbcf7e98e53d50778f2963a1d60909a00b4ee42f"
+    },
+    {
+      "file": "button-week-AX5-true.png",
+      "sha256": "8008719de15ac5f95909d056c10665164bf85f5d0b8f11052de54a25de86afe4"
+    },
+    {
+      "file": "button-weight-disabled-AX5-false.png",
+      "sha256": "aa7ec48cbb661ca21ff75c03f4913aad098734bef1d4adaddd75ad28a302200d"
+    },
+    {
+      "file": "button-weight-disabled-AX5-true.png",
+      "sha256": "598b53660e37a2749b1e5ad8633b28b220a2eaaaddda7c651d090ae0ac8a0728"
+    },
+    {
+      "file": "buttons-with-load-navigation-failure-summary.json",
+      "sha256": "314158c6ec0a1dd7b6aee9f1b5b92d7536f9f76d9fbe3209a42bef903d6a9d05"
+    },
+    {
+      "file": "custom-week-targets-AX5-false.txt",
+      "sha256": "e0097350634d620e448d77d7b9a2058ac69db1a5bd91489c7f1b48302253ace2"
+    },
+    {
+      "file": "custom-week-targets-AX5-true.txt",
+      "sha256": "8a9bcbe7b2b1fad031d2ac2e689604f38d4f8b84b9c4bbb67f2516e2acb394c5"
+    },
+    {
+      "file": "dark-with-load-field-failure-summary.json",
+      "sha256": "63c82c5616b7fc79555c6a677d19c32ea6b34d4d4cef5bdf03695c49b74a21ad"
+    },
+    {
+      "file": "duo-dark-AX5-capture-report.txt",
+      "sha256": "96a204b685978d16d9a48c53006e1b6eeb346be627aabe62b496e1262f6b9907"
+    },
+    {
+      "file": "duo-dark-AX5-exercises-AX.txt",
+      "sha256": "f538f167ba8e1af23bcd634eb57e4cacc48f3c84710a95c32f10545607c8d80b"
+    },
+    {
+      "file": "duo-dark-AX5-exercises.png",
+      "sha256": "4a6ad3c98fcc2ebacd35bb4279d2c72c3ff93f92345260446a3c4fb92cb4b12c"
+    },
+    {
+      "file": "duo-dark-AX5-plans-AX.txt",
+      "sha256": "8963c5f05bdef7d6b0de71e744a49b236d0f0abe81f0072f5b91b76ede26e923"
+    },
+    {
+      "file": "duo-dark-AX5-plans.png",
+      "sha256": "62e91b0eae3184e1ff4b0a50eb6d39ff03d160a78a451c354d22c7d1003bbbd2"
+    },
+    {
+      "file": "duo-dark-AX5-progress-history-AX.txt",
+      "sha256": "2bf5f9d0fc13b095df16235075411af0ef3978b39c77588d3a869277824bc325"
+    },
+    {
+      "file": "duo-dark-AX5-progress-history.png",
+      "sha256": "9e41eb3a879828237cb627a15d5f6452593857024af02f1be267708f86854811"
+    },
+    {
+      "file": "duo-dark-AX5-progress-statistics-AX.txt",
+      "sha256": "eff5776bad4a4ade698e8b1ce0357c7c01b1b401a588a4d8c0c37aa9020a9d3b"
+    },
+    {
+      "file": "duo-dark-AX5-progress-statistics.png",
+      "sha256": "d5917b73e19b6bd048e3033b94abdc2d4bbd1b40b12bea94d97cbc7074c5de95"
+    },
+    {
+      "file": "duo-dark-AX5-settings-AX.txt",
+      "sha256": "4ec05ac0a72cfa3909bca4f6b473e33f49ef45a9fe7fda4ee32a95dd9a7af03f"
+    },
+    {
+      "file": "duo-dark-AX5-settings.png",
+      "sha256": "51e4cfd4a714847e341358d532646ecec4484a6e0b99f5a5e653f933c06c751a"
+    },
+    {
+      "file": "duo-dark-AX5-today-AX.txt",
+      "sha256": "da735ccf6c2c41320c86103ecec411971fd0a1ece65e326350efa3c882b036bd"
+    },
+    {
+      "file": "duo-dark-AX5-today.png",
+      "sha256": "cbadcfbd16f7e30b9a7b6b9346ddc767c3909a87714139f87d0b25c166c63fc9"
+    },
+    {
+      "file": "full-flow-active-one-set.png",
+      "sha256": "f083d41f4f49cc7ab9ad5b734cd917eb82b509551062a3af958a32cfd30961c5"
+    },
+    {
+      "file": "full-flow-active-resumed.png",
+      "sha256": "353828ad113c632288aaadfcedbdce79c7d3292a9db30f58a080a802390725bc"
+    },
+    {
+      "file": "full-flow-final-persisted.png",
+      "sha256": "ac088028140918dbcced6f5cd1e6ce10c50fc6f1012260babecc1dc7d71bfb41"
+    },
+    {
+      "file": "full-flow-history-review.png",
+      "sha256": "a27f234a9f90fb90e1535df4183c98cf69d86a6574b7d4dc94793143a97b4bd4"
+    },
+    {
+      "file": "full-flow-home-review.png",
+      "sha256": "62e4f1879dd495b7fb0176dec46c11d9e49bf9ac920da874de6230b5a8517d75"
+    },
+    {
+      "file": "full-flow-observer-results.json",
+      "sha256": "70b11f7c3e71a7d326e0263abb11ecfee94036d4c38446a4985565fa7b182b45"
+    },
+    {
+      "file": "full-flow-plan-saved.png",
+      "sha256": "9203f9bbda849e411f49e40859b7372fda134b273388c45543cfe4bffb23fe63"
+    },
+    {
+      "file": "full-flow-stats-review.png",
+      "sha256": "803d0e5db4e471c6def425b9b2cf39b429d139d63152a2ac337141c8f2633b76"
+    },
+    {
+      "file": "full-flow-summary.json",
+      "sha256": "7ad08f11fb2ed52c373d41bb0292c14b725cc4d6c085c144be3006fda7dc8c7c"
+    },
+    {
+      "file": "full-flow-training-saved.png",
+      "sha256": "6e755c679a1f7116f7962659417112fee4d531097b1b577d2b90427573ba98a6"
+    },
+    {
+      "file": "inventory.after.json",
+      "sha256": "4595fce5bb688cee5f4de021a0e52597e3e72e29868611761dab05d2efe2fb9c"
+    },
+    {
+      "file": "inventory.before.json",
+      "sha256": "32f2f191941dd63c1faa1ecac3ba7d0227fd7873e31b2fe5098c89abd0c96098"
+    },
+    {
+      "file": "load-popover-summary.json",
+      "sha256": "e79e62c1d1cb09b3052aeb3cb4d66d80f049087386cf2a3f04339c3dfb79725e"
+    },
+    {
+      "file": "load-summary.json",
+      "sha256": "1bf080a6a41e42ffeac985700811dc2cb805f05e17338fd7f1d14633bc3752e1"
+    },
+    {
+      "file": "load-tools-stack-replacement-cancelled.png",
+      "sha256": "ea47195167dd13980663ee79efa07cf1e9950152719b6b1113f2581776461b9d"
+    },
+    {
+      "file": "load-tools-stack-replacement-confirmation.png",
+      "sha256": "a034aa7771b9826fbf919cf9d9c15e7acf6aff39bdf849b3168a5f39d5ad732b"
+    },
+    {
+      "file": "persistence-final.json",
+      "sha256": "09cc0748b134a1b2d21b4dcd7fb149c3d1aaa8d0cf7fa816f7bfddacefce0f11"
+    },
+    {
+      "file": "pre-date-fix-button-week-AX5-false.png",
+      "sha256": "a225c73f5598978dc5dc07348fe4c4de86ff357a7e54854796452879acd96cb8"
+    },
+    {
+      "file": "pre-date-fix-button-week-AX5-true.png",
+      "sha256": "be57bfbf50f18d634fe40f9ff85285bbed49dcd84a5a5f0e691b2c7796a11e02"
+    },
+    {
+      "file": "pre-date-fix-button-weight-disabled-AX5-false.png",
+      "sha256": "473be1c9fe20adc9a37a2ad4e9a16dff5f41c04b26215ed4235f594007c5cec7"
+    },
+    {
+      "file": "pre-date-fix-button-weight-disabled-AX5-true.png",
+      "sha256": "2818f31bdde2fb0aaea6d666a3b25bd5c349aca4d4c9cc7d7b37ea529b1c0503"
+    },
+    {
+      "file": "pre-date-fix-custom-week-targets-AX5-false.txt",
+      "sha256": "f7358aec2a4e47db505e0e7f0f10799f84d2f450d23ef8d59c3a5960aaaa9810"
+    },
+    {
+      "file": "pre-date-fix-custom-week-targets-AX5-true.txt",
+      "sha256": "45116e06ebccc89ad492f064553ca87621b4085546cbbcc7f06fd65a1ad50d15"
+    },
+    {
+      "file": "pre-date-fix-targets-summary.json",
+      "sha256": "5cefbcba0f37dc74163dcda45b5c89c37f7aba0a56e2a19d3878d847606b73ea"
+    },
+    {
+      "file": "source-final-tests.json",
+      "sha256": "6c9e9db855e2e8ae035e53ced590476dc78d15a8ce0821bf9caa598cce4f6619"
+    },
+    {
+      "file": "source-final.json",
+      "sha256": "40209a68411657627ded2970a17bc15ab33d78139408cfa08cfdd38b1c1f1d19"
+    },
+    {
+      "file": "source-freeze.json",
+      "sha256": "c740f4a8cbba058f9ba0aad21da46a97841c96dc396027d145ec8109999a17a2"
+    },
+    {
+      "file": "stack-reuse-preflight.json",
+      "sha256": "493c1b046d7dfc17e70f1ea7af3f2c839fba5e79fd70060b7a3e2fae646594f5"
+    },
+    {
+      "file": "static-audit-results.json",
+      "sha256": "1db97e639f2b4c7bf85b904aad7120ef782755906b17cfcd5e1eb98e997ad8cc"
+    },
+    {
+      "file": "duo-final-light-normal.png",
+      "sha256": "772995ceef129f643a92154a4273955315186dfedf151fcb3732f2c88bedbc5f"
+    }
+  ],
+  "qaRestorationScreenshot": "duo-final-light-normal.png"
+}

@@ -1,0 +1,5 @@
+// System permission text follows the iOS app language.
+"NSCameraUsageDescription" = "仅在你选择扫描会员卡时使用相机识别二维码；不会自动保存原图。";
+"NSLocationWhenInUseUsageDescription" = "仅在你主动授权后用于健身房地点设置；当前版本未实现后台到达提醒。";
+"NSHealthShareUsageDescription" = "仅在你主动设置健康功能时请求授权；当前迁移源码尚未实现健康记录读取。";
+"NSHealthUpdateUsageDescription" = "仅在你主动设置健康功能时请求授权；当前迁移源码尚未实现训练记录写入。";

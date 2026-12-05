@@ -1,0 +1,10 @@
+output=/Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36
+actualWindow=(0.0, 0.0, 466.0, 678.0)
+launchLocale=zh_CN; saved app language may override it
+scope=visual capture; not full functional acceptance
+today: /Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36/today.png; window=(0.0, 0.0, 466.0, 678.0)
+plans: /Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36/plans.png; window=(0.0, 0.0, 466.0, 678.0)
+progress-history: /Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36/progress-history.png; window=(0.0, 0.0, 466.0, 678.0)
+progress-statistics: /Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36/progress-statistics.png; window=(0.0, 0.0, 466.0, 678.0)
+exercises: /Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36/exercises.png; window=(0.0, 0.0, 466.0, 678.0)
+settings: /Users/FradSer/Library/Developer/CoreSimulator/Devices/F7D48930-B977-4CBC-9CFF-9AFCB5FF1087/data/Containers/Data/Application/B92F439D-DD16-4545-95A1-A10CBBF0C5A2/tmp/opengym-capture-180949B4-5070-4F04-8203-C3D0B5DAEB36/settings.png; window=(0.0, 0.0, 466.0, 678.0)

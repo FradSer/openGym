@@ -1,0 +1,6 @@
+{
+  "native/iOS/OpenGymNative/TrainingActivityViews.swift": "8de4179dc0bcb6137c5bf1b069983b12946e95c2ac24f0946ff8727433d29a34",
+  "native/iOS/OpenGymNative/TrainingActivityMark.swift": "91bb453eccedaaec4aa106965b1aee2adacdf24f5bcf0e00d21c68cfe63741f4",
+  "native/iOS/Resources/Localizable.xcstrings": "28ac256013a3ea869f1fdb17e5e30194abcf2dde9c5d8d8a6291b3998599ee74",
+  "native/iOS/OpenGymNativeUITests/DuoLayoutUITests.swift": "bbed08f574ab3f8a5c5ca7bbbe6dc10d52a78df08daf5b941d98a62d9d2829e9"
+}

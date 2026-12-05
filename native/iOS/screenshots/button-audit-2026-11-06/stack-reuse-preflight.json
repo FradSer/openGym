@@ -1,0 +1,13 @@
+{
+  "device": "F7D48930-B977-4CBC-9CFF-9AFCB5FF1087",
+  "sha256": "bd5d5e0e6933a75280420dcd9f0a7e008f6f3c68aa51783a8bf6f583d75c8ec7",
+  "fixture": {
+    "exercise": "0025",
+    "unit": "kg",
+    "weights": [
+      10
+    ]
+  },
+  "unchangedOutsideStack": true,
+  "source": "Fixture written by prior QA attempt before its native popover cancellation locator failed."
+}

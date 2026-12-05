@@ -1,0 +1,5 @@
+// System permission text follows the iOS app language.
+"NSCameraUsageDescription" = "Use the camera only when you choose to scan a membership card QR code. The original image is not saved automatically.";
+"NSLocationWhenInUseUsageDescription" = "Use location only when you authorize gym location setup. Background arrival reminders are not implemented in this version.";
+"NSHealthShareUsageDescription" = "Request access only when you set up health features. Reading health records is not implemented in this native version.";
+"NSHealthUpdateUsageDescription" = "Request access only when you set up health features. Writing workout records is not implemented in this native version.";

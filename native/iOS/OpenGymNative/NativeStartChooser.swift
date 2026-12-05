@@ -3,7 +3,7 @@ import SwiftUI
 import OpenGymCore
 
 struct NativeStartChooser: View {
-    @EnvironmentObject private var store: TrainingStore
+    @Environment(TrainingStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var selectedRoutineIDs: [String] = []
     @State private var showingFreestyle = false
@@ -57,7 +57,7 @@ struct NativeStartChooser: View {
                     Button("自由训练，随时添加动作", systemImage: "shuffle") { showingFreestyle = true }
                 }
             }
-            .navigationTitle("开始训练")
+            .nativeNavigationTitle("开始训练")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } } }
             .sheet(isPresented: $weighing, onDismiss: { if started { dismiss() } }) { NativeSessionWeighIn(start: start) }
             .sheet(isPresented: $showingFreestyle, onDismiss: { if store.backup?.active != nil { dismiss() } }) { StartWorkoutView() }

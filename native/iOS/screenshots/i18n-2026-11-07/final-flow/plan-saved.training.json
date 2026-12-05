@@ -1,0 +1,242 @@
+{
+  "backup" : {
+    "active" : null,
+    "customEx" : [
+
+    ],
+    "exWeights" : {
+      "0025" : {
+        "d" : "2026-11-07",
+        "w" : 20
+      }
+    },
+    "lang" : "en",
+    "nativeOnboardingComplete" : true,
+    "nativePreferredMode" : "local",
+    "nativeSetTimer" : null,
+    "restSec" : 90,
+    "routines" : [
+      {
+        "emoji" : "figureStrength",
+        "ex" : [
+          {
+            "id" : "0025",
+            "mode" : "reps",
+            "note" : "",
+            "reps" : 10,
+            "sets" : 3,
+            "side" : false,
+            "subs" : [
+
+            ],
+            "warmupSets" : 0,
+            "weight" : 20
+          }
+        ],
+        "id" : "67734666-7440-4D06-9E10-3097A29464F9",
+        "name" : "i18n QA EN 8C17B302",
+        "prog" : "off"
+      },
+      {
+        "emoji" : "figureStrength",
+        "ex" : [
+          {
+            "id" : "0025",
+            "mode" : "reps",
+            "note" : "",
+            "reps" : 10,
+            "sets" : 3,
+            "side" : false,
+            "subs" : [
+
+            ],
+            "warmupSets" : 0,
+            "weight" : 20
+          }
+        ],
+        "id" : "3B46C3E1-F80E-47CE-810D-FC30D6170C32",
+        "name" : "i18n QA EN Layout 64E9D205",
+        "prog" : "off"
+      },
+      {
+        "emoji" : "figureStrength",
+        "ex" : [
+          {
+            "id" : "0025",
+            "mode" : "reps",
+            "note" : "",
+            "reps" : 10,
+            "sets" : 3,
+            "side" : false,
+            "subs" : [
+
+            ],
+            "warmupSets" : 0,
+            "weight" : 20
+          }
+        ],
+        "id" : "FE10DF14-586E-47FA-8FE9-F930A78DD11D",
+        "name" : "i18n QA EN Grid B741CA90",
+        "prog" : "off"
+      },
+      {
+        "emoji" : "figureStrength",
+        "ex" : [
+          {
+            "id" : "0025",
+            "mode" : "reps",
+            "note" : "",
+            "reps" : 10,
+            "sets" : 3,
+            "side" : false,
+            "subs" : [
+
+            ],
+            "warmupSets" : 0,
+            "weight" : 20
+          }
+        ],
+        "id" : "4F9046C8-37A7-4825-BA01-7E795008D624",
+        "name" : "i18n QA EN Verified C492F6A1",
+        "prog" : "off"
+      }
+    ],
+    "unit" : "kg",
+    "workouts" : [
+      {
+        "bw" : null,
+        "d" : "2026-11-07",
+        "e1prs" : [
+
+        ],
+        "end" : 1793984212661.3,
+        "entries" : [
+          {
+            "id" : "0025",
+            "planned" : {
+              "reps" : 10,
+              "sets" : 3,
+              "weight" : 20
+            },
+            "sets" : [
+              {
+                "at" : 1793984176096.208,
+                "done" : true,
+                "mode" : "reps",
+                "r" : 10,
+                "w" : 20
+              },
+              {
+                "at" : 1793984198379.591,
+                "done" : true,
+                "mode" : "reps",
+                "r" : 10,
+                "w" : 20
+              },
+              {
+                "at" : 1793984203346.392,
+                "done" : true,
+                "mode" : "reps",
+                "r" : 10,
+                "w" : 20
+              }
+            ],
+            "target" : {
+              "id" : "0025",
+              "mode" : "reps",
+              "note" : "",
+              "reps" : 10,
+              "sets" : 3,
+              "side" : false,
+              "subs" : [
+
+              ],
+              "warmupSets" : 0,
+              "weight" : 20
+            },
+            "topW" : 20
+          }
+        ],
+        "id" : "F02009EB-B92B-463B-B2BD-9D6E04267249",
+        "name" : "i18n QA EN 8C17B302",
+        "prs" : [
+          "0025"
+        ],
+        "routineId" : "67734666-7440-4D06-9E10-3097A29464F9",
+        "routineIds" : [
+          "67734666-7440-4D06-9E10-3097A29464F9"
+        ],
+        "start" : 1793984162130.574,
+        "vol" : 600
+      },
+      {
+        "bw" : null,
+        "d" : "2026-11-07",
+        "e1prs" : [
+
+        ],
+        "end" : 1793984689410.778,
+        "entries" : [
+          {
+            "id" : "0025",
+            "planned" : {
+              "reps" : 10,
+              "sets" : 3,
+              "weight" : 20
+            },
+            "sets" : [
+              {
+                "at" : 1793984652948.5989,
+                "done" : true,
+                "mode" : "reps",
+                "r" : 10,
+                "w" : 20
+              },
+              {
+                "at" : 1793984675448.431,
+                "done" : true,
+                "mode" : "reps",
+                "r" : 10,
+                "w" : 20
+              },
+              {
+                "at" : 1793984680098.3738,
+                "done" : true,
+                "mode" : "reps",
+                "r" : 10,
+                "w" : 20
+              }
+            ],
+            "target" : {
+              "id" : "0025",
+              "mode" : "reps",
+              "note" : "",
+              "reps" : 10,
+              "sets" : 3,
+              "side" : false,
+              "subs" : [
+
+              ],
+              "warmupSets" : 0,
+              "weight" : 20
+            },
+            "topW" : 20
+          }
+        ],
+        "id" : "CEF5C96C-7BAB-48E7-87FC-B5701D084C7E",
+        "name" : "i18n QA EN Layout 64E9D205",
+        "prs" : [
+
+        ],
+        "routineId" : "3B46C3E1-F80E-47CE-810D-FC30D6170C32",
+        "routineIds" : [
+          "3B46C3E1-F80E-47CE-810D-FC30D6170C32"
+        ],
+        "start" : 1793984638665.697,
+        "vol" : 600
+      }
+    ]
+  },
+  "format" : "opengym-native-v1",
+  "restDeadline" : null
+}

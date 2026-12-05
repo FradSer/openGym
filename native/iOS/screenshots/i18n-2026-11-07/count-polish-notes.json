@@ -1,0 +1,13 @@
+{
+  "changedEnglishKeys": 81,
+  "confirmed": "Normal logged sets, exercises, workouts, imported records, preview pages, review cadence and days-per-week all permit a count of one. Count-before-plural-noun phrases become short noun labels with the exact same placeholders and values.",
+  "noSchemaOrSourceChange": true,
+  "leftUnchanged": [
+    "home.streak.weeks %@ / %lld: week is an attributive singular, already correct for count=1.",
+    "progress.recentDays %@: supported ranges are 30/90/365/all, not a one-day option.",
+    "Longest-duration warnings: upper bounds do not equal one.",
+    "Message limit: Stepper range is 100...10000, so count=1 is not possible.",
+    "Neutral identifiers, task IDs, field names, ordinals, ratios, and sec/min abbreviations are already correct."
+  ],
+  "behaviorScope": "English text only. Chinese, source keys, format argument types and positions, counts and calculation semantics are preserved."
+}

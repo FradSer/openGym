@@ -39,7 +39,7 @@ public struct Workout: Equatable, Sendable, Identifiable {
     public let raw: [String: JSONValue]
     public init(raw: [String: JSONValue]) { self.raw = raw }
     public var id: String { raw["id"]?.string ?? "" }
-    public var name: String { raw["name"]?.string ?? "训练" }
+    public var name: String { raw["name"]?.string ?? GymLocalization.string("训练") }
     public var date: String { raw["d"]?.string ?? "" }
     public var start: Double? { raw["start"]?.number }
     public var end: Double? { raw["end"]?.number }
@@ -56,11 +56,11 @@ public struct OpenGymBackup: Equatable, Sendable {
     public var workouts: [Workout] { (raw["workouts"]?.array ?? []).compactMap { $0.object.map(Workout.init) } }
     public var active: Workout? { raw["active"]?.object.map(Workout.init) }
     public static func decode(_ data: Data) throws -> Self {
-        guard data.count <= 10 * 1024 * 1024 else { throw GymError.invalidBackup("文件超过 10 MiB") }
+        guard data.count <= 10 * 1024 * 1024 else { throw GymError.invalidBackup(GymLocalization.string("文件超过 10 MiB")) }
         let json: JSONValue
         do { json = try JSONDecoder().decode(JSONValue.self, from: data) }
-        catch { throw GymError.invalidBackup("不是有效 JSON") }
-        guard let raw = json.object else { throw GymError.invalidBackup("顶层必须为对象") }
+        catch { throw GymError.invalidBackup(GymLocalization.string("不是有效 JSON")) }
+        guard let raw = json.object else { throw GymError.invalidBackup(GymLocalization.string("顶层必须为对象")) }
         return try Self(raw: raw)
     }
     public func encoded() throws -> Data {
@@ -68,32 +68,32 @@ public struct OpenGymBackup: Equatable, Sendable {
         return try encoder.encode(JSONValue.object(raw))
     }
     static func validate(_ raw: [String: JSONValue]) throws {
-        guard let workouts = raw["workouts"]?.array, workouts.count <= 20_000 else { throw GymError.invalidBackup("workouts 必须是数组且不超过 20000 条") }
-        if let unit = raw["unit"], unit.string != "kg" && unit.string != "lb" { throw GymError.invalidBackup("unit 必须为 kg 或 lb") }
+        guard let workouts = raw["workouts"]?.array, workouts.count <= 20_000 else { throw GymError.invalidBackup(GymLocalization.string("workouts 必须是数组且不超过 20000 条")) }
+        if let unit = raw["unit"], unit.string != "kg" && unit.string != "lb" { throw GymError.invalidBackup(GymLocalization.string("unit 必须为 kg 或 lb")) }
         var ids = Set<String>()
         for value in workouts {
             try validateWorkout(value)
             let id = value.object!["id"]!.string!
-            guard ids.insert(id).inserted else { throw GymError.invalidBackup("训练 ID 重复：\(id)") }
+            guard ids.insert(id).inserted else { throw GymError.invalidBackup(GymLocalization.string("训练 ID 重复：\(String(describing: id))")) }
         }
         if let active = raw["active"], active != .null {
             try validateWorkout(active)
-            guard !ids.contains(active.object!["id"]!.string!) else { throw GymError.invalidBackup("进行中的训练 ID 与历史重复") }
+            guard !ids.contains(active.object!["id"]!.string!) else { throw GymError.invalidBackup(GymLocalization.string("进行中的训练 ID 与历史重复")) }
         }
     }
     private static func validateWorkout(_ value: JSONValue) throws {
         guard let w = value.object, let id = w["id"]?.string, !id.isEmpty,
-              let entries = w["entries"]?.array, entries.count <= 500 else { throw GymError.invalidBackup("训练缺少 id 或有效 entries") }
+              let entries = w["entries"]?.array, entries.count <= 500 else { throw GymError.invalidBackup(GymLocalization.string("训练缺少 id 或有效 entries")) }
         for field in ["start", "end"] {
-            if let value = w[field], value != .null, value.number == nil { throw GymError.invalidBackup("\(field) 必须为毫秒数字") }
+            if let value = w[field], value != .null, value.number == nil { throw GymError.invalidBackup(GymLocalization.string("\(String(describing: field)) 必须为毫秒数字")) }
         }
         for entry in entries {
-            guard let e = entry.object, let id = e["id"]?.string, !id.isEmpty, let sets = e["sets"]?.array, sets.count <= 500 else { throw GymError.invalidBackup("动作缺少 id 或有效 sets") }
+            guard let e = entry.object, let id = e["id"]?.string, !id.isEmpty, let sets = e["sets"]?.array, sets.count <= 500 else { throw GymError.invalidBackup(GymLocalization.string("动作缺少 id 或有效 sets")) }
             for row in sets {
-                guard let set = row.object else { throw GymError.invalidBackup("组必须为对象") }
-                if let done = set["done"], done.bool == nil { throw GymError.invalidBackup("done 必须为布尔值") }
+                guard let set = row.object else { throw GymError.invalidBackup(GymLocalization.string("组必须为对象")) }
+                if let done = set["done"], done.bool == nil { throw GymError.invalidBackup(GymLocalization.string("done 必须为布尔值")) }
                 for field in ["w", "r", "sec", "min", "at"] {
-                    if let n = set[field], n != .null, n.number == nil { throw GymError.invalidBackup("组 \(field) 必须为数字") }
+                    if let n = set[field], n != .null, n.number == nil { throw GymError.invalidBackup(GymLocalization.string("组 \(String(describing: field)) 必须为数字")) }
                 }
             }
         }

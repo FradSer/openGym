@@ -4,6 +4,8 @@ Baseline: upstream commit `b6cfe2bbd3f099523ffbf2677438864e9a09a06f`; sources ar
 
 Snapshot: 2026-10-31 06:38 UTC (includes the 06:10 checkpoint and subsequent source additions). UI, data/algorithm/backend capabilities and Apple acceptance are independent columns. This is a recoverable engineering checkpoint, not full parity or Apple acceptance.
 
+Localization entries below describe that historical checkpoint. Current English/Simplified Chinese resources, content boundaries, and simulator evidence are maintained in [LOCALIZATION.md](LOCALIZATION.md).
+
 ## v4复核说明（2026-10-31 08:56 UTC）
 
 本轮从冻结v3归档独立复查，不重新声明此前上游页面计数为完整功能验收。表中“原生对应”包含部分实现或限制说明；Watch、Health数据、同步、定时提醒、教练提案执行等并未因有页面而实现。新增修复和实际102项核心测试结果见 [AUDIT-V4.md](AUDIT-V4.md)。
@@ -32,7 +34,7 @@ Snapshot: 2026-10-31 06:38 UTC (includes the 06:10 checkpoint and subsequent sou
 | `views/StructuralBalance.jsx` | 部分 | NativeStructuralBalanceView：上游参考表、有限普通组估算、切换模板/替换动作；不支持完整器械/单侧/辅助/自重语义，非诊断 | 有限估算；完整器械语义缺失 | 待做 |
 | `views/Measurements.jsx` | 部分 | NativeMeasurementsView：按日增改删/冲突/曲线，自定义新增/启用/改名/同类单位/删除定义，保留孤立历史字段；无全量同步归一化 | 本地CRUD/单位转换；无sync merge | 待做 |
 | `views/ProgressPhotos.jsx` | 部分 | NativeProgressPhotosView：PhotosPicker导入、本机JPEG存储、事务删除/重试、双图slider遮罩对比；旧服务器媒体不下载，JSON不含图片 | 独立本机照片；无原blob同步/打包备份 | 待做 |
-| `views/CheckIn.jsx` | 部分 | NativeCheckInView：卡列表/排序/编辑/删除、QR照片识别/生成、VisionKit实时相机和权限拒绝/取消、lastGymCardId；支持部分CoreImage条码格式，未知格式保留不伪造；亮度未处理 | QR照片与实时识码源码已写；支持格式原生生成，非全部条码；系统能力需Apple运行验收 | 待做 |
+| `views/CheckIn.jsx` | 部分 | NativeCheckInView：卡列表/排序/编辑/删除、QR照片识别/生成、AVFoundation帧经SwiftUI Image显示并用Vision实时识码、权限拒绝/取消、lastGymCardId；支持部分CoreImage条码格式，未知格式保留不伪造；亮度未处理 | QR照片与实时识码源码已写；支持格式原生生成，非全部条码；真实相机能力需实机验收 | 待做 |
 | `views/Settings.jsx` | 部分 | SettingsCoachViews：子页/搜索、偏好保存、equipment、JSON/CSV、问卷、平台状态；许多选项仅存储不生效，见子页矩阵 | 配置保存与有限功能联动；不能等同全部生效 | 待做 |
 | `views/WatchSettings.jsx` | 部分 | NativePlatformSettings：手动连接检查、手表显示偏好/状态/错误；无真实watchOS训练界面 | WCSession激活源码已写；无训练快照或watchOS target | 待做 |
 | `views/GymReminder.jsx` | 部分 | 本地地点CRUD与授权状态入口；NativeGymPlaceEditor既有地点编辑、MapKit显式开启/查询/点选、一次定位及取消 | 本地保存，位置权限请求；无地理围栏调度 | 待做 |
@@ -242,7 +244,7 @@ Checkpoint history (superseded by the final run): 06:10 = 43 tests; 06:21 = 65 t
 - Inventory controls now cover pair counts/custom sizes/standard reset, dumbbell no-equipment/empty-unrestricted/presets/text editing, bar defaults and explicit confirmation. Shared plate resolution distinguishes stamped default six-pair inventory from all-zero custom counts; malformed containers do not fall back to invented inventory.
 - Hevy API-key/complete-pagination progress/category/detail preview UI exists; actual semantic conversion/merge/write remains intentionally unavailable. A disabled write button is **not** counted as implemented import capability.
 - Device-link strict URL parsing, pending banner, explicit confirmation, isolated account prefill and root route cleanup exist. Universal Link entitlement/AASA/platform invocation are untested; links never trigger automatic authentication.
-- Localization resources reuse **159 unique exact upstream static keys**, with **1,498 unmatched and 28 ambiguous candidates** not translated (1,685 candidates total). Eighteen real exercise-name packs are wired with English fallback. Dynamic strings do not automatically localize: these numbers are resource coverage, not actual runtime translated-label counts.
+- Localization completeness and remaining upstream prose gaps are tracked in [LOCALIZATION.md](LOCALIZATION.md); the older counts above apply only to the dated checkpoint.
 - Alternate App Icon selection API/UI exists but this source bundle has no alternate-icon assets. Native Halloween decoration and exact season switches exist; original spider/witch/bat animation layers are not reproduced. Restricted catalogue image/animation assets are intentionally not copied. These are resource/visual gaps, not absent screens; user-owned local media UI exists.
 - Card gestures/manual previous-next/scroll anchors, effort/duration pickers, chips, mini body maps, heatmap, weight curve, report range/content selectors, accounts, Coach review and typed Admin have concrete implementations. Passkey registration with nonempty excludeCredentials remains an explicit adapter limitation, not a missing form.
 

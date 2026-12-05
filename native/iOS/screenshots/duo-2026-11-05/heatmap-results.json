@@ -1,0 +1,237 @@
+{
+  "date": "2026-11-05",
+  "scope": "TrainingActivityHeatmap responsive layout and Dynamic Type. One focused XCTest case run in each actual simulator posture; each case launches normal size and AX5.",
+  "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+  "postureEvidence": "Device Hub Closed, Partially Open and Open controls operated through CUA. Open then Rotate Right before open-verified.",
+  "runs": [
+    {
+      "name": "closed-verified",
+      "windowPoints": [
+        466,
+        678
+      ],
+      "resultBundle": "/tmp/opengym-heatmap-20261105/closed-verified.xcresult",
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793838534.702,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793838419.389,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "geometryReceipts": [
+        "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 466.0, 678.0) actualWindow=(0.0, 0.0, 466.0, 678.0) screenshotPixels=(466.0, 678.0) status=SKIPPED: unsupported or interface rotation not independently verifiable",
+        "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 466.0, 678.0) actualWindow=(0.0, 0.0, 466.0, 678.0) screenshotPixels=(466.0, 678.0) status=SKIPPED: unsupported or interface rotation not independently verifiable",
+        "AX5-current: grid=(-225.0, 265.3333435058594, 573.0, 332.9999694824219), viewport=(32.0, -4.333333492279053, 318.0, 1123.0), dayUnion=(35.0, 946.6666666666665, 573.0, 332.999959309896)",
+        "normal-current: grid=(-225.0, 210.6666717529297, 573.0, 333.0), viewport=(32.0, 127.33333587646484, 318.0, 472.6666564941406), dayUnion=(35.0, 733.3333333333334, 573.0, 333.00004069010413)"
+      ]
+    },
+    {
+      "name": "partial-verified",
+      "windowPoints": [
+        951,
+        669
+      ],
+      "resultBundle": "/tmp/opengym-heatmap-20261105/partial-verified.xcresult",
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793838666.579,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793838572.415,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "geometryReceipts": [
+        "AX5-current: grid=(35.0, -87.66666412353516, 798.0, 464.33331298828125), viewport=(32.0, -233.3333282470703, 801.0, 824.25), dayUnion=(35.0, 293.66666666666646, 798.0, 464.33333333333354)",
+        "requested=portrait sensor=1 beforeWindow=(0.0, -5.684341886080802e-14, 951.0, 669.0) actualWindow=(0.0, -5.684341886080802e-14, 951.0, 669.0) screenshotPixels=(678.0, 466.0) status=SKIPPED: unsupported or interface rotation not independently verifiable",
+        "normal-current: grid=(35.0, 102.33333587646479, 798.0, 464.3333435058593), viewport=(32.0, 18.999999999999943, 801.0, 571.9166259765625), dayUnion=(35.0, 713.3333333333331, 798.0, 464.33329264322936)",
+        "requested=portrait sensor=1 beforeWindow=(0.0, -5.684341886080802e-14, 951.0, 669.0) actualWindow=(0.0, -5.684341886080802e-14, 951.0, 669.0) screenshotPixels=(678.0, 466.0) status=SKIPPED: unsupported or interface rotation not independently verifiable"
+      ]
+    },
+    {
+      "name": "open-verified",
+      "windowPoints": [
+        669,
+        951
+      ],
+      "resultBundle": "/tmp/opengym-heatmap-20261105/open-verified.xcresult",
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1793838793.036,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793838695.737,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "geometryReceipts": [
+        "AX5-current: grid=(35.0, 210.0, 600.0, 348.66668701171875), viewport=(32.0, 64.33333587646484, 603.0, 759.75), dayUnion=(35.0, 567.0, 600.0, 348.66668701171875)",
+        "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 669.0, 951.0) actualWindow=(0.0, 0.0, 669.0, 951.0) screenshotPixels=(466.0, 678.0) status=SKIPPED: unsupported or interface rotation not independently verifiable",
+        "normal-current: grid=(35.0, 435.0, 600.0, 348.66668701171875), viewport=(32.0, 351.6666564941406, 603.0, 472.4166564941406), dayUnion=(35.0, 771.3333333333333, 600.0, 348.66666666666674)",
+        "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 669.0, 951.0) actualWindow=(0.0, 0.0, 669.0, 951.0) screenshotPixels=(466.0, 678.0) status=SKIPPED: unsupported or interface rotation not independently verifiable"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "native/iOS/OpenGymNative/TrainingActivityViews.swift": "2e4f9bb8077bf1999573f1de19bf1c320c5fb0db84f9f2181d85c619322cad79",
+    "native/iOS/OpenGymNativeUITests/DuoLayoutUITests.swift": "2e02684578110d640aa833d372ae0fa7481fd379b79c36a303d41c438de99d67"
+  },
+  "dataPreservation": {
+    "trainingFileUnchanged": true,
+    "sha256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+    "addedRecords": 0
+  },
+  "imageProvenance": {
+    "heatmap-wide-before.png": {
+      "source": "/tmp/opengym-heatmap-20261105/open-before.png",
+      "method": "simctl screenshot on active display 1 (Closed) or 3 (Open/Partial)",
+      "posture": "Open"
+    },
+    "heatmap-wide-after.png": {
+      "source": "/tmp/opengym-heatmap-20261105/partial-normal-verified.png",
+      "method": "simctl screenshot on active display 1 (Closed) or 3 (Open/Partial)",
+      "posture": "Partially Open"
+    },
+    "heatmap-AX5-before.png": {
+      "source": "/tmp/opengym-heatmap-20261105/closed-calendar-AX5.png",
+      "method": "simctl screenshot on active display 1 (Closed) or 3 (Open/Partial)",
+      "posture": "Closed"
+    },
+    "heatmap-AX5-after.png": {
+      "source": "/tmp/opengym-heatmap-20261105/closed-AX5-verified.png",
+      "method": "simctl screenshot on active display 1 (Closed) or 3 (Open/Partial)",
+      "posture": "Closed"
+    },
+    "heatmap-open-rotated.png": {
+      "source": "/tmp/opengym-heatmap-20261105/open-normal-verified.png",
+      "method": "simctl screenshot on active display 1 (Closed) or 3 (Open/Partial)",
+      "posture": "Open"
+    }
+  },
+  "earlierRuns": [
+    {
+      "run": "open.xcresult",
+      "result": "Failed",
+      "reason": "Transparent container accessibility identifiers obscured date-button identifiers; explicit groups and outer chart identity fixed."
+    },
+    {
+      "run": "open-fixed.xcresult",
+      "result": "Interrupted; incomplete result bundle",
+      "reason": "Known grid identifier aliasing and repeated live identifier reads during sorting; own run stopped, identities separated and identifiers cached."
+    },
+    {
+      "run": "open-final.xcresult",
+      "result": "Passed 1/1 before the filter-label Dynamic Type fix; not a final-code receipt."
+    },
+    {
+      "run": "closed-final.xcresult",
+      "result": "Failed",
+      "reason": "Two 1-point accessibility column-bound rounding differences exceeded 0.88-point test tolerance. Kept ordering and non-overlap checks; minimum tolerance now 1 point. Final rerun passed."
+    }
+  ],
+  "scopeNotes": [
+    "XCTest orientation requests did not change the app window aspect and are marked SKIPPED in attachment notes; the test-case summary skippedTests field is not a count of those internal activities.",
+    "The GUI rotation is a before-launch geometry check, not proof that active selection survives a live fold or rotation transition.",
+    "XCUIScreen captures can show an inactive black display on Duo; these do not count as visual acceptance. Archived images use the active display.",
+    "The wide before and after images use Open and Partially Open respectively and different scroll positions, not a pixel comparison.",
+    "Grid and day-union Y coordinates were sampled before and after scrolling; only horizontal sizes are compared by the layout assertions.",
+    "The original seven-case full-suite receipts predate this change; the current suite has eight cases and only the added focused case was run for this change.",
+    "The empty store has no non-all muscle filter choices. Non-all filtering, populated heatmap colors, real hardware, VoiceOver, split-screen and exhaustive orientation/theme combinations are not verified by these runs."
+  ],
+  "manualFilterCheck": {
+    "method": "CUA on the visible Device Hub simulator, normal text size",
+    "steps": [
+      "Tap All workouts filter",
+      "Observe system menu with selected All workouts item",
+      "Select All workouts",
+      "Observe menu closed and Home heatmap visible"
+    ],
+    "result": "Passed; no non-all choices existed in the empty store"
+  }
+}

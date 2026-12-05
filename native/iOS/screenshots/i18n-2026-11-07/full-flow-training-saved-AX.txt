@@ -1,0 +1,108 @@
+Attributes: Application, 0x114419f40, pid: 84181, label: 'openGym Native'
+Element subtree:
+ →Application, 0x114419f40, pid: 84181, label: 'openGym Native'
+    Window (Main), 0x11441a080, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x11441a1c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x11441a300, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x11441a440, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x11441a580, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: '关闭弹出式窗口'
+          Other, 0x11441a6c0, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x11441a800, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x11441a940, {{0.0, 0.0}, {382.0, 644.0}}
+              Other, 0x11441aa80, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x11441abc0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x11441ad00, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x11441ae40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x11441af80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x11441b0c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x11441b200, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x11441b340, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                              Other, 0x11441b480, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x11441b5c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x11441b700, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x11441b840, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x11441b980, {{0.0, 0.0}, {466.0, 678.0}}
+                                    StaticText, 0x11441bac0, {{82.0, 290.7}, {218.0, 87.2}}, label: 'No workout in progress'
+                                    Image, 0x11441bc00, {{171.0, 290.7}, {40.0, 40.0}}, identifier: 'checkmark.circle', label: 'Selected', Selected
+                Other, 0x11441bd40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x11441be80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x11435c140, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x11435c280, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x11435c3c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x11435c500, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x11435c640, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x11435c780, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x11435c8c0, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x11435ca00, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x11435cb40, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton'
+                  Other, 0x11435cc80, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x11435cdc0, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x11435cf00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x11435d040, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x11435d180, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: '关闭弹出式窗口'
+        Other, 0x11435d2c0, {{8.0, 8.0}, {450.0, 670.0}}
+          Other, 0x11435d400, {{8.0, 8.0}, {450.0, 670.0}}
+            Other, 0x11435d540, {{8.0, 8.0}, {450.0, 670.0}}
+              Other, 0x11435d680, {{8.0, 8.0}, {450.0, 670.0}}
+                Other, 0x11435d7c0, {{8.0, 8.0}, {450.0, 670.0}}
+                  Toolbar, 0x11435f980, {{8.0, 8.0}, {450.0, 670.0}}, identifier: 'Toolbar', label: '工具栏'
+                    Other, 0x11435ea80, {{8.0, 8.0}, {450.0, 670.0}}
+                  NavigationBar, 0x11435ebc0, {{8.0, 24.0}, {450.0, 58.0}}, identifier: 'Workout summary'
+                    StaticText, 0x11435ed00, {{24.0, 31.0}, {239.3, 34.0}}, label: 'Workout summary'
+                    Other, 0x11435ee40, {{312.3, 30.0}, {65.7, 36.0}}
+                      Other, 0x11435ef80, {{312.3, 30.0}, {65.7, 36.0}}
+                        Button, 0x11435f0c0, {{312.3, 30.0}, {65.7, 36.0}}, identifier: 'workout.summary.done', label: 'Done'
+                  Other, 0x11435f200, {{8.0, 8.0}, {450.0, 670.0}}
+                    Other, 0x11435f340, {{8.0, 8.0}, {450.0, 670.0}}
+                      Other, 0x11435f480, {{8.0, 8.0}, {450.0, 670.0}}
+                        Other, 0x11435f5c0, {{8.0, 8.0}, {450.0, 670.0}}
+                          CollectionView, 0x11435f700, {{8.0, 8.0}, {450.0, 670.0}}
+                            Other, 0x11435f840, {{-8.0, -1258.0}, {542.0, 1920.0}}
+                            Other, 0x11447c000, {{8.0, 8.0}, {450.0, 670.0}}
+                              Other, 0x11447c140, {{8.0, 8.0}, {450.0, 114.0}}
+                            Other, 0x11447c280, {{8.0, 8.0}, {450.0, 670.0}}
+                            Cell, 0x11447c3c0, {{24.0, 82.0}, {358.0, 562.3}}
+                              Other, 0x11447c500, {{24.0, 82.0}, {358.0, 562.3}}
+                                Other, 0x11447c640, {{24.0, 82.0}, {358.0, 562.3}}
+                                  Other, 0x11447c780, {{24.0, 82.0}, {358.0, 562.3}}
+                                    Other, 0x11447c8c0, {{24.0, 82.0}, {358.0, 562.3}}
+                                      Other, 0x11447ca00, {{24.0, 82.0}, {358.0, 562.3}}
+                              Other, 0x11447cb40, {{24.0, 82.0}, {358.0, 562.3}}
+                                Other, 0x11447cc80, {{24.0, 82.0}, {358.0, 562.3}}
+                                  Other, 0x11447cdc0, {{24.0, 82.0}, {358.0, 562.3}}
+                                    Image, 0x11447cf00, {{109.3, 67.3}, {187.3, 187.3}}, identifier: 'checkmark.seal.fill', label: 'Verified', Selected
+                                    StaticText, 0x11447d040, {{44.0, 233.0}, {153.0, 26.3}}, label: 'Workout saved'
+                                    StaticText, 0x11447d180, {{44.0, 279.3}, {240.7, 20.3}}, label: 'i18n QA EN Verified C492F6A1'
+                                    Other, 0x11447d2c0, {{43.7, 339.3}, {184.7, 237.7}}
+                                      Other, 0x11447d400, {{44.0, 339.3}, {101.7, 58.3}}, identifier: 'workout.summary.duration'
+                                        StaticText, 0x11447d540, {{46.3, 339.3}, {99.3, 19.7}}, label: 'Duration'
+                                        Image, 0x11447d680, {{46.3, 339.3}, {19.7, 19.7}}, identifier: 'timer', label: 'Timer'
+                                        StaticText, 0x11447d7c0, {{44.0, 364.0}, {72.7, 33.7}}, label: '1 min'
+                                      Other, 0x11447d900, {{44.0, 417.7}, {152.7, 57.7}}, identifier: 'workout.summary.sets'
+                                        Image, 0x11447da40, {{44.7, 418.0}, {22.7, 17.7}}, identifier: 'checkmark.rectangle.fill', label: 'Checkmark In A Filled Rectangle', Selected
+                                        StaticText, 0x11447db80, {{44.7, 417.7}, {152.0, 18.0}}, label: 'Completed sets'
+                                        StaticText, 0x11447dcc0, {{44.0, 441.7}, {18.7, 33.7}}, label: '3'
+                                      Other, 0x11447de00, {{43.7, 495.3}, {184.7, 81.7}}, identifier: 'workout.summary.volume'
+                                        Image, 0x11447df40, {{43.7, 497.0}, {25.0, 14.7}}, identifier: 'dumbbell.fill', label: 'Dumbbell Weight, Filled'
+                                        StaticText, 0x11447e080, {{43.7, 495.3}, {184.7, 18.0}}, label: 'Working-set volume'
+                                        StaticText, 0x11447e1c0, {{44.0, 519.3}, {81.3, 33.7}}, label: '600.0'
+                                        StaticText, 0x11447e300, {{44.0, 559.0}, {54.0, 18.0}}, label: 'kg·reps'
+                                    Button, 0x11447e440, {{44.0, 597.0}, {318.0, 20.3}}, identifier: 'workout.summary.calculation', label: 'About this total'
+                                      StaticText, 0x11447e580, {{44.0, 597.0}, {116.0, 20.3}}, label: 'About this total'
+                                      Button, 0x11447e6c0, {{351.7, 600.0}, {10.3, 14.0}}
+                                        Image, 0x11447e800, {{351.7, 600.0}, {10.3, 14.0}}, identifier: 'collapsed'
+                            Other, 0x11447e940, {{-8.0, 662.0}, {542.0, 109.0}}
+                            Other, 0x11447ea80, {{349.0, 82.0}, {30.0, 570.0}}, label: '垂直滚动条, 3页', value: 0%
+                              Other, 0x11447ebc0, {{376.0, 617.0}, {3.0, 7.0}}
+                            Other, 0x11447ed00, {{349.0, 82.0}, {30.0, 570.0}}, label: '垂直滚动条, 3页', value: 0%
+                              Other, 0x11447ee40, {{376.0, 617.0}, {3.0, 7.0}}
+    Window, 0x11447ef80, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x11447f0c0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x11447f200, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x114419f40, pid: 84181, label: 'openGym Native'
+Query chain:
+ →Find: Target Application 'ch.opengym.native'
+  Output: {
+    Application, 0x11447f340, pid: 84181, label: 'openGym Native'
+  }

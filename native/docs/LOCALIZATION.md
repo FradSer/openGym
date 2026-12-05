@@ -1,40 +1,61 @@
-# 本地化资源：真实复用与未覆盖范围
+# Native English and Simplified Chinese
 
-## 来源与产物
+The native iOS interface supports English (`en`) and Simplified Chinese (`zh`, Apple locale `zh-Hans`). The language picker offers these two reviewed languages. Other existing translation packs remain in the repository; they are not advertised as complete native interfaces. A previously stored unsupported language displays English without rewriting the saved preference. Chinese variants display Simplified Chinese in this phase.
 
-固定上游 `DuarteSantos8/openGym` commit `b6cfe2bbd3f099523ffbf2677438864e9a09a06f`：
-- `frontend/src/locales/*.js`：UI字串，源key为英文。
-- `frontend/src/exercise-names/*.js`：按真实动作ID索引的名称。
-- `lib/i18n-core.js`：语言清单与de-CH派生规则（德语ß→ss）。
+## Presentation and data boundaries
 
-属于原仓库代码/文字资源，沿用项目AGPL及保留的LICENSE/NOTICE；不复制动作媒体或动画素材。没有调用外部翻译服务，也没有机器猜译新文案。
+- `NativeLocalization` resolves the selected language, bundle, dates, taxonomy, and app-owned messages. `TrainingStore` updates the presentation context after reading or successfully saving preferences.
+- SwiftUI literals use the string catalog. Known dynamic keys use `lookup`; formatted non-view messages use `string(String.LocalizationValue)`, preserving the full sentence and format arguments. `GymLocalization` receives the same bundle and locale from the app for core error presentation.
+- Raw storage keys, exercise IDs, API routes, numeric data, units, and existing records keep their contracts. User names, routine names, custom exercise names, notes, credentials, and server-authored content are not translated. New app-provided template names use the selected language; template matching recognizes the known English/Chinese names without renaming saved routines.
+- System image accessibility names, stepper action suffixes, permission prompts, and external system panels follow the iOS app/system language. `en.lproj/InfoPlist.strings` and `zh-Hans.lproj/InfoPlist.strings` contain the existing permission purposes in both languages. No permission, entitlement, network action, or notification is enabled by localization.
+- A language change updates presentation without resetting the root view identity, discarding drafts, cancelling tasks, or migrating workout data. Native navigation titles and search prompts explicitly observe the selected locale so cached system chrome updates with the page.
 
-输出：
-- `iOS/Resources/Localizable.xcstrings`：以当前原生中文**完整静态字串**为key，仅唯一精确匹配上游中文译文才反查英文源key，复用现存21语言译文。
-- `iOS/Resources/ExerciseNames.json`：18个实际或派生语言包；16包各5,632名，de/de-CH各5,618名。不存在的语言/ID必须回退原英文名，不假造。
-- `docs/localization-coverage.json`：逐条匹配、未匹配、歧义、来源Swift文件与语言包数量，供继续编辑。
+## Resources and upstream content
 
-## 当前覆盖，不是全翻译声明
+`iOS/Resources/Localizable.xcstrings` contains complete reviewed English/Simplified Chinese values, including previously extracted entries. Required keys and their source paths are recorded in `localization-coverage.json`; catalog size is not a runtime screen-coverage claim.
 
-扫描时共1,685个不同的中文静态字符串候选（含界面/辅助说明/一些错误文案），159个唯一精确匹配成功；28个中文词对应多个英文源key，因上下文不确定而拒绝猜选；1,498个原生新增或文字不同的候选未匹配，继续原中文。
+Existing UI translations and exercise text come from the pinned local upstream files under `frontend/src`. Provenance for exact upstream UI matches is retained. Intentional native wording corrections are recorded as `nativeOverrides`, including the original source key and the chosen English/Chinese text. Regeneration preserves authored translations and legacy language packs.
 
-Swift插值、运行时拼接、服务端文本与部分错误字符串不在本次静态提取覆盖内。SwiftUI `Text(String)`、自定义设置模型标题等动态String不会因为存在xcstrings而自动本地化，调用者需要明确`LocalizedStringKey`或Bundle查表；不要把159个资源key数当成实际运行翻译数量。
+- `ExerciseNames.json` retains 18 real or derived upstream packs. The Chinese pack covers all 5,632 built-in exercise IDs. Custom names take precedence.
+- All 103 built-in body-part, equipment, muscle, and category terms have English/Chinese display labels. Filters and storage continue to use the original identifiers.
+- `ExerciseInstructions.json` mirrors the actual upstream Chinese instructions: **1,324 exercises / 7,710 steps**. English instructions remain available for all 5,632 catalog exercises.
+- Upstream has no Chinese exercise-description pack and lacks Chinese instructions for some exercises. The Chinese detail view does not silently mix these English paragraphs into its main content. It offers a labelled, initially collapsed **English original** disclosure. Expanding it is an explicit choice; untranslated prose is not presented as a Chinese translation.
+- Original body artwork, all 333 paths and four viewBoxes, is unchanged. No exercise media is copied by this workflow.
 
-动作译名可按`backup.raw["lang"]`读取，定制动作仍应优先用户自己的名字。不改写训练ID、备份原始字段或用户命名。
+## Generation and regression checks
 
-## Xcode接入（未执行Apple编译）
+From the repository root:
 
-把两个资源文件加入**App target**资源，不是仅加入OpenGymCore package；保持`ExerciseNames.json`这个文件名。Xcode应编译xcstrings为本地化资源；检查Target Membership/Copy Bundle Resources并在真机切换语言验证。
+```sh
+node native/scripts/localization-check.mjs
+node native/scripts/localization-build.mjs --check --extract-path "$EXTRACT_PATH"
+```
 
-环境locale映射：`zh → zh-Hans`，`zh-TW → zh-Hant`，其余使用原上游标识（en,de,de-CH,es,fr,it,pt,pt-BR,pl,tr,ru,uk,ko,hi,bn,th,hu,sv,ar）。阿拉伯语还需明确设置SwiftUI布局方向并检验混合数字/英文名称，资源存在不等于RTL布局已验。
+`EXTRACT_PATH` is the current app target's `Objects-normal/arm64` directory containing the Swift compiler's per-source `.stringsdata` JSON. Build the current iOS simulator target first. `SWIFT_EMIT_LOC_STRINGS=YES` is set on the app target. Unused string-symbol generation is disabled because this project uses natural-language and formatted keys; strings continue to compile and load normally. See Apple's [build settings reference](https://developer.apple.com/documentation/xcode/build-settings-reference).
 
-`ExerciseNames.json`读取示例契约：`[String: [String: String]]`，外层key沿用上游lang（zh、zh-TW而非Apple别名）。不支持或缺ID时返回英文目录名；资源缺失也不得崩溃。
+Run the generator without `--check` to refresh resources and coverage after reviewing new translations. The check mode never writes output files. It compares the bundled name/instruction resources with the actual local upstream packs.
 
-## 重现与检查
+The generator uses a balanced Swift literal scanner for App/Core source and compiler facts for typed interpolations. It excludes the generated exercise-data JSON from UI-key extraction. It records source hashes and distinguishes compiler-only interpolation expressions from fixed text. It does not invent format argument types or translate arbitrary runtime sentences with regular expressions.
 
-- 重新从本地固定上游构建：`node scripts/localization-build.mjs /workspace/shared/opengym-upstream`
-- 不需要上游即可验证交付资源：`node scripts/localization-check.mjs`
+The checker rejects:
 
-实际执行了JSON语法、schema、中文/英文回环、名称包数量和de-CH变换校验。未运行Xcode资源编译、Apple Bundle运行加载、真实界面语言切换或RTL视觉验收。未覆盖字串仍须进一步本地化，不将部分复用冒充完整语言等价。
+- Missing, empty, or unfinished English/Chinese values, including extracted entries.
+- Missing required source keys, leaked opaque keys, Chinese characters in English values, and mismatched format arguments.
+- Unrecorded changes to upstream-derived wording.
+- Invalid exercise IDs or empty/non-Chinese instruction steps.
 
-最终集成：root Locale随偏好更新，ExerciseCatalogue保用户自定义名称优先并按language查真实译名；共享设置动态标题显式LocalizedStringKey。其它动态文本与新增中文仍有未覆盖，资源数不是实际视觉翻译验收数。
+Retained languages receive structural checks; their presence is not a completeness claim. English count labels use forms such as `Exercises: N` and `Completed sets: N` where practical. Compact workout prescriptions retain their established notation.
+
+## Verification scope
+
+Runtime receipts are collected on the independent i18n QA Duo `E8F02659-5D5C-4193-8864-71AF6612DA71`. The original Duo and Phone are not test targets. The selected-language case keeps Chinese system launch arguments while switching the app between English and Chinese, checks localized destinations/details/errors, and verifies both preferences after a cold restart. It writes only QA onboarding/language preferences; rejected weight input must not create training data.
+
+The English plan/training/review regression uses a separately named QA routine and eight independent persisted-data checkpoints. Source, final results, screenshots, failed attempts, and device/data boundaries must be read together; static completeness does not prove every screen, VoiceOver behavior, permission dialog, physical posture, or external service.
+
+Static checks cover **2,680 complete entries per reviewed language**, **2,557 required source keys**, and **1,831 compiler key facts**. The compiled English/Chinese bundles match every catalog value, with no missing or mismatched entries. Core verification passed **385 tests in 26 suites**.
+
+Selected simulator acceptance passed both the bilingual switching/restart case and the final English plan/training/review case. The latter passed all eight persisted-data gates, two process restarts, and an additional check of 219 visible application text/button labels with no Chinese or opaque-key leaks. Native system stepper action suffixes are excluded from that language check. The final completion summary was also visually checked on the narrow Duo window; its full English metric names are readable. Existing QA records and their relative order were preserved throughout the final flow.
+
+The English completion summary uses a grid with a scaled minimum column width; it reduces the number of columns as space becomes limited, retaining all metric names and values. Accessibility text sizes use a vertical layout. Actual narrow-Duo captures determine whether the text is readable; a functional test pass alone does not establish layout quality.
+
+Source snapshots, selected screenshot/AX pairs, exact runtime results, retained failed attempts, and data boundaries are recorded in [the verification evidence](../iOS/screenshots/i18n-2026-11-07/results.json).

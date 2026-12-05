@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SwiftUI
 import AuthenticationServices
-import UIKit
 import OpenGymCore
 
 /// Only user initiated platform requests; cancellation invalidates callbacks before closing the sheet.
@@ -64,8 +63,8 @@ private struct AccountCeremony {
 }
 
 struct NativeAccountView: View {
-    @ObservedObject var store: TrainingStore
-    @StateObject private var server = NativeServerSession()
+    let store: TrainingStore
+    @State private var server = NativeServerSession()
     @StateObject private var authenticator = NativePasskeyController()
     @State private var name = ""
     @State private var password = ""
@@ -97,7 +96,7 @@ struct NativeAccountView: View {
         self.store = store
         let session = NativeServerSession()
         session.endpoint = prefill?.server ?? ""
-        _server = StateObject(wrappedValue: session)
+        _server = State(initialValue: session)
         _deviceCode = State(initialValue: prefill?.code ?? "")
     }
     var body: some View {
@@ -106,15 +105,15 @@ struct NativeAccountView: View {
                 TextField("https://your-server.example", text: $server.endpoint).textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
                 Text("此页面使用独立、仅内存会话。关闭后不自动同步训练，也不保存密码或令牌。后台拒绝时不会假装已登录。").font(.caption).foregroundStyle(.secondary)
                 if working { ProgressView("处理中") }
-                Text(status).font(.footnote).textSelection(.enabled)
+                Text(NativeLocalization.lookup(status)).font(.footnote).textSelection(.enabled)
                 Button("取消当前流程", role: .cancel) { cancel() }.disabled(!working && ceremony == nil)
                 Button("断开并清除本次会话", role: .destructive) { disconnect() }
             }
             if let user {
                 Section("账户资料") {
-                    LabeledContent("账户", value: user["name"]?.string ?? "未提供名称")
-                    LabeledContent("账户 ID", value: user["id"]?.string ?? "未知")
-                    LabeledContent("角色", value: user["admin"]?.bool == true ? "管理员" : "用户")
+                    LabeledContent("账户", value: user["name"]?.string ?? NativeLocalization.lookup("未提供名称"))
+                    LabeledContent("账户 ID", value: user["id"]?.string ?? NativeLocalization.lookup("未知"))
+                    LabeledContent("角色", value: NativeLocalization.lookup(user["admin"]?.bool == true ? "管理员" : "用户"))
                     Button("重新读取身份与通行密钥") { loadAccount() }
                     if user["admin"]?.bool == true { NavigationLink("管理用户与服务") { NativeAdminView(server: server) } }
                 }
@@ -138,7 +137,7 @@ struct NativeAccountView: View {
                     LabeledContent("服务", value: ceremony.challenge.relyingParty)
                     if let username = ceremony.challenge.username { LabeledContent("将添加到", value: username) }
                     Text("此请求 4 分钟内有效。请核实服务和账户，再打开系统认证。").font(.caption)
-                    Button(ceremony.challenge.registration ? "在系统中创建通行密钥" : "使用系统通行密钥") { authorize(ceremony) }
+                    Button(LocalizedStringKey(ceremony.challenge.registration ? "在系统中创建通行密钥" : "使用系统通行密钥")) { authorize(ceremony) }
                 }
             }
             Section("原生认证配置") {
@@ -146,8 +145,8 @@ struct NativeAccountView: View {
                 Text("当前平台密钥适配器不提供浏览器 excludeCredentials 参数；若服务器要求排除已有密钥，会明确拒绝而不丢弃该约束。硬件安全钥匙、跨设备浏览器 QR 认证暂不在此原生平台密钥流程内。Apple 编译和设备认证尚待验证。").font(.caption).foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("账户与通行密钥")
-        .confirmationDialog(pending?.title ?? "确认操作", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible) {
+        .nativeNavigationTitle("账户与通行密钥")
+        .confirmationDialog(LocalizedStringKey(pending?.title ?? "确认操作"), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible) {
             if let action = pending { Button("确认继续", role: action.path.contains("delete") || action.method == "DELETE" ? .destructive : nil) { pending = nil; proveThenSubmit(action) } }
             Button("取消", role: .cancel) { pending = nil }
         } message: { Text("将修改指定服务器上的账户。请求结果不确定时先重新读取，不要盲目重试。") }
@@ -223,11 +222,11 @@ struct NativeAccountView: View {
             Button("验证身份并添加密钥") { confirm(AccountAction(path: "/api/account/passkeys/options", title: "添加通行密钥")) }
         }
     }
-    private func cancel() { epoch = UUID(); task?.cancel(); authenticator.cancel(); server.cancelRequest(); ceremony = nil; working = false; password = ""; currentPassword = ""; nextPassword = ""; resetCode = ""; deviceCode = ""; pairingCode = ""; status = "已取消本地流程；已发出的远端请求可能仍生效，请先核查。" }
-    private func disconnect() { cancel(); server.disconnect(); user = nil; passkeys = []; issuedCode = ""; issuedExpiry = ""; status = "会话已清除；本地训练未更改。" }
+    private func cancel() { epoch = UUID(); task?.cancel(); authenticator.cancel(); server.cancelRequest(); ceremony = nil; working = false; password = ""; currentPassword = ""; nextPassword = ""; resetCode = ""; deviceCode = ""; pairingCode = ""; status = NativeLocalization.string("已取消本地流程；已发出的远端请求可能仍生效，请先核查。") }
+    private func disconnect() { cancel(); server.disconnect(); user = nil; passkeys = []; issuedCode = ""; issuedExpiry = ""; status = NativeLocalization.string("会话已清除；本地训练未更改。") }
     private func run(_ operation: @escaping () async throws -> Void) {
         guard !working else { return }; working = true; let stamp = epoch
-        task = Task { do { try await operation() } catch { if stamp == epoch { status = error.localizedDescription } }; if stamp == epoch { working = false } }
+        task = Task { do { try await operation() } catch { if stamp == epoch { status = NativeLocalization.error(error) } }; if stamp == epoch { working = false } }
     }
     private func startPassword(register: Bool) {
         guard !working else { return }; invalidateCeremony(); server.disconnect(); user = nil; passkeys = []
@@ -235,7 +234,7 @@ struct NativeAccountView: View {
         if register { body["code"] = .string(invite); if !email.isEmpty { body["email"] = .string(email) } }
         password = ""; submit(AccountAction(path: register ? "/api/register/password" : "/api/login/password", body: body, title: "账户认证"))
     }
-    private func loadAccount() { run { let me = try await server.fetch("/api/me"); try Task.checkCancellation(); guard let identity = me.object?["user"]?.object, let id = identity["id"]?.string, !id.isEmpty else { throw PasskeyContractError.malformed }; user = identity; let list = try await server.fetch("/api/account/passkeys"); try Task.checkCancellation(); try accept(list); let profile = try await server.fetch("/api/account/password"); try Task.checkCancellation(); email = profile.object?["email"]?.string ?? ""; status = "已从服务器核实账户与登录方式；未同步训练。" } }
+    private func loadAccount() { run { let me = try await server.fetch("/api/me"); try Task.checkCancellation(); guard let identity = me.object?["user"]?.object, let id = identity["id"]?.string, !id.isEmpty else { throw PasskeyContractError.malformed }; user = identity; let list = try await server.fetch("/api/account/passkeys"); try Task.checkCancellation(); try accept(list); let profile = try await server.fetch("/api/account/password"); try Task.checkCancellation(); email = profile.object?["email"]?.string ?? ""; status = NativeLocalization.string("已从服务器核实账户与登录方式；未同步训练。") } }
     private func accept(_ value: JSONValue) throws {
         if let identity = value.object?["user"]?.object { guard let id = identity["id"]?.string, !id.isEmpty else { throw PasskeyContractError.malformed }; user = identity }
         if value.object?["passkeys"] != nil { passkeys = try AccountPasskey.list(value); lastWayIn = value.object?["lastWayIn"]?.bool ?? true; passwordAvailable = value.object?["password"]?.bool ?? false }
@@ -244,10 +243,10 @@ struct NativeAccountView: View {
     private func handle(_ response: JSONValue, action: AccountAction) throws {
         try AccountResponseContract.validate(response, path: action.path)
         try accept(response)
-        if action.path == "/api/account/passkeys/options" { ceremony = AccountCeremony(challenge: try PasskeyChallenge(response: response, server: server.endpoint, registration: true), action: AccountAction(path: "/api/account/passkeys/verify", body: ["name": .string(passkeyName)], title: "添加密钥")); status = "身份已验证，请点击创建系统通行密钥。"; return }
-        if action.path == "/api/account/device-link" || action.path == "/api/pair/create" { guard let code = response.object?["code"]?.string else { throw PasskeyContractError.malformed }; issuedCode = code; issuedExpiry = response.object?["expires"]?.number.map { "过期：\(Date(timeIntervalSince1970: $0 / 1000).formatted())" } ?? (action.path == "/api/pair/create" ? "App 配对码：5 分钟内使用，新码会作废旧码" : "通行密钥一次码：通常 10 分钟过期") }
+        if action.path == "/api/account/passkeys/options" { ceremony = AccountCeremony(challenge: try PasskeyChallenge(response: response, server: server.endpoint, registration: true), action: AccountAction(path: "/api/account/passkeys/verify", body: ["name": .string(passkeyName)], title: "添加密钥")); status = NativeLocalization.string("身份已验证，请点击创建系统通行密钥。"); return }
+        if action.path == "/api/account/device-link" || action.path == "/api/pair/create" { guard let code = response.object?["code"]?.string else { throw PasskeyContractError.malformed }; issuedCode = code; issuedExpiry = response.object?["expires"]?.number.map { NativeLocalization.string("过期：\(Date(timeIntervalSince1970: $0 / 1000).formatted(.dateTime.year().month().day().hour().minute().locale(NativeLocalization.currentLocale)))") } ?? NativeLocalization.lookup(action.path == "/api/pair/create" ? "App 配对码：5 分钟内使用，新码会作废旧码" : "通行密钥一次码：通常 10 分钟过期") }
         if action.path.hasPrefix("/api/logout") || action.path == "/api/account/delete" { user = nil; passkeys = []; server.disconnect() }
-        currentPassword = ""; nextPassword = ""; status = "服务器已确认：\(action.title)。需要时重新读取账户核查。"
+        currentPassword = ""; nextPassword = ""; status = NativeLocalization.string("服务器已确认：\(String(describing: NativeLocalization.lookup(action.title)))。需要时重新读取账户核查。")
     }
     private func invalidateCeremony() { epoch = UUID(); authenticator.cancel(); ceremony = nil }
     private func confirm(_ action: AccountAction) { guard !working else { return }; invalidateCeremony(); pending = action }
@@ -258,16 +257,16 @@ struct NativeAccountView: View {
     }
     private func startCeremony(path: String, body: [String: JSONValue], registration: Bool, verify: AccountAction, bootstrap: Bool) {
         guard !working else { return }; invalidateCeremony(); if bootstrap { server.disconnect(); user = nil; passkeys = [] }
-        run { let response = try await server.fetch(path, method: "POST", body: body); try Task.checkCancellation(); ceremony = AccountCeremony(challenge: try PasskeyChallenge(response: response, server: server.endpoint, registration: registration), action: verify); status = "认证请求已准备；请核实并点击系统认证。" }
+        run { let response = try await server.fetch(path, method: "POST", body: body); try Task.checkCancellation(); ceremony = AccountCeremony(challenge: try PasskeyChallenge(response: response, server: server.endpoint, registration: registration), action: verify); status = NativeLocalization.string("认证请求已准备；请核实并点击系统认证。") }
     }
     private func authorize(_ pending: AccountCeremony) {
         guard !working else { return }; let stamp = epoch; working = true
         do { try authenticator.begin(pending.challenge) { result in
             guard stamp == epoch else { return }; working = false; ceremony = nil
             switch result {
-            case .success(let credential): do { try pending.challenge.checkFresh() } catch { status = error.localizedDescription; return }; var action = pending.action; action.body["cid"] = .string(pending.challenge.id); action.body["credential"] = credential; submit(action)
-            case .failure(let error): if (error as? ASAuthorizationError)?.code == .canceled { status = "已取消系统认证，未提交凭据。" } else { status = error.localizedDescription }
+            case .success(let credential): do { try pending.challenge.checkFresh() } catch { status = NativeLocalization.error(error); return }; var action = pending.action; action.body["cid"] = .string(pending.challenge.id); action.body["credential"] = credential; submit(action)
+            case .failure(let error): if (error as? ASAuthorizationError)?.code == .canceled { status = NativeLocalization.string("已取消系统认证，未提交凭据。") } else { status = NativeLocalization.error(error) }
             }
-        } } catch { working = false; ceremony = nil; status = error.localizedDescription }
+        } } catch { working = false; ceremony = nil; status = NativeLocalization.error(error) }
     }
 }

@@ -174,7 +174,9 @@ extension CoreTests {
         try repo.completeSet(entryIndex: 0, setIndex: 1, now: now)
         #expect(repo.restRemaining(now: now) == 45)
         try repo.finishWorkout(now: now.addingTimeInterval(1))
-        #expect(repo.state.backup.workouts[0].entries[0].raw["topW"] == .null)
+        // Upstream bestWeightForEntry now resolves a real topW from completed work
+        // rows. Assistance machine 0017 folds upward, so the least help (20) wins.
+        #expect(repo.state.backup.workouts[0].entries[0].raw["topW"]?.number == 20)
     }
 }
 

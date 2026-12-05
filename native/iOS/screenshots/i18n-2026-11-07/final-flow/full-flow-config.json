@@ -1,0 +1,40 @@
+{
+  "device": "E8F02659-5D5C-4193-8864-71AF6612DA71",
+  "routineName": "i18n QA EN Verified C492F6A1",
+  "baselineFile": "training.before.json",
+  "baselineSHA256": "b4b705b05b16660ecc8f1e535605c1b3ed20303dfbd3aad32b9dab3a2f96eb1e",
+  "baselineStatus": "Captured actual three prior plans and two completed workouts after failed third observer timeout. Pending Grid routine retained; no seeding or erasure.",
+  "selector": "OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+  "selectorCompatibilityVerified": true,
+  "selectorCompatibilityStatus": "Root reviewed metadata App identity/runner path guards, exact baseline ID/content/order preservation, English selectors, and successful unchanged final-grid build.",
+  "environment": {
+    "OPENGYM_FULL_FLOW_OBSERVER": "1",
+    "OPENGYM_FULL_FLOW_EXPECTED_WORKOUTS": "3",
+    "OPENGYM_FULL_FLOW_EXPECTED_SETS": "9",
+    "OPENGYM_FULL_FLOW_EXPECTED_TODAY": "3",
+    "OPENGYM_FULL_FLOW_NAME": "i18n QA EN Verified C492F6A1"
+  },
+  "attempt": "independent-i18n-duo-english-final-grid-flow-direct-container",
+  "buildRequirement": "Use final grid App/UI-test build. Failed third observer gate remains failed evidence; do not replay or clear its fixture.",
+  "sourceProvenance": "Prepared from the failed third observer attempt after external simctl get_app_container timed out. This fresh run locates the separate App container by exact E8 filesystem metadata MCMMetadataIdentifier ch.opengym.native, requires exactly one canonical UUID App container and existing canonical training file. Runner ready path is validated only for runner/continuation ancestry and matching token, never used as the training App path. All earlier records remain protected.",
+  "protectedBaseline": {
+    "routineNames": [
+      "i18n QA EN 8C17B302",
+      "i18n QA EN Layout 64E9D205",
+      "i18n QA EN Grid B741CA90"
+    ],
+    "workoutNames": [
+      "i18n QA EN 8C17B302",
+      "i18n QA EN Layout 64E9D205"
+    ],
+    "pendingRoutineName": "i18n QA EN Grid B741CA90",
+    "routines": 3,
+    "workouts": 2,
+    "completedSets": 6,
+    "volumePerWorkout": 600,
+    "lang": "en",
+    "unit": "kg",
+    "active": false
+  },
+  "uiTestSourceSHA256": "fbd932e013afca81a40e943b11c6d619d5964645d2978d6cb271b9a61c9474d9"
+}

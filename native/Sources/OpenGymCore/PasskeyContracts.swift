@@ -5,10 +5,10 @@ public enum PasskeyContractError: Error, LocalizedError {
     case malformed, relyingPartyMismatch, unsupportedOptions, expired
     public var errorDescription: String? {
         switch self {
-        case .malformed: return "通行密钥响应格式无效；未开始系统认证。"
-        case .relyingPartyMismatch: return "通行密钥 RP 与所选 HTTPS 服务器不一致。"
-        case .unsupportedOptions: return "服务器要求了此原生客户端尚未支持的认证选项。"
-        case .expired: return "认证请求已过期，请重新获取；不会自动重复提交。"
+        case .malformed: return GymLocalization.string("通行密钥响应格式无效；未开始系统认证。")
+        case .relyingPartyMismatch: return GymLocalization.string("通行密钥 RP 与所选 HTTPS 服务器不一致。")
+        case .unsupportedOptions: return GymLocalization.string("服务器要求了此原生客户端尚未支持的认证选项。")
+        case .expired: return GymLocalization.string("认证请求已过期，请重新获取；不会自动重复提交。")
         }
     }
 }
@@ -96,7 +96,7 @@ public struct AccountPasskey: Identifiable, Sendable {
         var seen = Set<String>()
         return try rows.enumerated().map { index, value in
             guard let row = value.object, let id = row["id"]?.string, !id.isEmpty, seen.insert(id).inserted else { throw PasskeyContractError.malformed }
-            return AccountPasskey(id: id, name: row["name"]?.string.flatMap { $0.isEmpty ? nil : $0 } ?? "通行密钥 \(index + 1)", created: row["created"]?.string, lastUsed: row["lastUsed"]?.string)
+            return AccountPasskey(id: id, name: row["name"]?.string.flatMap { $0.isEmpty ? nil : $0 } ?? GymLocalization.string("通行密钥 \(String(index + 1))"), created: row["created"]?.string, lastUsed: row["lastUsed"]?.string)
         }
     }
 }

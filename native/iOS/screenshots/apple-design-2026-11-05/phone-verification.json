@@ -1,0 +1,479 @@
+{
+  "status": "complete",
+  "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+  "resultBundle": "/tmp/opengym-apple-design-20261105/phone-design.xcresult",
+  "log": "/tmp/opengym-apple-design-20261105/phone-design.log",
+  "selectedTests": [
+    "DuoLayoutUITests/testEveryContentTabRendersItsScreen",
+    "DuoLayoutUITests/testUpstreamBodyMapSupportsBothViews"
+  ],
+  "parallelTesting": false,
+  "appearanceRequested": "dark",
+  "appearanceObservedBeforeTests": "dark",
+  "restoreAppearanceTo": "light",
+  "baselineSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+  "baselineRelevantPreferences": {
+    "body": null,
+    "theme": null,
+    "lang": null
+  },
+  "verification": {
+    "completed": true,
+    "twoFocusedTestsPassed": true,
+    "actualFiveDestinations": [
+      "今日",
+      "计划",
+      "进展",
+      "动作",
+      "设置"
+    ],
+    "destinationsObservedInPortraitAndLandscapeAX": true,
+    "progressHistoryAndStatisticsVisited": true,
+    "portraitWindow": [
+      0,
+      0,
+      440,
+      956
+    ],
+    "settledLandscapeWindow": [
+      0,
+      0,
+      956,
+      440
+    ],
+    "verifiedOrientationScopes": [
+      "portrait",
+      "landscape-left",
+      "landscape-right"
+    ],
+    "upsideDownVerified": false,
+    "darkAppearanceVerifiedByReadbackAndPortraitBodyImages": true,
+    "fourGenderSideImagesVisuallyInspected": true,
+    "bicepsFilteringInteractionPassed": true,
+    "portraitFiveDestinationImagesVisuallyInspected": true,
+    "landscapeVisualAcceptance": false,
+    "wholeAppAcceptance": false
+  },
+  "updatedAt": "2026-11-05T10:02:15.055121+00:00",
+  "xcodebuildExitCode": 0,
+  "summary": "/tmp/opengym-apple-design-20261105/phone-design-summary.json",
+  "summarySavedBeforeAttachmentExport": true,
+  "attachmentManifest": "/tmp/opengym-apple-design-20261105/phone-design-attachments/manifest.json",
+  "attachmentCount": 75,
+  "counts": {
+    "totalTestCount": 2,
+    "passedTests": 2,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "summaryResult": "Passed",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+    "deviceName": "iPhone 18 Pro Max",
+    "modelName": "iPhone 18 Pro Max",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "xctestrunSHA256": "8ad8e95f186188bd3633b73d4e8a6ca9e6a5c0cab32b1d1f7f34827e44721600",
+  "orientationRequests": [
+    {
+      "requested": "portrait-upside-down",
+      "receipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/63941B62-9996-4A2E-83A6-1204831B1E67.txt",
+      "rawReceipt": "requested=portrait-upside-down sensor=2 beforeWindow=(0.0, 0.0, 956.0, 440.0) actualWindow=(0.0, 0.0, 956.0, 440.0) screenshotPixels=(956.0, 440.0) status=SKIPPED: unsupported or interface rotation not independently verifiable",
+      "verified": false,
+      "skipped": true
+    },
+    {
+      "requested": "landscape-right",
+      "receipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/D6138096-2E90-4DE8-B529-F3BC14D342C9.txt",
+      "rawReceipt": "requested=landscape-right sensor=4 beforeWindow=(0.0, 0.0, 956.0, 440.0) actualWindow=(1.3801895554216799, -2.9743399850624157, 953.2396208891566, 445.94867997012494) screenshotPixels=(956.0, 440.0) status=verified sensor and window aspect",
+      "verified": true,
+      "skipped": false
+    },
+    {
+      "requested": "landscape-left",
+      "receipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/F5DCD3FC-5C78-4DD1-8F49-E96877763D60.txt",
+      "rawReceipt": "requested=landscape-left sensor=3 beforeWindow=(0.0, 0.0, 440.0, 956.0) actualWindow=(-9.408303030677075, 69.48152746988353, 1031.214504842632, 210.07771181675741) screenshotPixels=(956.0, 440.0) status=verified sensor and window aspect",
+      "verified": true,
+      "skipped": false
+    },
+    {
+      "requested": "portrait",
+      "receipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/6684B3B6-E246-44A8-952D-7B73058EB529.txt",
+      "rawReceipt": "requested=portrait sensor=1 beforeWindow=(0.0, 0.0, 440.0, 956.0) actualWindow=(0.0, 0.0, 440.0, 956.0) screenshotPixels=(440.0, 956.0) status=verified sensor and window aspect",
+      "verified": true,
+      "skipped": false
+    }
+  ],
+  "settledAXWindows": {
+    "landscape-right": [
+      {
+        "page": "duo-landscape-right-Home",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/666581A1-86A9-406C-9DB9-6C31F5265D79.txt"
+      },
+      {
+        "page": "duo-landscape-right-Settings",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/5157E21C-9088-4F04-82C1-65F15275D1A0.txt"
+      },
+      {
+        "page": "duo-landscape-right-History",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/E82950D3-E18E-4415-88F0-BAD7B15EF3DF.txt"
+      },
+      {
+        "page": "duo-landscape-right-Exercises",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/C0245BA1-69F2-448A-A249-8468C634DE55.txt"
+      },
+      {
+        "page": "duo-landscape-right-Stats",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/2E712E8B-21F7-4B56-9A16-1106CDBBDFA0.txt"
+      },
+      {
+        "page": "duo-landscape-right-Plan",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/48E96BB6-498E-40D7-A1C4-5849676E29E9.txt"
+      }
+    ],
+    "landscape-left": [
+      {
+        "page": "duo-landscape-left-Home",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/C2533B96-C9FE-4BDA-BFAA-C3B91BD161F2.txt"
+      },
+      {
+        "page": "duo-landscape-left-Settings",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/F2B5A0DA-A840-455A-8006-CB1DEAE833D6.txt"
+      },
+      {
+        "page": "duo-landscape-left-History",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/39778E60-DC48-4C72-9EB8-5EBFBF5B5E63.txt"
+      },
+      {
+        "page": "duo-landscape-left-Exercises",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/A8FB8538-71F8-4F09-AB34-9B09370F5708.txt"
+      },
+      {
+        "page": "duo-landscape-left-Stats",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/93559CAF-A575-427D-B440-8507D8813106.txt"
+      },
+      {
+        "page": "duo-landscape-left-Plan",
+        "frame": [
+          0.0,
+          0.0,
+          956.0,
+          440.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/7966DE71-E596-4FEF-8328-DD30B5B8B616.txt"
+      }
+    ],
+    "portrait": [
+      {
+        "page": "duo-portrait-Home",
+        "frame": [
+          0.0,
+          0.0,
+          440.0,
+          956.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/F6D1649A-33F1-42A1-965B-72F2EE5AB3E2.txt"
+      },
+      {
+        "page": "duo-portrait-Settings",
+        "frame": [
+          0.0,
+          0.0,
+          440.0,
+          956.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/55329E85-0407-4DF2-A15A-A074AAFB880A.txt"
+      },
+      {
+        "page": "duo-portrait-History",
+        "frame": [
+          0.0,
+          0.0,
+          440.0,
+          956.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/A4487B03-07AE-4EBA-AF74-6A2802D0FCAE.txt"
+      },
+      {
+        "page": "duo-portrait-Exercises",
+        "frame": [
+          0.0,
+          0.0,
+          440.0,
+          956.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/10DA2793-F208-4F71-B291-5539128D0B09.txt"
+      },
+      {
+        "page": "duo-portrait-Stats",
+        "frame": [
+          0.0,
+          0.0,
+          440.0,
+          956.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/7CB65BA5-ADC7-48F5-B8B0-4A6FE75D1045.txt"
+      },
+      {
+        "page": "duo-portrait-Plan",
+        "frame": [
+          0.0,
+          0.0,
+          440.0,
+          956.0
+        ],
+        "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/944B5203-200B-42A2-A6BD-0B59B868619D.txt"
+      }
+    ]
+  },
+  "bodyMapVisuals": [
+    {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/D53118ED-02DF-47C8-8CB0-C2CA8527C582.png",
+      "suggestedName": "bodymap-male-front_0_994C4BC2-E895-45C8-8B10-454F46A54C5A.png",
+      "test": "DuoLayoutUITests/testUpstreamBodyMapSupportsBothViews()",
+      "sha256": "2b97589a548646d8ed76cbd313d2998413e80f3e17a01bc3a8b74472165dfd82",
+      "pngPixels": [
+        1320,
+        2868
+      ],
+      "phase": "male-front",
+      "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/A9ADF60A-F42F-4313-9ABF-5F2BE735D45A.txt",
+      "AXDiagramLine": "Other, 0x115534500, {{20.0, 229.0}, {400.0, 430.0}}, identifier: 'bodymap.male.front', label: '正面', value: 胸",
+      "visuallyInspected": true,
+      "visibleDarkArtwork": true,
+      "observations": "Complete distinct upstream body figure visible, with normal proportions and no capsule fallback; native five-destination tab bar visible. Front selection is chest for male and biceps for female; biceps has no posterior shape and back remains neutral."
+    },
+    {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/F9053156-9125-4FA2-A13D-C1371AD23655.png",
+      "suggestedName": "bodymap-male-back_0_EE6A3B20-99CE-4885-87F0-83397A82AC32.png",
+      "test": "DuoLayoutUITests/testUpstreamBodyMapSupportsBothViews()",
+      "sha256": "4fdb92c1bfa1377094449610e57d0c1a0a29aadb4895aa46984c19242e8c5ee1",
+      "pngPixels": [
+        1320,
+        2868
+      ],
+      "phase": "male-back",
+      "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/AD33B08E-793B-4C46-ABE9-A7CC564572E4.txt",
+      "AXDiagramLine": "Other, 0x11387e440, {{20.0, 229.0}, {400.0, 430.0}}, identifier: 'bodymap.male.back', label: '背面', value: 胸",
+      "visuallyInspected": true,
+      "visibleDarkArtwork": true,
+      "observations": "Complete distinct upstream body figure visible, with normal proportions and no capsule fallback; native five-destination tab bar visible. Front selection is chest for male and biceps for female; biceps has no posterior shape and back remains neutral."
+    },
+    {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/1015CCB4-9E82-4225-A3C4-7FA4DD2A79A2.png",
+      "suggestedName": "bodymap-female-front_0_75164ACE-3A53-4205-B645-CBE7AD760A60.png",
+      "test": "DuoLayoutUITests/testUpstreamBodyMapSupportsBothViews()",
+      "sha256": "e3c1f4ef232384a568ac79697f9fdf6e49518aea371180f99525672d17d16eac",
+      "pngPixels": [
+        1320,
+        2868
+      ],
+      "phase": "female-front",
+      "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/3900B12B-F352-4CE2-A26C-42F965943EBA.txt",
+      "AXDiagramLine": "Other, 0x113e552c0, {{20.0, 229.0}, {400.0, 430.0}}, identifier: 'bodymap.female.front', label: '正面', value: 肱二",
+      "visuallyInspected": true,
+      "visibleDarkArtwork": true,
+      "observations": "Complete distinct upstream body figure visible, with normal proportions and no capsule fallback; native five-destination tab bar visible. Front selection is chest for male and biceps for female; biceps has no posterior shape and back remains neutral."
+    },
+    {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/4F481DB4-4382-4546-B591-8EC8C7989421.png",
+      "suggestedName": "bodymap-female-back_0_D4F1E065-5471-447C-AEEA-7E351390258F.png",
+      "test": "DuoLayoutUITests/testUpstreamBodyMapSupportsBothViews()",
+      "sha256": "cf84993f9024fad6aeb483b2327c8aeacae371d50dafe2fa81f180b8d2a57a57",
+      "pngPixels": [
+        1320,
+        2868
+      ],
+      "phase": "female-back",
+      "AXReceipt": "/tmp/opengym-apple-design-20261105/phone-design-attachments/16507C6E-925D-44B2-8FD8-2CD20DE3E333.txt",
+      "AXDiagramLine": "Other, 0x10aa5d180, {{20.0, 229.0}, {400.0, 430.0}}, identifier: 'bodymap.female.back', label: '背面', value: 肱二",
+      "visuallyInspected": true,
+      "visibleDarkArtwork": true,
+      "observations": "Complete distinct upstream body figure visible, with normal proportions and no capsule fallback; native five-destination tab bar visible. Front selection is chest for male and biceps for female; biceps has no posterior shape and back remains neutral."
+    }
+  ],
+  "portraitVisualSamples": {
+    "Home": {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/7E3366E5-6064-4E1B-8813-E4B896D6A10D.png",
+      "suggestedName": "duo-portrait-Home_0_55AFC73F-F784-4D42-A9E5-B04D01ADAB68.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "8708b19fb10e74622112e84662740eedef7658be16952d18c87cfe9100df953a",
+      "pngPixels": [
+        1320,
+        2868
+      ]
+    },
+    "Plan": {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/BB563A12-EE75-452D-8B62-CE24D17B71AE.png",
+      "suggestedName": "duo-portrait-Plan_0_F4C1E694-D32F-4FA9-887D-77FB0E3D89D5.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "844d0f5264b24cf599a51f8e8e3c8b88a66a892ca19d900c16a6e547fae5cb43",
+      "pngPixels": [
+        1320,
+        2868
+      ]
+    },
+    "Stats": {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/AA1CE9B2-FC47-4E70-8FBF-1E4E2D4D6651.png",
+      "suggestedName": "duo-portrait-Stats_0_F17C062B-C92A-4F27-948B-76FE3D972893.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "ade7420e52aebe1a672c97a7613eb1100577535083d6b2ed1b26719a22da45d2",
+      "pngPixels": [
+        1320,
+        2868
+      ]
+    },
+    "History": {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/6861DA9F-BC66-4E1D-9891-905A328EF768.png",
+      "suggestedName": "duo-portrait-History_0_217F40AA-BCBA-4D88-BF10-E0DC43F29DD1.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "8ce7e44d5c6860e8a7f0abfe5cfc12e43bfbc6225641aefe8f1cd27d3b771c23",
+      "pngPixels": [
+        1320,
+        2868
+      ]
+    },
+    "Exercises": {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/085D57AD-0688-4768-85E7-45B3FE861460.png",
+      "suggestedName": "duo-portrait-Exercises_0_A3A89E28-AE7C-41BF-9F36-00CFBB886366.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "aaa5c1a955ae30461a33a58fe750b0b1408063b78974a9cb9e77c2520bd8ef2d",
+      "pngPixels": [
+        1320,
+        2868
+      ]
+    },
+    "Settings": {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/7E3A79A3-C24E-46C8-9467-65E054AD66B7.png",
+      "suggestedName": "duo-portrait-Settings_0_2B7ACA9C-0A61-460A-8EFE-69EEB805AB3F.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "1cf1f61d86d5ea27f80b65fdc386b19b34617ac21d61082f5683dede346cbeb7",
+      "pngPixels": [
+        1320,
+        2868
+      ]
+    }
+  },
+  "rejectedLandscapeVisualSamples": [
+    {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/F826CCE0-AC27-45F1-8D1B-F846D335D870.png",
+      "suggestedName": "duo-landscape-left-Home_0_C575D52B-241A-473A-8C7D-30CC4F727F3B.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "e4b746f0ff6ab53896e54847ef7af72af5b5bf8bd4c34ebdbfc3d38ab3208551",
+      "pngPixels": [
+        2868,
+        1320
+      ]
+    },
+    {
+      "file": "/tmp/opengym-apple-design-20261105/phone-design-attachments/1F7528C8-42D0-4C5A-A5BA-BBBB79E689F5.png",
+      "suggestedName": "duo-landscape-left-Plan_0_FB843D9C-D682-4D4E-A8BE-DAFC0427E69D.png",
+      "test": "DuoLayoutUITests/testEveryContentTabRendersItsScreen()",
+      "sha256": "28e29ec4cb88de714d40012f7671ba0b33971b1d20f105704ab0fc4b1aac8530",
+      "pngPixels": [
+        2868,
+        1320
+      ]
+    }
+  ],
+  "cleanup": {
+    "observedAt": "2026-11-05T10:00:52.265752+00:00",
+    "deviceId": "19DB0773-CCEA-47DC-9DBA-509F09A4D49B",
+    "appAlreadyStopped": true,
+    "appLaunchJobs": [],
+    "terminationCommandExit": 3,
+    "terminationCommandMessage": "found nothing to terminate",
+    "baselineSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+    "afterUI_SHA256": "d2a6a8f1e44bfc40c91104b8b4373212ea97156c600e7ad63ffa42c751603b95",
+    "bodyBeforePresent": false,
+    "bodyBefore": null,
+    "bodyAfterPresent": true,
+    "bodyAfter": "male",
+    "onlyAllowedBodyChange": true,
+    "target": "/Users/FradSer/Library/Developer/CoreSimulator/Devices/19DB0773-CCEA-47DC-9DBA-509F09A4D49B/data/Containers/Data/Application/6CFD2734-1719-4B51-BB07-622F0869CAD5/Library/Application Support/OpenGymNative/training.json",
+    "action": "CAS-restored-exact-baseline-bytes",
+    "finalSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee",
+    "exactBaselineRestored": true,
+    "appearanceAfter": "light"
+  },
+  "limitations": [
+    "Two focused UI tests only; no training or plan was created on Phone and this is not the whole suite or complete app audit.",
+    "Portrait and left/right landscape are supported by actual later AX window geometry and page interaction receipts; sensor labels alone were not accepted.",
+    "Transition-time rotate receipts contain transient frames. Later per-page AX settles at 956x440 in both landscape directions.",
+    "Upside-down request remained landscape and was explicitly skipped as a subcheck despite the XCTest skipped-test count being zero.",
+    "Inspected XCUIScreen landscape PNG attachments retain a portrait canvas with partial content in the lower right and large black regions. They are rejected as landscape visual evidence; this capture artifact is not established as an app layout defect.",
+    "Four app.screenshot body-map images are valid dark portrait evidence. Back images remain neutral for selected muscles absent from posterior geometry.",
+    "Chinese launch language was observed; remaining English legacy strings and exercise metadata are not evidence of complete localization.",
+    "No physical device, VoiceOver, AX5, light-mode UI pass, split-view, physical hinge, external display or permissions acceptance is claimed.",
+    "The UI defer restored male, which differs from an absent body key. Only this exact allowed JSON difference was present, so after confirming the app was stopped a CAS restored the original baseline bytes."
+  ]
+}

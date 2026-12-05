@@ -54,13 +54,14 @@ public struct AdminAuditEvent:Identifiable,Equatable,Sendable {
     public let event:String
     public let ok:Bool
     public let person:String
+    public let personMissing:Bool
     public let target:String?
     public let message:String?
     public var category:String{String(event.split(separator:".").first ?? "")}
     public var title:String {
         ["auth.login.ok":"登录成功","auth.login.fail":"登录失败","auth.password.ok":"密码登录成功","auth.password.fail":"密码登录失败","admin.user.disable":"禁用账户","admin.user.enable":"启用账户","admin.user.delete":"删除账户","admin.invite.create":"创建邀请","admin.invite.revoke":"撤销邀请","admin.owner.transfer":"转移所有权","admin.role.grant":"授予管理员","admin.role.revoke":"撤销管理员","admin.audit.clear":"清除审计记录"][event] ?? event
     }
-    public init(_ o:[String:JSONValue])throws{guard let id=o["id"]?.number,let event=o["ev"]?.string,let ok=o["ok"]?.bool else{throw OpenGymServiceError.malformedResponse};self.id=id;self.event=event;self.ok=ok;timestamp=o["ts"]?.number;person=o["name"]?.string ?? o["uid"]?.string ?? "未知调用者";target=o["tname"]?.string;message=o["msg"]?.string}
+    public init(_ o:[String:JSONValue])throws{guard let id=o["id"]?.number,let event=o["ev"]?.string,let ok=o["ok"]?.bool else{throw OpenGymServiceError.malformedResponse};self.id=id;self.event=event;self.ok=ok;timestamp=o["ts"]?.number;personMissing=o["name"]?.string == nil && o["uid"]?.string == nil;person=o["name"]?.string ?? o["uid"]?.string ?? "未知调用者";target=o["tname"]?.string;message=o["msg"]?.string}
 }
 public struct AdminAuditPage:Sendable {
     public let events:[AdminAuditEvent]

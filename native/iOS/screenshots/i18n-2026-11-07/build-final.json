@@ -1,0 +1,73 @@
+{
+  "capturedAt": "2026-11-06T17:09:25.447067+00:00",
+  "status": "TEST BUILD SUCCEEDED",
+  "sourceLog": "/tmp/opengym-i18n-20261106/build-final-grid.log",
+  "sourceLogSHA256": "d56ca303415cf88c8a14b894872bdeda4a73b71699650b93b56348336651d5c3",
+  "sourceLogBytes": 44151,
+  "commandLine": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project native/iOS/OpenGymNative.xcodeproj -scheme OpenGymNative -configuration Debug -destination \"platform=iOS Simulator,id=E8F02659-5D5C-4193-8864-71AF6612DA71\" build-for-testing",
+  "buildResultMarker": "** TEST BUILD SUCCEEDED **",
+  "logTail": [
+    "    builtin-infoPlistUtility /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Intermediates.noindex/OpenGymNative.build/Debug-iphonesimulator/OpenGymNativeUITests.build/empty-OpenGymNativeUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Intermediates.noindex/OpenGymNative.build/Debug-iphonesimulator/OpenGymNativeUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/Debug-iphonesimulator/OpenGymNativeUITests-Runner.app/PlugIns/OpenGymNativeUITests.xctest/Info.plist",
+    "",
+    "PruneExplicitPrecompiledModules /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Intermediates.noindex/ExplicitPrecompiledModules",
+    "",
+    "PruneExplicitPrecompiledModules /Users/FradSer/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules",
+    "",
+    "PruneExplicitPrecompiledModules /Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules",
+    "",
+    "** TEST BUILD SUCCEEDED **",
+    ""
+  ],
+  "sourceSnapshot": "source-final.json",
+  "sourceAggregateSHA256": "23041b08f8409f687437172f7283b8f88dee0bf818fc935c99dabdab99cb9c21",
+  "deltaFromSecondPassedFlow": [
+    {
+      "path": "native/docs/localization-coverage.json",
+      "beforeSHA256": "0d2ee47c38ab5e4f346e6084c41a38465d9eefb0e5b87e5ef445e872305675c9",
+      "afterSHA256": "8b172d480cb4f1b3ee735c51cbd3a25f07995a3ba455a0ed5a8b1eb3d617197a"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/WorkoutControls.swift",
+      "beforeSHA256": "8124ecb20e879b6404ce4afb628d0c168761252bf4316acf2509c669c39ca3b1",
+      "afterSHA256": "1495bda7eb621a18d1f762b2f086d843567539b2a0747beba24ca780b1467b4e"
+    }
+  ],
+  "localizedResourcesByteIdentity": [
+    {
+      "path": "native/iOS/Resources/Localizable.xcstrings",
+      "beforeSHA256": "80b88a56871d16e8243f7f3dcdb5e307265848aae3b61af7c262e7aecc00e053",
+      "afterSHA256": "80b88a56871d16e8243f7f3dcdb5e307265848aae3b61af7c262e7aecc00e053",
+      "unchanged": true
+    },
+    {
+      "path": "native/iOS/Resources/ExerciseNames.json",
+      "beforeSHA256": "a730855e8c269f9cee9f5ffe9aa9f016f81d810655cfe271c974bf609eee47b3",
+      "afterSHA256": "a730855e8c269f9cee9f5ffe9aa9f016f81d810655cfe271c974bf609eee47b3",
+      "unchanged": true
+    },
+    {
+      "path": "native/iOS/Resources/ExerciseInstructions.json",
+      "beforeSHA256": "a71a6078958dbd5b4c858e53567620a4141ed5938862285e07d705a88d336412",
+      "afterSHA256": "a71a6078958dbd5b4c858e53567620a4141ed5938862285e07d705a88d336412",
+      "unchanged": true
+    }
+  ],
+  "compiledLocalesByteIdentity": [
+    {
+      "locale": "en",
+      "path": "/Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/Debug-iphonesimulator/OpenGymNative.app/en.lproj/Localizable.strings",
+      "sha256": "8dac04f560c387c28269e3c68a01b6bd3a541fbd21dece9648c55815211086c9",
+      "acceptedSHA256": "8dac04f560c387c28269e3c68a01b6bd3a541fbd21dece9648c55815211086c9",
+      "unchanged": true
+    },
+    {
+      "locale": "zh-Hans",
+      "path": "/Users/FradSer/Library/Developer/Xcode/DerivedData/OpenGymNative-aupjnykybyzlofhbezivendcjhpj/Build/Products/Debug-iphonesimulator/OpenGymNative.app/zh-Hans.lproj/Localizable.strings",
+      "sha256": "ca86ca23f70eb4fc72cbcc861e271fb85fc2b869d044d16f48b77fbbae1bb362",
+      "acceptedSHA256": "ca86ca23f70eb4fc72cbcc861e271fb85fc2b869d044d16f48b77fbbae1bb362",
+      "unchanged": true
+    }
+  ],
+  "rejectedPreviousBuildReceipt": "build-second-full-flow.json",
+  "runtimeBoundary": "Third grid-layout flow remains pending; successful build and unchanged compiled strings are not runtime visual/data acceptance."
+}

@@ -22,12 +22,12 @@ struct NativeDurationWheel: View {
                         Picker("分钟",selection:$minutes){ForEach(0...(maximum/60),id:\.self){Text("\($0) 分").tag($0)}}
                         Picker("秒",selection:$seconds){ForEach(0...59,id:\.self){Text("\($0) 秒").tag($0)}}
                     }.pickerStyle(.wheel)
-                    Text(value == 0 ? "关闭 / 0秒" : "\(minutes) 分 \(seconds) 秒").monospacedDigit()
+                    Text(value == 0 ? NativeLocalization.lookup("duration.disabled") : NativeLocalization.string("duration.minutesSeconds \(String(minutes)) \(String(seconds))")).monospacedDigit()
                     if value>maximum {Text("最长 \(maximum) 秒，请调小。").foregroundStyle(.red)}
                     Button("清零"){minutes=0;seconds=0}
                 }
                 Text("只有点击确认才使用所选时长；取消不改变当前记录或计时。")
-            }.navigationTitle(title).toolbar {
+            }.nativeNavigationTitle(title).toolbar {
                 ToolbarItem(placement:.cancellationAction){Button("取消"){dismiss()}}
                 ToolbarItem(placement:.confirmationAction){Button("确认"){onConfirm(value);dismiss()}.disabled(value>maximum)}
             }
@@ -42,9 +42,9 @@ struct NativeDurationField:View {
     @State private var showing=false
     private var initial:Int {guard let number=Double(text),number.isFinite else{return 0};return Int(max(0,min(Double(maximum),number)))}
     var body:some View {
-        HStack {
-            TextField(title,text:$text).keyboardType(.decimalPad)
-            Button("滚轮选择"){showing=true}.buttonStyle(.borderless)
+        NativeActionRow {
+            TextField(LocalizedStringKey(title),text:$text).keyboardType(.decimalPad)
+            Button {showing=true} label: {Text("滚轮选择").nativeActionTarget()}.buttonStyle(.borderless)
         }.sheet(isPresented:$showing){
             NativeDurationWheel(title:title,initial:initial,maximum:maximum){text=String($0)}
         }
@@ -52,7 +52,7 @@ struct NativeDurationField:View {
 }
 
 struct NativeRestControls:View {
-    @EnvironmentObject private var store:TrainingStore
+    @Environment(TrainingStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var picker=false
     @State private var finished=false
@@ -61,11 +61,11 @@ struct NativeRestControls:View {
         TimelineView(.periodic(from:.now,by:1)){context in
             let remaining=store.remaining(at:context.date)
             VStack(alignment:.leading) {
-                LabeledContent("休息",value:"\(remaining) 秒").monospacedDigit()
+                LabeledContent("休息",value:NativeLocalization.string("duration.seconds \(String(remaining))")).monospacedDigit()
                 if finished {
-                    HStack {
+                    NativeActionRow {
                         Label("休息结束",systemImage:"timer").font(.headline)
-                        Spacer();Button("关闭"){finished=false}
+                        Button {finished=false} label: {Text("关闭").nativeActionTarget()}.buttonStyle(.borderless)
                     }.padding(8).background(Color.accentColor.opacity(0.15),in:RoundedRectangle(cornerRadius:10))
                     .accessibilityAddTraits(.updatesFrequently)
                 }
@@ -75,19 +75,19 @@ struct NativeRestControls:View {
                 if new>0 {finished=false;skipped=false}
             }
         }
-        HStack {
-            Button("设置休息"){picker=true}
-            Spacer()
-            Button("+30 秒"){_ = store.perform{try $0.setRest(seconds:min(3600,store.remaining(at:.now)+30))}}
-            Button("跳过"){if store.perform({try $0.setRest(seconds:0)}){finished=false;skipped=true}}
+        NativeActionRow {
+            Button {picker=true} label: {Text("设置休息").nativeActionTarget()}
+            Button {_ = store.perform{try $0.setRest(seconds:min(3600,store.remaining(at:.now)+30))}} label: {Text("+30 秒").nativeActionTarget()}
+            Button {if store.perform({try $0.setRest(seconds:0)}){finished=false;skipped=true}} label: {Text("跳过").nativeActionTarget()}
         }.buttonStyle(.borderless)
+        .accessibilityElement(children:.contain)
         .sheet(isPresented:$picker){NativeDurationWheel(title:"本次休息",initial:store.remaining(at:.now)){seconds in if store.perform({try $0.setRest(seconds:seconds)}){skipped=seconds==0;if seconds==0{finished=false}}}}
         Text("前台结束提示，不闪烁屏幕；锁屏或后台不保证提示。跳过不标记任何组完成。").font(.caption).foregroundStyle(.secondary)
     }
 }
 
 struct NativeWorkoutPreferences:View {
-    @EnvironmentObject private var store:TrainingStore
+    @Environment(TrainingStore.self) private var store
     @State private var restPicker=false
     private func flag(_ key:String,fallback:Bool=false)->Binding<Bool>{Binding(get:{store.backup?.raw[key]?.bool ?? fallback},set:{value in _ = store.perform{try $0.setValue(key:key,value:.bool(value))}})}
     private func nestedFlag(_ key:String)->Binding<Bool>{Binding(get:{store.backup?.raw["wc"]?.object?[key]?.bool ?? false},set:{value in var wc=store.backup?.raw["wc"]?.object ?? [:];wc[key] = .bool(value);_ = store.perform{try $0.setValue(key:"wc",value:.object(wc))}})}
@@ -112,24 +112,35 @@ struct NativeWorkoutPreferences:View {
                 Button("修改默认休息"){restPicker=true}
                 Text("应用于以后完成且未自定义休息的组；不修改已经运行的倒计时。")
             }
-        }.navigationTitle("训练即时设置")
+        }.nativeNavigationTitle("训练即时设置")
         .sheet(isPresented:$restPicker){NativeDurationWheel(title:"默认休息",initial:Int(store.backup?.raw["restSec"]?.number ?? 90)){value in _ = store.perform{try $0.setValue(key:"restSec",value:.number(Double(value)))}}}
     }
 }
 
 struct NativeSaveToast:View {
-    @EnvironmentObject private var store:TrainingStore
+    @Environment(TrainingStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     var body:some View {
         if let id=store.saveNotice {
-            HStack{Label("已保存到本机",systemImage:"checkmark.circle.fill");Button("关闭"){store.saveNotice=nil}}
-                .font(.callout).padding(12).background(.regularMaterial,in:Capsule()).padding(.top,8)
+            NativeActionRow {
+                Label("已保存到本机",systemImage:"checkmark.circle.fill").fixedSize(horizontal:false,vertical:true)
+                Button {store.saveNotice=nil} label: {Text("关闭").nativeActionTarget()}
+                    .buttonStyle(.borderless)
+            }
+                .font(.callout).padding(12)
+                .background {
+                    if dynamicTypeSize.isAccessibilitySize {RoundedRectangle(cornerRadius:20).fill(.regularMaterial)}
+                    else {Capsule().fill(.regularMaterial)}
+                }
+                .padding(.top,8)
+                .accessibilityElement(children:.contain)
                 .task(id:id){try? await Task.sleep(for:.seconds(2));if !Task.isCancelled,store.saveNotice==id{store.saveNotice=nil}}
         }
     }
 }
 
 struct NativeWorkoutChips:View {
-    @EnvironmentObject private var store:TrainingStore
+    @Environment(TrainingStore.self) private var store
     let workout:Workout
     let selected:Int
     let select:(Int)->Void
@@ -144,9 +155,10 @@ struct NativeWorkoutChips:View {
                                 Text("\(number+1)")
                                 if chip.entries.count>1{Image(systemName:"link")}
                                 Image(systemName:chip.state=="done" ? "checkmark.circle.fill":chip.state=="partial" ? "circle.lefthalf.filled":"circle")
-                            }.padding(8).background(current ? Color.accentColor.opacity(0.2):Color.secondary.opacity(0.08),in:Capsule())
+                            }.padding(8).nativeActionTarget().background(current ? Color.accentColor.opacity(0.2):Color.secondary.opacity(0.08),in:Capsule())
                         }.buttonStyle(.plain).id(chip.id)
-                        .accessibilityLabel(chip.entries.map{ExerciseCatalogue.name(workout.entries[$0].id,backup:store.backup)}.joined(separator:"、")+"，"+(chip.state=="done" ? "完成":chip.state=="partial" ? "已开始":"未开始"))
+                        .accessibilityLabel(NativeLocalization.string("workout.exerciseStatus \(chip.entries.map{ExerciseCatalogue.name(workout.entries[$0].id,backup:store.backup)}.formatted(.list(type: .and).locale(NativeLocalization.locale(nil)))) \(NativeLocalization.lookup(chip.state=="done" ? "完成":chip.state=="partial" ? "已开始":"未开始"))"))
+                        .accessibilityAddTraits(current ? .isSelected : [])
                     }
                 }
             }.onChange(of:selected){_,new in if let chip=WorkoutNavigation.chips(workout.entries).first(where:{$0.entries.contains(new)}){withAnimation{proxy.scrollTo(chip.id,anchor:.center)}}}
@@ -155,7 +167,7 @@ struct NativeWorkoutChips:View {
 }
 
 struct NativeLastAndNext:View {
-    @EnvironmentObject private var store:TrainingStore
+    @Environment(TrainingStore.self) private var store
     let workout:Workout
     private func previous(_ id:String)->Workout? {
         WorkoutNavigation.previous(exerciseID:id,before:workout,in:store.backup?.workouts ?? [])
@@ -167,7 +179,7 @@ struct NativeLastAndNext:View {
                     Text("本次").font(.headline)
                     ForEach(Array(entry.sets.filter(\.done).enumerated()),id:\.offset){_,set in SetSummary(set:set,unit:store.backup?.unit ?? "kg",target:entry.raw["target"]?.object ?? [:])}
                     if let old=previous(entry.id) {
-                        NavigationLink("上次："+old.date){WorkoutReadView(workout:old)}
+                        NavigationLink {WorkoutReadView(workout:old)} label: {Text("workout.previousDate \(old.date)")}
                         ForEach(Array(old.entries.filter{$0.id==entry.id}.enumerated()),id:\.offset){_,oldEntry in
                             ForEach(Array(oldEntry.sets.filter(\.done).enumerated()),id:\.offset){_,set in SetSummary(set:set,unit:store.backup?.unit ?? "kg",target:oldEntry.raw["target"]?.object ?? [:])}
                         }

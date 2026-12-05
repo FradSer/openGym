@@ -1,0 +1,1403 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-05T07:37:05.959520+00:00",
+  "scope": "One real local plan -> training -> review UI journey on the current narrow iPhone Duo simulator configuration. Not the complete application suite or a hinge/rotation matrix.",
+  "result": "Passed",
+  "receipt": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+          "deviceName": "iPhone Duo",
+          "modelName": "iPhone",
+          "osBuildNumber": "24B91016s",
+          "osVersion": "27.2",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 1,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1793863765.644,
+    "passedTests": 1,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1793863482.398,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - OpenGymNative",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "rawResultBundle": "/tmp/opengym-full-flow-20261105/review-verified.xcresult",
+  "log": "/tmp/opengym-full-flow-20261105/run.log",
+  "test": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+  "testSourceSHA256": "937f953708788bbba0a5ae3a3f6bcbf2ae00134a92c38454f2756439fd7dd805",
+  "legacyNameNote": "The test starts from the routine detail screen. Weekly/day scheduling and scheduled Home launching were not exercised.",
+  "appCoreAndConfigurationSourceUnchanged": true,
+  "appSourceFingerprints": {
+    "native/iOS/OpenGymNative/DuoAdaptation.swift": "b1431588d3fe0e673a3b9b6da0296094a32491a94407af3720fb8e80841be8c7",
+    "native/iOS/OpenGymNative/EffortPickerView.swift": "99b08006b378f3ae97b41300f509c3cf2ee71fb815985ae6e40563f02f560446",
+    "native/iOS/OpenGymNative/ExerciseCatalogue.swift": "9ec3a31a737d703ad9d870a3ac785fd3fe94c2bedb60b16bf548a98c6acc6b03",
+    "native/iOS/OpenGymNative/HomeAuxiliaryViews.swift": "da94d8e2c6daf7a40f2e40712880fcd96fc7f3831956dd5c1e07e227a5ff997e",
+    "native/iOS/OpenGymNative/HomeSchedule.swift": "2316338bc242234284f54f488dbfdf08156fa9c3c460e7dab41a8ea99af7ea40",
+    "native/iOS/OpenGymNative/HomeVisualData.swift": "d91bbccf359542be59130ede1f027c418e152f5495998487e1f6b8cb06c56385",
+    "native/iOS/OpenGymNative/HomeVisualViews.swift": "c6f3155d8345d57d8272933df069e2dfa896ffd0a3d783a1ff458e9d9a19246b",
+    "native/iOS/OpenGymNative/HomeWorkoutViews.swift": "58c33c2c19956240e3e71077ce295bf62d08e6b14335812062feb6e8949aff63",
+    "native/iOS/OpenGymNative/LoadToolsViews.swift": "c9c9e2af318fb944c97826c366b9a2333157022b862300298b0f8c29ef54cdbf",
+    "native/iOS/OpenGymNative/MiniBodyMap.swift": "8811ee9e17f74b9ae5122931b1898192270895fa3318d1434739651e1536b77b",
+    "native/iOS/OpenGymNative/NativeAccountLinkView.swift": "5307421023445fa3d943b5087c7e9ceea58005e516ed4a773bfc947393cafc09",
+    "native/iOS/OpenGymNative/NativeAccountViews.swift": "6b7928349bfc5c2027274c40d7c3fb8c7100c8cb5ca49056a2c6604a5f7c4b58",
+    "native/iOS/OpenGymNative/NativeAdminViews.swift": "b2fd4d396149eb8f58f775665cc39950aac9cb1a8b4f011df1fc35432481d2ac",
+    "native/iOS/OpenGymNative/NativeCoachViews.swift": "aa20c5ad7ebb8b93cd9cb6e0e69f3937b32ee706f3ad6dce1bdf03ec6a073201",
+    "native/iOS/OpenGymNative/NativeFirstRunView.swift": "7e33ad42c7ee0fb9d9f91007c1e85fe508b2ee93ce2be8ef387428312e1b948d",
+    "native/iOS/OpenGymNative/NativeHevyImportView.swift": "4c4e26dac15c4d7cc9e9e02228bc9ebe129e68a80e4be77bd14dca54d8cf706b",
+    "native/iOS/OpenGymNative/NativeLocalization.swift": "ee89cf269899e00bd713f23e60eb29b060e67d6a7e6a9a62072c0fa177f37fb4",
+    "native/iOS/OpenGymNative/NativeMediaViews.swift": "f3504f4de47ca034e74d85a4e1d25bf2c287c23037c9c5a167e92c53fe710861",
+    "native/iOS/OpenGymNative/NativePlatformExtras.swift": "176904b060f12647323e2fc143a8c7475c9dafe56f934b0d0d38cac575a90f3c",
+    "native/iOS/OpenGymNative/NativeRenderKit.swift": "d700b6199e6af89f91c74514e00bb3bae88764fc43dd20112b9e74ba7f9cc315",
+    "native/iOS/OpenGymNative/NativeReportCharts.swift": "8093e690b3cf467f42b26485b5ee6a7eaebd36876d4d0b48dd2dcf0b67275667",
+    "native/iOS/OpenGymNative/NativeReportData.swift": "38b08c488d83c096af55ca10aedd0822e109b2e8a9f7008cad7bf8912d3b248c",
+    "native/iOS/OpenGymNative/NativeStartChooser.swift": "403f73f04e0055df0a594be35999c3f503d996023a93cc4bcdb0faa7005227be",
+    "native/iOS/OpenGymNative/OpenGymNativeApp.swift": "ba5430e016ef5c4d21d8f387ebbd5a8abf4b2bdbaa22040b089ee6df3984fd05",
+    "native/iOS/OpenGymNative/PlanLibraryViews.swift": "b917c29920658c0265ece80b2a1ada7c7e4bef112e9ef4ac0c379ebe3a6f04c6",
+    "native/iOS/OpenGymNative/PlanTransfer.swift": "d19c843e3778fa65159693603066a4ca2353940f2133ab5fae195f74a8ef01a7",
+    "native/iOS/OpenGymNative/RoutineAdvancedFields.swift": "93948dfbd4fffefc4c33bf3dcda4906c4f5c8ba57c605c114e099fed13a85a9f",
+    "native/iOS/OpenGymNative/SessionStartViews.swift": "b54f3f3cea2ce573ceb5b23e70e413b52bfa4015977ae20f7ba1c2782508dd0a",
+    "native/iOS/OpenGymNative/SettingsCoachViews.swift": "6e94221306eaa44e375537ccdb3d6e7da2a1bcad507480aef3f40976dc6c7385",
+    "native/iOS/OpenGymNative/StatsBodyViews.swift": "a4b3160b828b20da3163d28b000d03868e697cbba446967e8dd4389cc9ac2628",
+    "native/iOS/OpenGymNative/TrainingActivityViews.swift": "2dc2fab7b3debc0963124afb479323879304f0982966a6af04f103d2675a4b99",
+    "native/iOS/OpenGymNative/WorkoutControls.swift": "60d9ed439436ed772b65622d6e1d90869cfba77162e88bdbf20c4e7e2c9ef42e",
+    "native/iOS/OpenGymNative/WorkoutInteractionViews.swift": "5837345526d037214497c127c49192cc55e366a7245d0377c95c501fcc7e6498",
+    "native/Sources/OpenGymCore/AdminPresentation.swift": "8cb90fca5c2a91167bad8996c3ee53ca0ab3d58dae8c15a18697eeb2423fc253",
+    "native/Sources/OpenGymCore/CSVTransfer.swift": "d7a6cb5b7102934ab2804b47bfa362c61fc9abe55417deca316265f714290e66",
+    "native/Sources/OpenGymCore/CoachPresentation.swift": "183078d5bed26fe404217106fbb0e7f10a11ca248cbfea783dc4157304ca858d",
+    "native/Sources/OpenGymCore/CoachProposal.swift": "b5cc38d193c2eb4af64d2ac2d4e46060e72032cdf9ca18e46f59b1dc76d18fbc",
+    "native/Sources/OpenGymCore/DeviceLinkRoute.swift": "1f5b6e062f85d91990805d8cc74d8f1f0166a1e3473dffe2347403899da70aed",
+    "native/Sources/OpenGymCore/ExternalImportPreview.swift": "5c1d697bc5f6a17b2f43994b6491cb56d0dbb0f740eadd6a9ee4369235c4d4fd",
+    "native/Sources/OpenGymCore/HevyImport.swift": "7f4a6c99ef035ab0930a8d0ad178d242ca250f36c4d5ba6a448192821bbff585",
+    "native/Sources/OpenGymCore/HevyImportContracts.swift": "2175c7204ae2b86834e6760b541db23e452344b0e52fe89ec726e35f1206442a",
+    "native/Sources/OpenGymCore/HistoryEditing.swift": "702f2f0b234cf494673194ea84889282040d5ecaad93fac5dceae57a484e5760",
+    "native/Sources/OpenGymCore/JSONValue.swift": "f271ad70d47c65772a40ecdf2da45fa44f27e2fcb8c07910d6ef4e0bebdc742a",
+    "native/Sources/OpenGymCore/LoadCalculators.swift": "e298bb845b6d08bc8b6a8f6b904040325f0164ef60d3854ad0637e05c2fbf160",
+    "native/Sources/OpenGymCore/LocalMediaLibrary.swift": "7b890091e14a2b7742eeea43b145b56e6a1dd16ba6dd86703336953f2409c8ec",
+    "native/Sources/OpenGymCore/Models.swift": "5616a157290ad1b08434b2acd0fc161eec501beca7b49fb3e7060b9ca96e1747",
+    "native/Sources/OpenGymCore/OnboardingPolicy.swift": "87656894aa2d5c606164f051c77d357df34983f88eea147b4f34fc65494e5e72",
+    "native/Sources/OpenGymCore/OneRM.swift": "e8f5b321749498ab43759bfd3115fe6505e9d0be8fe1a5f7bb5a56958b3c43d2",
+    "native/Sources/OpenGymCore/PasskeyContracts.swift": "8339fd11958b7bdeda45100750cc5cd91edd5815255d2dad1a7d87f4df8722cc",
+    "native/Sources/OpenGymCore/PerSetProgress.swift": "9d24736b4b215c5accbc2b6ad4d41473bcdfe26d53c1a46bdb02394bbea6203f",
+    "native/Sources/OpenGymCore/PlateInventory.swift": "b21ce5f6d9851c1d90b5c77895dd0272234be91ccfefe220efaafd0a8817052d",
+    "native/Sources/OpenGymCore/ProfileEdits.swift": "5f485b7c3014c139f7e611ca443c3ff9bc526f918f98af493835e1244d9b6ef8",
+    "native/Sources/OpenGymCore/Progression.swift": "61c882c41e451c317256da1ab60df704ba35fda1514b49ee419f4a5dcf727c1b",
+    "native/Sources/OpenGymCore/RepositoryEditing.swift": "bf81f865c04c99ce01266a2b8407bea2ab1f392fa02c99d364248a1745fd28e9",
+    "native/Sources/OpenGymCore/ServerSync.swift": "3b1bb5c75b210ba53627625302b07ceeb19349d627f0aabd85b4e9f15240eb0b",
+    "native/Sources/OpenGymCore/ServiceContracts.swift": "4c9b93935bde16b8a60d7ce2a6efa5dcd8014d5994596e1c56828cc3fd196535",
+    "native/Sources/OpenGymCore/SessionBodyweight.swift": "008942be39fc95fa4f339757ef2e4abc69c902ab51c8367fa262952c6e11941d",
+    "native/Sources/OpenGymCore/SetSemantics.swift": "89b116b0fbb6ded82d0ecd7aca6a8352adfbeb6bb28b1aa7ebaa9ad154a968c2",
+    "native/Sources/OpenGymCore/SetTimer.swift": "7f0f82dc5bde3de0b0ee96dd37bb2a2a570573b4f213d32d2e3e3be057e2b066",
+    "native/Sources/OpenGymCore/SyncMerge.swift": "1dcc9f4902420899da858ea024f1b929d4102a0f0e542bebbe59707308f3841d",
+    "native/Sources/OpenGymCore/UnitConversion.swift": "a55b69baa9fb6b04b66bb33da0d5638d040e25854250ef587967b7885bf699e8",
+    "native/Sources/OpenGymCore/WarmupPyramid.swift": "6fa2fb02a4bc96a7be25fef8cd94838ff08854c72e1e7e099cf14ed4cb02fa2c",
+    "native/Sources/OpenGymCore/WorkoutFlow.swift": "8a8170165caeed406393384e5e73e6841e738a9df27b3d14f73ac83af3131df0",
+    "native/Sources/OpenGymCore/WorkoutHistory.swift": "6e02058d59af2091d1acf12e08e203f6f1b2be3f547f058e5427e19bd04c2310",
+    "native/Sources/OpenGymCore/WorkoutNavigation.swift": "79c08587f42a4cd47612189f83a2c7130bba867b01e22ca1f14019faa4cd9a56",
+    "native/Sources/OpenGymCore/WorkoutRepository.swift": "396d1538c12b6b694a961ef8dfeed5b394864e962d5e1960e660832775a4b18f",
+    "native/iOS/Resources/Localizable.xcstrings": "ba6a40ff62f66ef66ba655252918e1d71c49451c63c9d6319f51b4a4e3c9dc23",
+    "native/iOS/OpenGymNative.xcodeproj/project.pbxproj": "bd88325dfd43f8b61f795db21b8c6fc60ec01eb6959a6572685ebb1c932aaeec"
+  },
+  "build": {
+    "result": "TEST BUILD SUCCEEDED",
+    "log": "/tmp/opengym-full-flow-20261105/build-combined-values-fixed.log",
+    "architectureOverrides": false
+  },
+  "routineName": "Duo QA full flow F2FE5440",
+  "exerciseID": "0025",
+  "prescription": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "weight": 20,
+    "unit": "kg"
+  },
+  "verified": [
+    "Routine created, catalogue searched and exercise/targets saved through actual UI; no business-data seeding.",
+    "All three planned rows individually visited and checked; first set completed, undone and re-completed.",
+    "Actual process termination followed by .notRunning verification and relaunch; active workout including completion timestamps and rest deadline unchanged.",
+    "All three sets completed and saved once; summary shows 3 sets and 600.0 kg·reps.",
+    "History contains one matching record and three individually checked 20kg x 10-rep completed rows.",
+    "Stats shows 1 workout and 3 completed sets; visual review shows a 600-volume bar.",
+    "Home today date AX label reports 1 saved workout.",
+    "Second process restart retains the same single history record and unchanged 3 x 10 x 20 routine."
+  ],
+  "observations": [
+    {
+      "phase": "plan-saved",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:25:50.492264+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": null,
+      "trainingFileSHA256": "fe4f6c3b4a32d3736d01aba4a3ee4aa44a9c2d9e8bee77c52297e07fd2afef4a",
+      "restDeadline": null,
+      "totalWorkouts": 0,
+      "totalRoutines": 1,
+      "exerciseWeights": null,
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/plan-saved.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "db8686954af48b72967a08cd671236f4d12feac6388f4a455507651fd844be7d"
+      },
+      "result": "passed"
+    },
+    {
+      "phase": "active-one-set",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:26:26.642222+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "entries": [
+          {
+            "id": "0025",
+            "note": "",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "done": false,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "done": false,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            }
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994
+      },
+      "trainingFileSHA256": "84f7bf19b778a1204d44ac73b4a23e1a2c7708d79a165b3149fc258f3250beb1",
+      "restDeadline": 1793863673535.635,
+      "totalWorkouts": 0,
+      "totalRoutines": 1,
+      "exerciseWeights": null,
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/active-one-set.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "82f9dff902a8d0c5fc2992ec1c5b61294455b8c2288645cd7a106062676abe0a"
+      },
+      "restartControl": "simctl terminate succeeded; XCTest requires .notRunning before launching again",
+      "result": "passed"
+    },
+    {
+      "phase": "active-resumed",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:26:48.581065+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "entries": [
+          {
+            "id": "0025",
+            "note": "",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "done": false,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "done": false,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            }
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994
+      },
+      "trainingFileSHA256": "84f7bf19b778a1204d44ac73b4a23e1a2c7708d79a165b3149fc258f3250beb1",
+      "restDeadline": 1793863673535.635,
+      "totalWorkouts": 0,
+      "totalRoutines": 1,
+      "exerciseWeights": null,
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/active-resumed.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "ba10ad11779435034516731c858fae65f7460d1f894e419674d9db1df5fdd11d"
+      },
+      "result": "passed"
+    },
+    {
+      "phase": "training-saved",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:27:32.032722+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "e1prs": [],
+        "end": 1793863644923.4263,
+        "entries": [
+          {
+            "id": "0025",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863618919.254,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863624369.292,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            },
+            "topW": 20
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "prs": [
+          "0025"
+        ],
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994,
+        "vol": 600
+      },
+      "trainingFileSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+      "restDeadline": null,
+      "totalWorkouts": 1,
+      "totalRoutines": 1,
+      "exerciseWeights": {
+        "0025": {
+          "d": "2026-11-05",
+          "w": 20
+        }
+      },
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/training-saved.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "6d15a0b5f7216fa7b3dea711ebe89779cd8eb23dec26763c0c43cb91655c18b9"
+      },
+      "result": "passed"
+    },
+    {
+      "phase": "history-review",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:28:03.066568+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "e1prs": [],
+        "end": 1793863644923.4263,
+        "entries": [
+          {
+            "id": "0025",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863618919.254,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863624369.292,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            },
+            "topW": 20
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "prs": [
+          "0025"
+        ],
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994,
+        "vol": 600
+      },
+      "trainingFileSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+      "restDeadline": null,
+      "totalWorkouts": 1,
+      "totalRoutines": 1,
+      "exerciseWeights": {
+        "0025": {
+          "d": "2026-11-05",
+          "w": 20
+        }
+      },
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/history-review.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "10268bb324e9b1f211dbcdefd6c444765cc2a00901f34e7e59120ca441ef82a3"
+      },
+      "result": "passed"
+    },
+    {
+      "phase": "stats-review",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:28:10.150502+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "e1prs": [],
+        "end": 1793863644923.4263,
+        "entries": [
+          {
+            "id": "0025",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863618919.254,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863624369.292,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            },
+            "topW": 20
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "prs": [
+          "0025"
+        ],
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994,
+        "vol": 600
+      },
+      "trainingFileSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+      "restDeadline": null,
+      "totalWorkouts": 1,
+      "totalRoutines": 1,
+      "exerciseWeights": {
+        "0025": {
+          "d": "2026-11-05",
+          "w": 20
+        }
+      },
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/stats-review.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "446f2aee5406c9af82bb490c22c4537559220f4039c0fa3189c09f3b9938e431"
+      },
+      "result": "passed"
+    },
+    {
+      "phase": "home-review",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:28:28.315943+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "e1prs": [],
+        "end": 1793863644923.4263,
+        "entries": [
+          {
+            "id": "0025",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863618919.254,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863624369.292,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            },
+            "topW": 20
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "prs": [
+          "0025"
+        ],
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994,
+        "vol": 600
+      },
+      "trainingFileSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+      "restDeadline": null,
+      "totalWorkouts": 1,
+      "totalRoutines": 1,
+      "exerciseWeights": {
+        "0025": {
+          "d": "2026-11-05",
+          "w": 20
+        }
+      },
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/home-review.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "cb9de737ca29f486f5f3a4583bf4b8cc36191264037d00e698fc8d7146ae3ad8"
+      },
+      "restartControl": "simctl terminate succeeded; XCTest requires .notRunning before launching again",
+      "result": "passed"
+    },
+    {
+      "phase": "final-persisted",
+      "routineName": "Duo QA full flow F2FE5440",
+      "observedAt": "2026-11-05T07:29:03.023923+00:00",
+      "routine": {
+        "emoji": "figureStrength",
+        "ex": [
+          {
+            "id": "0025",
+            "mode": "reps",
+            "note": "",
+            "reps": 10,
+            "sets": 3,
+            "side": false,
+            "subs": [],
+            "warmupSets": 0,
+            "weight": 20
+          }
+        ],
+        "id": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "name": "Duo QA full flow F2FE5440"
+      },
+      "workout": {
+        "bw": null,
+        "d": "2026-11-05",
+        "e1prs": [],
+        "end": 1793863644923.4263,
+        "entries": [
+          {
+            "id": "0025",
+            "plan": {
+              "kind": "first",
+              "policy": "linear",
+              "why": [
+                "Nothing logged yet, so this session sets the baseline."
+              ]
+            },
+            "planned": {
+              "reps": 10,
+              "sets": 3,
+              "weight": 20
+            },
+            "sets": [
+              {
+                "at": 1793863583535.635,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863618919.254,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              },
+              {
+                "at": 1793863624369.292,
+                "done": true,
+                "mode": "reps",
+                "r": 10,
+                "w": 20
+              }
+            ],
+            "target": {
+              "id": "0025",
+              "mode": "reps",
+              "note": "",
+              "reps": 10,
+              "sets": 3,
+              "side": false,
+              "subs": [],
+              "warmupSets": 0,
+              "weight": 20
+            },
+            "topW": 20
+          }
+        ],
+        "id": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+        "name": "Duo QA full flow F2FE5440",
+        "prs": [
+          "0025"
+        ],
+        "routineId": "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726",
+        "routineIds": [
+          "63D34B5D-45E3-4F8F-8D5C-2CE1E74C8726"
+        ],
+        "start": 1793863556602.994,
+        "vol": 600
+      },
+      "trainingFileSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+      "restDeadline": null,
+      "totalWorkouts": 1,
+      "totalRoutines": 1,
+      "exerciseWeights": {
+        "0025": {
+          "d": "2026-11-05",
+          "w": 20
+        }
+      },
+      "nativeSetTimer": null,
+      "screenshot": {
+        "file": "/tmp/opengym-full-flow-20261105/final-persisted.png",
+        "pixelDimensions": [
+          1398,
+          2034
+        ],
+        "sha256": "b448bc0681b1a209a9b92272dbcff0230b62a4b12cc510979f971e2039240926"
+      },
+      "result": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "phase": "plan-saved",
+      "screenshot": "full-flow-plan-saved.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "db8686954af48b72967a08cd671236f4d12feac6388f4a455507651fd844be7d",
+      "accessibilityTree": "full-flow-plan-saved-AX.txt",
+      "accessibilityTreeSHA256": "1819afb6fe232f5be7ab66fb58686c6af37c08f0793b0e3a0d274ff8b3ca6209"
+    },
+    {
+      "phase": "active-one-set",
+      "screenshot": "full-flow-active-one-set.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "82f9dff902a8d0c5fc2992ec1c5b61294455b8c2288645cd7a106062676abe0a",
+      "accessibilityTree": "full-flow-active-one-set-AX.txt",
+      "accessibilityTreeSHA256": "fe3bae16572e646842dacb8d7bf500d73503dbee00891cd2d3e21491c919905d"
+    },
+    {
+      "phase": "active-resumed",
+      "screenshot": "full-flow-active-resumed.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "ba10ad11779435034516731c858fae65f7460d1f894e419674d9db1df5fdd11d",
+      "accessibilityTree": "full-flow-active-resumed-AX.txt",
+      "accessibilityTreeSHA256": "9a7e40cd1c4b475f15cf37d2a82b9ed1e4c09449942839e7dd238f8029f13554"
+    },
+    {
+      "phase": "training-saved",
+      "screenshot": "full-flow-training-saved.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "6d15a0b5f7216fa7b3dea711ebe89779cd8eb23dec26763c0c43cb91655c18b9",
+      "accessibilityTree": "full-flow-training-saved-AX.txt",
+      "accessibilityTreeSHA256": "c08a54c1330a63d4dab3847b9a2343c24a3df2e444d33c9c8f044cfdb53dfb5a"
+    },
+    {
+      "phase": "history-review",
+      "screenshot": "full-flow-history-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "10268bb324e9b1f211dbcdefd6c444765cc2a00901f34e7e59120ca441ef82a3",
+      "accessibilityTree": "full-flow-history-review-AX.txt",
+      "accessibilityTreeSHA256": "50ac8a390cce1bf36b7861224bc32aa1426a2ee0d8346bd501185537a5208e15"
+    },
+    {
+      "phase": "stats-review",
+      "screenshot": "full-flow-stats-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "446f2aee5406c9af82bb490c22c4537559220f4039c0fa3189c09f3b9938e431",
+      "accessibilityTree": "full-flow-stats-review-AX.txt",
+      "accessibilityTreeSHA256": "2f60c7b19053d4c79b152549657c955d4c79cc6fcf9b1fc8b67413fdac1c9523"
+    },
+    {
+      "phase": "home-review",
+      "screenshot": "full-flow-home-review.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "cb9de737ca29f486f5f3a4583bf4b8cc36191264037d00e698fc8d7146ae3ad8",
+      "accessibilityTree": "full-flow-home-review-AX.txt",
+      "accessibilityTreeSHA256": "7c2787a2329ff5db49af1aead18b99c697a1206e7d5c88b83c9fa35eddb92290"
+    },
+    {
+      "phase": "final-persisted",
+      "screenshot": "full-flow-final-persisted.png",
+      "pixelDimensions": [
+        1398,
+        2034
+      ],
+      "screenshotSHA256": "b448bc0681b1a209a9b92272dbcff0230b62a4b12cc510979f971e2039240926",
+      "accessibilityTree": "full-flow-final-persisted-AX.txt",
+      "accessibilityTreeSHA256": "33ac9546331e6f88d156f84ae355131f15c12852b6a36e9ad2a1dad9c693a7b5"
+    }
+  ],
+  "video": {
+    "file": "full-flow.mp4",
+    "sha256": "21d655666581c22aec1f1367bf12e1ad2a24bf79a6004749ea7fc7502237b374",
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 932,
+          "height": 1356,
+          "avg_frame_rate": "15/1"
+        }
+      ],
+      "format": {
+        "duration": "356.000000",
+        "size": "6414963"
+      }
+    },
+    "encoding": "Full captured sequence transcoded to H.264, 932px width, 15fps, CRF24 for playback; no editorial cuts. Timing is normalized by transcoding.",
+    "original": "/tmp/opengym-full-flow-20261105/full-flow-review-verified.mp4",
+    "originalSHA256": "56365998b3c40ed0b9974a4e8d9495f79f8c178cf4e404822faad7ee773b02f8",
+    "originalMetadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1398,
+          "height": 2034,
+          "avg_frame_rate": "1218300/106793"
+        }
+      ],
+      "format": {
+        "duration": "351.440000",
+        "size": "76557721"
+      }
+    }
+  },
+  "finalState": {
+    "routines": 1,
+    "savedWorkouts": 1,
+    "active": null,
+    "workoutID": "85FD326A-1594-4F40-B99B-3CA0369048A3",
+    "trainingSHA256": "707e03f38e23a507f8763076d94a8509785ebca43df1e447f16dbe0ed07c91da",
+    "byteIdenticalToFinalCheckpoint": true,
+    "unrelatedBackupFieldsUnchanged": true,
+    "QADataRetainedForReview": true,
+    "normalAppRelaunchedPID": 97375,
+    "guestHomeVisible": true,
+    "foregroundScreenshot": "/tmp/opengym-full-flow-20261105/final-foreground.png"
+  },
+  "baseline": {
+    "routines": 0,
+    "workouts": 0,
+    "active": null,
+    "trainingSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee"
+  },
+  "earlierAttempts": [
+    {
+      "attempt": "first",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 0,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1793861668.755,
+        "passedTests": 0,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793861588.138,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed - Exercise search field is missing",
+            "targetName": "OpenGymNativeUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "testIdentifierURL": "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+            "testName": "testScheduledRoutineStartsWithPlannedSets()"
+          }
+        ],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "rawBundle": "/tmp/opengym-full-flow-20261105/full-flow.xcresult",
+      "reason": "Duo exposes Search as a button before a SearchField; test omitted expansion.",
+      "cleanup": {
+        "removedOnlyOwnEmptyRoutine": {
+          "id": "0DB00EAF-C971-4428-90C3-BAB896161D0B",
+          "name": "Duo QA full flow F2FE5440"
+        },
+        "originalStateRestoredByteForByte": true,
+        "trainingSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee"
+      }
+    },
+    {
+      "attempt": "second",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 0,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1793861882.761,
+        "passedTests": 0,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793861801.039,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed - Three planned sets were not generated",
+            "targetName": "OpenGymNativeUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "testIdentifierURL": "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+            "testName": "testScheduledRoutineStartsWithPlannedSets()"
+          }
+        ],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "rawBundle": "/tmp/opengym-full-flow-20261105/verified.xcresult",
+      "reason": "Third planned set was offscreen and not materialized; test incorrectly assumed every List row already existed.",
+      "cleanup": {
+        "removedOnlyOwnRoutineID": "2F9F261A-9826-45A4-8AB0-DCCCBA1948C0",
+        "removedOnlyOwnUncompletedWorkoutID": "D8751BFD-58FA-4F88-8895-806CA5EC318D",
+        "removedEmptySessionKeys": [],
+        "originalStateRestoredByteForByte": true,
+        "trainingSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee"
+      }
+    },
+    {
+      "attempt": "third",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 0,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1793862348.941,
+        "passedTests": 0,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793862180.036,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed - Required control is unreachable",
+            "targetName": "OpenGymNativeUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "testIdentifierURL": "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+            "testName": "testScheduledRoutineStartsWithPlannedSets()"
+          }
+        ],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "rawBundle": "/tmp/opengym-full-flow-20261105/final.xcresult",
+      "reason": "Long scrolling skipped the read-only summary field, then continued in the wrong direction.",
+      "cleanup": {
+        "removedOnlyOwnRoutineID": "ABFEC7EA-EB82-44DE-B49C-BA659C8BCD89",
+        "removedOnlyOwnWorkoutID": "96915CC3-1F88-45E6-9347-E60AEAA39A29",
+        "removedOnlyOwnExerciseWeight": "0025",
+        "originalStateRestoredByteForByte": true,
+        "trainingSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee"
+      }
+    },
+    {
+      "attempt": "fourth",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 0,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1793862706.936,
+        "passedTests": 0,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793862481.952,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "Failed to terminate ch.opengym.native:50651: Failed to terminate ch.opengym.native:0",
+            "targetName": "OpenGymNativeUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "testIdentifierURL": "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+            "testName": "testScheduledRoutineStartsWithPlannedSets()"
+          }
+        ],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "rawBundle": "/tmp/opengym-full-flow-20261105/acceptance.xcresult",
+      "reason": "XCTest terminate timed out; changed to scoped simctl terminate with explicit XCUI .notRunning verification.",
+      "cleanup": {
+        "removedOnlyOwnRoutineID": "4C1E3735-8ECB-42F3-8D02-14AC995B5829",
+        "removedOnlyOwnUnfinishedWorkoutID": "B798942B-D273-4CAF-BD31-0044249BF3A1",
+        "removedOnlyOwnRestDeadline": 1793862693453.306,
+        "originalStateRestoredByteForByte": true,
+        "trainingSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee"
+      }
+    },
+    {
+      "attempt": "fifth",
+      "receipt": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "6BA1532F-4960-411D-B9BA-CD6D9E0C5A5E",
+              "deviceName": "iPhone Duo",
+              "modelName": "iPhone",
+              "osBuildNumber": "24B91016s",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 0,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "OpenGymNative · Built with macOS 27.2",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1793863156.332,
+        "passedTests": 0,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1793862887.239,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed - Required control is unreachable",
+            "targetName": "OpenGymNativeUITests",
+            "testIdentifier": 1,
+            "testIdentifierString": "OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets()",
+            "testIdentifierURL": "test://com.apple.xcode/OpenGymNative/OpenGymNativeUITests/OpenGymNativeUITests/testScheduledRoutineStartsWithPlannedSets",
+            "testName": "testScheduledRoutineStartsWithPlannedSets()"
+          }
+        ],
+        "title": "Test - OpenGymNative",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "rawBundle": "/tmp/opengym-full-flow-20261105/complete.xcresult",
+      "reason": "Visible read-only LabeledContent titles are not independently hittable; values are combined AX labels. Test now verifies viewport geometry and exact combined values.",
+      "cleanup": {
+        "removedOnlyOwnRoutineID": "2970040D-C1D2-464C-B7DB-CC467FEE8115",
+        "removedOnlyOwnWorkoutID": "4858E14A-B319-41D6-841E-74790EA84C9E",
+        "removedOnlyOwnExerciseWeight": "0025",
+        "originalStateRestoredByteForByte": true,
+        "trainingSHA256": "3946dae0a598dbf239f2af4bcce7cc68b7153a43082b9ed7c36b62dfa4fb8aee"
+      }
+    }
+  ],
+  "knownUIIssues": [
+    {
+      "status": "open",
+      "issue": "The Stats time-range labels 1月 / 3月 are translated as Jan / Mar in the existing English catalogue, although their picker values are 30 / 90 days.",
+      "evidence": "full-flow-stats-review.png",
+      "source": "native/iOS/OpenGymNative/StatsBodyViews.swift",
+      "catalogue": "native/iOS/Resources/Localizable.xcstrings",
+      "impact": "Misleading time-range wording; the checked workout count, completed-set count and volume remain correct.",
+      "appChangedForThisIssue": false
+    }
+  ],
+  "limitations": [
+    "Only the current narrow simulator configuration and ordinary repetition sets were exercised. No new physical-device, live hinge, all-orientation or largest-font acceptance is claimed.",
+    "Weekly/day scheduling, rotation queues, complex sets, media, import/export and cloud/account sync were not part of this local journey.",
+    "XCUITest assertions, read-only store snapshots and unedited guest PNGs are separate evidence; screenshots show a viewport rather than an entire scrolling page.",
+    "The host Device Hub computer-use connection remained unavailable. Actual app controls were driven through XCTest, with scoped official simulator process controls for restarts.",
+    "The first test build had XCTest helper type/name errors; these were fixed before executing UI attempts. Earlier failed attempts are retained and are not counted as passes."
+  ]
+}

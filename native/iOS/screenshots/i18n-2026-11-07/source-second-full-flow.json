@@ -1,0 +1,521 @@
+{
+  "capturedAt": "2026-11-06T17:04:17.961829+00:00",
+  "status": "final app source frozen; post-layout English full flow running, runtime acceptance pending",
+  "algorithm": "SHA-256",
+  "aggregateEncoding": "UTF-8 sorted path + NUL + hex SHA-256 + LF per file",
+  "aggregateSHA256": "792d1c537da247d18e9496029010aa71db99d5afbbcf60ad46ec8a9774743013",
+  "fileCount": 98,
+  "scope": [
+    "App, Core and UI-test Swift source",
+    "All bundled Resources files (content is hashed, not duplicated)",
+    "All native/scripts files",
+    "Xcode project.pbxproj",
+    "localization-coverage.json"
+  ],
+  "excludes": [
+    "DerivedData and build products",
+    "Screenshots and test results",
+    "Project documentation except localization coverage",
+    "User and simulator application data"
+  ],
+  "files": [
+    {
+      "path": "native/Sources/OpenGymCore/AdminPresentation.swift",
+      "bytes": 7841,
+      "sha256": "5a31ac49ea1d1e1984a97f2138f43252c54abc5a4045f7edfb1f2a978c172393"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/CSVTransfer.swift",
+      "bytes": 77036,
+      "sha256": "e1fd52dad997c57c4326a498d5df681bc1f2d0f0d14c516e18decf9942a2a7fd"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/CoachPresentation.swift",
+      "bytes": 9693,
+      "sha256": "7b971a5a71499190e72c3c2af1f47ffd921a653992b170fc109410050e162996"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/CoachProposal.swift",
+      "bytes": 33905,
+      "sha256": "1805b4466ebe2699503f285aba6ef339634a16c5885048cfbf67b3f5d064d58d"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/DeviceLinkRoute.swift",
+      "bytes": 3160,
+      "sha256": "840328d180f22ba865fee370160da909447ba9b16aa2a062e1bdc36cd9d5697b"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/ExternalImportPreview.swift",
+      "bytes": 6766,
+      "sha256": "55189ac5b8456cff6a84b3f5b2a9bda559911951d4e4bd55789312a7f665fef2"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/GymLocalization.swift",
+      "bytes": 1529,
+      "sha256": "3fccdc6d168310a81a87fbf0e9bb5a15d35571a4f313107dd37158f31f54c36a"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/HevyImport.swift",
+      "bytes": 53856,
+      "sha256": "10e7f2ee81eafb25022c0e825bce8e633572381d69459fa770cb383769f284f7"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/HevyImportContracts.swift",
+      "bytes": 12245,
+      "sha256": "ac1904c3e1b570325c3655d097f7c157d85fab0314ee8346870761dfb2d35e31"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/HistoryEditing.swift",
+      "bytes": 7534,
+      "sha256": "ce4fb67dcfc76a2981195622ea1b97f8dcb4228723868989805cd9eb39b5d19b"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/JSONValue.swift",
+      "bytes": 3429,
+      "sha256": "1d995daca72858faccfa19e358a82c85d896592d44aeaa1c2d652979c3b5e818"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/LoadCalculators.swift",
+      "bytes": 3315,
+      "sha256": "c741c383f4501fdd7fc4e7e365e27e247f4a58b4ab7ef6b1f60d928448c3f78a"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/LocalMediaLibrary.swift",
+      "bytes": 9509,
+      "sha256": "5995da944a537a065f5db02e7f06858c21c245f19cf78066dd5205635dae5c0c"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/Models.swift",
+      "bytes": 7040,
+      "sha256": "1276737ea1b72a70d494bd7dd7a807c6244ac99ec8352fb6471d9660575f4e78"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/OnboardingPolicy.swift",
+      "bytes": 560,
+      "sha256": "7ff482d09ac5182395900c1335ef8b102f334ab7122dba6f80e6130b494b395a"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/OneRM.swift",
+      "bytes": 16242,
+      "sha256": "e8f5b321749498ab43759bfd3115fe6505e9d0be8fe1a5f7bb5a56958b3c43d2"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/PasskeyContracts.swift",
+      "bytes": 9402,
+      "sha256": "b0bde115864e15e9d11dd94c8c9ba00d10b39cf2d0ba057246c669c02542e1c1"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/PerSetProgress.swift",
+      "bytes": 2033,
+      "sha256": "9d24736b4b215c5accbc2b6ad4d41473bcdfe26d53c1a46bdb02394bbea6203f"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/PlateInventory.swift",
+      "bytes": 1426,
+      "sha256": "fb1aa92843f7f4c7b55ffaefca5948e0055e9a221d47f72bb3c66aea85ccd901"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/ProfileEdits.swift",
+      "bytes": 3559,
+      "sha256": "3001861dd73fc615b77e0cf2f8cfb55368865badc2406d34431d27cddae5daef"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/Progression.swift",
+      "bytes": 63603,
+      "sha256": "61c882c41e451c317256da1ab60df704ba35fda1514b49ee419f4a5dcf727c1b"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/RepositoryEditing.swift",
+      "bytes": 27868,
+      "sha256": "6e9de59d7ec54436bd2468e4b64f04995c7fde625d21e3e922d8688ccb4be27e"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/ServerSync.swift",
+      "bytes": 15364,
+      "sha256": "a9259ffc5c70b1226f53b79a4b7a41f82338868ec16a9765834fab87eaa4f42c"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/ServiceContracts.swift",
+      "bytes": 6716,
+      "sha256": "b7f0be5b04aea60d89610546029314860902604e40a1fe0abca5ce887f99b25f"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/SessionBodyweight.swift",
+      "bytes": 401,
+      "sha256": "91a04704d4f0f707bf633b092f630246309f6032cc7b58f35709447b38fb7370"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/SetSemantics.swift",
+      "bytes": 10078,
+      "sha256": "21228a6b423f15ee16ec4e7b65a5d21854fbe7a9ba7998c17de3a32cf7359b3a"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/SetTimer.swift",
+      "bytes": 5690,
+      "sha256": "182ffdc0807c033b45538b79769296f9ad53bd3266e70cd4f8c43e1c93e91a29"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/SyncMerge.swift",
+      "bytes": 75503,
+      "sha256": "1dcc9f4902420899da858ea024f1b929d4102a0f0e542bebbe59707308f3841d"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/UnitConversion.swift",
+      "bytes": 6721,
+      "sha256": "13c0678dd549739a4426f22dd8b04fa030bdf7792f9e5a290a410055043679ee"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/WarmupPyramid.swift",
+      "bytes": 39969,
+      "sha256": "6fa2fb02a4bc96a7be25fef8cd94838ff08854c72e1e7e099cf14ed4cb02fa2c"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/WorkoutFlow.swift",
+      "bytes": 17100,
+      "sha256": "8a8170165caeed406393384e5e73e6841e738a9df27b3d14f73ac83af3131df0"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/WorkoutHistory.swift",
+      "bytes": 21067,
+      "sha256": "6e02058d59af2091d1acf12e08e203f6f1b2be3f547f058e5427e19bd04c2310"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/WorkoutNavigation.swift",
+      "bytes": 1857,
+      "sha256": "79c08587f42a4cd47612189f83a2c7130bba867b01e22ca1f14019faa4cd9a56"
+    },
+    {
+      "path": "native/Sources/OpenGymCore/WorkoutRepository.swift",
+      "bytes": 18285,
+      "sha256": "3f160eb828eefffd02a6b6c06b4eeea7ad93bc5d3fb5e4996734e7ae239c4229"
+    },
+    {
+      "path": "native/docs/localization-coverage.json",
+      "bytes": 744822,
+      "sha256": "0d2ee47c38ab5e4f346e6084c41a38465d9eefb0e5b87e5ef445e872305675c9"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/BodyMapDiagram.swift",
+      "bytes": 3541,
+      "sha256": "2a407eabd6e9ffac427f48fd29b95c9ff9bf3cc398e5c27db922af856aef3e5d"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/BodyMapGeometry.swift",
+      "bytes": 4432,
+      "sha256": "8d0ef2a3db050cd89e6da6587d0f540b039ab127be2ce4cd6031b2ae7f950110"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/DuoAdaptation.swift",
+      "bytes": 6372,
+      "sha256": "b1431588d3fe0e673a3b9b6da0296094a32491a94407af3720fb8e80841be8c7"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/EffortPickerView.swift",
+      "bytes": 7552,
+      "sha256": "0da390f5a1d3fb2e0bae0fdc2e46f92e3c0536aaf59713e4fcd7b2c093d82206"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/ExerciseCatalogue.swift",
+      "bytes": 3409980,
+      "sha256": "02b39636115c9080c467de1d058ce9a439121bdcf0f96129e62dd7dae6d6e839"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/HomeAuxiliaryViews.swift",
+      "bytes": 14888,
+      "sha256": "eb075dcc786ba2bd2a7d100ca362a38d131590fbfd7344af4ccb527cb0277f7e"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/HomeSchedule.swift",
+      "bytes": 3393,
+      "sha256": "2316338bc242234284f54f488dbfdf08156fa9c3c460e7dab41a8ea99af7ea40"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/HomeVisualData.swift",
+      "bytes": 1871,
+      "sha256": "d91bbccf359542be59130ede1f027c418e152f5495998487e1f6b8cb06c56385"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/HomeVisualViews.swift",
+      "bytes": 2826,
+      "sha256": "62630c3935ac3df5ff4c1b724413d6f34203cd034c3f43b8d55eaea93551e4d3"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/HomeWorkoutViews.swift",
+      "bytes": 55630,
+      "sha256": "b3ab5cb71fa8b6144988ca830af561125eee62605f70fe443adbc4febf4edde7"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/LoadToolsViews.swift",
+      "bytes": 11297,
+      "sha256": "f43faa42d821caaf3ce6bae439a3aa838c462582025466f403e800e7c1c17b9f"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/MiniBodyMap.swift",
+      "bytes": 1656,
+      "sha256": "8f92b7b4d194cd2cb4790789a0e9e23e58e20e5ab0b8cf4cd10a7f9359c11967"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeAccountLinkView.swift",
+      "bytes": 2399,
+      "sha256": "f0d79f11dee508f84f64af05916e748a32967542e97512770b59124de65c4bd2"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeAccountViews.swift",
+      "bytes": 24012,
+      "sha256": "40a280bd19a42b76e902522bbc70ec9118f8cdf8be4c9556f8a06f9fec106dfd"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeAdminViews.swift",
+      "bytes": 25950,
+      "sha256": "473250af854744edbce0badbf8ddc96a896ba875cca053296ee6d588eeb3b116"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeCoachViews.swift",
+      "bytes": 49442,
+      "sha256": "41ce7b20e95edd689ed20dd770f4e87ef9a8680bff5a2244cc74e78113d03e62"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeFirstRunView.swift",
+      "bytes": 5933,
+      "sha256": "cecaba66ee992baa2995ba3e33e263a813aaac4615f8999847990652621b5a9e"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeHealthStyle.swift",
+      "bytes": 5498,
+      "sha256": "ee6eb05c4b96f70a6bce0e122b0b5f3cbbabf7cff21d0f1c8a79561c750eadd3"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeHevyImportView.swift",
+      "bytes": 21090,
+      "sha256": "890bd40464e737faa915307afc207948b4ad14c1129bdb55969d56cedcdc13ef"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeLocalization.swift",
+      "bytes": 8689,
+      "sha256": "b55efe3e24e9544b7ba3e1713c8675cf59218218f1ac3177b13721fecc64d777"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeMediaViews.swift",
+      "bytes": 17279,
+      "sha256": "a3ee687dc4f96167d5da156a49d3e852503c79691c7965bf21942dce9f7eb87d"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativePlatformExtras.swift",
+      "bytes": 12750,
+      "sha256": "10f1aae911219526ce873f5d89f012459b06365be50b7bca2eb631ef22099745"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeProgressHub.swift",
+      "bytes": 965,
+      "sha256": "5d77f8f65f17b2f111eaf9494fa7544ac430ef36b8a48e5bcf02e4f7237d4343"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeRenderKit.swift",
+      "bytes": 10127,
+      "sha256": "7eb91a61ab386a97bc5c955d52e304e49b28ce469d6c346716db15f8a03866f3"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeReportCharts.swift",
+      "bytes": 11506,
+      "sha256": "895d66223435fd53e00bc8b1ebeccb5cb79e0cf9f971fdda7effe0dd7dd62b18"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeReportData.swift",
+      "bytes": 2490,
+      "sha256": "38b08c488d83c096af55ca10aedd0822e109b2e8a9f7008cad7bf8912d3b248c"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/NativeStartChooser.swift",
+      "bytes": 3134,
+      "sha256": "3e8c48630d42430dae01771dc8f8eba6836f238b360d3382202104f3a10f096a"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/OpenGymNativeApp.swift",
+      "bytes": 28333,
+      "sha256": "5e7cc02d360195baaf887d6f75a2b24dd99b42e13334a892c5e76e5a16a7464b"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/PlanLibraryViews.swift",
+      "bytes": 67966,
+      "sha256": "b8f61ea6eb19d3d3737e7a9fbad9954fa83aa78a7cf8208f62f4ce6f8a389ed1"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/PlanTransfer.swift",
+      "bytes": 39960,
+      "sha256": "779fd351951991d6f5e426d85d109e496af9fddde8c604aad86fbf36cca5f572"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/RoutineAdvancedFields.swift",
+      "bytes": 13447,
+      "sha256": "4bb994868664cded450a401fd225aa332a169a11aa43fffb9cc9aaab5cc27b58"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/SVGPathParser.swift",
+      "bytes": 10730,
+      "sha256": "88a801d31cbce131594ad23712f1c72cbb6c7a6f4bac261c93ce787827632951"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/SessionStartViews.swift",
+      "bytes": 2584,
+      "sha256": "d020617ac0c5c77241cc3254bc1a61a688962e6b083b69f6f797a874e13c8218"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/SettingsCoachViews.swift",
+      "bytes": 98855,
+      "sha256": "2e0c465dd2dde1eb50fe74d4b56e469dbbe5e2bff681703a4672675302238bf5"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/StatsBodyViews.swift",
+      "bytes": 90666,
+      "sha256": "bf564d15ed1ca8853d57c023cd66f8ee17b5e2bea7d72beda2fc6b2447f54859"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/TrainingActivityMark.swift",
+      "bytes": 1716,
+      "sha256": "91bb453eccedaaec4aa106965b1aee2adacdf24f5bcf0e00d21c68cfe63741f4"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/TrainingActivityViews.swift",
+      "bytes": 7457,
+      "sha256": "0b75d3bcf1613442a7883c1add3bd97cc0b67ca4926ea8ad8271ac0aed174d84"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/WorkoutControls.swift",
+      "bytes": 18934,
+      "sha256": "8124ecb20e879b6404ce4afb628d0c168761252bf4316acf2509c669c39ca3b1"
+    },
+    {
+      "path": "native/iOS/OpenGymNative/WorkoutInteractionViews.swift",
+      "bytes": 11552,
+      "sha256": "b9a61593dbc1feffc63e0fd3be29063d399aa940bbe85599ebbb3324d95ec51f"
+    },
+    {
+      "path": "native/iOS/OpenGymNative.xcodeproj/project.pbxproj",
+      "bytes": 14048,
+      "sha256": "41bfd3e909e63cdd90beeb232e3b87b7d54dcfcdbfc47f5ddda3bd53203a5501"
+    },
+    {
+      "path": "native/iOS/OpenGymNativeUITests/DuoLayoutUITests.swift",
+      "bytes": 72094,
+      "sha256": "a9da8fd68943be132c779cbbf1106880eedfd42a88db6b759fc9f91c671b461e"
+    },
+    {
+      "path": "native/iOS/OpenGymNativeUITests/OpenGymNativeUITests.swift",
+      "bytes": 34573,
+      "sha256": "fbd932e013afca81a40e943b11c6d619d5964645d2978d6cb271b9a61c9474d9"
+    },
+    {
+      "path": "native/iOS/OpenGymNativeUITests/ScreenshotCaptureUITests.swift",
+      "bytes": 17841,
+      "sha256": "8b802fb9b243e3bca6016fe532e604887589996870b6a0fed7583bcd93f82378"
+    },
+    {
+      "path": "native/iOS/Resources/BodyMapGeometry.json",
+      "bytes": 93411,
+      "sha256": "8ef4db55601a5c958a6d4a6637fb3591e133cfbe5a72f64673f9826df12f5c06"
+    },
+    {
+      "path": "native/iOS/Resources/ExerciseInstructions.json",
+      "bytes": 481501,
+      "sha256": "a71a6078958dbd5b4c858e53567620a4141ed5938862285e07d705a88d336412"
+    },
+    {
+      "path": "native/iOS/Resources/ExerciseNames.json",
+      "bytes": 5604715,
+      "sha256": "a730855e8c269f9cee9f5ffe9aa9f016f81d810655cfe271c974bf609eee47b3"
+    },
+    {
+      "path": "native/iOS/Resources/Localizable.xcstrings",
+      "bytes": 1629900,
+      "sha256": "80b88a56871d16e8243f7f3dcdb5e307265848aae3b61af7c262e7aecc00e053"
+    },
+    {
+      "path": "native/iOS/Resources/en.lproj/InfoPlist.strings",
+      "bytes": 686,
+      "sha256": "aa2e832cd72b875038fa7e1657fb91e089d336e621a567783bf7f289133d199e"
+    },
+    {
+      "path": "native/iOS/Resources/zh-Hans.lproj/InfoPlist.strings",
+      "bytes": 600,
+      "sha256": "9e4643e02059722a1b6d2df620c4651e0543319916cfdd70ce1f7ed458bbf74f"
+    },
+    {
+      "path": "native/scripts/Verification/README.md",
+      "bytes": 607,
+      "sha256": "5c2e3424dfd299141057ffb34597d2fedef835a1be36b3b5fac0d1eff91b5a5b"
+    },
+    {
+      "path": "native/scripts/Verification/VerifyBodyGeometry.swift",
+      "bytes": 9476,
+      "sha256": "f066f98dd54dce4a45b3b285b5534d7170457607a5eaaaddee641616337f60f2"
+    },
+    {
+      "path": "native/scripts/Verification/VerifyCatalogue.swift",
+      "bytes": 803,
+      "sha256": "810c9b4d023a8660897a57a8ca2cca3a99bad70b0ddfac9663eaccfe4412361e"
+    },
+    {
+      "path": "native/scripts/Verification/VerifyHomeSchedule.swift",
+      "bytes": 1884,
+      "sha256": "79f667aead12c145e1473b864e9e9b7570dd213d66628342d46f71009a3e4c52"
+    },
+    {
+      "path": "native/scripts/Verification/VerifyHomeVisual.swift",
+      "bytes": 1316,
+      "sha256": "a41afa49c4a3e8d07b8b92fc85b18a4a5fce3eb50772056b0e82967c423e2557"
+    },
+    {
+      "path": "native/scripts/Verification/VerifyNativeReport.swift",
+      "bytes": 1946,
+      "sha256": "339de6583b1ecc5cdd9412c013e29a9f187b9b8c618696dfb1fa233ed7543133"
+    },
+    {
+      "path": "native/scripts/Verification/VerifyPlanTransfer.swift",
+      "bytes": 5411,
+      "sha256": "c0f59286e74065a3788a08f46334642337009bb4ab669c2c3f0a4fad40b4ea92"
+    },
+    {
+      "path": "native/scripts/check-all.sh",
+      "bytes": 418,
+      "sha256": "f7a401a321b00032bcacc1d6d1e9fbdc8fd84521963b3572d8315bf6400c33c2"
+    },
+    {
+      "path": "native/scripts/localization-build.mjs",
+      "bytes": 20530,
+      "sha256": "b6c3e2b1280b2d283c7e5b6a3bea5acbf3b06dac9e127f39bc9a3d527212c681"
+    },
+    {
+      "path": "native/scripts/localization-check.mjs",
+      "bytes": 9558,
+      "sha256": "0cd1ac6ed23f5cb634d5d47965e73d8a600a59df9ee27100e218c985ef79e9a4"
+    },
+    {
+      "path": "native/scripts/swift-env.sh",
+      "bytes": 470,
+      "sha256": "41b8e39c243dabb43f8a9471676a2310fbcffec9f0dc706464137a6962bd0d89"
+    },
+    {
+      "path": "native/scripts/sync-body-geometry.mjs",
+      "bytes": 4505,
+      "sha256": "89e97ae32bd946f722edaa88dfbd8b0cfc5bd2def6d8a67aed0b1cef361cc170"
+    },
+    {
+      "path": "native/scripts/test.sh",
+      "bytes": 224,
+      "sha256": "d89600ace9d47c4f572f41168d1a55939d9f603d5fdadf7b4fe40f37bb0687c9"
+    },
+    {
+      "path": "native/scripts/verify-native-models.sh",
+      "bytes": 1630,
+      "sha256": "e16cf43d807074da58860242c933f21709789e716127d73d2ac73edd29fdf5ef"
+    }
+  ],
+  "previousAggregateSHA256": "07f2b000210515b4ce044e32f0ffc4d52b2b34c17f19dd1b508c5c66b425d3c6",
+  "changedSincePreviousCapture": [
+    "native/docs/localization-coverage.json",
+    "native/iOS/OpenGymNative/WorkoutControls.swift",
+    "native/iOS/OpenGymNativeUITests/OpenGymNativeUITests.swift"
+  ],
+  "firstFullFlowSnapshot": "source-first-full-flow.json",
+  "firstFullFlowAggregateSHA256": "07f2b000210515b4ce044e32f0ffc4d52b2b34c17f19dd1b508c5c66b425d3c6"
+}
