@@ -83,37 +83,6 @@ struct HomeGoalsSection: View {
     }
 }
 
-struct DayNoteEditor: View {
-    @Environment(TrainingStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
-    let date: Date
-    @State private var tag = ""
-    @State private var text = ""
-    @State private var loaded = false
-    private let tags = [("","无标签"),("sick","生病"),("travel","旅行"),("rest","休息"),("injured","受伤")]
-    private var allowed: Bool {homeDay(date) <= homeDay(Date())}
-    var body: some View {
-        Form {
-            Text(homeDay(date)).font(.headline)
-            if !allowed {Text("未来日期不可填写缺席说明。").foregroundStyle(.secondary)}
-            Picker("标签",selection:$tag) {ForEach(tags,id:\.0) {Text(LocalizedStringKey($0.1)).tag($0.0)}}.disabled(!allowed)
-            TextEditor(text:$text).frame(minHeight:130).disabled(!allowed)
-            Text("\(text.count)/500").font(.caption).foregroundStyle(text.count > 500 ? .red : .secondary)
-            Button("保存") {write(clear:false)}.disabled(!allowed || text.count > 500)
-            Button("移除备注",role:.destructive) {write(clear:true)}.disabled(!allowed)
-        }.nativeNavigationTitle("日期备注").toolbar {Button("取消") {dismiss()}}
-        .onAppear {
-            guard !loaded else {return};loaded = true
-            let old = store.backup?.raw["dayNotes"]?.object?[homeDay(date)]?.object ?? [:]
-            tag = old["tag"]?.string ?? "";text = old["text"]?.string ?? ""
-        }
-    }
-    private func write(clear:Bool) {
-        guard allowed,(clear || text.count <= 500) else {return}
-        if store.perform({try $0.setDayNote(day:homeDay(date), tag:tag, text:text, clear:clear)}) {dismiss()}
-    }
-}
-
 private func ordinaryVolume(_ workout:Workout) -> Double {
     workout.entries.filter(\.isEditable).flatMap(\.sets).filter {$0.done && !$0.isWarmup && $0.isEditable}.reduce(0) {$0 + ($1.weight ?? 0)*Double($1.reps ?? 0)}
 }
@@ -164,50 +133,5 @@ struct WorkoutShareView: View {
         let url = URL.temporaryDirectory.appending(path: "openGym-workout-"+UUID().uuidString+".png")
         do {try data.write(to:url,options:.atomic);image = rendered;file = url}
         catch {store.error = NativeLocalization.string("error.shareImage \(NativeLocalization.error(error))")}
-    }
-}
-
-struct WorkoutFinishExtras: View {
-    @Environment(TrainingStore.self) private var store
-    let workout: Workout
-    @State private var entryIndex = 0
-    @State private var routineID = ""
-    @State private var saved = false
-    @State private var confirmKeep = false
-    private var routines:[[String:JSONValue]] {HomeSchedule.routines(store.backup)}
-    private var nextDate:Date? {
-        for offset in 1...7 {
-            if let date = Calendar.current.date(byAdding:.day,value:offset,to:Date()),!HomeSchedule.effective(store.backup,date:date).isEmpty {return date}
-        };return nil
-    }
-    var body: some View {
-        Section("已保存训练总结") {
-            LabeledContent("时长",value:durationText(workout))
-            LabeledContent("完成组",value:String(workout.completedSetCount))
-            LabeledContent("普通工作组容量",value:NativeLocalization.string("workout.volume \((ordinaryVolume(workout)).formatted(.number.precision(.fractionLength(1)).grouping(.never))) \(store.backup?.unit ?? "kg")"))
-            Text("容量未做复杂组、自重及辅助器械折算；新PR/进阶建议未计算，不声称创纪录。").font(.caption).foregroundStyle(.secondary)
-            NavigationLink("生成分享卡片") {WorkoutShareView(workout:workout)}
-        }
-        NativeLastAndNext(workout:workout)
-        if !routines.isEmpty && !workout.entries.isEmpty {
-            Section("将本次动作保留到例程") {
-                Picker("动作",selection:$entryIndex) {ForEach(Array(workout.entries.enumerated()),id:\.offset) { index,entry in Text(ExerciseCatalogue.name(entry.id,backup:store.backup)).tag(index)}}
-                Picker("例程",selection:$routineID) {
-                    Text("请选择例程").tag("")
-                    ForEach(Array(routines.enumerated()),id:\.offset) { _,routine in Text(routine["name"]?.string ?? NativeLocalization.lookup("例程")).tag(routine["id"]?.string ?? "")}
-                }
-                Button("保留到例程") {confirmKeep = true}.disabled(routineID.isEmpty || !workout.entries.indices.contains(entryIndex))
-                if saved {Label("动作已加入例程",systemImage:"checkmark.circle.fill")}
-                Text("保留动作目标/组配置，不复制本次完成状态；例程已有该动作时拒绝重复。").font(.caption).foregroundStyle(.secondary)
-            }.onChange(of:entryIndex) {_,_ in saved = false}.onChange(of:routineID) {_,_ in saved = false}
-            .confirmationDialog("将所选动作加入该例程？",isPresented:$confirmKeep,titleVisibility:.visible) {
-                Button("加入") {saved = store.perform {try $0.keepWorkoutEntryInRoutine(workoutID:workout.id,entryIndex:entryIndex,routineID:routineID)}}
-            }
-        }
-        if let nextDate {HomePlanningSection(date:nextDate)}
-        else {Section("下一次安排") {Text("未来7天没有已排定例程。");NavigationLink("安排下一次训练") {PlansView()}}}
-        if let next = HomeSchedule.nextSession(store.backup) {
-            Section("轮转仍待完成") {NavigationLink(next.name) {RoutineDetailView(routineID:next.id)}}
-        }
     }
 }

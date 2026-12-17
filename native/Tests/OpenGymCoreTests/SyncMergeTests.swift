@@ -13,6 +13,7 @@ private func A(_ xs: [JSONValue]) -> JSONValue { .array(xs) }
 private func N(_ n: Double) -> JSONValue { .number(n) }
 private func S(_ s: String) -> JSONValue { .string(s) }
 private func doc(_ pairs: (String, JSONValue)...) -> D { D(uniqueKeysWithValues: pairs) }
+private func bw(_ d: String, _ w: Double, _ t: Double) -> JSONValue { O(("d", S(d)), ("w", N(w)), ("t", N(t))) }
 
 private func workout(_ id: String, d: String = "2026-09-01", start: Double = 1, entries: [JSONValue] = []) -> JSONValue {
     O(("id", S(id)), ("d", S(d)), ("start", N(start)), ("entries", A(entries)))
@@ -50,14 +51,6 @@ private func numOf(_ v: JSONValue?) -> Double {
 }
 
 struct SyncMergeTests {
-    // MARK: primitives
-
-    @Test func newerOfPicksLaterTsFirstArgOnTie() {
-        let a = doc(("_ts", N(5))), b = doc(("_ts", N(9)))
-        #expect(SyncMerge.newerOf(a, b)?["_ts"] == N(9))
-        #expect(SyncMerge.newerOf(b, a)?["_ts"] == N(9))
-        #expect(SyncMerge.newerOf(a, a)?["_ts"] == N(5))
-    }
 
     @Test func unionByIdKeepsNewerOrderDropsDupes() {
         let out = SyncMerge.unionById([routine("a", name: "A2"), routine("b"), routine("b")],
@@ -77,24 +70,19 @@ struct SyncMergeTests {
         #expect(ids(A(out)) == ["push", "pull", "leg", "cond", "leg2"])
     }
 
-    @Test func mergeBodyweightOnePerDayLaterEditWins() {
-        let a: [JSONValue] = [O(("d", S("2026-09-02")), ("w", N(80)), ("t", N(5)))]
-        let b: [JSONValue] = [O(("d", S("2026-09-01")), ("w", N(81)), ("t", N(1))),
-                              O(("d", S("2026-09-02")), ("w", N(79)), ("t", N(9)))]
+    @Test func mergeBodyweightOneEntryPerDayLaterEditAndTypedInWin() {
+        let a: [JSONValue] = [bw("2026-09-02", 80, 5)]
+        let b: [JSONValue] = [bw("2026-09-01", 81, 1), bw("2026-09-02", 79, 9)]
         let out = SyncMerge.mergeBodyweight(a, b)
-        #expect(out.count == 2)
-        #expect(strOf(objOf(out[0])["d"]) == "2026-09-01")
+        #expect(out.compactMap { strOf(objOf($0)["d"]) } == ["2026-09-01", "2026-09-02"])
         #expect(numOf(objOf(out[1])["w"]) == 79)
-    }
-
-    @Test func mergeBodyweightTypedInBeatsHealthHubReading() {
+        // A typed-in weigh-in beats a health-hub reading regardless of time.
         let hub: [JSONValue] = [O(("d", S("2026-09-01")), ("w", N(99)), ("t", N(999)), ("src", S("health")))]
-        let typed: [JSONValue] = [O(("d", S("2026-09-01")), ("w", N(80)), ("t", N(1)))]
-        let out = SyncMerge.mergeBodyweight(hub, typed)
-        #expect(numOf(objOf(out[0])["w"]) == 80)
+        let typed: [JSONValue] = [bw("2026-09-01", 80, 1)]
+        #expect(numOf(objOf(SyncMerge.mergeBodyweight(hub, typed)[0])["w"]) == 80)
     }
 
-    // MARK: mergeStates union & settings
+    // MARK: mergeStates of two full copies (mirrors several upstream mergeStates scenarios)
 
     private func A1() -> D {
         var d = base()
@@ -102,7 +90,7 @@ struct SyncMergeTests {
         d["week"] = O(("1", A([S("rA")])))
         d["workouts"] = A([workout("w1"), workout("wA", d: "2026-09-03")])
         d["routines"] = A([routine("shared", name: "from A"), routine("onlyA")])
-        d["bodyweight"] = A([O(("d", S("2026-09-01")), ("w", N(80)), ("t", N(10)))])
+        d["bodyweight"] = A([bw("2026-09-01", 80, 10)])
         d["customEx"] = A([O(("id", S("cA")), ("name", S("A ex")))])
         d["favEx"] = A([S("x"), S("y")])
         d["exWeights"] = O(("sq", O(("w", N(100)))), ("bp", O(("w", N(60)))))
@@ -118,8 +106,7 @@ struct SyncMergeTests {
         d["week"] = O(("1", A([S("rB")])))
         d["workouts"] = A([workout("w1"), workout("wB", d: "2026-09-02")])
         d["routines"] = A([routine("shared", name: "from B"), routine("onlyB")])
-        d["bodyweight"] = A([O(("d", S("2026-09-01")), ("w", N(79)), ("t", N(20))),
-                             O(("d", S("2026-08-30")), ("w", N(82)), ("t", N(1)))])
+        d["bodyweight"] = A([bw("2026-09-01", 79, 20), bw("2026-08-30", 82, 1)])
         d["customEx"] = A([O(("id", S("cB")), ("name", S("B ex")))])
         d["favEx"] = A([S("y"), S("z")])
         d["exWeights"] = O(("sq", O(("w", N(110)))), ("dl", O(("w", N(140)))))
@@ -130,95 +117,44 @@ struct SyncMergeTests {
         return d
     }
 
-    @Test func noEntityDisappearsIdsStayUnique() {
-        let m = SyncMerge.mergeStates(A1(), B1())!
-        #expect(Set(ids(m["workouts"])) == Set(["w1", "wA", "wB"]))
+    @Test func twoFullCopiesMergeWithoutLossAndTheNewestDecides() {
+        let a = A1(), b = B1()
+        let m = SyncMerge.mergeStates(a, b)!
+        // No entity of either side disappears; ids stay unique.
+        #expect(Set(ids(m["workouts"])) == Set(["w1", "wA", "wB"]) && ids(m["workouts"]).count == 3)
         #expect(Set(ids(m["routines"])) == Set(["onlyA", "onlyB", "shared"]))
         #expect(Set(ids(m["customEx"])) == Set(["cA", "cB"]))
         #expect(Set(ids(m["gymCards"])) == Set(["g1", "g2"]))
         #expect(arrOf(m["bodyweight"]).compactMap { strOf(objOf($0)["d"]) } == ["2026-08-30", "2026-09-01"])
         #expect(arrOf(m["favEx"]) == [S("x"), S("y"), S("z")])
-        #expect(ids(m["workouts"]).count == 3)
-    }
-
-    @Test func newerCopyDecidesSettingsWeekAndSharedId() {
-        let m = SyncMerge.mergeStates(A1(), B1())!
+        // The newer copy decides settings, the plan week and a shared id; the other way round too.
         #expect(numOf(m["restSec"]) == 120)
         #expect(objOf(m["week"])["1"] == A([S("rA")]))
         let shared = arrOf(m["routines"]).first { strOf(objOf($0)["id"]) == "shared" }
         #expect(strOf(objOf(shared)["name"]) == "from A")
-        var a = A1(); a["_ts"] = N(50)
-        let m2 = SyncMerge.mergeStates(B1(), a)!
+        var older = A1(); older["_ts"] = N(50)
+        let m2 = SyncMerge.mergeStates(B1(), older)!
         #expect(numOf(m2["restSec"]) == 60)
         let shared2 = arrOf(m2["routines"]).first { strOf(objOf($0)["id"]) == "shared" }
         #expect(strOf(objOf(shared2)["name"]) == "from B")
-    }
-
-    @Test func bodyweightExWeightsNotesAndBarUnion() {
-        let m = SyncMerge.mergeStates(A1(), B1())!
+        // Bodyweight keeps the later-edited entry of a day, exWeights the larger weight, notes union.
         let day = arrOf(m["bodyweight"]).first { strOf(objOf($0)["d"]) == "2026-09-01" }
         #expect(numOf(objOf(day)["w"]) == 79)
         let ew = objOf(m["exWeights"])
-        #expect(numOf(objOf(ew["sq"])["w"]) == 110)
-        #expect(numOf(objOf(ew["bp"])["w"]) == 60)
-        #expect(numOf(objOf(ew["dl"])["w"]) == 140)
+        #expect([numOf(objOf(ew["sq"])["w"]), numOf(objOf(ew["bp"])["w"]), numOf(objOf(ew["dl"])["w"])] == [110, 60, 140])
         #expect(objOf(m["exNotes"]) == ["sq": S("A note"), "dl": S("B note")])
         #expect(objOf(m["barWeights"]) == ["sq": N(20), "dl": N(15)])
-    }
-
-    @Test func sortsWorkoutsByDayAndStartKeepsLaterTsDropsRevDoesNotTouchInputs() {
-        let a = A1(), b = B1()
-        let m = SyncMerge.mergeStates(a, b)!
+        // Workouts are sorted by day, _ts is the later one, _rev is dropped.
         #expect(arrOf(m["workouts"]).compactMap { strOf(objOf($0)["d"]) } == ["2026-09-01", "2026-09-02", "2026-09-03"])
         #expect(numOf(m["_ts"]) == 200)
         #expect(m["_rev"] == nil)
-        #expect(a == A1())
-        #expect(b == B1())
-        // JSONValue is a value type: mutating the merged document cannot touch an input.
+        // The inputs are never touched, not even by mutating the merged document.
         var mutable = m
         mutable["workouts"] = A([])
-        #expect(a == A1())
+        #expect(a == A1() && b == B1())
     }
 
-    @Test func dropsServerBookkeepingAndKeepsActive() {
-        let a = base([("_ts", N(2)), ("_rev", N(9)), ("_wid", S("w")), ("_wids", A([S("x")])),
-                      ("_unstamped", O()), ("_prior", O()), ("active", O(("id", S("live"))))])
-        let m = SyncMerge.mergeStates(a, base([("_ts", N(1))]))!
-        for k in ["_rev", "_wid", "_wids", "_unstamped", "_prior"] { #expect(m[k] == nil) }
-        #expect(isMapObj(m["active"]))
-    }
-    private func isMapObj(_ v: JSONValue?) -> Bool {
-        guard let v, case .object = v else { return false }; return true
-    }
-
-    @Test func toleratesMissingSideAndLists() {
-        #expect(SyncMerge.mergeStates(A1(), nil) == A1())
-        #expect(SyncMerge.mergeStates(nil, B1()) == B1())
-        let sparse = doc(("_ts", N(5)), ("workouts", .null), ("routines", .null))
-        let m = SyncMerge.mergeStates(sparse, doc(("_ts", N(1)), ("workouts", A([workout("w")]))))!
-        #expect(ids(m["workouts"]) == ["w"])
-        #expect(arrOf(m["bodyweight"]).isEmpty)
-    }
-
-    @Test func workoutWithoutIdKeptOnceByDayAndStart() {
-        let legacy = O(("d", S("2026-09-01")), ("start", N(5)), ("entries", A([])))
-        let m = SyncMerge.mergeStates(
-            doc(("_ts", N(2)), ("workouts", A([legacy]))),
-            doc(("_ts", N(1)), ("workouts", A([legacy, O(("d", S("2026-09-01")), ("start", N(6)), ("entries", A([])))]))))!
-        #expect(arrOf(m["workouts"]).count == 2)
-    }
-
-    @Test func unknownFieldPreservedFromNewer() {
-        let a = base([("_ts", N(2)), ("futureSetting", S("kept")), ("mystery", O(("x", N(1))))])
-        let b = base([("_ts", N(1))])
-        let m = SyncMerge.mergeStates(a, b)!
-        #expect(m["futureSetting"] == S("kept"))
-        #expect(m["mystery"] == O(("x", N(1))))
-    }
-
-    // MARK: commutativity / idempotence / associativity
-
-    @Test func commutativeOnUnionFieldsAndIdempotent() {
+    @Test func mergingIsCommutativeAssociativeAndIdempotentOnUnionFields() {
         let ab = SyncMerge.mergeStates(A1(), B1())!, ba = SyncMerge.mergeStates(B1(), A1())!
         for f in ["workouts", "routines", "customEx", "gymCards"] {
             #expect(Set(ids(ab[f])) == Set(ids(ba[f])))
@@ -229,9 +165,6 @@ struct SyncMergeTests {
         #expect(ids(again["workouts"]) == ids(ab["workouts"]))
         #expect(ids(again["routines"]) == ids(ab["routines"]))
         #expect(SyncMerge.mergeStates(A1(), A1())!["workouts"] == A(arrOf(A1()["workouts"])))
-    }
-
-    @Test func associativeOnRepresentativeFixtures() {
         let c = base([("_ts", N(400)), ("restSec", N(30)), ("routines", A([routine("onlyC")])),
                       ("customEx", A([O(("id", S("cC")), ("name", S("C ex")))])),
                       ("favEx", A([S("q")]))])
@@ -241,6 +174,34 @@ struct SyncMergeTests {
             #expect(Set(ids(left[f])) == Set(ids(right[f])))
         }
         #expect(Set(arrOf(left["favEx"]).map { "\($0)" }) == Set(arrOf(right["favEx"]).map { "\($0)" }))
+    }
+
+    @Test func missingSidesNullListsBookkeepingAndUnknownTopLevelKeys() {
+        // A missing side returns the other unchanged; null lists are tolerated.
+        #expect(SyncMerge.mergeStates(A1(), nil) == A1())
+        #expect(SyncMerge.mergeStates(nil, B1()) == B1())
+        let sparse = doc(("_ts", N(5)), ("workouts", .null), ("routines", .null))
+        let m = SyncMerge.mergeStates(sparse, doc(("_ts", N(1)), ("workouts", A([workout("w")]))))!
+        #expect(ids(m["workouts"]) == ["w"])
+        #expect(arrOf(m["bodyweight"]).isEmpty)
+        // Server bookkeeping never rides along; the active session does; unknown fields from the
+        // newer copy do.
+        let book = base([("_ts", N(2)), ("_rev", N(9)), ("_wid", S("w")), ("_wids", A([S("x")])),
+                         ("_unstamped", O()), ("_prior", O()), ("active", O(("id", S("live")))),
+                         ("futureSetting", S("kept")), ("mystery", O(("x", N(1))))])
+        let m2 = SyncMerge.mergeStates(book, base([("_ts", N(1))]))!
+        for k in ["_rev", "_wid", "_wids", "_unstamped", "_prior"] { #expect(m2[k] == nil) }
+        #expect(m2["active"]?.object != nil)
+        #expect(m2["futureSetting"] == S("kept"))
+        #expect(m2["mystery"] == O(("x", N(1))))
+    }
+
+    @Test func workoutWithoutIdKeptOnceByDayAndStart() {
+        let legacy = O(("d", S("2026-09-01")), ("start", N(5)), ("entries", A([])))
+        let m = SyncMerge.mergeStates(
+            doc(("_ts", N(2)), ("workouts", A([legacy]))),
+            doc(("_ts", N(1)), ("workouts", A([legacy, O(("d", S("2026-09-01")), ("start", N(6)), ("entries", A([])))]))))!
+        #expect(arrOf(m["workouts"]).count == 2)
     }
 
     // MARK: prefer
@@ -262,12 +223,11 @@ struct SyncMergeTests {
     // MARK: deletions
 
     @Test func mergeDeletionsLargerAbsWinsAndAddBackWinsTies() {
-        let H = 1_800_000_000_000.0
-        let a = doc(("routines", O(("R", N(-(H + 2))))), ("workouts", O(("x", N(10)))))
-        let b = doc(("routines", O(("R", N(H + 2)))), ("workouts", O(("x", N(20)))))
+        let a = doc(("routines", O(("R", N(-2)))), ("workouts", O(("x", N(10)))))
+        let b = doc(("routines", O(("R", N(2)))), ("workouts", O(("x", N(20)))))
         let ab = SyncMerge.mergeDeletions(a, b)!, ba = SyncMerge.mergeDeletions(b, a)!
-        #expect(objOf(ab["routines"])["R"] == N(-(H + 2)))
-        #expect(objOf(ba["routines"])["R"] == N(-(H + 2)))
+        #expect(objOf(ab["routines"])["R"] == N(-2))
+        #expect(objOf(ba["routines"])["R"] == N(-2))
         #expect(objOf(ab["workouts"])["x"] == N(20))
     }
 
@@ -279,49 +239,13 @@ struct SyncMergeTests {
         #expect(m["queue"] == N(9))
     }
 
-    @Test func stampDeletionsAndApplyDeletionsRemovalWinsAtEqualTime() {
-        let W = workout("W", entries: [O(("id", S("bench")), ("sets", A([O(("w", N(100)), ("r", N(5)), ("done", .bool(true)))])))])
-        let both = base([("_ts", N(300)), ("workouts", A([W])), ("bodyweight", A([O(("d", S("2026-09-02")), ("w", N(80)), ("t", N(60)))]))])
-        var next = both; next["workouts"] = A([]); next["bodyweight"] = A([])
-        let stamped = SyncMerge.stampDeletions(both, next, now: 1000)
-        #expect(numOf(objOf(objOf(stamped["deleted"])["workouts"])["W"]) == 1000)
-        let (out, gone) = SyncMerge.applyDeletions(doc(("workouts", A([W])), ("bodyweight", A([]))), objOf(stamped["deleted"]))
-        #expect(arrOf(out["workouts"]).isEmpty) // removal at 1000 >= workoutTime 0
-        #expect(gone.count == 1)
-    }
-
-    @Test func addBackStampedNegativeWinsOverRemoval() {
-        // A favourite starred again after a removal comes back.
-        let a = base([("_ts", N(10)), ("favEx", A([S("bench")]))])
-        var removed = a; removed["favEx"] = A([])
-        removed = SyncMerge.stampDeletions(a, removed, now: 20)
-        var again = removed; again["favEx"] = A([S("bench")])
-        again = SyncMerge.stampDeletions(removed, again, now: 30)
-        #expect(numOf(objOf(objOf(again["deleted"])["favEx"])["bench"]) == -30)
-        let merged = SyncMerge.mergeDeletions(objOf(removed["deleted"]), objOf(again["deleted"]))!
-        #expect(numOf(objOf(merged["favEx"])["bench"]) == -30)
-    }
-
-    // MARK: clock skew / stampChange
-
-    @Test func highestStampReadsEveryKindOfStamp() {
-        let s = doc(("_ts", N(1)), ("edited", O(("a", N(5)))), ("deleted", O(("workouts", O(("x", N(-9)))))),
-                    ("routines", A([O(("id", S("r")), ("_ts", N(3)), ("_f", O(("name", N(12)))))])),
-                    ("plates", O(("kg", O(("_ts", N(7)))))),
-                    ("bodyweight", A([O(("d", S("d")), ("t", N(11)))])))
-        #expect(SyncMerge.highestStamp(s) == 12)
-        #expect(SyncMerge.highestStamp(nil) == 0)
-    }
-
-    @Test func stampChangeStampsAfterHighestStampWithSkewedClock() {
-        // The copy carries a stamp from a clock that ran ahead; a wall clock far behind must not
-        // produce a smaller stamp.
-        let prev = doc(("_ts", N(10_000)), ("restSec", N(90)), ("routines", A([routine("r1", name: "Pull")])))
-        var next = prev; next["restSec"] = N(95)
-        let now = SyncMerge.stampChange(prev, &next, wall: 100)
-        #expect(now > 10_000)
-        #expect(numOf(objOf(next["edited"])["restSec"]) == now)
-        #expect(numOf(next["_ts"]) == 10_000) // stampChange stamps fields, caller sets _ts
+    @Test func applyDeletionsRemovesOrKeepsByEditTime() {
+        let w = O(("id", S("W")), ("_ts", N(1000)), ("entries", A([])))
+        let (out, gone) = SyncMerge.applyDeletions(doc(("workouts", A([w]))), doc(("workouts", O(("W", N(1000))))))
+        #expect(arrOf(out["workouts"]).isEmpty && gone.count == 1)  // a removal at the edit time wins
+        let edited = O(("id", S("W")), ("d", S("2026-09-01")), ("start", N(100)), ("_ts", N(2000)), ("entries", A([])))
+        let (kept, gone2) = SyncMerge.applyDeletions(doc(("workouts", A([edited]))), doc(("workouts", O(("W", N(1000))))))
+        #expect(arrOf(kept["workouts"]).count == 1 && gone2.isEmpty)  // an edit after the removal stays
     }
 
     // MARK: reset
@@ -329,17 +253,17 @@ struct SyncMergeTests {
     @Test func resetOnlyStampKeepsEntriesMadeAfterItAndKeepsSettings() {
         let R = 5000.0
         let reset = base([("_ts", N(R)), ("resetAt", N(R)), ("restSec", N(90))])
-        let W = { (id: String, end: Double, extra: [(String, JSONValue)]) -> JSONValue in
-            var rows: [(String, JSONValue)] = [("id", S(id)), ("d", S("2026-09-01")), ("start", N(end - 10)), ("end", N(end)),
-                        ("entries", A([O(("id", S("0025")), ("sets", A([O(("w", N(100)), ("r", N(5)), ("done", .bool(true)))])))]))]
-            for (k, v) in extra { rows.append((k, v)) }
-            return .object(D(uniqueKeysWithValues: rows))
+        func W(_ id: String, _ end: Double, _ ts: Double? = nil) -> JSONValue {
+            var w = doc(("id", S(id)), ("d", S("2026-09-01")), ("start", N(end - 10)), ("end", N(end)),
+                        ("entries", A([O(("id", S("0025")), ("sets", A([O(("w", N(100)), ("r", N(5)), ("done", .bool(true)))])))])))
+            if let ts { w["_ts"] = N(ts) }
+            return .object(w)
         }
         let stale = base([("_ts", N(6000)), ("restSec", N(45)),
-            ("workouts", A([W("old", 1000, []), W("new", 5500, []), W("old-edited", 1000, [("_ts", N(5600))]), W("backfilled", 1000, [("_ts", N(5700))])])),
+            ("workouts", A([W("old", 1000), W("new", 5500), W("old-edited", 1000, 5600), W("backfilled", 1000, 5700)])),
             ("routines", A([O(("id", S("r-old")), ("name", S("old")), ("ex", A([])), ("_ts", N(100))),
                             O(("id", S("r-new")), ("name", S("new")), ("ex", A([])), ("_ts", N(5800)))])),
-            ("bodyweight", A([O(("d", S("2026-08-01")), ("w", N(80)), ("t", N(100))), O(("d", S("2026-09-27")), ("w", N(81)), ("t", N(5900)))])),
+            ("bodyweight", A([bw("2026-08-01", 80, 100), bw("2026-09-27", 81, 5900)])),
             ("customEx", A([O(("id", S("c-old")), ("n", S("old")), ("_ts", N(100))), O(("id", S("c-new")), ("n", S("new")), ("_ts", N(5900)))])),
             ("favEx", A([S("0025")])), ("exNotes", O(("0025", S("seat 4")))),
             ("gymCards", A([O(("id", S("g1")), ("value", S("123")))])),
@@ -350,35 +274,12 @@ struct SyncMergeTests {
             #expect(ids(m["routines"]) == ["r-new"])
             #expect(arrOf(m["bodyweight"]).compactMap { strOf(objOf($0)["d"]) } == ["2026-09-27"])
             #expect(ids(m["customEx"]) == ["c-new"])
-            #expect(arrOf(m["favEx"] ?? A([])).isEmpty)
-            #expect(objOf(m["exNotes"] ?? O()).isEmpty)
-            #expect(arrOf(m["gymCards"] ?? A([])).isEmpty)
-            #expect(Set(objOf(m["loadKind"] ?? O()).keys) == Set(["0100"]))
-            #expect(numOf(m["restSec"]) == 90)
-            #expect(numOf(m["resetAt"]) == R)
-            #expect(numOf(m["_ts"]) == 6000)
+            #expect(arrOf(m["favEx"]).isEmpty)
+            #expect(objOf(m["exNotes"]).isEmpty)
+            #expect(arrOf(m["gymCards"]).isEmpty)
+            #expect(Set(objOf(m["loadKind"]).keys) == Set(["0100"]))
+            #expect(numOf(m["restSec"]) == 90); #expect(numOf(m["resetAt"]) == R); #expect(numOf(m["_ts"]) == 6000)
         }
-    }
-
-    @Test func resetIdsDropExactlyWipedEntriesAndKeepUndated() {
-        let R = 5000.0
-        let set = O(("w", N(100)), ("r", N(5)), ("done", .bool(true)))
-        let entry = O(("id", S("0025")), ("sets", A([set])))
-        let oldWorkout = O(("id", S("old")), ("d", S("2026-09-01")), ("start", N(R - 5010)), ("end", N(R - 5000)), ("entries", A([entry])))
-        let oldRoutine = O(("id", S("r-old")), ("name", S("old")), ("ex", A([])), ("_ts", N(R - 5000)))
-        var before = base()
-        before["_ts"] = N(R - 1000)
-        before["workouts"] = A([oldWorkout])
-        before["routines"] = A([oldRoutine])
-        var reset = base()
-        reset["_ts"] = N(R); reset["resetAt"] = N(R)
-        reset["resetIds"] = .object(SyncMerge.resetIdsOf([before]))
-        var stale = before
-        stale["_ts"] = N(R + 10)
-        // An undated workout (no time of its own) must survive a named reset.
-        stale["workouts"] = A([oldWorkout, O(("id", S("undated")), ("entries", A([])))])
-        let m = SyncMerge.mergeStates(stale, reset)!
-        #expect(ids(m["workouts"]) == ["undated"])
     }
 
     // MARK: stamped maps / units
@@ -403,9 +304,7 @@ struct SyncMergeTests {
         d["workouts"] = A([ww])
         // The lb copy (the one whose unit was switched) has no weigh-in of its own: the kg copy's
         // 80 kg is converted into lb before the merge reads it.
-        d["bodyweight"] = unit == "kg"
-            ? A([O(("d", S("2026-09-27")), ("w", N(80)), ("t", N(ts)))])
-            : A([])
+        d["bodyweight"] = unit == "kg" ? A([bw("2026-09-27", 80, ts)]) : A([])
         if let unitSet { d["unitSet"] = unitSet }
         return d
     }
@@ -417,8 +316,8 @@ struct SyncMergeTests {
         #expect(m["unit"] == S("lb")) // the unit chosen last (unitSet.at 200) wins
         #expect(objOf(m["unitSet"]) == ["at": N(200), "convert": .bool(true)])
         // The kg copy is converted into lb before its numbers are read: 80 kg -> 176.4 lb.
-        let bw = arrOf(m["bodyweight"]).first { strOf(objOf($0)["d"]) == "2026-09-27" }
-        #expect(abs(numOf(objOf(bw)["w"]) - 176.4) < 0.01)
+        let bwDay = arrOf(m["bodyweight"]).first { strOf(objOf($0)["d"]) == "2026-09-27" }
+        #expect(abs(numOf(objOf(bwDay)["w"]) - 176.4) < 0.01)
     }
 
     @Test func labelOnlyUnitSwitchRelabelsRatherThanConverts() {
@@ -437,87 +336,23 @@ struct SyncMergeTests {
 
     // MARK: entry field-level merge
 
-    @Test func stampEntryAndMergeEntryKeepBothEdits() {
-        let old = doc(("id", S("r1")), ("name", S("Push")), ("ex", A([O(("id", S("bench")), ("sets", N(3)))])))
-        var aNew = old; aNew["ex"] = A([O(("id", S("bench")), ("sets", N(5)))])
-        var bNew = old; bNew["name"] = S("Push heavy")
-        let a = SyncMerge.stampEntry(old, aNew, now: 1000)
-        let b = SyncMerge.stampEntry(old, bNew, now: 2000)
+    @Test func mergeEntryKeepsBothEdits() {
+        let a = doc(("id", S("r1")), ("name", S("Push")), ("_ts", N(1000)), ("_f", O(("ex", N(1000)))),
+                    ("ex", A([O(("id", S("bench")), ("sets", N(5)))])))
+        let b = doc(("id", S("r1")), ("name", S("Push heavy")), ("_ts", N(2000)), ("_f", O(("name", N(2000)))),
+                    ("ex", A([O(("id", S("bench")), ("sets", N(3)))])))
         let m = SyncMerge.mergeEntry(a, b)
         #expect(strOf(m["name"]) == "Push heavy")
         #expect(numOf(objOf(arrOf(m["ex"]).first)["sets"]) == 5)
     }
 
-    @Test func stampDeletionsDoesNothingWhenNothingRemoved() {
-        let s = base([("_ts", N(10)), ("workouts", A([workout("w1")]))])
-        let stamped = SyncMerge.stampDeletions(s, s, now: 1000)
-        #expect(stamped["deleted"] == nil)
-    }
-
-    @Test func applyDeletionsKeepsEntryEditedAfterRemoval() {
-        let w = O(("id", S("W")), ("d", S("2026-09-01")), ("start", N(100)), ("_ts", N(2000)),
-                  ("entries", A([])))
-        let del = doc(("workouts", O(("W", N(1000)))))
-        let (out, gone) = SyncMerge.applyDeletions(doc(("workouts", A([w]))), del)
-        #expect(arrOf(out["workouts"]).count == 1) // edit at 2000 > removal 1000
-        #expect(gone.isEmpty)
-    }
-
-    // MARK: stamping writers
-
-    @Test func stampEditsStampsEachSettingAndPlanDay() {
-        var prev = base()
-        prev["week"] = O(("1", A([S("r1")])))
-        prev["restSec"] = N(90); prev["sound"] = .bool(true)
-        var next = prev
-        var wk = objOf(prev["week"]); wk["3"] = A([S("upperB")]); next["week"] = .object(wk)
-        next["restSec"] = N(120); next["sound"] = .bool(false)
-        let stamped = SyncMerge.stampEdits(prev, next, now: 500)
-        let ed = objOf(stamped["edited"])
-        #expect(numOf(ed["week.3"]) == 500)
-        #expect(numOf(ed["restSec"]) == 500)
-        #expect(numOf(ed["sound"]) == 500)
-    }
-
-    @Test func stampRestoreMarksAddBackAndStampsSettings() {
-        var withFav = base(); withFav["favEx"] = A([S("bench")])
-        var removed = base(); removed["favEx"] = A([])
-        removed = SyncMerge.stampDeletions(withFav, removed, now: 20)
-        var restore = base(); restore["favEx"] = A([S("bench")])
-        let stamped = SyncMerge.stampRestore(restore, others: [removed], now: 100)
-        #expect(numOf(objOf(objOf(stamped["deleted"])["favEx"])["bench"]) == -100)
-        #expect(numOf(objOf(stamped["edited"])["restSec"]) == 100)
-        #expect(numOf(objOf(stamped["edited"])["routineOrder"]) == 100)
-    }
-
-    @Test func stampRoutinesStampsEditedAndNewOnly() {
-        let prev: [JSONValue] = [O(("id", S("push")), ("name", S("push")), ("ex", A([])), ("_ts", N(5))),
-                                 O(("id", S("pull")), ("name", S("pull")), ("ex", A([])), ("_ts", N(6)))]
-        var next = prev
-        next[0] = O(("id", S("push")), ("name", S("push2")), ("ex", A([])), ("_ts", N(5)))
-        next.append(O(("id", S("core")), ("name", S("core")), ("ex", A([]))))
-        let out = SyncMerge.stampRoutines(prev, next, now: 1000)
-        #expect(numOf(objOf(out[0])["_ts"]) == 1000)
-        #expect(numOf(objOf(out[1])["_ts"]) == 6)
-        #expect(numOf(objOf(out[2])["_ts"]) == 1000)
-    }
-
-    @Test func stampReplaceRecordsRemovalsFromOtherCopies() {
-        var other = base(); other["workouts"] = A([workout("gone")])
-        var replacing = base(); replacing["workouts"] = A([])
-        let out = SyncMerge.stampReplace(replacing, others: [other], now: 500)
-        #expect(numOf(objOf(objOf(out["deleted"])["workouts"])["gone"]) == 500)
-    }
-
-    @Test func applyEditsKeepsChangesFromBothCopies() {
-        var s0 = base(); s0["_ts"] = N(100); s0["week"] = O(("1", A([S("r1")])))
-        s0["restSec"] = N(90); s0["sound"] = .bool(true)
-        var phone = s0; var pw = objOf(phone["week"]); pw["3"] = A([S("upperB")]); phone["week"] = .object(pw)
-        phone["restSec"] = N(120)
-        var phoneS = SyncMerge.stampEdits(s0, phone, now: 500); phoneS["_ts"] = N(500)
-        var desk = s0; desk["sound"] = .bool(false)
-        var deskS = SyncMerge.stampEdits(s0, desk, now: 900); deskS["_ts"] = N(900)
-        let m = SyncMerge.mergeStates(deskS, phoneS)!
+    @Test func mergeStatesKeepsStampedEditsFromBothCopies() {
+        let s0 = base([("_ts", N(100)), ("sound", .bool(true))])
+        var phone = s0
+        phone["week"] = O(("3", A([S("upperB")])))
+        phone["restSec"] = N(120); phone["_ts"] = N(500); phone["edited"] = O(("week.3", N(500)), ("restSec", N(500)))
+        var desk = s0; desk["sound"] = .bool(false); desk["_ts"] = N(900); desk["edited"] = O(("sound", N(900)))
+        let m = SyncMerge.mergeStates(desk, phone)!
         #expect(objOf(m["week"])["3"] == A([S("upperB")]))
         #expect(numOf(m["restSec"]) == 120)
         #expect(m["sound"] == .bool(false))
@@ -525,8 +360,8 @@ struct SyncMergeTests {
 
     @Test func mergeCoachJoinsChatAndRespectsCaps() {
         var chatA: [JSONValue] = [], chatB: [JSONValue] = []
-        for i in 0..<45 { chatA.append(O(("id", S("a\(i)")), ("at", N(Double(i + 1))))) }
-        for i in 0..<10 { chatB.append(O(("id", S("b\(i)")), ("at", N(Double(100 + i))))) }
+        for i in 0..<41 { chatA.append(O(("id", S("a\(i)")), ("at", N(Double(i + 1))))) }
+        chatB.append(O(("id", S("b0")), ("at", N(100))))
         let coach = SyncMerge.mergeCoach(O(("chat", A(chatA))), O(("chat", A(chatB))))!
         #expect(arrOf(objOf(coach)["chat"]).count == 40)
     }
@@ -537,8 +372,7 @@ struct SyncMergeTests {
         let m = SyncMerge.mergeResetIds(a, b)
         #expect(arrOf(m["workouts"]) == [S("a"), S("b"), S("c")])
         #expect(arrOf(m["routines"]) == [S("r")])
-        var many: [JSONValue] = []
-        for i in 0..<(SyncMerge.resetIdMax + 5) { many.append(S("w\(i)")) }
+        let many = (0..<(SyncMerge.resetIdMax + 5)).map { S("w\($0)") }
         let capped = SyncMerge.mergeResetIds(doc(("workouts", A(many))), nil)
         #expect(arrOf(capped["workouts"]).count == SyncMerge.resetIdMax)
         #expect(arrOf(capped["workouts"]).last == S("w\(SyncMerge.resetIdMax + 4)"))

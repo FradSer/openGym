@@ -5,9 +5,6 @@ import Foundation
 /// warmup-invariants / warmup-seed / volume-warmups / bar-defaults / bar-nobar / bar /
 /// dumbbell-inventory / plates tests. Rows and configs stay JSONValue dictionaries; the
 /// only failures are malformed structures that the upstream code cannot interpret.
-public enum WarmupPyramidError: Error, Equatable {
-    case unsupportedStructure(String)
-}
 
 /// Plain JSONValue helpers shared by every reader below. JSON has no undefined, so a missing
 /// key, .null and a non-numeric value all collapse to `0` the way `Number(v) || 0` does.
@@ -50,13 +47,6 @@ private enum J {
 public enum Pyramid {
     public static let max = "max"
     public static let maxSets = 10
-    /// One-tap editor presets; the back-off pyramid contains a Max set.
-    public static let presets: [[JSONValue]] = [
-        [.number(12), .number(10), .number(8), .number(6)],
-        [.number(6), .number(8), .number(10), .number(12)],
-        [.number(12), .number(10), .number(8), .number(10), .number(12)],
-        [.number(12), .number(8), .number(6), .string(max), .number(12)],
-    ]
 
     /// A reps exercise with a non-empty pyramid list. Anything else (time mode, a missing or
     /// empty list, a non-object config) is not a pyramid.
@@ -87,14 +77,6 @@ public enum Pyramid {
         return Array(out.prefix(maxSets))
     }
 
-    /// Turning the toggle on starts from the flat sets × reps, clamped to 1...maxSets.
-    public static func fromFlat(_ cfg: JSONValue?) -> [JSONValue] {
-        let o = cfg?.object ?? [:]
-        let n = Int(Swift.max(1, min(Double(maxSets), J.round(J.number(o["sets"])))))
-        let reps = J.number(o["reps"]) > 0 ? o["reps"]! : .number(10)
-        return Array(repeating: reps, count: n)
-    }
-
     /// Turning it off: the set count and the first numeric target (10 when only Max sets).
     public static func flat(from list: [JSONValue]) -> (sets: Int, reps: Double) {
         let first = list.first { if case .number = $0 { return true }; return false }
@@ -121,26 +103,6 @@ public enum Pyramid {
         if list.isEmpty { return .number(10) }
         if i < 0 { return .null }
         return i < list.count ? list[i] : list[list.count - 1]
-    }
-
-    /// Sized rest list, all-zero dropped so a pyramid that never set a rest keeps its shape.
-    public static func normalizeRest(_ rest: JSONValue?, length: Int) -> [Double] {
-        let src = rest?.array ?? []
-        let out = (0..<Swift.max(0, length)).map { i -> Double in
-            let raw = i < src.count ? J.finite(src[i]) ?? 0 : 0
-            return Swift.max(0, J.round(raw))
-        }
-        return J.positive(out) ? out : []
-    }
-
-    /// Sized planned-weight list (2 decimals), all-zero dropped. Negative and junk read as 0.
-    public static func normalizeWeight(_ weights: JSONValue?, length: Int) -> [Double] {
-        let src = weights?.array ?? []
-        let out = (0..<Swift.max(0, length)).map { i -> Double in
-            let raw = i < src.count ? J.finite(src[i]) ?? 0 : 0
-            return raw > 0 ? J.round2(raw) : 0
-        }
-        return J.positive(out) ? out : []
     }
 
     /// The planned weight for pyramid work set i, or 0 when the set has none.
@@ -185,33 +147,6 @@ public enum Pyramid {
         return out
     }
 
-    /// The record a Max set at weight w is up against: the most reps any Max set of this
-    /// exercise did at w or heavier. Ties: heavier, then first (strictly greater wins).
-    public static func maxRecord(_ workouts: [JSONValue], exID: String, weight w: Double) -> MaxSet? {
-        guard w.isFinite else { return nil }
-        let floor = w
-        var best: MaxSet?
-        for s in maxSets(workouts, exID: exID) {
-            if s.w < floor { continue }
-            if best == nil || s.r > best!.r || (s.r == best!.r && s.w > best!.w) { best = s }
-        }
-        return best
-    }
-
-    /// Most reps in a Max set per workout, for the Stats chart.
-    public static func maxRepsSeries(_ workouts: [JSONValue], exID: String) -> [(t: Double, y: Double, d: String, w: Double)] {
-        var byWorkout: [String: (t: Double, y: Double, d: String, w: Double)] = [:]
-        var order: [String] = []
-        for s in maxSets(workouts, exID: exID) {
-            let key = "\(s.t)|\(s.d)"
-            if let cur = byWorkout[key] {
-                if s.r > cur.y { byWorkout[key] = (s.t, s.r, s.d, s.w) }
-            } else {
-                byWorkout[key] = (s.t, s.r, s.d, s.w); order.append(key)
-            }
-        }
-        return order.compactMap { byWorkout[$0] }
-    }
 }
 
 // MARK: - Bar equipment and plate split (bar.js, bar-nobar.test.js, bar-defaults.test.js)
@@ -245,15 +180,6 @@ public enum BarEquipment {
         let unit = state?.object?["unit"]?.string == "lb" ? "lb" : "kg"
         return ownDefault(state, eq: eq) ?? defaultWeight(eq, unit: unit)
     }
-    /// A stored 0 is "no bar", not "unset" (issue #138); the key being absent means default.
-    public static func isNoBar(_ state: JSONValue?, exID: String) -> Bool {
-        state?.object?["barWeights"]?.object?[exID] == .number(0)
-    }
-    /// True when the user set their own bar weight for this exercise, including "no bar".
-    public static func hasOverride(_ state: JSONValue?, exID: String) -> Bool {
-        let own = state?.object?["barWeights"]?.object?[exID]
-        return own == .number(0) || (own?.number ?? 0) > 0
-    }
     /// Effective bar weight, in the profile unit. Precedence: exercise override (0 stays 0),
     /// then your bar for the type, then the built-in. nil off the bar equipment list.
     public static func weightFor(_ state: JSONValue?, exID: String, eq: String?) -> Double? {
@@ -269,190 +195,11 @@ public enum BarEquipment {
         weightFor(state, exID: exID, eq: eq) ?? 0
     }
 
-    /// S.barDefaults with the profile unit's eq set to w; the built-in and non-positive clear.
-    public static func withDefault(_ state: JSONValue?, eq: String, weight w: Double) -> [String: JSONValue] {
-        let s = state?.object ?? [:]
-        let unit = s["unit"]?.string == "lb" ? "lb" : "kg"
-        var all: [String: JSONValue] = [:]
-        if case .object(let o)? = s["barDefaults"] { all = o }
-        var mine = all[unit]?.object ?? [:]
-        let n = J.round2(w.isFinite ? w : 0)
-        if n > 0, n != defaultWeight(eq, unit: unit) { mine[eq] = .number(n) }
-        else { mine.removeValue(forKey: eq) }
-        if mine.isEmpty { all.removeValue(forKey: unit) } else { all[unit] = .object(mine) }
-        return all
-    }
-    /// S.barDefaults with the profile unit back on the built-in bars: the five BAR_TYPES are
-    /// cleared for this unit, any other key and the other unit's map are kept (bar.js
-    /// withStandardBars reduces withBarDefault(eq, 0) over the standard types only).
-    public static func withStandardBars(_ state: JSONValue?) -> [String: JSONValue] {
-        let unit = state?.object?["unit"]?.string == "lb" ? "lb" : "kg"
-        var all = state?.object?["barDefaults"]?.object ?? [:]
-        guard var mine = all[unit]?.object else { return all }
-        for eq in types { mine.removeValue(forKey: eq) }
-        if mine.isEmpty { all.removeValue(forKey: unit) } else { all[unit] = .object(mine) }
-        return all
-    }
-
-    /// Plates per side: (total - bar) / 2, 2 decimals. nil when nothing sensible to show.
-    /// A bar of 0 ("no bar") splits the whole total; a null bar means no bar exercise at all.
-    public static func plateSplit(total: Double?, bar: Double?) -> Double? {
-        guard let total, total > 0, let bar, bar >= 0, total > bar else { return nil }
-        return J.round2((total - bar) / 2)
-    }
-}
-
-// MARK: - Plate inventory and loading (plates.js, plateStack / rowLoad / inventoryFor)
-
-public enum Plates {
-    public static let sizes: [String: [Double]] = [
-        "kg": [25, 20, 15, 10, 5, 2.5, 2, 1.5, 1.25, 1, 0.5],
-        "lb": [45, 35, 25, 15, 10, 5, 2.5, 1.25, 1, 0.5],
-    ]
-    /// Sizes a profile without its own inventory is assumed NOT to have (the standard set).
-    public static let uncommon: [String: Set<Double>] = [
-        "kg": [2, 1.5, 1, 0.5], "lb": [15, 1.25, 1, 0.5],
-    ]
-    public static let defaultPairs = 6
-    /// Stored size keys (positive numeric keys) with their raw counts. Matches plates.js
-    /// sizesOf: it keeps EVERY positive key even when the count is 0, so "owning none of
-    /// anything" stays distinct from "no inventory" (which falls back to the standard set).
-    /// Junk values floor to 0 here; `inventory` is what drops non-positive counts.
-    public static func sizesOf(_ entry: JSONValue?) throws -> [(w: Double, n: Int)] {
-        guard let obj = entry?.object else { return [] }
-        var out: [(w: Double, n: Int)] = []
-        for (k, v) in obj {
-            guard let kw = Double(k), kw.isFinite, kw > 0 else { continue }
-            out.append((kw, Int(floor(J.finite(v) ?? 0))))
-        }
-        return out
-    }
-    /// Refuse a plate container that is neither an object nor null (e.g. an array or string).
-    /// This is the exact rejection of an unsupported structure: it never guesses a plate set.
-    public static func reject(_ entry: JSONValue?) throws {
-        guard let entry else { return }
-        if entry == .null { return }
-        guard entry.object != nil else { throw WarmupPyramidError.unsupportedStructure("plates") }
-    }
-    /// Whether the profile counts its own plates for its unit (any positive size key present).
-    public static func owns(_ state: JSONValue?) throws -> Bool {
-        let unit = state?.object?["unit"]?.string == "lb" ? "lb" : "kg"
-        return try !sizesOf(state?.object?["plates"]?.object?[unit]).isEmpty
-    }
-    /// The plates this profile can load, heaviest first. Absent/empty key list -> standard set;
-    /// a present list with all zero counts loads nothing (a deliberate "no plates" state).
-    public static func inventory(_ state: JSONValue?) throws -> [(w: Double, n: Int)] {
-        let unit = state?.object?["unit"]?.string == "lb" ? "lb" : "kg"
-        let own = try sizesOf(state?.object?["plates"]?.object?[unit])
-        let raw = own.isEmpty
-            ? (sizes[unit] ?? []).filter { !uncommon[unit]!.contains($0) }.map { (w: $0, n: defaultPairs) }
-            : own.filter { $0.n > 0 && $0.w > 0 }
-        return raw.sorted { $0.w > $1.w }
-    }
-    public static func pairs(_ state: JSONValue?, _ w: Double) throws -> Int {
-        try inventory(state).first { $0.w == w }?.n ?? 0
-    }
-
-    /// Plate stack for a per-side (or single-stack) load, in quarter-units so 1.25/2.5 stay exact.
-    /// Heaviest-first greedy; returns the plates used and what is still missing.
-    public static func stack(_ weight: Double, inv: [(w: Double, n: Int)]) -> (plates: [Double], missing: Double) {
-        let requested = Swift.max(0, weight)
-        let target = Int(floor(requested * 4))
-        if target == 0 { return ([], requested) }
-        let items = inv.filter { $0.w > 0 && $0.n > 0 }.sorted { $0.w > $1.w }
-        var greedy: [Double] = []
-        var left = target
-        for p in items {
-            let unit = Int(J.round(p.w * 4))
-            var k = Swift.min(p.n, unit > 0 ? left / unit : 0)
-            while k > 0 { greedy.append(p.w); left -= unit; k -= 1 }
-        }
-        let all = items.reduce(0) { $0 + Int(J.round($1.w * 4)) * $1.n }
-        if left == 0 || target >= all {
-            return (greedy, requested - Double(target - left) / 4)
-        }
-        // Exact fit with the fewest plates, biased to heavier plates on ties.
-        let n = items.count, INF = 1_000_000_000
-        var f = Array(repeating: Array(repeating: INF, count: target + 1), count: n + 1)
-        f[n][0] = 0
-        if n > 0 {
-            for i in stride(from: n - 1, through: 0, by: -1) {
-                let unit = Int(J.round(items[i].w * 4)), cap = items[i].n
-                for s in 0...target {
-                    var best = f[i + 1][s]
-                    var k = 1
-                    while k <= cap, k * unit <= s {
-                        let v = f[i + 1][s - k * unit]
-                        if v + k < best { best = v + k }
-                        k += 1
-                    }
-                    f[i][s] = best
-                }
-            }
-        }
-        var sum = target
-        while sum > 0, f[0][sum] >= INF { sum -= 1 }
-        var plates: [Double] = []
-        var s = sum
-        for i in 0..<n {
-            let unit = Int(J.round(items[i].w * 4)), cap = items[i].n
-            var k = Swift.min(cap, unit > 0 ? s / unit : 0)
-            while k >= 0 {
-                if s - k * unit >= 0, f[i + 1][s - k * unit] + k == f[i][s] {
-                    for _ in 0..<k { plates.append(items[i].w) }
-                    s -= k * unit
-                    break
-                }
-                k -= 1
-            }
-        }
-        return (plates, requested - Double(sum) / 4)
-    }
-    /// The load line for one set row. base is the bar/sled weight already there.
-    public static func rowLoad(kind: String, weight: Double, base: Double, inv: [(w: Double, n: Int)]) -> (perSide: Double, plates: [Double], missing: Double, barOnly: Bool)? {
-        guard kind == "pairs" || kind == "single" else { return nil }
-        guard weight > 0 else { return nil }
-        let b = Swift.max(0, base)
-        if weight <= b { return (0, [], 0, true) }
-        let perSide = J.round2((weight - b) / (kind == "pairs" ? 2 : 1))
-        let stock = kind == "single" ? inv.map { (w: $0.w, n: $0.n * 2) } : inv
-        let result = stack(perSide, inv: stock)
-        return (perSide, result.plates, result.missing, false)
-    }
-    /// S.plates with n pairs of size w for the profile unit, stamped.
-    public static func withPairs(_ state: JSONValue?, w: Double, n: Double, now: Double) throws -> [String: JSONValue] {
-        let unit = state?.object?["unit"]?.string == "lb" ? "lb" : "kg"
-        var out = state?.object?["plates"]?.object ?? [:]
-        var list: [String: JSONValue] = [:]
-        let base: [(w: Double, n: Int)] = try owns(state)
-            ? sizesOf(state?.object?["plates"]?.object?[unit])
-            : inventory(state)
-        for item in base { list[String(format: "%g", item.w)] = .number(Double(item.n)) }
-        list[String(format: "%g", w)] = .number(Swift.max(0, J.round(n.isFinite ? n : 0)))
-        list["_ts"] = .number(now)
-        out[unit] = .object(list)
-        return out
-    }
-    /// S.plates with the profile unit back on the standard set (a stamped list with no sizes).
-    public static func withStandard(_ state: JSONValue?, now: Double) -> [String: JSONValue] {
-        let unit = state?.object?["unit"]?.string == "lb" ? "lb" : "kg"
-        var out = state?.object?["plates"]?.object ?? [:]
-        out[unit] = .object(["_ts": .number(now)])
-        return out
-    }
 }
 
 // MARK: - Dumbbell inventory (dumbbells.js, dumbbell-inventory.test.js)
 
 public enum Dumbbells {
-    /// Quick lists: 2-50 kg in 2s (25), 5-100 lb in 5s (20).
-    public static func presetWeights(_ unit: String) -> [Double] {
-        let p = unit == "lb" ? (from: 5.0, to: 100.0, step: 5.0) : (from: 2.0, to: 50.0, step: 2.0)
-        var out: [Double] = []
-        var w = p.from
-        while w <= p.to + 1e-9 { out.append(J.round3(w)); w += p.step }
-        return out
-    }
     /// Sorted, de-duplicated, positive finite weights out of anything list-shaped.
     public static func cleanWeights(_ list: JSONValue?) -> [Double] {
         guard let arr = list?.array else { return [] }
@@ -479,16 +226,6 @@ public enum Dumbbells {
         out[unit] = .object(["weights": .array(cleanWeights(.array(weights)).map { .number($0) }), "_ts": .number(now)])
         return out
     }
-    /// The loads this exercise can be done at with the bells you own; nil when the inventory
-    /// does not apply. A "total" load on two bells moves in pairs (2 x each weight).
-    public static func ownedWeights(_ state: JSONValue?, eq: String?, load: String = "as", bells: Int = 2, bodyweight: Bool = false) -> [Double]? {
-        if bodyweight { return nil }
-        guard eq == "dumbbell" else { return nil }
-        let ws = of(state)
-        guard !ws.isEmpty else { return nil }
-        if load == "total", bells == 2 { return ws.map { J.round3($0 * 2) } }
-        return ws
-    }
     private static let eps = 1e-6
     /// The n-th owned weight above w (nearest for an off-list weight); nil past the heaviest.
     public static func up(_ ws: [Double], _ w: Double, n: Int = 1) -> Double? {
@@ -508,17 +245,6 @@ public enum Dumbbells {
     public static func step(_ ws: [Double], _ v: Double, dir: Int) -> Double {
         (dir > 0 ? up(ws, v) : down(ws, v)) ?? (v.isFinite ? v : 0)
     }
-    /// Deload: the owned weight nearest w*factor that is lighter than w, heavier on a tie.
-    public static func deload(_ ws: [Double], _ w: Double, factor: Double) -> Double {
-        let below = ws.filter { $0 < w - eps }
-        guard let first = below.first else { return w }
-        let ideal = w * factor
-        return below.reduce(first) { best, x in
-            let dx = abs(x - ideal), db = abs(best - ideal)
-            if dx < db - eps || (dx <= db + eps && x > best) { return x }
-            return best
-        }
-    }
     /// The owned weights either side of ideal, never above max (or at it, when strict).
     public static func around(_ ideal: Double, _ ws: [Double], max: Double, strict: Bool) -> [Double] {
         guard ideal > 0, max > 0 else { return [] }
@@ -528,21 +254,6 @@ public enum Dumbbells {
         var out: [Double] = []
         for v in [low, high].compactMap({ $0 }) where !out.contains(v) { out.append(v) }
         return out.sorted()
-    }
-    /// Next drop weight: pct% lighter than prev, on the owned-bell grid, a loadable step, or .5.
-    public static func nextDrop(_ prev: Double, pct: Double = 20, grid: JSONValue?) -> Double {
-        let p = min(90, Swift.max(1, pct.isFinite && pct != 0 ? pct : 20))
-        let base = Swift.max(0, prev.isFinite ? prev : 0)
-        let raw = base * (1 - p / 100)
-        if let arr = grid?.array {
-            return J.round3(floor(arr.compactMap { $0.number }, raw))
-        }
-        if let step = grid?.number, step > 0 {
-            var w = J.round(raw / step) * step
-            if base > 0, w >= base { w = base - step }
-            return J.round3(Swift.max(0, w))
-        }
-        return J.round(raw * 2) / 2
     }
 }
 
@@ -596,13 +307,9 @@ public enum Volume {
         let v = J.finite(w?.object?["vol"])
         return v.map { Swift.max(0, $0) } ?? 0
     }
-    /// Everything ever lifted, each session counted the way it shows.
-    public static func lifetime(_ state: JSONValue?) -> Double {
-        (state?.object?["workouts"]?.array ?? []).reduce(0) { $0 + session($1, state: state) }
-    }
 }
 
-// MARK: - Warm-up generation (history.js insertWarmupRow / rerampWarmups / buildSets)
+// MARK: - Warm-up generation (history.js insertWarmupRow / buildSets)
 
 public enum Warmup {
     public static let maxPlanned = 5
@@ -614,9 +321,6 @@ public enum Warmup {
             return ["warmup", "warm-up", "warm_up"].contains(token)
         }
         return o["warmup"]?.bool == true
-    }
-    public static func isSide(_ row: JSONValue?) -> Bool {
-        row?.object?["sides"]?.object?["L"]?.object != nil && row?.object?["sides"]?.object?["R"]?.object != nil
     }
     /// modeOf: explicit mode, else min/speed -> cardio, else reps. Timed holds stay scalar.
     public static func mode(_ cfg: JSONValue?) -> String {
@@ -733,37 +437,6 @@ public enum Warmup {
         var next = rows
         next.insert(warmRow, at: at)
         return next
-    }
-
-    /// Recompute the warm-up block toward the weight the work rows ACTUALLY carry (a deload or
-    /// bump rewrote them). Done warm-ups keep their weight; nothing to ramp toward -> untouched.
-    public static func reramp(_ rows: [JSONValue], step: JSONValue? = .number(2.5), floor: Double = 0, assisted: Bool = false) -> [JSONValue] {
-        guard let firstWork = rows.firstIndex(where: { !isWarmup($0) }), firstWork > 0 else { return rows }
-        let target = J.number(rows[firstWork].object?["w"])
-        guard target > 0 else { return rows }
-        var out = rows
-        var from = 0.0
-        for i in 0..<firstWork {
-            let row = out[i].object ?? [:]
-            if row["done"]?.bool == true { from = J.number(row["w"]); continue }
-            let w = assisted
-                ? assistedRung(from: from, to: target, step: step)
-                : (target > from
-                   ? min(target, Swift.max(0, floor, rungDown(from + (target - from) / 2, step: step)))
-                   : target)
-            if isSide(out[i]) {
-                var sides = row["sides"]?.object ?? [:]
-                for key in ["L", "R"] {
-                    if var s = sides[key]?.object { s["w"] = .number(w); sides[key] = .object(s) }
-                }
-                var patched = row; patched["sides"] = .object(sides)
-                out[i] = .object(syncSide(patched))
-            } else {
-                var patched = row; patched["w"] = .number(w); out[i] = .object(patched)
-            }
-            from = w
-        }
-        return out
     }
 
     /// buildSets: work rows preceded by cfg.warmupSets (0...maxPlanned) ramped warm-ups.

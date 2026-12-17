@@ -51,5 +51,4 @@ struct LocalMediaTests {
         #expect(throws:GymError.self){try LocalMediaLibrary(directory:root)}
         #expect((try FileManager.default.attributesOfItem(atPath:index.path)[.size] as? NSNumber)?.intValue==6*1024*1024)
     }
-
 }

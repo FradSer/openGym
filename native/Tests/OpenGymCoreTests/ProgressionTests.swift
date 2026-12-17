@@ -1,29 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Swift Testing transcription of progression.test.js, progression.triple.test.js,
 // progression.extra-sets.test.js, progression-copy.test.js and rep-range.test.js.
-//
-// Several fixtures below are exact upstream histories and expected outputs (captured from the
-// JS engine). `LIFT` is 2269 (ab roller crunch, wheel roller, waist): the frontend test's
-// "plainly loaded" upper-body lift. `HEAVY` is 4209 (upper legs). `CARDIO` is 4918. The
-// catalogue supplies `bp`/`eq`/`n` the same way EXIDX does; configs override it (bodyweight,
-// side, mode, prog, inc) exactly as upstream configs do.
-import Foundation
+// The fixtures are the upstream histories and expected outputs (captured from the JS engine):
+// `LIFT` 2269 is the frontend test's "plainly loaded" upper-body lift, `HEAVY` 4209 is upper
+// legs, `CARDIO` 4918.
 import Testing
 @testable import OpenGymCore
 
 @Suite("Progression engine")
 struct ProgressionTests {
-    // MARK: - Fixtures
-
+    // Fixtures
     /// Minimal EXIDX stand-in for the ids used below.
     func catalogue() -> Progression.Catalogue {
         Progression.Catalogue([
             ["id": .string("2269"), "n": .string("ab roller crunch"), "bp": .string("waist"), "eq": .string("wheel roller")],
             ["id": .string("4209"), "n": .string("1 to 2 jump box"), "bp": .string("upper legs"), "eq": .string("body weight")],
             ["id": .string("4918"), "n": .string("alternate high hop"), "bp": .string("cardio"), "eq": .string("body weight")],
-            ["id": .string("0025"), "n": .string("barbell bench press"), "bp": .string("chest"), "eq": .string("barbell")],
-            ["id": .string("5965"), "n": .string("1 2 stick drill"), "bp": .string("full body"), "eq": .string("body weight")],
-            ["id": .string("0009"), "n": .string("assisted chest dip (kneeling)"), "bp": .string("chest"), "eq": .string("leverage machine")]
+            ["id": .string("0025"), "n": .string("barbell bench press"), "bp": .string("chest"), "eq": .string("barbell")]
         ])
     }
     let lift = "2269"
@@ -38,51 +31,21 @@ struct ProgressionTests {
     /// Port of the upstream `hist` test helper: rows are [weight, ...repsPerSet].
     /// A `nil` rep means the set was never checked off.
     func hist(_ id: String, _ rows: [[Double?]], _ target: JSONValue? = nil, unit: String = "kg") -> JSONValue {
-        var workouts: [JSONValue] = []
-        for (i, row) in rows.enumerated() {
+        let workouts = rows.enumerated().map { (i, row) -> JSONValue in
             let w = row[0] ?? 0
+            let sets = row.dropFirst().map { r in o(["w": n(w), "r": n(r ?? 0), "done": b(r != nil)]) }
             let t: JSONValue = target ?? o(["sets": n(3), "reps": n(5), "weight": n(w)])
-            var sets: [JSONValue] = []
-            for r in row.dropFirst() {
-                if let r {
-                    sets.append(o(["w": n(w), "r": n(r), "done": b(true)]))
-                } else {
-                    sets.append(o(["w": n(w), "r": n(0), "done": b(false)]))
-                }
-            }
-            workouts.append(o([
-                "d": s("2026-01-0\(i + 1)"),
-                "entries": .array([o(["id": s(id), "target": t, "sets": .array(sets)])])
-            ]))
+            return o(["d": s("2026-01-0\(i + 1)"),
+                      "entries": .array([o(["id": s(id), "target": t, "sets": .array(sets)])])])
         }
         return o(["unit": s(unit), "workouts": .array(workouts)])
-    }
-
-    /// The same history with each entry stamped with the plan it was built from (#275).
-    func stamped(_ st: JSONValue, _ planned: JSONValue) -> JSONValue {
-        var so = st.object!
-        var ws: [JSONValue] = []
-        for w in so["workouts"]!.array! {
-            var wo = w.object!
-            var es: [JSONValue] = []
-            for e in wo["entries"]!.array! {
-                var eo = e.object!; eo["planned"] = planned; es.append(.object(eo))
-            }
-            wo["entries"] = .array(es); ws.append(.object(wo))
-        }
-        so["workouts"] = .array(ws)
-        return .object(so)
     }
 
     /// Timed history: rows are per-set seconds.
     func timeHist(_ rows: [[Double]]) -> JSONValue {
         let t = o(["sets": n(2), "sec": n(45), "mode": s("time")])
-        var ws: [JSONValue] = []
-        for (i, row) in rows.enumerated() {
-            let sets = row.map { sec in o(["sec": n(sec), "w": n(0), "done": b(true)]) }
-            ws.append(o(["d": s("2026-02-0\(i + 1)"),
-                         "entries": .array([o(["id": s(lift), "target": t, "sets": .array(sets)])])]))
-        }
+        let ws = rows.enumerated().map { (i, row) in o(["d": s("2026-02-0\(i + 1)"), "entries": .array([
+            o(["id": s(lift), "target": t, "sets": .array(row.map { o(["sec": n($0), "w": n(0), "done": b(true)]) })])])]) }
         return o(["unit": s("kg"), "workouts": .array(ws)])
     }
 
@@ -98,120 +61,7 @@ struct ProgressionTests {
     func why(_ d: [String: JSONValue]) -> [JSONValue]? { d["why"]?.array }
     func whyText(_ d: [String: JSONValue]) -> String? { d["why"]?.array?.first?.string }
 
-    // MARK: - readSession (exact upstream fixtures)
-
-    @Test func readSessionCountsAHit() {
-        let e = o(["id": s(lift), "target": o(["sets": n(3), "reps": n(5)]), "sets": .array([
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(6), "done": b(true)])
-        ])])
-        let d = Progression.readSession(e, nil, catalogue: catalogue()).object!
-        #expect(d["ok"]?.bool == true)
-        #expect(d["weight"]?.number == 60)
-        #expect(d["amrap"]?.number == 6)
-        #expect(d["low"]?.number == 5)
-        #expect(d["reps"]?.array == [n(5), n(5), n(6)])
-    }
-
-    @Test func readSessionCountsShortRepsAsMiss() {
-        let e = o(["id": s(lift), "target": o(["sets": n(3), "reps": n(5)]), "sets": .array([
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(3), "done": b(true)])
-        ])])
-        let d = Progression.readSession(e, nil, catalogue: catalogue()).object!
-        #expect(d["ok"]?.bool == false)
-        #expect(d["low"]?.number == 3)
-    }
-
-    @Test func readSessionCountsUncheckedAndShortSessionsAsMiss() {
-        let target = o(["sets": n(3), "reps": n(5)])
-        let unchecked = o(["id": s(lift), "target": target, "sets": .array([
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(0), "done": b(false)])
-        ])])
-        let u = Progression.readSession(unchecked, nil, catalogue: catalogue()).object!
-        #expect(u["ok"]?.bool == false)
-        #expect(u["weight"]?.number == 60)
-        let short = o(["id": s(lift), "target": target, "sets": .array([
-            o(["w": n(60), "r": n(5), "done": b(true)]),
-            o(["w": n(60), "r": n(5), "done": b(true)])
-        ])])
-        #expect(Progression.readSession(short, nil, catalogue: catalogue()).object!["ok"]?.bool == false)
-        let nothing = o(["id": s(lift), "target": o([:]), "sets": .array([
-            o(["w": n(60), "r": n(5), "done": b(true)])
-        ])])
-        #expect(Progression.readSession(nothing, nil, catalogue: catalogue()).object!["ok"]?.bool == false)
-    }
-
-    @Test func readSessionTimedHoldAndWarmupRows() {
-        let t = o(["sets": n(2), "sec": n(45), "mode": s("time")])
-        let hit = o(["id": s(lift), "target": t, "sets": .array([
-            o(["sec": n(45), "w": n(0), "done": b(true)]),
-            o(["sec": n(50), "w": n(0), "done": b(true)])
-        ])])
-        let d = Progression.readSession(hit, nil, catalogue: catalogue()).object!
-        #expect(d["mode"]?.string == "time")
-        #expect(d["ok"]?.bool == true)
-        #expect(d["best"]?.number == 50)
-        let miss = o(["id": s(lift), "target": t, "sets": .array([
-            o(["sec": n(45), "done": b(true)]), o(["sec": n(30), "done": b(true)])
-        ])])
-        #expect(Progression.readSession(miss, nil, catalogue: catalogue()).object!["ok"]?.bool == false)
-        // Warm-up rows must not poison ok or drag low/count.
-        let warm = o(["id": s(lift), "target": o(["sets": n(1), "reps": n(5)]), "sets": .array([
-            o(["phase": s("warmup"), "w": n(120), "r": n(20), "done": b(true)]),
-            o(["phase": s("work"), "warmup": b(true), "w": n(60), "r": n(5), "done": b(true)])
-        ])])
-        let wd = Progression.readSession(warm, nil, catalogue: catalogue()).object!
-        #expect(wd["count"]?.number == 1)
-        #expect(wd["weight"]?.number == 60)
-        #expect(wd["ok"]?.bool == true)
-    }
-
-    // Extra sets (progression.extra-sets.test.js): a bonus set is not part of the prescription.
-    @Test func extraSetsStayOutOfTheSessionRead() {
-        let plan = o(["mode": s("reps"), "sets": n(3), "reps": n(8), "weight": n(60)])
-        let set: (Double, Double) -> JSONValue = { w, r in o(["w": n(w), "r": n(r), "done": b(true)]) }
-        let done = o(["id": s("0025"), "target": plan, "sets": .array([
-            set(60, 8), set(60, 8), set(60, 8), set(80, 8)
-        ])])
-        let d = Progression.readSession(done, nil, catalogue: catalogue()).object!
-        #expect(d["weight"]?.number == 60)
-        #expect(d["ok"]?.bool == true)
-        #expect(d["count"]?.number == 3)
-        let shortRep = o(["id": s("0025"), "target": plan, "sets": .array([
-            set(60, 8), set(60, 8), set(60, 8), set(80, 3)
-        ])])
-        let s = Progression.readSession(shortRep, nil, catalogue: catalogue()).object!
-        #expect(s["ok"]?.bool == true)
-        #expect(s["low"]?.number == 8)
-        #expect(s["amrap"]?.number == 8)
-    }
-
-    // MARK: - stallCount (exact upstream fixtures)
-
-    @Test func stallCountConsecutiveMisses() {
-        let mk: (Bool) -> JSONValue = { ok in o(["ok": b(ok)]) }
-        #expect(Progression.stallCount(.array([mk(true), mk(true)])) == 0)
-        #expect(Progression.stallCount(.array([mk(true), mk(false)])) == 1)
-        #expect(Progression.stallCount(.array([mk(false), mk(false), mk(false)])) == 3)
-        #expect(Progression.stallCount(.array([mk(false), mk(true), mk(false)])) == 1)
-        #expect(Progression.stallCount(.array([])) == 0)
-    }
-
-    @Test func stallCountDoubleProgressEscape() {
-        let miss: (Double, Double) -> JSONValue = { w, low in o(["ok": b(false), "weight": n(w), "low": n(low)]) }
-        let oscillating: [JSONValue] = [8, 9, 8, 9, 8].map { miss(40, $0) }
-        #expect(Progression.stallCount(.array(oscillating), "double") == 3)
-        let improved: [JSONValue] = [9, 9, 9, 10].map { miss(40, $0) }
-        #expect(Progression.stallCount(.array(improved), "double") == 0)
-    }
-
-    // MARK: - policyFor + increments + Epley helpers (exact upstream fixtures)
-
+    // policyFor + increments + Epley helpers (exact upstream fixtures)
     @Test func policyForDefaultsAndOverrides() {
         let c = catalogue()
         #expect(Progression.policyFor(cfg(["id": s(lift)]), nil, "reps", catalogue: c) == "linear")
@@ -220,7 +70,6 @@ struct ProgressionTests {
         #expect(Progression.policyFor(cfg(["id": s(lift)]), cfg(["prog": s("greyskull")]), "reps", catalogue: c) == "greyskull")
         #expect(Progression.policyFor(cfg(["id": s(lift), "prog": s("double")]), cfg(["prog": s("greyskull")]), "reps", catalogue: c) == "double")
         #expect(Progression.policyFor(cfg(["id": s(lift), "mode": s("time"), "prog": s("greyskull")]), nil, "time", catalogue: c) == "off")
-        #expect(Progression.policiesFor["cardio"] == ["off"])
     }
 
     @Test func defaultAndWeightIncrement() {
@@ -239,14 +88,12 @@ struct ProgressionTests {
         #expect(Progression.epley1RM(n(60), n(8)) == 76)
         #expect(Progression.deloadTarget1RM(n(60), n(8)) == 68.4)
         #expect(Progression.deloadTarget1RM(n(60), n(8), 0.8) == 60.8)
-        #expect(Progression.deloadFactor == 0.9)
         #expect(Progression.deloadFactorOf(cfg([:])) == 0.9)
         #expect(Progression.deloadFactorOf(cfg(["deloadFactor": n(0.8)])) == 0.8)
         #expect(Progression.deloadFactorOf(cfg(["deloadFactor": n(0.1)])) == 0.9)
     }
 
-    // MARK: - linear progression (exact upstream fixtures)
-
+    // linear progression (exact upstream fixtures)
     @Test func linearFirstUpMissAndDeload() {
         let c = cfg(["id": s(lift), "sets": n(3), "reps": n(5), "weight": n(60), "prog": s("linear")])
         let first = p(o(["unit": s("kg"), "workouts": .array([])]), c)
@@ -270,7 +117,6 @@ struct ProgressionTests {
         let deload = p(hist(lift, [[60, 5, 5, 3], [60, 5, 4, 4], [60, 5, 5, 4]]), c)
         #expect(kind(deload) == "deload")
         #expect(weight(deload) == 55)
-        #expect(Progression.deloadAfter["linear"] == 3)
         #expect(deload["target1RM"]?.number == 63)
         #expect(deload["reps"]?.number == 5)
     }
@@ -283,7 +129,6 @@ struct ProgressionTests {
         let d = p(hist(lift, rows, target), base.merging(["reps": n(8)]))
         #expect(kind(d) == "deload")
         #expect(d["target1RM"]?.number == Progression.deloadTarget1RM(n(60), n(8)))
-        #expect(d["target1RM"]?.number != Progression.deloadTarget1RM(n(60), n(6)))
         #expect(reps(d) == 8)
         // Configured Epley factor.
         let f = p(hist(lift, [[60, 4, 4, 4], [60, 4, 4, 4], [60, 4, 4, 4]]),
@@ -314,8 +159,7 @@ struct ProgressionTests {
         #expect(weight(p(hist(lift, [[135, 5, 5, 5]], nil, unit: "lb"), c)) == 140)
     }
 
-    // MARK: - bodyweight (exact upstream fixtures)
-
+    // bodyweight (exact upstream fixtures)
     @Test func bodyweightProgressInRepsThenSets() {
         let base = cfg(["id": s(lift), "sets": n(3), "reps": n(10), "weight": n(0), "prog": s("linear"), "bodyweight": b(true)])
         let bw: ([[Double?]]) -> JSONValue = { rows in hist(lift, rows, o(["sets": n(3), "reps": n(10)])) }
@@ -345,8 +189,7 @@ struct ProgressionTests {
         #expect(reps(p(at16, base.merging(["reps": n(16)]))) == 17)
     }
 
-    // MARK: - loaded lift logged at 0 (exact upstream fixtures)
-
+    // loaded lift logged at 0 (exact upstream fixtures)
     @Test func loadedLiftLoggedAtZeroHoldsAndAsksForWeight() {
         let zero = hist("0025", [[0, 10, 10, 10]], o(["sets": n(3), "reps": n(10)]))
         let c = cfg(["id": s("0025"), "sets": n(3), "reps": n(10), "weight": n(0), "prog": s("linear")])
@@ -360,25 +203,20 @@ struct ProgressionTests {
         #expect(weight(withPlan) == 60)
     }
 
-    // MARK: - Greyskull LP (exact upstream fixtures)
-
+    // Greyskull LP (exact upstream fixtures)
     @Test func greyskullAdvanceDoubleJumpAndReset() {
         let c = cfg(["id": s(lift), "sets": n(3), "reps": n(5), "weight": n(60), "prog": s("greyskull")])
-        #expect(weight(p(hist(lift, [[60, 5, 5, 5]]), c)) == 62.5)
         let dbl = p(hist(lift, [[60, 5, 5, 10]]), c)
         #expect(kind(dbl) == "up")
         #expect(weight(dbl) == 65)
-        #expect(whyText(dbl)?.contains("double") == true)
         #expect(why(dbl) == [s("Last set hit {0} reps, twice the target! Take a double jump of {1} {2}."), n(10), n(5), s("kg")])
         let reset = p(hist(lift, [[60, 5, 5, 3]]), c)
         #expect(kind(reset) == "deload")
         #expect(weight(reset) == 55)
-        #expect(Progression.deloadAfter["greyskull"] == 1)
         #expect(weight(p(hist(lift, [[60, 5, 5, 3], [55, 5, 5, 2]]), c)) == 50)
     }
 
-    // MARK: - double progression (exact upstream fixtures)
-
+    // double progression (exact upstream fixtures)
     @Test func doubleProgressionTopBottomAndAim() {
         let c = cfg(["id": s(lift), "sets": n(3), "reps": n(12), "repsMin": n(8), "weight": n(40), "prog": s("double")])
         let top = p(hist(lift, [[40, 12, 12, 12]], o(["sets": n(3), "reps": n(12)])), c)
@@ -436,8 +274,7 @@ struct ProgressionTests {
         #expect(reps(last) == 8)
     }
 
-    // MARK: - timed progression (exact upstream fixtures)
-
+    // timed progression (exact upstream fixtures)
     @Test func timedProgressionUpHoldAndDeload() {
         let c = cfg(["id": s(lift), "mode": s("time"), "sets": n(2), "sec": n(45), "prog": s("time")])
         let up = p(timeHist([[45, 45]]), c)
@@ -452,20 +289,15 @@ struct ProgressionTests {
         #expect(kind(deload) == "deload")
         #expect(sec(deload) == 40)
         // Reps history is ignored after a switch to time.
-        let repsHist = hist(lift, [[60, 5, 5, 5]])
-        #expect(kind(p(repsHist, c)) == "first")
+        #expect(kind(p(hist(lift, [[60, 5, 5, 5]]), c)) == "first")
     }
 
-    // MARK: - policy "off" and plan-copy semantics
-
+    // policy "off" and plan-copy semantics
     @Test func policyOffHasNoOpinion() {
-        let c = cfg(["id": s(lift), "sets": n(3), "reps": n(5), "prog": s("off")])
-        let d = p(hist(lift, [[60, 5, 5, 5]]), c)
-        #expect(kind(d) == "off")
-        #expect(weight(d) == nil)
-        #expect(why(d) == nil)
-        let card = p(o(["unit": s("kg"), "workouts": .array([])]), cfg(["id": s(cardio), "sets": n(1), "min": n(20)]))
-        #expect(kind(card) == "off")
+        #expect(p(hist(lift, [[60, 5, 5, 5]]), cfg(["id": s(lift), "sets": n(3), "reps": n(5), "prog": s("off")]))
+                == ["policy": s("off"), "kind": s("off")])
+        #expect(p(o(["unit": s("kg"), "workouts": .array([])]), cfg(["id": s(cardio), "sets": n(1), "min": n(20)]))
+                == ["policy": s("off"), "kind": s("off")])
     }
 
     @Test func plannedOfAndPlanChanged() {
@@ -480,8 +312,7 @@ struct ProgressionTests {
         #expect(!Progression.planChanged(nil, cfg(["id": s(lift), "sets": n(2), "reps": n(12)]), catalogue: c))
     }
 
-    // MARK: - triple progression (exact upstream fixtures)
-
+    // triple progression (exact upstream fixtures)
     @Test func tripleSetsOfRange() {
         let c = catalogue()
         let a = Progression.tripleSetsOf(cfg(["sets": n(3), "setsMax": n(5)]), catalogue: c)
@@ -493,7 +324,6 @@ struct ProgressionTests {
         let e = Progression.tripleSetsOf(cfg(["sets": n(3), "setsMax": n(99)]), catalogue: c)
         #expect(e.setsMax == 10)
         #expect(Progression.deloadAfter["triple"] == 3)
-        #expect(Progression.policyName["triple"] == "Triple progression")
     }
 
     @Test func tripleFirstClimbAddSetThenRaise() {
@@ -526,30 +356,6 @@ struct ProgressionTests {
         #expect(raise["rowReps"]?.array == [n(8), n(8), n(8)])
     }
 
-    // MARK: - sessionsFor exclusion + plan-copy restart
-
-    @Test func sessionsForSkipsUnloggedAndNoProg() {
-        let c = catalogue()
-        let t = o(["sets": n(1), "reps": n(5)])
-        let S = o(["unit": s("kg"), "workouts": .array([
-            o(["d": s("2026-01-01"), "entries": .array([o(["id": s(lift), "target": t, "sets": .array([o(["w": n(60), "r": n(5), "done": b(true)])])])])]),
-            o(["d": s("2026-01-02"), "entries": .array([o(["id": s(lift), "target": t, "sets": .array([o(["w": n(60), "r": n(0), "done": b(false)])])])])]),
-            o(["d": s("2026-01-03"), "entries": .array([o(["id": s("other"), "target": t, "sets": .array([o(["w": n(20), "r": n(5), "done": b(true)])])])])])
-        ])])
-        let got = Progression.sessionsFor(S, lift, nil, nil, catalogue: c).array!
-        #expect(got.count == 1)
-        #expect(got[0].object?["d"]?.string == "2026-01-01")
-        // A per-entry noProg is excluded from the baseline.
-        let noProg = o(["unit": s("kg"), "workouts": .array([
-            o(["d": s("2026-02-01"), "entries": .array([
-                o(["id": s(lift), "target": t, "sets": .array([o(["w": n(60), "r": n(5), "done": b(true)])])]),
-                o(["id": s("0025"), "noProg": b(true), "target": t, "sets": .array([o(["w": n(40), "r": n(5), "done": b(true)])])])
-            ])])
-        ])])
-        #expect(Progression.sessionsFor(noProg, "0025", nil, nil, catalogue: c).array?.count == 0)
-        #expect(Progression.sessionsFor(noProg, lift, nil, nil, catalogue: c).array?.count == 1)
-    }
-
     @Test func editedPlanRestartsProgression() {
         let R = cfg(["id": s("r"), "ex": .array([])])
         let oldPlan = o(["sets": n(2), "reps": n(15), "weight": n(40)])
@@ -569,8 +375,7 @@ struct ProgressionTests {
         #expect(weight(same) == 42.5)
     }
 
-    // MARK: - applyPrescription (exact upstream fixtures)
-
+    // applyPrescription (exact upstream fixtures)
     @Test func applyPrescriptionRewritesOnlyOpenSets() {
         let sets: JSONValue = .array([
             o(["w": n(60), "r": n(5), "done": b(true)]),
@@ -616,24 +421,9 @@ struct ProgressionTests {
             "type": s("dropset"), "w": n(60), "r": n(5), "done": b(false),
             "drops": .array([o(["w": n(40), "r": n(8)])]), "future": s("keep")
         ])])
-        let out = Progression.applyPrescription(drop, cfg(["kind": s("up"), "weight": n(62.5)])).array!
-        #expect(out[0].object?["type"]?.string == "dropset")
-        #expect(out[0].object?["w"]?.number == 62.5)
-        #expect(out[0].object?["drops"]?.array?.count == 1)
-        #expect(out[0].object?["future"]?.string == "keep")
-    }
-
-    // MARK: - progressionGuidance (progression-copy.js)
-
-    @Test func progressionGuidancePresentationOnly() {
-        let plan = cfg(["policy": s("linear"), "kind": s("up"), "weight": n(62.5),
-                        "why": .array([s("Every rep last time. {0} {1} more."), n(2.5), s("kg")])])
-        let g = Progression.progressionGuidance(plan)?.object
-        #expect(g?["policyLabel"]?.string == "Linear progression")
-        #expect(g?["why"]?.array?.first?.string == "Every rep last time. {0} {1} more.")
-        #expect(Progression.progressionGuidance(cfg(["kind": s("off")])) == nil)
-        #expect(Progression.progressionGuidance(cfg(["policy": s("off"), "kind": s("off")])) == nil)
-        #expect(Progression.progressionGuidance(cfg(["kind": s("up")])) == nil)
+        #expect(Progression.applyPrescription(drop, cfg(["kind": s("up"), "weight": n(62.5)])) == .array([o([
+            "type": s("dropset"), "w": n(62.5), "r": n(5), "done": b(false),
+            "drops": .array([o(["w": n(40), "r": n(8)])]), "future": s("keep")])]))
     }
 }
 

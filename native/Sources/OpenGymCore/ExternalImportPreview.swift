@@ -34,16 +34,6 @@ public struct ExternalCSVPreview:Equatable,Sendable {
     }
 }
 
-public enum CSVExport {
-    /// Quote a text cell and neutralize spreadsheet formula-leading values.
-    public static func textCell(_ text:String)->String {
-        let check=text.trimmingCharacters(in:.whitespacesAndNewlines)
-        let risky=["=","+","-","@"].contains(where:check.hasPrefix) || text.hasPrefix("\t") || text.hasPrefix("\r")
-        let safe=risky ? "'"+text : text
-        return "\""+safe.replacingOccurrences(of:"\"",with:"\"\"")+"\""
-    }
-}
-
 /// Counts describe replacement, never the upstream CSV merge policy.
 public struct BackupImportSummary: Sendable {
     public let workouts:Int, sets:Int, completedSets:Int, routines:Int, customExercises:Int, bodyweight:Int, measurements:Int

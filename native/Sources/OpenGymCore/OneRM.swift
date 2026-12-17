@@ -82,14 +82,6 @@ public enum OneRM {
         r <= p.threshold ? 1 : max(p.floor, 1 - (r - p.threshold) * p.decay)
     }
 
-    /// Coefficient of variation across the seven formula estimates (scale-invariant).
-    private static func ensembleCV(_ w: Double, _ effectiveReps: Double) -> Double {
-        let vals = formulaNames.map { formula($0, w, effectiveReps) }
-        let mean = vals.reduce(0, +) / Double(vals.count)
-        let variance = vals.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Double(vals.count)
-        return sqrt(variance) / mean
-    }
-
     /// Weighted average of all formula estimates and the RIR %1RM map. Unrounded so internal
     /// consumers keep the precise blend; estimate1RM applies display rounding.
     public static func weightedEstimate(_ weight: Double, _ effectiveReps: Double) -> Double {
@@ -272,23 +264,5 @@ public enum OneRM {
         let prev = best1RM(state, exerciseID: exerciseID, formula: formula, assistedIDs: assistedIDs)
         guard prev == nil || now.est > prev!.y else { return nil }
         return BestSet(est: now.est, w: now.w, r: now.r, prev: prev?.y ?? 0)
-    }
-
-    /// Confidence index (0–1). Accounts for rep-count decay, RIR subjectivity, and (for the
-    /// weighted ensemble) inter-formula disagreement.
-    public static func calculate1RMAccuracy(reps: Double?, rir: Double? = nil, formula: String = "weighted") -> Double {
-        guard let raw = reps, raw.isFinite, raw >= 1 else { return 0 }
-        if raw == 1 && rir == 0 { return 1 }
-        guard raw <= Double(weightedRepCap) else { return 0 }
-        let repFactor = raw == 1 ? 1 : 1 - 0.5 * (raw - 1) / (Double(weightedRepCap) - 1)
-        // JS: Number(rir); rir != null && isFinite && > 0 → 0.92. nil Number() is NaN → 1.
-        let rirVal = rir ?? .nan
-        let rirFactor = rir != nil && rirVal.isFinite && rirVal > 0 ? 0.92 : 1
-        var spreadFactor = 1.0
-        if formula == "weighted" && raw >= 2 {
-            let cv = ensembleCV(100, raw)
-            spreadFactor = max(0.5, 1 - cv / 0.15 * 0.5)
-        }
-        return jsRound(repFactor * rirFactor * spreadFactor * 100) / 100
     }
 }

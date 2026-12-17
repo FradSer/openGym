@@ -38,19 +38,6 @@ public enum Progression {
         "time": ["off", "time"],
         "cardio": ["off"]
     ]
-    public static let policyName: [String: String] = [
-        "off": "No automatic progression", "linear": "Linear progression",
-        "greyskull": "Greyskull LP", "double": "Double progression",
-        "triple": "Triple progression", "time": "Add time"
-    ]
-    public static let policyDesc: [String: String] = [
-        "off": "Targets stay where you set them.",
-        "linear": "Hit every rep in every set and the weight goes up. Repeated misses trigger a deload.",
-        "greyskull": "Two straight sets plus a final set taken to failure. Beat the target on that set and the weight goes up (twice as much if you double the reps). One failure resets 10 %.",
-        "double": "Work up through a rep range at the same weight. Reach the top of the range in every set and the weight goes up, reps back to the bottom.",
-        "triple": "Reps climb to the top of the range, then a set is added, up to your most sets. All of them at the top and the weight goes up, back to your first sets and reps.",
-        "time": "Hold every set for the full duration and the target goes up."
-    ]
     public static let deloadFactor: Double = 0.9
     public static let deloadAfter: [String: Double] = ["linear": 3, "greyskull": 1, "double": 3, "triple": 3, "time": 3]
     public static let deloadFactorMin: Double = 0.5
@@ -165,7 +152,6 @@ public enum Progression {
             if let t = o["target"]?.object, let a = t["assisted"]?.bool { return a }
             return assistedShape(ex(o["id"]?.string) ?? o)
         }
-        func isAssistedID(_ id: String?) -> Bool { assistedShape(ex(id)) }
         func defaultIncrement(_ id: String?, _ unit: String) -> Double {
             let heavy = isHeavy(id)
             if unit == "lb" { return heavy ? 10 : 5 }
@@ -250,9 +236,6 @@ public enum Progression {
         let onGrid = inc > 0 && abs(v - jsRound(v / inc) * inc) <= 0.1
         let next = v + step
         return max(0, onGrid ? snapWeight(next, inc) : round1(next))
-    }
-    public static func stepWeight(_ value: JSONValue?, _ step: Double, _ direction: Double) -> Double {
-        addStep(.number(numOrZero(value)), direction * step, step)
     }
     public static func deloadTo(_ cur: Double, _ step: Double, _ factor: Double = deloadFactor) -> Double {
         var next = snapWeight(cur * factor, step)
@@ -452,13 +435,6 @@ public enum Progression {
         guard let planned, planned != .null else { return false }
         return !samePlan(planned, plannedOf(cfg, catalogue: catalogue))
     }
-    /// Presentation-only view (progression-copy.js).
-    public static func progressionGuidance(_ plan: JSONValue?) -> JSONValue? {
-        guard let p = plan?.object, let whyValue = p["why"], p["kind"]?.string != "off",
-              p["policy"]?.string != "off", let policy = p["policy"]?.string,
-              let label = policyName[policy] else { return nil }
-        return .object(["policyLabel": .string(label), "why": whyValue])
-    }
 
     // MARK: - Row/session semantics (workout-model.js, backoff.js, history.js)
 
@@ -488,12 +464,6 @@ public enum Progression {
         if !ctx.isAssisted(subject) { return max(0, done.max() ?? 0) }
         let loaded = done.filter { $0 > 0 }
         return loaded.isEmpty ? 0 : loaded.min()!
-    }
-
-    /// Reduce one finished workout entry to what a policy needs to judge it.
-    /// An entry without its own `target` is judged against `fallback`, the exercise's current plan.
-    public static func readSession(_ entry: JSONValue?, _ fallback: JSONValue? = nil, catalogue: Catalogue? = nil) -> JSONValue {
-        .object(readSessionDict(entry, fallback, Ctx(catalogue: catalogue)))
     }
 
     static func readSessionDict(_ entry: JSONValue?, _ fallback: JSONValue?, _ ctx: Ctx) -> [String: JSONValue] {
@@ -569,10 +539,6 @@ public enum Progression {
         return wo["routineId"]?.string
     }
     static func lastAcrossRoutines(_ S: JSONValue?) -> Bool { S?.object?["lastFrom"]?.string == "any" }
-
-    public static func sessionsFor(_ S: JSONValue?, _ exId: String, _ fallback: JSONValue? = nil, _ rid: String? = nil, catalogue: Catalogue? = nil) -> JSONValue {
-        .array(sessionsForDicts(S, exId, fallback, rid, Ctx(catalogue: catalogue)).map { .object($0) })
-    }
 
     static func sessionsForDicts(_ S: JSONValue?, _ exId: String, _ fallback: JSONValue?, _ rid: String?, _ ctx: Ctx) -> [[String: JSONValue]] {
         let ctx = ctx
@@ -650,9 +616,6 @@ public enum Progression {
             i -= 1
         }
         return n
-    }
-    public static func stallCount(_ sessions: JSONValue?, _ policy: String? = nil) -> Double {
-        stallCountDicts((sessions?.array ?? []).compactMap { $0.object }, policy)
     }
 
     // MARK: - Triple helpers

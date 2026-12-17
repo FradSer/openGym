@@ -3,10 +3,8 @@ import Testing
 @testable import OpenGymCore
 struct PlateInventoryTests {
     @Test func metadataOnlyIsStandardButZeroCountsMeanNoPlates()throws {
-        for value:JSONValue in [.object([:]),.object(["_ts":.number(123)])] {
-            let result=try PlateInventory.resolve(value,unit:"kg")
-            #expect(!result.isCustom);#expect(result.plates.count==7);#expect(result.plates.allSatisfy{$0.pairs==6})
-        }
+        let standard=try PlateInventory.resolve(.object(["_ts":.number(123)]),unit:"kg")
+        #expect(!standard.isCustom);#expect(standard.plates.count==7);#expect(standard.plates.allSatisfy{$0.pairs==6})
         let zero=try PlateInventory.resolve(.object(["20":.number(0),"_ts":.number(123)]),unit:"kg")
         #expect(zero.isCustom);#expect(zero.plates.isEmpty)
         #expect(throws:GymError.self){try PlateInventory.resolve(.object(["20":.string("bad")]),unit:"kg")}

@@ -114,7 +114,7 @@ The following inventory records every named UI-producing component/flow in `shee
 | `printWholePlan` | `sheets.jsx:2496` | 部分：原生文本预览/ShareLink/系统打印；打印待Apple验收 |
 | `PlanImport` | `sheets.jsx:2515` | 部分：真实plan v1预览选取/追加ID/周替换
 | `DayOverride` | `sheets.jsx:2549` | 部分：日期覆盖
-| `DayNote` | `sheets.jsx:2621` | 已实现（本地）：标签/文字/500字/非未来日期/带时间戳清除 |
+| `DayNote` | `sheets.jsx:2621` | 未接线：编辑视图与核心写入方法没有产品路径，2026-12-17 作为死代码删除；只读展示不受影响 |
 | `DayAssign` | `sheets.jsx:2660` | 部分：固定周分配
 | `WorkoutDateEdit` | `sheets.jsx:2694` | 部分：历史草稿日期编辑；起始delta平移/未来时间拒绝回归已过
 | `WorkoutDurationEdit` | `sheets.jsx:2730` | 部分：历史分钟编辑；起始delta平移/未来时间拒绝回归已过

@@ -12,7 +12,6 @@ final class DuoLayoutUITests: XCTestCase {
         }
         continueAfterFailure = false
         let app = launch() // Host/system arguments remain Chinese for both in-app languages.
-        skipOnboarding(app)
         func viewport() -> (XCUIElement, CGRect) {
             let window = app.windows.firstMatch.frame
             // Bind to a fresh query, not an indexed array from the previous
@@ -193,7 +192,6 @@ final class DuoLayoutUITests: XCTestCase {
         }
         continueAfterFailure = false
         let app = launch()
-        skipOnboarding(app)
         tapTab(app, "Exercises")
         func reveal(_ element: XCUIElement, tappable: Bool = true) {
             for _ in 0..<30 {
@@ -287,7 +285,6 @@ final class DuoLayoutUITests: XCTestCase {
         continueAfterFailure = false
         for ax5 in [false, true] {
             let app = launch(ax5: ax5)
-            skipOnboarding(app)
             let home = app.scrollViews["home.dashboardScrollView"]
             XCTAssertTrue(home.waitForExistence(timeout: 10))
             func show(_ element: XCUIElement) {
@@ -359,6 +356,7 @@ final class DuoLayoutUITests: XCTestCase {
         }
     }
 
+    /// Launches in Chinese and skips the introduction when it is offered.
     private func launch(ax5: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
@@ -369,12 +367,9 @@ final class DuoLayoutUITests: XCTestCase {
                                     "UICTContentSizeCategoryAccessibilityXXXL"]
         }
         app.launch()
-        return app
-    }
-
-    private func skipOnboarding(_ app: XCUIApplication) {
         let skip = app.buttons["跳过入门"]
         if skip.waitForExistence(timeout: 5) { skip.tap() }
+        return app
     }
 
     private func attachScreenshot(named name: String) {
@@ -382,6 +377,21 @@ final class DuoLayoutUITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+
+    /// The AX dump and a screenshot of one phase of a walkthrough.
+    private func receipt(_ app: XCUIApplication, _ phase: String, prefix: String, note: String = "") {
+        attachNote(note + app.debugDescription, named: "\(prefix)-\(phase)-AX")
+        let screen = XCTAttachment(screenshot: app.screenshot())
+        screen.name = "\(prefix)-\(phase)"; screen.lifetime = .keepAlways; add(screen)
+    }
+
+    /// Short, overlapping drags avoid skipping a complete row in short landscape viewports;
+    /// the ending hold removes inertia.
+    private func drag(_ list: XCUIElement, up: Bool) {
+        let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.65 : 0.35))
+        let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.35 : 0.65))
+        start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
     }
 
     private func moreButton(_ app: XCUIApplication) -> XCUIElement? {
@@ -552,7 +562,6 @@ final class DuoLayoutUITests: XCTestCase {
 
     func testCurrentSimulatorStateKeepsSystemNavigation() {
         let app = launch()
-        skipOnboarding(app)
         assertHomeContent(app)
         assertSystemTabBar(app)
         assertNoCustomChrome(app)
@@ -569,7 +578,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// and not `searchable` prompts (which are placeholders).
     func testEveryContentTabRendersItsScreen() {
         let app = launch()
-        skipOnboarding(app)
         assertSystemTabBar(app)
 
         let screens: [(tab: String, strings: [String])] = [
@@ -610,7 +618,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// the Start action open a different flow.
     func testDraftSurvivesRotationAndCancelReturnsToPlan() {
         let app = launch()
-        skipOnboarding(app)
         tapTab(app, "Plan")
         assertAny(app, ["新建例程"], "Plan did not open")
         tapTab(app, "Start")
@@ -667,7 +674,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// Settings remains an actual system destination in the five-tab shell.
     func testSettingsGearOpensSheet() {
         let app = launch()
-        skipOnboarding(app)
         assertHomeContent(app)
         tapTab(app, "Settings")
         assertAny(app, ["数据保存在本机", "Stored on this device", "训练偏好", "Training preferences"], "Settings destination did not open")
@@ -678,7 +684,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// state it presents weigh-in, the chooser, or the active workout.
     func testStartTabOpensAStartFlow() {
         let app = launch()
-        skipOnboarding(app)
         assertSystemTabBar(app)
         tapTab(app, "Start")
         assertAny(app, ["开始前称重（可选）", "不称重，直接开始", "自由训练，随时添加动作", "第 1 组", "Set 1"],
@@ -689,7 +694,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// Exercise both SwiftUI report generators and their page previews.
     func testStatsExportMenuStillPresent() {
         let app = launch()
-        skipOnboarding(app)
         tapTab(app, "Stats")
         XCTAssertTrue(app.buttons["导出报告"].waitForExistence(timeout: 15),
                       "Stats export control missing after SwiftUI PDF refactor")
@@ -719,15 +723,9 @@ final class DuoLayoutUITests: XCTestCase {
     /// Visual overview only; the separate census case verifies all 84 dates.
     func testActivityHeatmapVisualOverview() {
         let app = launch()
-        skipOnboarding(app)
         tapTab(app, "Home")
         let home = app.scrollViews["home.dashboardScrollView"]
         XCTAssertTrue(home.waitForExistence(timeout: 10))
-        func scroll(up: Bool) {
-            let start = home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.65 : 0.35))
-            let end = home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.35 : 0.65))
-            start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
-        }
         func exposed(_ element: XCUIElement) -> Bool {
             guard element.exists else { return false }
             let frame = element.frame
@@ -740,15 +738,10 @@ final class DuoLayoutUITests: XCTestCase {
             for _ in 0..<20 {
                 if exposed(element) { return }
                 let frame = element.exists ? element.frame : .zero
-                scroll(up: frame.width <= 0 || frame.height <= 0 || frame.midY >= app.windows.firstMatch.frame.midY)
+                drag(home, up: frame.width <= 0 || frame.height <= 0 || frame.midY >= app.windows.firstMatch.frame.midY)
             }
             attachNote(app.debugDescription, named: "activity-overview-unreachable-AX")
             XCTAssertTrue(exposed(element), "Overview content must actually be visible")
-        }
-        func receipt(_ phase: String) {
-            attachNote("Visual overview only; no 84-date census or posture claim.\n" + app.debugDescription, named: "activity-overview-\(phase)-AX")
-            let attachment = XCTAttachment(screenshot: app.screenshot())
-            attachment.name = "activity-overview-\(phase)"; attachment.lifetime = .keepAlways; add(attachment)
         }
         let heatmap = app.descendants(matching: .any).matching(identifier: "activity.heatmap").firstMatch
         let legend = app.descendants(matching: .any).matching(identifier: "activity.legend").firstMatch
@@ -761,7 +754,8 @@ final class DuoLayoutUITests: XCTestCase {
         XCTAssertTrue(exposed(title), "Heatmap title must be visible in the top overview")
         XCTAssertTrue(exposed(legend) && exposed(guide), "Legend and guide must be visible with the title")
         XCTAssertTrue(["每格一天。点选日期，查看当天的准确训练次数。", "Each mark is one day. Select a date to see the exact workout count."].contains(guide.label))
-        receipt("top-guide-and-legend")
+        let note = "Visual overview only; no 84-date census or posture claim.\n"
+        receipt(app, "top-guide-and-legend", prefix: "activity-overview", note: note)
 
         let now = Date()
         let formatter = DateFormatter()
@@ -779,7 +773,7 @@ final class DuoLayoutUITests: XCTestCase {
         }
         XCTAssertTrue(dates.contains(where: { selection.label.contains($0) }) || selection.label.contains(latest.label),
                       "Selection details must name today's selected date")
-        receipt("latest-selected-details")
+        receipt(app, "latest-selected-details", prefix: "activity-overview", note: note)
     }
 
     /// Verifies adaptive date order, usable targets, and same-instance selection.
@@ -798,7 +792,6 @@ final class DuoLayoutUITests: XCTestCase {
         let selectedID = expected[82]
         for ax5 in [false, true] {
             let app = launch(ax5: ax5)
-            skipOnboarding(app)
             tapTab(app, "Home")
             let home = app.scrollViews["home.dashboardScrollView"]
             let grid = app.descendants(matching: .any).matching(identifier: "activity.grid").firstMatch
@@ -810,13 +803,6 @@ final class DuoLayoutUITests: XCTestCase {
             func fullyExposed(_ frame: CGRect, window: CGRect, chrome: [CGRect]) -> Bool {
                 window.insetBy(dx: -1, dy: -1).contains(frame) && !chrome.contains { $0.intersects(frame) }
             }
-            func scroll(up: Bool) {
-                // Short, overlapping drags avoid skipping a complete row in
-                // short landscape viewports; the ending hold removes inertia.
-                let start = home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.65 : 0.35))
-                let end = home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.35 : 0.65))
-                start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
-            }
             func show(_ id: String) -> XCUIElement {
                 let day = app.buttons[id]
                 for _ in 0..<20 {
@@ -826,11 +812,11 @@ final class DuoLayoutUITests: XCTestCase {
                         let frame = day.frame
                         if frame.width > 0 && frame.height > 0 {
                             if fullyExposed(frame, window: window, chrome: chrome), day.isHittable { return day }
-                            if frame.midY < window.midY { scroll(up: false); continue }
+                            if frame.midY < window.midY { drag(home, up: false); continue }
                         }
                     }
-                    if id == expected[0], grid.exists, grid.frame.minY < window.minY { scroll(up: false) }
-                    else { scroll(up: true) }
+                    if id == expected[0], grid.exists, grid.frame.minY < window.minY { drag(home, up: false) }
+                    else { drag(home, up: true) }
                 }
                 XCTFail("Date is not fully exposed and reachable: \(id)")
                 return day
@@ -894,7 +880,7 @@ final class DuoLayoutUITests: XCTestCase {
                     }
                     if grid.exists { width = max(width, grid.frame.width) }
                     if reached.count == 84 { break }
-                    if pass < 19 { scroll(up: true) }
+                    if pass < 19 { drag(home, up: true) }
                 }
                 XCTAssertEqual(reached, Set(expected), "All 84 dates must be reachable by vertical scrolling")
                 XCTAssertGreaterThan(width, 0)
@@ -983,7 +969,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// the backed-up phone fixture can opt into a female/male preference roundtrip.
     func testUpstreamBodyMapSupportsBothViews() {
         let app = launch()
-        skipOnboarding(app)
         tapTab(app, "Exercises")
         let explore = app.buttons["按肌群探索"]
         XCTAssertTrue(explore.waitForExistence(timeout: 10)); explore.tap()
@@ -997,9 +982,7 @@ final class DuoLayoutUITests: XCTestCase {
                 attachNote(app.debugDescription, named: "bodymap-missing-scroll-container-AX")
                 XCTFail("Body explorer has no real scrolling container"); return
             }
-            let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.65 : 0.35))
-            let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.35 : 0.65))
-            start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+            drag(list, up: up)
         }
         func reveal(_ element: XCUIElement, towardStart: Bool = false) {
             var up = !towardStart
@@ -1013,22 +996,17 @@ final class DuoLayoutUITests: XCTestCase {
             attachNote(app.debugDescription, named: "bodymap-unreachable-control-AX")
             XCTAssertTrue(element.exists && element.isHittable, "Body explorer control is unreachable")
         }
-        func receipt(_ phase: String) {
-            attachNote(app.debugDescription, named: "bodymap-\(phase)-AX")
-            let screen = XCTAttachment(screenshot: app.screenshot())
-            screen.name = "bodymap-\(phase)"; screen.lifetime = .keepAlways; add(screen)
-        }
         let front = app.descendants(matching: .any).matching(identifier: "bodymap.male.front").firstMatch
         XCTAssertTrue(front.waitForExistence(timeout: 10), "This fixture requires the existing male body preference")
         XCTAssertGreaterThan(front.frame.width, 0); XCTAssertGreaterThan(front.frame.height, 0)
         XCTAssertEqual(front.value as? String, "胸", "Explorer must initially select chest")
-        receipt("male-front")
+        receipt(app, "male-front", prefix: "bodymap")
         let backControl = app.segmentedControls.buttons.matching(NSPredicate(format: "label IN %@", ["背面", "Back"])).firstMatch
         XCTAssertTrue(backControl.isHittable); backControl.tap()
         let back = app.descendants(matching: .any).matching(identifier: "bodymap.male.back").firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: 5))
         XCTAssertGreaterThan(back.frame.width, 0); XCTAssertGreaterThan(back.frame.height, 0)
-        receipt("male-back")
+        receipt(app, "male-back", prefix: "bodymap")
 
         // These are real upstream catalogue names. Biceps is a secondary target
         // of alternate lateral pulldown, so the explorer must include it too.
@@ -1046,7 +1024,7 @@ final class DuoLayoutUITests: XCTestCase {
         reveal(related)
         XCTAssertTrue(related.isHittable, "Selecting biceps must show its related upstream exercise")
         XCTAssertFalse(chestExercise.exists, "Chest-only exercise must leave the biceps result list")
-        receipt("biceps-related-exercises")
+        receipt(app, "biceps-related-exercises", prefix: "bodymap")
 
         if ProcessInfo.processInfo.environment["OPENGYM_BODY_MAP_VERIFY_GENDERS"] == "1" {
             func setBody(_ labels: [String]) {
@@ -1056,15 +1034,15 @@ final class DuoLayoutUITests: XCTestCase {
                 if !preference.exists && !appearancePage.exists {
                     let appearance = app.buttons.matching(NSPredicate(format: "label IN %@", ["外观与首页", "Look & Home"])).firstMatch
                     reveal(appearance)
-                    guard appearance.exists && appearance.isHittable else { receipt("missing-appearance"); return }
+                    guard appearance.exists && appearance.isHittable else { receipt(app, "missing-appearance", prefix: "bodymap"); return }
                     appearance.tap()
                 }
                 reveal(preference, towardStart: true)
-                guard preference.exists && preference.isHittable else { receipt("missing-body-preference"); return }
+                guard preference.exists && preference.isHittable else { receipt(app, "missing-body-preference", prefix: "bodymap"); return }
                 preference.tap()
                 let choice = app.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch
                 guard choice.waitForExistence(timeout: 5) && choice.isHittable else {
-                    receipt("missing-body-choice"); XCTFail("Body preference choice is unavailable"); return
+                    receipt(app, "missing-body-choice", prefix: "bodymap"); XCTFail("Body preference choice is unavailable"); return
                 }
                 choice.tap()
             }
@@ -1079,12 +1057,12 @@ final class DuoLayoutUITests: XCTestCase {
             let femaleFront = app.descendants(matching: .any).matching(identifier: "bodymap.female.front").firstMatch
             XCTAssertTrue(femaleFront.waitForExistence(timeout: 5))
             XCTAssertGreaterThan(femaleFront.frame.width, 0); XCTAssertGreaterThan(femaleFront.frame.height, 0)
-            receipt("female-front")
+            receipt(app, "female-front", prefix: "bodymap")
             XCTAssertTrue(backControl.isHittable); backControl.tap()
             let femaleBack = app.descendants(matching: .any).matching(identifier: "bodymap.female.back").firstMatch
             XCTAssertTrue(femaleBack.waitForExistence(timeout: 5))
             XCTAssertGreaterThan(femaleBack.frame.width, 0); XCTAssertGreaterThan(femaleBack.frame.height, 0)
-            receipt("female-back")
+            receipt(app, "female-back", prefix: "bodymap")
         }
     }
 
@@ -1092,7 +1070,6 @@ final class DuoLayoutUITests: XCTestCase {
     /// items. The system compresses the vertical toolbar on its own.
     func testSystemTabBarSurvivesAX5DynamicType() {
         let app = launch(ax5: true)
-        skipOnboarding(app)
         assertSystemTabBar(app)
         assertNoCustomChrome(app)
         let home = app.scrollViews["home.dashboardScrollView"]

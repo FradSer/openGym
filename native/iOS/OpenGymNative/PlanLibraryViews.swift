@@ -25,15 +25,6 @@ private func plExerciseSymbol(_ value: [String: JSONValue]) -> String {
     }
 }
 
-struct NativePlanView: View {
-    let store: TrainingStore
-    var body: some View { PlansView().environment(store) }
-}
-struct NativeLibraryView: View {
-    let store: TrainingStore
-    var body: some View { ExerciseLibraryView().environment(store) }
-}
-
 struct PlansView: View {
     @Environment(TrainingStore.self) private var store
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize

@@ -58,20 +58,6 @@ public enum WorkoutFlow {
         }
     }
 
-    // MARK: - supersetFlow.js
-
-    public static func stepUnitIndex(_ entries: [Doc], _ units: Units, from: Int, dir: Int, skipDone: Bool = false) -> Int {
-        let n = from + dir
-        guard n >= 0, n < units.count else { return -1 }
-        guard skipDone, dir != 0 else { return n }
-        var i = n
-        while i >= 0, i < units.count {
-            if units[i].contains(where: { hasWork(entries, $0) }) { return i }
-            i += dir
-        }
-        return n
-    }
-
     public static func nextUnfinishedUnit(_ entries: [Doc], _ units: Units, fromIdx: Int) -> [Int]? {
         guard !units.isEmpty else { return nil }
         let current = units.firstIndex { $0.contains(fromIdx) }
@@ -80,12 +66,6 @@ public enum WorkoutFlow {
             ordered = Array(units[(current + 1)...]) + Array(units[..<current])
         } else { ordered = units }
         return ordered.first { unit in unit.contains { hasWork(entries, $0) } }
-    }
-
-    public static func insertionIndexAfterCurrentUnit(_ units: Units, currentIndex: Int, entryCount: Int) -> Int {
-        let length = Swift.max(0, Int(number(.number(Double(entryCount))).isFinite ? number(.number(Double(entryCount))) : 0))
-        guard let unit = units.first(where: { $0.contains(currentIndex) }), !unit.isEmpty else { return length }
-        return min(length, (unit.max() ?? length - 1) + 1)
     }
 
     public struct Progress: Equatable, Sendable {

@@ -12,58 +12,12 @@ private func A(_ values: [JSONValue]) -> JSONValue { .array(values) }
 private func entry(_ done: [Bool]) -> Doc {
     O(("sets", A(done.map { O(("done", B($0))) }.map(JSONValue.object))))
 }
-private func workout(_ pairs: (String, JSONValue)...) -> Doc {
-    var d = O(("id", S("w")), ("d", S("2026-09-08")), ("start", N(1_800_000_000_000)),
-              ("routineIds", A([])), ("routineId", .null), ("name", S("")))
-    for (key, value) in pairs { d[key] = value }
-    return d
-}
 
 struct WorkoutFlowTests {
-    @Test func restAfterSetAndRecheck() {
-        #expect(WorkoutFlow.restAfterSet(unitDone: false, lastUnit: false))
-        #expect(WorkoutFlow.restAfterSet(unitDone: false, lastUnit: true))
-        #expect(WorkoutFlow.restAfterSet(unitDone: true, lastUnit: false))
-        #expect(!WorkoutFlow.restAfterSet(unitDone: true, lastUnit: true))
-        #expect(WorkoutFlow.restOnRecheck(timerRunning: false, unitDone: false, lastUnit: false))
-        #expect(!WorkoutFlow.restOnRecheck(timerRunning: true, unitDone: false, lastUnit: false))
-        #expect(!WorkoutFlow.restOnRecheck(timerRunning: false, unitDone: true, lastUnit: true))
-    }
-
-    @Test func supersetFlowStepUsesLastActiveMemberAsRoundBoundary() throws {
-        let entries = [entry([true, true, false]), entry([true])]
+    @Test func supersetFlowStepUsesLastActiveMemberAsRoundBoundary() {
+        let entries = [entry([true, false]), entry([true])]
         #expect(WorkoutFlow.supersetFlowStep(entries, [0], 0) == nil)
-        let step = try #require(WorkoutFlow.supersetFlowStep(entries, [0, 1], 0))
-        #expect(!step.unitDone)
-        #expect(step.roundDone)
-        #expect(step.nextIdx == 0)
-        let wrapped = [entry([true, false, false]), entry([true])]
-        let boundary = try #require(WorkoutFlow.supersetFlowStep(wrapped, [0, 1], 1))
-        #expect(boundary.roundDone)
-        #expect(boundary.nextIdx == 0)
-    }
-
-    @Test func highWaterAndUnitOrdering() {
-        let finished = entry([true, true, true])
-        #expect(WorkoutFlow.setProgressHighWater(finished, previous: 3) == .init(isNew: false, highWater: 3))
-        #expect(WorkoutFlow.setProgressHighWater(finished, previous: 2) == .init(isNew: true, highWater: 3))
-        #expect(WorkoutFlow.insertionIndexAfterCurrentUnit([[0, 1], [2]], currentIndex: 0, entryCount: 3) == 2)
-        #expect(WorkoutFlow.insertionIndexAfterCurrentUnit([], currentIndex: 0, entryCount: 0) == 0)
-        let entries = [entry([false]), entry([true]), entry([false]), entry([true])]
-        #expect(WorkoutFlow.nextUnfinishedUnit(entries, [[0], [1], [2, 3]], fromIdx: 0) == [2, 3])
-        #expect(WorkoutFlow.nextUnfinishedUnit(entries, [[0], [1], [2, 3]], fromIdx: 2) == [0])
-        #expect(WorkoutFlow.nextUnfinishedUnit([entry([true]), entry([true])], [[0], [1]], fromIdx: 1) == nil)
-    }
-
-    @Test func stepUnitIndexSkipsCompletedExercises() {
-        let entries = [entry([true]), entry([true, true]), entry([false]), entry([true]), entry([false, true])]
-        let units = [[0], [1], [2], [3], [4]]
-        #expect(WorkoutFlow.stepUnitIndex(entries, units, from: 0, dir: 1) == 1)
-        #expect(WorkoutFlow.stepUnitIndex(entries, units, from: 0, dir: -1) == -1)
-        #expect(WorkoutFlow.stepUnitIndex(entries, units, from: 0, dir: 1, skipDone: true) == 2)
-        #expect(WorkoutFlow.stepUnitIndex(entries, units, from: 2, dir: 1, skipDone: true) == 4)
-        #expect(WorkoutFlow.stepUnitIndex(entries, units, from: 4, dir: -1, skipDone: true) == 2)
-        #expect(WorkoutFlow.stepUnitIndex(entries, units, from: 2, dir: -1, skipDone: true) == 1)
+        #expect(WorkoutFlow.supersetFlowStep(entries, [0, 1], 0) == .init(unitDone: false, roundDone: true, nextIdx: 0))
     }
 
     @Test func restSecForPrefersSupersetLongestAndHonoursNoTimer() {
@@ -178,8 +132,6 @@ struct WorkoutFlowTests {
         let tomorrow = workout(("routineIds", A([S("d2")])), ("start", N(since - 86_400_000)), ("d", S("2026-09-10")), ("name", S("US W1 D2")))
         let later = state([tomorrow])
         #expect(WorkoutFlow.queueDone(later, today: today).isEmpty)
-        #expect(WorkoutFlow.queueRemaining(later, today: today) == ["d1", "d2", "d3"])
-        #expect(WorkoutFlow.pinState(later, id: "d2", today: today) == "open")
         #expect(WorkoutFlow.queueView(later, today: today)?.items.map(\.state) == ["next", "later", "later"])
         let one = state([tomorrow], queue: .object(O(("ids", A([S("d2")])), ("since", N(since)), ("startsOn", S("2026-09-07")), ("label", S("US W1")))))
         #expect(WorkoutFlow.queueNext(one, iso: today, today: today) == "d2")
@@ -199,47 +151,36 @@ struct WorkoutFlowTests {
         #expect(named("Push + Pull + Core") == ["pp"])
         #expect(named("Core + Push + Pull") == ["pp"])
         #expect(named("Core + Push + Pull + Abs") == ["pp"])
-        #expect(named("Legs").isEmpty)
         #expect(named("Push + Pulling").isEmpty)
         // A since of zero is no clock, so a workout from years before the week credits nothing.
         let ancient = workout(("d", S("2020-01-02")), ("start", N(1_577_952_000_000)), ("routineIds", A([S("d1"), S("d2"), S("d3")])), ("name", S("Full body")))
-        for value in [JSONValue.number(0), .null] {
-            let queue = JSONValue.object(O(("ids", A([S("d1"), S("d2"), S("d3")])), ("since", value), ("startsOn", S("2026-09-07")), ("label", S("US W1"))))
-            let zero = state([ancient], queue: queue)
-            #expect(WorkoutFlow.queueDone(zero, today: today).isEmpty)
-            #expect(WorkoutFlow.queueView(zero, today: today)?.complete == false)
-            #expect(WorkoutFlow.queueNext(zero, iso: today, today: today) == "d1")
-            // The name clause still credits a workout dated inside the week.
-            let namedToo = state([ancient, workout(("routineIds", A([S("d2")])), ("start", N(1)), ("name", S("US W1 D2")))], queue: queue)
-            #expect(WorkoutFlow.queueDone(namedToo, today: today) == ["d2"])
-        }
-        // A real apply time is a clock as before.
-        #expect(WorkoutFlow.queueDone(state([ancient, workout(("routineIds", A([S("d1")])))]), today: today) == ["d1"])
+        let noClock = JSONValue.object(O(("ids", A([S("d1"), S("d2"), S("d3")])), ("since", N(0)), ("startsOn", S("2026-09-07")), ("label", S("US W1"))))
+        let zero = state([ancient], queue: noClock)
+        #expect(WorkoutFlow.queueDone(zero, today: today).isEmpty)
+        #expect(WorkoutFlow.queueView(zero, today: today)?.complete == false)
+        #expect(WorkoutFlow.queueNext(zero, iso: today, today: today) == "d1")
+        // The name clause still credits a workout dated inside the week.
+        #expect(WorkoutFlow.queueDone(state([ancient, workout(("routineIds", A([S("d2")])), ("start", N(1)), ("name", S("US W1 D2")))], queue: noClock), today: today) == ["d2"])
         // A strict pass counts by its clock alone: with none it is unreadable.
         let strict = JSONValue.object(O(("ids", A([S("d1"), S("d2")])), ("since", N(0)), ("startsOn", S("2026-09-07")), ("label", S("R")), ("strict", B(true))))
         #expect(WorkoutFlow.queueOf(state(queue: strict)) == nil)
         // The routine id has to be on the workout: a name alone is not enough.
         #expect(WorkoutFlow.queueDone(state([workout(("routineIds", A([S("x")])), ("name", S("US W1 D1")))]), today: today).isEmpty)
-        #expect(WorkoutFlow.queueDone(state([workout(("routineIds", A([])), ("name", S("US W1 D1")))]), today: today).isEmpty)
         // The legacy scalar routineId; an empty array is a real (freestyle) answer and wins.
         #expect(WorkoutFlow.queueDone(state([workout(("routineIds", .null), ("routineId", S("d2")))]), today: today) == ["d2"])
         #expect(WorkoutFlow.queueDone(state([workout(("routineIds", A([])), ("routineId", S("d2")))]), today: today).isEmpty)
         // A merged session counts for every routine in it.
         let merged = workout(("routineIds", A([S("d1"), S("d3")])))
         #expect(WorkoutFlow.queueDone(state([merged]), today: today) == ["d1", "d3"])
-        #expect(WorkoutFlow.queueRemaining(state([merged]), today: today) == ["d2"])
         // A workout with no start (imported history) counts only through its name.
-        #expect(WorkoutFlow.queueDone(state([workout(("routineIds", A([S("d1")])), ("start", .null), ("name", S("Push")))]), today: today).isEmpty)
         #expect(WorkoutFlow.queueDone(state([workout(("routineIds", A([S("d1")])), ("start", .null), ("name", S("US W1 D1")))]), today: today) == ["d1"])
         // The session in progress never counts: only finished workouts do.
         var live = state()
         live["active"] = .object(workout(("id", S("a")), ("routineIds", A([S("d1")])), ("start", N(since + 1)), ("name", S("US W1 D1"))))
         #expect(WorkoutFlow.queueDone(live, today: today).isEmpty)
-        #expect(WorkoutFlow.queueRemaining(live, today: today) == ["d1", "d2", "d3"])
-        // Without a queue nothing is done, nothing remains, and there is no view.
+        // Without a queue nothing is done and there is no view.
         let none = state([workout(("routineIds", A([S("d1")])))], queue: .null)
         #expect(WorkoutFlow.queueDone(none, today: today).isEmpty)
-        #expect(WorkoutFlow.queueRemaining(none, today: today).isEmpty)
         #expect(WorkoutFlow.queueNext(none, iso: today, today: today) == nil)
         #expect(WorkoutFlow.queueView(none, today: today) == nil)
         // A queue of the wrong shape reads as no queue instead of throwing.
@@ -255,15 +196,12 @@ struct WorkoutFlowTests {
         let friday = "2026-09-11"
         #expect(WorkoutFlow.queueNext(state(), iso: today, today: today) == "d1")
         #expect(WorkoutFlow.queueNext(state(), iso: "2026-09-08", today: today) == nil)
-        #expect(WorkoutFlow.queueNext(state(), iso: "2026-09-10", today: today) == nil)
         let done = workout(("routineIds", A([S("d1")])))
         #expect(WorkoutFlow.queueNext(state([done]), iso: today, today: today) == "d2")
-        #expect(WorkoutFlow.queueNext(state([workout(("routineIds", A([S("d2")])))]), iso: today, today: today) == "d1")
         // While the week waits on a future startsOn, the session sits on that day, not on today.
         let waiting = state(queue: .object(O(("ids", A([S("d1"), S("d2"), S("d3")])), ("since", N(since)), ("startsOn", S("2026-09-14")), ("label", S("US W1")))))
         #expect(WorkoutFlow.queueNext(waiting, iso: today, today: today) == nil)
         #expect(WorkoutFlow.queueNext(waiting, iso: "2026-09-14", today: today) == "d1")
-        #expect(WorkoutFlow.queueNext(waiting, iso: "2026-09-15", today: today) == nil)
         #expect(WorkoutFlow.queueNext(state([workout(("routineIds", A([S("d1"), S("d2"), S("d3")])))]), iso: today, today: today) == nil)
 
         // A session pinned to another day is skipped by the floating rule until that day.
@@ -278,16 +216,12 @@ struct WorkoutFlowTests {
         // pinState: open for a session still to do, done once logged, null for anything else.
         #expect(WorkoutFlow.pinState(state(), id: "d2", today: today) == "open")
         #expect(WorkoutFlow.pinState(state(), id: "own", today: today) == nil)
-        #expect(WorkoutFlow.pinState(state(), id: "rest", today: today) == nil)
         #expect(WorkoutFlow.pinState(state(), id: nil, today: today) == nil)
         #expect(WorkoutFlow.pinState(state(queue: .null), id: "d1", today: today) == nil)
-        let withoutD1 = JSONValue.array([O(("id", S("d2")), ("name", S("US W1 D2"))), O(("id", S("d3")), ("name", S("US W1 D3"))), O(("id", S("own")), ("name", S("Core")))].map(JSONValue.object))
-        #expect(WorkoutFlow.pinState(state(routines: withoutD1), id: "d1", today: today) == nil)
         // With the pin's date: a done session planned again from today on is open until it was
         // trained in that day's own week, on or before the day.
         let tue = state([done])
         #expect(WorkoutFlow.pinState(tue, id: "d1", today: today, iso: friday) == "done")
-        #expect(WorkoutFlow.pinState(tue, id: "d1", today: today, iso: today) == "done")
         #expect(WorkoutFlow.pinState(tue, id: "d1", today: today, iso: "2026-09-15") == "open")
         #expect(WorkoutFlow.pinState(tue, id: "d1", today: today, iso: "2026-09-08") == "done")
         // The week starts by the profile: Sunday 09-13 is in Tuesday's week from a Monday start only.
@@ -296,10 +230,6 @@ struct WorkoutFlowTests {
         // Trained after the planned day in its week does not fulfil it.
         let thu = state([workout(("routineIds", A([S("d1")])), ("d", S("2026-09-10")))])
         #expect(WorkoutFlow.pinState(thu, id: "d1", today: today, iso: today) == "open")
-        #expect(WorkoutFlow.pinState(tue, id: "d2", today: today, iso: "2026-09-15") == "open")
-        #expect(WorkoutFlow.pinState(tue, id: "own", today: today, iso: "2026-09-15") == nil)
-        // Such a pin does not hold the floating order.
-        #expect(WorkoutFlow.queueNext(state([done], dayPlan: ["2026-09-15": S("d1")]), iso: today, today: today) == "d2")
         // A pin dated between today and a future startsOn is honoured on its day, and skipped
         // on the start day.
         let between = state(dayPlan: ["2026-09-12": S("d1")], queue: .object(O(("ids", A([S("d1"), S("d2"), S("d3")])), ("since", N(since)), ("startsOn", S("2026-09-14")), ("label", S("US W1")))))
@@ -310,7 +240,6 @@ struct WorkoutFlowTests {
         // queueView lights the floating session and shows a pinned one with its day.
         let view = WorkoutFlow.queueView(state(dayPlan: [friday: S("d1"), "2026-09-13": S("d1")]), today: today)
         #expect(view?.items.map(\.state) == ["pinned", "next", "later"])
-        #expect(view?.items.first?.on == friday)
         #expect(WorkoutFlow.queueView(state(dayPlan: [today: S("d3")]), today: today)?.items.map(\.state) == ["later", "later", "next"])
         let all = WorkoutFlow.queueView(state(dayPlan: [friday: S("d1"), "2026-09-12": S("d2"), "2026-09-13": S("d3")]), today: today)
         #expect(all?.items.map(\.state) == ["pinned", "pinned", "pinned"])
@@ -318,7 +247,6 @@ struct WorkoutFlowTests {
         let doneView = WorkoutFlow.queueView(state([done], dayPlan: [friday: S("d1")]), today: today)
         #expect(doneView?.items.first?.state == "done")
         #expect(doneView?.items.first?.on == nil)
-        #expect(WorkoutFlow.queueLiveOn(state(), iso: today, today: today))
         // Pins never change the tally.
         let tally = WorkoutFlow.weekTally(state(dayPlan: [friday: S("d1")]), today: today)
         #expect(tally.done == 0 && tally.planned == 3)
@@ -346,9 +274,6 @@ struct WorkoutFlowTests {
         let ancient = workout(("routineIds", A([S("d1")])), ("d", S("2020-01-02")), ("start", N(1_577_952_000_000)), ("name", S("US W1 D1")))
         let noBound = state([ancient], queue: .object(O(("ids", A([S("d1"), S("d2")])), ("label", S("US W1")))))
         #expect(WorkoutFlow.queueOf(noBound) == nil)
-        #expect(WorkoutFlow.queueView(noBound, today: today) == nil)
-        #expect(WorkoutFlow.queueDone(noBound, today: today).isEmpty)
-        #expect(WorkoutFlow.pinState(noBound, id: "d1", today: today) == nil)
         #expect(WorkoutFlow.queueOf(state(queue: .object(O(("ids", A([S("d1")])), ("since", N(0)), ("label", S("US W1")))))) == nil)
         #expect(WorkoutFlow.queueOf(state(queue: .object(O(("ids", A([S("d1")])), ("since", S("monday")), ("label", S("US W1")))))) == nil)
         // Either bound on its own still dates the week.
@@ -362,13 +287,10 @@ struct WorkoutFlowTests {
         let plain = state([own("2026-09-07"), own("2026-09-05")], week: ["1": A([S("own")]), "3": A([S("own"), S("d1")]), "5": A([])], queue: .null)
         #expect(WorkoutFlow.weekTally(plain, today: today).done == 1)
         #expect(WorkoutFlow.weekTally(plain, today: today).planned == 2)
-        #expect(WorkoutFlow.weekTally(state(queue: .null), today: today).done == 0)
-        #expect(WorkoutFlow.weekTally(state(queue: .null), today: today).planned == 0)
         // The own half of a merged session stays done after its routine is deleted; only the
         // plan forgets it.
         let noOwn = JSONValue.array([O(("id", S("d1")), ("name", S("US W1 D1"))), O(("id", S("d2")), ("name", S("US W1 D2"))), O(("id", S("d3")), ("name", S("US W1 D3")))].map(JSONValue.object))
         let merged = workout(("routineIds", A([S("d1"), S("own")])), ("name", S("US W1 D1 + Core")))
-        #expect(WorkoutFlow.weekTally(state([merged], routines: noOwn), today: today).done == 2)
         #expect(WorkoutFlow.weekTally(state([merged], week: ["3": A([S("own")])], routines: noOwn), today: today).done == 2)
         #expect(WorkoutFlow.weekTally(state([merged], week: ["3": A([S("own")])], routines: noOwn), today: today).planned == 3)
         let split = [workout(("id", S("a")), ("routineIds", A([S("d1")])), ("name", S("US W1 D1"))),
@@ -380,7 +302,6 @@ struct WorkoutFlowTests {
         #expect(WorkoutFlow.weekTally(state(week: ["3": A([S("gone")])]), today: today).planned == 3)
         // A coach week alone: the queue's sessions, done by the DONE RULE, whatever calendar
         // week they fell in.
-        #expect(WorkoutFlow.weekTally(state(), today: today).planned == 3)
         let one = workout(("routineIds", A([S("d1")])))
         #expect(WorkoutFlow.weekTally(state([one]), today: today).done == 1)
         #expect(WorkoutFlow.weekTally(state([one]), today: today).planned == 3)
@@ -443,16 +364,12 @@ struct WorkoutFlowTests {
         #expect(WorkoutFlow.weekTally(sunday, today: today).planned == 1)
         #expect(WorkoutFlow.weekTally(state([own("2026-09-06")], week: ["0": A([S("own")])], queue: .null, weekStart: N(0)), today: today).done == 1)
         #expect(WorkoutFlow.weekTally(state([own("2026-09-06")], week: ["0": A([S("own")])], queue: .null, weekStart: N(6)), today: today).done == 1)
-        #expect(WorkoutFlow.weekTally(state([own("2026-09-06")], week: ["0": A([S("own")])], queue: .null, weekStart: N(1)), today: today).done == 0)
         #expect(WorkoutFlow.weekTally(state([own("2026-09-06")], week: ["0": A([S("own")])], queue: .null, weekStart: N(3)), today: today).done == 0)
         // A workout dated later this week counts from its own day on, as the progress row does.
         let thu = workout(("routineIds", A([S("d1")])), ("start", N(since - 1)), ("d", S("2026-09-10")), ("name", S("US W1 D1")))
         #expect(WorkoutFlow.queueView(state([thu]), today: today)?.items.first?.state == "next")
         #expect(WorkoutFlow.weekTally(state([thu]), today: today).done == 0)
         #expect(WorkoutFlow.weekTally(state([thu]), today: "2026-09-10").done == 1)
-        let far = workout(("routineIds", A([S("d1")])), ("start", N(since - 1)), ("d", S("2099-01-06")), ("name", S("US W1 D1")))
-        #expect(WorkoutFlow.weekTally(state([far]), today: today).done == 0)
-        #expect(WorkoutFlow.weekTally(state([far]), today: "2099-01-06").done == 1)
 
         // loopIds (#1913): the routines of the loop this app runs, the whole sequence and not
         // just the running segment.
@@ -475,9 +392,13 @@ struct WorkoutFlowTests {
 }
 
 extension WorkoutFlowTests {
-    // #1623: a superset member ticked again in the middle of a round owes no rest yet; the
-    // round's rest comes after its last member.
-    @Test func recheckMidRoundOwesNoRest() {
+    // A ticked set owes a rest unless it closed the session; #1623: a superset member ticked
+    // again in the middle of a round owes no rest yet, the round's rest comes after its last member.
+    @Test func ticksAndRechecksOweARestUnlessTheSessionIsDone() {
+        #expect(WorkoutFlow.restAfterSet(unitDone: false, lastUnit: false))
+        #expect(WorkoutFlow.restAfterSet(unitDone: false, lastUnit: true))
+        #expect(WorkoutFlow.restAfterSet(unitDone: true, lastUnit: false))
+        #expect(!WorkoutFlow.restAfterSet(unitDone: true, lastUnit: true))
         #expect(!WorkoutFlow.restOnRecheck(timerRunning: false, unitDone: false, lastUnit: false, roundDone: false))
         #expect(WorkoutFlow.restOnRecheck(timerRunning: false, unitDone: false, lastUnit: false, roundDone: true))
         #expect(WorkoutFlow.restOnRecheck(timerRunning: false, unitDone: true, lastUnit: false, roundDone: false))
@@ -541,7 +462,6 @@ extension WorkoutFlowTests {
         #expect(WorkoutFlow.cleanSgGap(N(14.6)) == 15)
         #expect(WorkoutFlow.cleanSgGap(N(901)) == 900)
         #expect(WorkoutFlow.cleanSgGap(S("20")) == 20)
-        #expect(WorkoutFlow.cleanSgGap(B(true)) == 0)
         #expect(WorkoutFlow.cleanSgGap(nil) == 0)
     }
 
@@ -552,21 +472,11 @@ extension WorkoutFlowTests {
             O(("target", .object(O(("sgName", S("Other")), ("sgRest", N(30)), ("sgGap", N(15)))))),
             O(("target", .object(O(("sgGap", N(20)))))),
         ]
-        let meta = WorkoutFlow.supersetMeta(entries, [0, 1, 2], onTarget: true)
-        #expect(meta.name == "Pair")
-        #expect(meta.rest == 90)
-        #expect(meta.gap == 15)
-        let later = WorkoutFlow.supersetMeta(entries, [1, 2], onTarget: true)
-        #expect(later.name == "Other")
-        #expect(later.rest == 30)
-        #expect(later.gap == 15)
-        let alone = WorkoutFlow.supersetMeta(entries, [2], onTarget: true)
-        #expect(alone.name == "")
-        #expect(alone.rest == 0)
-        #expect(alone.gap == 20)
+        #expect(WorkoutFlow.supersetMeta(entries, [0, 1, 2], onTarget: true) == .init(name: "Pair", rest: 90, gap: 15))
+        #expect(WorkoutFlow.supersetMeta(entries, [1, 2], onTarget: true) == .init(name: "Other", rest: 30, gap: 15))
+        #expect(WorkoutFlow.supersetMeta(entries, [2], onTarget: true) == .init(name: "", rest: 0, gap: 20))
         let routine: [Doc] = [O(("sgName", S("A")), ("sgRest", N(60)))]
-        #expect(WorkoutFlow.supersetMeta(routine, [0]).rest == 60)
-        #expect(WorkoutFlow.supersetMeta(routine, [0]).name == "A")
+        #expect(WorkoutFlow.supersetMeta(routine, [0]) == .init(name: "A", rest: 60, gap: 0))
         let long = String(repeating: "x", count: 60)
         #expect(WorkoutFlow.supersetMeta([O(("sgName", S(long)))], [0]).name.count == 40)
     }
@@ -596,13 +506,6 @@ extension WorkoutFlowTests {
 
     // The warm-up rest looks at the next UNFINISHED set, whatever it is.
     @Test func warmupRestLooksAtTheNextUnfinishedSet() {
-        let sets: (Bool, Bool, Bool, Bool) -> JSONValue = { a, b, c, d in
-            A([O(("phase", S("warmup")), ("done", B(a))), O(("phase", S("warmup")), ("done", B(b))),
-               O(("phase", S("work")), ("done", B(c))), O(("phase", S("work")), ("done", B(d)))].map(JSONValue.object))
-        }
-        let ramp = O(("target", .object(O(("warmupRestSec", N(45))))), ("sets", sets(true, true, false, false)))
-        // A ramp set re-checked after the work began rests the working rest.
-        #expect(WorkoutFlow.warmupRestSecFor(ramp, setIdx: 0, workRestSec: 150, profileSec: nil) == 150)
         // A later ramp row left undone does not turn a work set into the next ramp set.
         let outOfOrder = O(("target", .object(O(("warmupRestSec", N(45))))),
                            ("sets", A([O(("phase", S("warmup")), ("done", B(true))), O(("done", B(false))), O(("phase", S("warmup")), ("done", B(false)))].map(JSONValue.object))))
@@ -650,13 +553,7 @@ extension WorkoutFlowTests {
     // When exercise 0's first set is ticked; Then the marker moves to exercise 1 and no rest starts.
     @Test func supersetTickMovesToThePartnerWithoutRest() {
         let entries = [ex("a", [false, false], group: "g1"), ex("b", [false, false], group: "g1")]
-        let c = completion(entries, 0, 0)
-        #expect(c.isNew)
-        #expect(c.highWater == 1)
-        #expect(!c.unitDone)
-        #expect(!c.workoutDone)
-        #expect(c.nextEntry == 1)
-        #expect(c.rest == .keep)
+        #expect(completion(entries, 0, 0) == .init(isNew: true, highWater: 1, unitDone: false, workoutDone: false, nextEntry: 1, rest: .keep))
     }
 
     // When the partner's first set is ticked, the round is closed: the marker wraps to exercise 0

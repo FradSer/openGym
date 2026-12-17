@@ -28,16 +28,11 @@ struct HevyImportContractsTests {
   #expect(throws:GymError.self){try c.append(HevyImportContract.decode(data:Data(#"{"page_count":3,"routines":[{}]}"#.utf8),status:200,resource:.routines,page:2))}
   #expect(c.completedPages == 1);#expect(!c.complete)
  }
-}
-extension HevyImportContractsTests {
  @Test func pinnedIdentityMapDoesNotGuessTitles() {
   #expect(HevyImportContract.catalogueIDs.count == 297)
   #expect(HevyImportContract.catalogueIDs["018ADC12"] == "3017")
   #expect(HevyImportContract.catalogueIDs["Bench press"] == nil)
  }
-}
-
-extension HevyImportContractsTests {
  @Test func emptyZeroPageAccountIsCompleteOnlyWhenEmpty() throws {
   var c=HevyPageCollection(resource:.body)
   try c.append(HevyImportContract.decode(data:Data(#"{"page_count":0,"body_measurements":[]}"#.utf8),status:200,resource:.body,page:1))

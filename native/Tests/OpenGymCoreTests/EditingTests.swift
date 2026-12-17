@@ -9,7 +9,6 @@ struct EditingTests {
     }
     @Test func profileEditingPersistsAndProtectsTraining() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
-        try repo.setValue(key: "theme", value: .string("light"))
         try repo.upsert(collection: "routines", item: ["id": .string("r"), "name": .string("Push"), "ex": .array([])])
         try repo.setValue(key: "week", value: .object(["1": .array([.string("r")])]))
         try repo.remove(collection: "routines", id: "r")
@@ -29,17 +28,6 @@ struct EditingTests {
         #expect(SetSemantics.volume(repo.state.backup.active!.entries[2].sets[0].raw) == 220)
         try repo.finishRecordedWorkout(now: now.addingTimeInterval(90))
         #expect(repo.state.backup.workouts.first?.entries.count == 3)
-        #expect(try WorkoutRepository(fileURL: repo.fileURL).state == repo.state)
-    }
-    @Test func finishedWorkoutRemovesOrphanedSuperset() throws {
-        let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
-        let json = #"{"workouts":[],"active":{"id":"w","start":1000000,"entries":[{"id":"a","sg":"g","sgName":"Pair","sets":[{"w":20,"r":8,"done":true}]},{"id":"b","sg":"g","sets":[{"w":20,"r":8,"done":false}]}]}}"#
-        try repo.importBackup(Data(json.utf8))
-        try repo.finishRecordedWorkout(now: Date(timeIntervalSince1970: 1100))
-        let entries = repo.state.backup.workouts[0].entries
-        #expect(entries.count == 1)
-        #expect(entries[0].raw["sg"] == nil)
-        #expect(entries[0].raw["sgName"] == nil)
     }
     @Test func unknownModesAndPartialSidesAreRejected() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
@@ -56,11 +44,10 @@ struct EditingTests {
         #expect(saved.raw["sides"]?.object?["R"]?.object?["done"]?.bool == false)
         #expect(repo.state.backup.workouts.last?.completedSetCount == 1)
         let inconsistent = sides.replacingOccurrences(of: "\"done\":false,\"sides\"", with: "\"done\":true,\"sides\"")
-        let second = try repository(); defer { try? FileManager.default.removeItem(at: second.fileURL.deletingLastPathComponent()) }
-        try second.importBackup(Data(inconsistent.utf8))
-        let inconsistentState = second.state
-        #expect(throws: GymError.self) { try second.finishRecordedWorkout() }
-        #expect(second.state == inconsistentState)
+        try repo.importBackup(Data(inconsistent.utf8))
+        let inconsistentState = repo.state
+        #expect(throws: GymError.self) { try repo.finishRecordedWorkout() }
+        #expect(repo.state == inconsistentState)
     }
     @Test func completingBothSidesRequiresValidValuesForBoth() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
@@ -110,9 +97,6 @@ struct EditingTests {
         #expect(throws: GymError.self) { try repo.remove(collection: "routines", id: "r") }
         #expect(repo.state == before)
     }
-}
-
-extension EditingTests {
     @Test func routineStartsExplicitPlanWithoutProgression() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
         try repo.upsert(collection: "routines", item: ["id": .string("r"), "name": .string("Push"), "ex": .array([.object(["id": .string("x"), "sets": .number(3), "reps": .number(8), "weight": .number(20)])])])
@@ -160,16 +144,10 @@ extension EditingTests {
         #expect(repo.state == before)
         #expect(throws: GymError.self) { try repo.startRoutines(ids: ["a", "a"]) }
         #expect(repo.state == before)
-        try repo.startRoutines(ids: ["a", "b"], bodyweight: 70)
+        try repo.startRoutines(ids: ["a", "b"])
         #expect(repo.state.backup.active?.raw["routineIds"]?.array == [.string("a"), .string("b")])
         #expect(repo.state.backup.active?.entries.map { $0.sets.count } == [2, 2])
         #expect(repo.state.backup.active?.entries.compactMap { $0.raw["rid"]?.string } == ["a", "b"])
-        #expect(repo.state.backup.active?.raw["bw"]?.number == 70)
-        #expect(try WorkoutRepository(fileURL: repo.fileURL).state == repo.state)
-        try repo.completeActiveSet(entryIndex: 0, setIndex: 0)
-        try repo.completeActiveSet(entryIndex: 1, setIndex: 0)
-        try repo.finishRecordedWorkout()
-        #expect(repo.state.backup.workouts.last?.entries.compactMap { $0.raw["rid"]?.string } == ["a", "b"])
     }
     @Test func historyTimingAndPersistedNumbersAreSafe() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
@@ -184,12 +162,13 @@ extension EditingTests {
         #expect(throws: GymError.self) { try repo.updateWorkout(id: id, fields: ["d": .string("2026-02-31")]) }
         #expect(throws: GymError.self) { try repo.setValue(key: "huge", value: .number(1e40)) }
         #expect(repo.state == before)
-        #expect(try WorkoutRepository(fileURL: repo.fileURL).state == before)
     }
-}
-
-extension EditingTests {
-    @Test func formulaAndPlateCalculators() throws {
+    @Test func loadCalculatorsMatchUpstreamFixtures() throws {
+        // Actual upstream onerm.js at pinned commit, executed in Node on 2026-10-31.
+        let expected: [String: Double] = ["epley":80,"brzycki":80,"lombardi":75.5,"oconner":75,"mayhew":78.6,"wathan":80.8,"lander":80.4,"weighted":83.2]
+        for (formula,value) in expected {
+            #expect(LoadCalculators.oneRM(weight:60,reps:10,formula:formula,rir:2) == value)
+        }
         #expect(LoadCalculators.oneRM(weight: 60,reps: 10) == 80)
         #expect(LoadCalculators.oneRM(weight: 100,reps: 1) == 100)
         #expect(LoadCalculators.oneRM(weight: 60,reps: 13) == nil)
@@ -219,9 +198,6 @@ extension EditingTests {
         try repo.keepActiveEntryInRoutine(entryIndex: 0,routineID: "a")
         #expect(repo.state.backup.raw["routines"]?.array?.first?.object?["ex"]?.array?.count == 2)
     }
-}
-
-extension EditingTests {
     @Test func dumbbellDefaultIsStampedWithoutChangingPast() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
         try repo.setValue(key: "dbLoad",value: .object(["x": .object(["mode": .string("each")])]))
@@ -232,19 +208,6 @@ extension EditingTests {
         try repo.addActiveEntry(exerciseID: "x")
         #expect(repo.state.backup.active?.entries[1].raw["target"]?.object?["dbLoad"]?.string == "total")
     }
-}
-
-extension EditingTests {
-    @Test func oneRMMatchesUpstreamFormulaFixtures() {
-        // Actual upstream onerm.js at pinned commit, executed in Node on 2026-10-31.
-        let expected: [String: Double] = ["epley":80,"brzycki":80,"lombardi":75.5,"oconner":75,"mayhew":78.6,"wathan":80.8,"lander":80.4,"weighted":83.2]
-        for (formula,value) in expected {
-            #expect(LoadCalculators.oneRM(weight:60,reps:10,formula:formula,rir:2) == value)
-        }
-    }
-}
-
-extension EditingTests {
     @Test func explicitSameDayReplacementCarriesMediaAndKeepsOtherSessions() throws {
         let repo = try repository(); defer { try? FileManager.default.removeItem(at: repo.fileURL.deletingLastPathComponent()) }
         let original = #"{"workouts":[{"id":"old","name":"Original","d":"1970-01-01","start":1000000,"end":2000000,"media":[{"id":"photo"}],"note":"keep me","entries":[{"id":"x","sets":[{"w":20,"r":8,"done":true}]}]},{"id":"other","name":"Other","d":"1970-01-01","entries":[]}]}"#

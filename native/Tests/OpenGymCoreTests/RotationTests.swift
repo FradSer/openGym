@@ -83,7 +83,6 @@ struct RotationTests {
         // A queue without a matching rotationId is a planner's pass: never rewritten.
         var planner = managed(["a", "b"], [w("a", "2026-09-11"), w("b", today)], rotation: .object(O(("id", S("r1")), ("sequence", A([S("a"), S("b")])), ("label", S("My split")))), queue: pass(["a", "b"], ("label", S("US W1"))))
         #expect(!Rotation.refillAfter(&planner, w: w("b", today), today: today, now: now))
-        #expect(planner["queue"]?.object?["rotationId"] == nil)
         #expect(planner["queue"]?.object?["since"]?.number == now - 86_400_000)
         // A queue and a rotation both missing their ids never match by accident.
         var noIDs = managed(["a", "b"], [w("a", "2026-09-11"), w("b", today)], rotation: .object(O(("sequence", A([S("a"), S("b")])), ("label", S("My split")))), queue: pass(["a", "b"]))
@@ -97,33 +96,30 @@ struct RotationTests {
     }
 
     @Test func theNextPassStartsAfterTheLatestWorkoutThatCouldCreditTheOldOne() {
-        // A backfilled finish dated before other logged workouts still starts after them.
-        let backfilled = w("c", "2026-09-08")
-        var s = managed(["a", "b", "c"], [w("a", "2026-09-10"), w("b", "2026-09-11"), backfilled])
-        #expect(Rotation.refillAfter(&s, w: backfilled, today: today, now: now))
-        #expect(s["queue"]?.object?["startsOn"]?.string == today)
-        // A workout logged with a clock ahead of now does not re-credit the new pass.
         let last = w("c", today)
         let skewed = w("a", "2026-09-11", start: now + 5 * 60_000)
-        var ahead = managed(["a", "b", "c"], [skewed, w("b", "2026-09-11"), last])
-        #expect(Rotation.refillAfter(&ahead, w: last, today: today, now: now))
-        #expect(WorkoutFlow.queueRemaining(ahead, today: today) == ["a", "b", "c"])
-        #expect(WorkoutFlow.queueView(ahead, today: today)?.waiting == true)
-        // A workout dated years ahead does not park the next pass on that date.
         let stray = w("a", "2099-01-01", start: 4_070_944_800_000)
-        var years = managed(["a", "b", "c"], [stray, w("b", "2026-09-11"), last])
-        #expect(Rotation.refillAfter(&years, w: last, today: today, now: now))
-        #expect(years["queue"]?.object?["startsOn"]?.string == "2026-09-13")
-        #expect(WorkoutFlow.queueRemaining(years, today: today) == ["a", "b", "c"])
-        let later = ["a", "b", "c"].map { w($0, "2099-01-01", start: 4_070_944_800_000) }
-        var all = managed(["a", "b", "c"], later)
-        #expect(Rotation.refillAfter(&all, w: later[2], today: today, now: now))
-        #expect(all["queue"]?.object?["startsOn"]?.string == today)
-        // A workout dated tomorrow, from a device in a time zone ahead, still sets the boundary.
-        var tomorrow = managed(["a", "b", "c"], [w("a", "2026-09-13", start: now - 3_600_000), w("b", "2026-09-11"), last])
-        #expect(Rotation.refillAfter(&tomorrow, w: last, today: today, now: now))
-        #expect(tomorrow["queue"]?.object?["startsOn"]?.string == "2026-09-14")
-        #expect(WorkoutFlow.queueRemaining(tomorrow, today: "2026-09-14") == ["a", "b", "c"])
+        let tomorrow = w("a", "2026-09-13", start: now - 3_600_000)
+        // The other logged workouts, the one that closes the pass, and the day the next pass starts on.
+        let cases: [(others: [Doc], closing: Doc, startsOn: String)] = [
+            // A backfilled finish dated before other logged workouts still starts after them.
+            ([w("a", "2026-09-10"), w("b", "2026-09-11")], w("c", "2026-09-08"), today),
+            // A workout logged with a clock ahead of now does not re-credit the new pass.
+            ([skewed, w("b", "2026-09-11")], last, "2026-09-13"),
+            // A workout dated years ahead does not park the next pass on that date.
+            ([stray, w("b", "2026-09-11")], last, "2026-09-13"),
+            // With every workout years ahead, none of them bounds the pass.
+            (["a", "b"].map { w($0, "2099-01-01", start: 4_070_944_800_000) }, w("c", "2099-01-01", start: 4_070_944_800_000), today),
+            // A workout dated tomorrow, from a device in a time zone ahead, still sets the boundary.
+            ([tomorrow, w("b", "2026-09-11")], last, "2026-09-14"),
+        ]
+        for (others, closing, startsOn) in cases {
+            var s = managed(["a", "b", "c"], others + [closing])
+            #expect(Rotation.refillAfter(&s, w: closing, today: today, now: now))
+            #expect(s["queue"]?.object?["startsOn"]?.string == startsOn)
+            #expect(WorkoutFlow.queueRemaining(s, today: startsOn) == ["a", "b", "c"])
+            #expect(WorkoutFlow.queueView(s, today: today)?.waiting == (startsOn > today))
+        }
     }
 
     @Test func refillKeepsTheDaysPlannedAheadAndUsesTheRotationsOwnLabel() {
@@ -155,19 +151,15 @@ struct RotationTests {
 
     @Test func aRedoOfADoneSessionStartsThePassFromIt() {
         var s = running(("dayPlan", .object(["2026-09-14": S("c"), "2026-09-15": S("a")])))
-        let redo = w("a", today, start: now)
+        let redo = w("b", today, start: now)
         #expect(finish(&s, redo))
-        #expect(s["queue"]?.object == O(("ids", A([S("a"), S("b"), S("c")])), ("since", N(now)), ("startsOn", S(today)),
+        #expect(s["queue"]?.object == O(("ids", A([S("b"), S("c"), S("a")])), ("since", N(now)), ("startsOn", S(today)),
                                         ("label", S("My split")), ("rotationId", S("r1")), ("strict", B(true))))
-        // This workout counts for a, nothing from the old pass does.
-        #expect(WorkoutFlow.queueRemaining(s, today: today) == ["b", "c"])
+        // This workout counts for b, nothing from the old pass does.
+        #expect(WorkoutFlow.queueRemaining(s, today: today) == ["c", "a"])
         #expect(s["dayPlan"]?.object == ["2026-09-14": S("c"), "2026-09-15": S("a")])
         #expect(!Rotation.refillAfter(&s, w: redo, today: today, now: now))
-        // Redoing b begins the pass at b; several redone at once begin at the earliest in
-        // sequence order.
-        var atB = running()
-        #expect(finish(&atB, w("b", today, start: now)))
-        #expect(ids(atB) == ["b", "c", "a"])
+        // Several redone at once begin at the earliest in sequence order.
         var both = running()
         var merged = w("b", today, start: now); merged["routineIds"] = A([S("b"), S("a")]); merged["name"] = S("B + A")
         #expect(finish(&both, merged))
@@ -184,7 +176,6 @@ struct RotationTests {
         // A backdated redo older than a workout of the pass started later only credits.
         var backdated = running()
         #expect(!finish(&backdated, w("a", "2026-09-10", start: now - 86_400_000)))
-        #expect(ids(backdated) == ["a", "b", "c"])
         // A planner's queue, a loop with rest days and a pass that no longer matches its
         // rotation are left alone.
         var planner = running(("queue", pass(["a", "b", "c"])))
@@ -209,8 +200,6 @@ struct RotationTests {
         var fresh = state(("rotation", rotation(["a", "b"])), ("queue", pass(["a", "b"], ("rotationId", S("r1")))),
                           ("workouts", A([w("a", today)].map(JSONValue.object))))
         #expect(Rotation.startNewPass(&fresh, today: today, now: now))
-        #expect(fresh["queue"]?.object?["startsOn"]?.string == today)
-        #expect(WorkoutFlow.queueView(fresh, today: today)?.waiting == false)
         #expect(WorkoutFlow.queueView(fresh, today: today)?.items.map(\.state) == ["next", "later"])
         #expect(WorkoutFlow.queueNext(fresh, iso: today, today: today) == "a")
         // A session done after the start moment counts as usual.

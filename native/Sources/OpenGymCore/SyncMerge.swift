@@ -104,7 +104,6 @@ public enum SyncMerge {
     public static let delLists: [String] = ["workouts", "routines", "customEx", "bodyweight", "measurements", "gymCards", "equipProfiles", "favEx"]
     public static let deletedMax = 5000
     public static let resetIdMax = 20000
-    public static let editKeepMs = 180.0 * 86400000.0
     public static let coachCaps: [String: Int] = ["chat": 40, "log": 50, "snapshots": 3]
     public static let coachNamespaceMax = 262144
 
@@ -112,12 +111,6 @@ public enum SyncMerge {
     // the name). For these a smaller load is the better/harder one.
     private static let assistedIds: Set<String> = ["0009", "0015", "0017", "0019", "0572", "1027", "1431", "1432", "2364", "2749"]
 
-    // MARK: identity / keys
-
-    /// The later `_ts`; on a tie the first argument (callers pass local first).
-    public static func newerOf(_ a: Doc?, _ b: Doc?) -> Doc? {
-        return num(b?["_ts"]) > num(a?["_ts"]) ? b : a
-    }
     private static func idKey(_ x: JSONValue?) -> String? {
         let d = obj(x)
         guard let id = d["id"], id != .null else { return nil }
@@ -347,9 +340,6 @@ public enum SyncMerge {
         return best
     }
 
-    /// Stamp `_ts` on a workout edited after it was logged.
-    public static func stampWorkout(_ w: inout Doc, now: Double) { w["_ts"] = .number(now) }
-
     private static func marker(_ v: JSONValue?) -> [JSONValue]? {
         guard let v, case .array(let a) = v else { return nil }
         return a
@@ -460,84 +450,10 @@ public enum SyncMerge {
         if uy != nil && ux == nil { return ("y", ty) }
         return ("", tx)
     }
-    /// Markers brought up to date after a change stamped `now`. Returns the markers left, or nil.
-    private static func settleMarks(_ marks: JSONValue?, _ stamps: Doc, _ now: Double) -> Doc? {
-        guard isMap(marks) else { return nil }
-        var out: Doc = [:]
-        for (k, mv) in obj(marks) {
-            guard let a = marker(mv) else { continue }
-            let at = num(stamps[k])
-            if a.count == 2 && at == now {
-                out[k] = .array([.number(num(a[0])), .number(num(a[1])), .number(now)])
-            } else if a.count == 3 && at > 0 && num(a[2]) == at {
-                out[k] = mv
-            }
-        }
-        return out.isEmpty ? nil : out
-    }
-    private static func editedValue(_ s: Doc?, _ k: String) -> JSONValue? {
-        if let dot = k.firstIndex(of: ".") {
-            let f = String(k[..<dot]), sub = String(k[k.index(after: dot)...])
-            guard isMap(s?[f]) else { return nil }
-            return obj(s?[f])[sub]
-        }
-        return s?[k]
-    }
-    /// What an Undo needs to mark: for every stamped setting/plan day that changed, its stamp
-    /// before and after, and the JSON of its value before.
-    public static func undoMarks(_ before: Doc?, _ after: Doc?) -> Doc {
-        let eb = obj(before?["edited"]), ea = obj(after?["edited"])
-        var out: Doc = [:]
-        for (k, at) in ea {
-            if num(at) == num(eb[k]) { continue }
-            out[k] = .array([.number(num(eb[k])), .number(num(at)), .string(jsonText(editedValue(before, k) ?? .null))])
-        }
-        return out
-    }
-    /// In an Undo's draft `s`, mark settings that are now exactly what they were before.
-    public static func markUndone(_ s: Doc, _ marks: Doc?) -> Doc {
-        var out = s
-        let ed = obj(s["edited"])
-        for (k, mv) in (marks ?? [:]) {
-            guard let a = marker(mv), a.count >= 3 else { continue }
-            let del = num(a[1]), was = str(a[2]) ?? ""
-            if num(ed[k]) != del || jsonText(editedValue(s, k) ?? .null) != was { continue }
-            var u = obj(out["undone"])
-            u[k] = .array([.number(num(a[0])), .number(del)])
-            out["undone"] = .object(u)
-        }
-        return out
-    }
-    /// The same for one field `k` of an entry `x`.
-    public static func markEntryUndone(_ x: Doc, _ k: String, base: Double, del: Double) -> Doc {
-        var out = x
-        guard del > 0, fieldTime(x, k) == del else { return out }
-        var u = obj(out["_u"])
-        u[k] = .array([.number(base), .number(del)])
-        out["_u"] = .object(u)
-        return out
-    }
 
     // MARK: - Entries merged field by field
 
     private static func fieldTime(_ x: Doc, _ k: String) -> Double { num(obj(x["_f"])[k]) }
-
-    /// Stamp `x` (new version of entry `old`) as edited at `now`: its `_ts`, and in `_f` every
-    /// field that differs from `old`. A new entry gets its `_ts` only. Returns the stamped entry.
-    public static func stampEntry(_ old: Doc?, _ x: Doc, now: Double) -> Doc {
-        var out = x
-        out["_ts"] = .number(now)
-        guard let old else { return out }
-        var f = obj(old["_f"])
-        let allKeys = Set(old.keys).union(x.keys)
-        for k in allKeys {
-            if entryMeta.contains(k) { continue }
-            if (old[k] != nil) != (out[k] != nil) || !sameJSON(old[k], out[k]) { f[k] = .number(now) }
-        }
-        if !f.isEmpty { out["_f"] = .object(f) } else { out.removeValue(forKey: "_f") }
-        if let u = settleMarks(out["_u"], f, now) { out["_u"] = .object(u) } else { out.removeValue(forKey: "_u") }
-        return out
-    }
 
     /// Two versions of one entry: the version edited last (`_ts`; `a` on a tie), with every field
     /// the other side changed later (`_f`) taken from that side, removal included.
@@ -844,22 +760,6 @@ public enum SyncMerge {
         }
         return out
     }
-    /// The names of every entry the given copies hold — what a reset wipes.
-    public static func resetIdsOf(_ copies: [Doc?]) -> Doc {
-        var out: Doc = [:]
-        for s in copies {
-            guard let s else { continue }
-            var one: Doc = [:]
-            for f in resetLists {
-                one[f] = .array(arr(s[f]).filter { $0 != .null }.map { .string(resetKey(f, $0)) })
-            }
-            for f in resetMaps {
-                one[f] = .array(obj(s[f]).keys.sorted().map { .string($0) })
-            }
-            out = mergeResetIds(out, one)
-        }
-        return out
-    }
     /// What a copy that has not seen a reset still contributes after it: with `ids`, everything
     /// but the wiped entries; without, only entries made after `at`. Recomputes kept loads and
     /// drops the copy's own settings stamps so the reset copy's defaults win.
@@ -920,19 +820,6 @@ public enum SyncMerge {
         out.removeValue(forKey: "unitSet")
         return out
     }
-    /// `next` replacing `cur` wholesale never takes the reset stamp back.
-    public static func keepReset(_ cur: Doc?, _ next: Doc) -> Doc {
-        var out = next
-        let rc = num(cur?["resetAt"]), rn = num(next["resetAt"])
-        if rc > rn {
-            out["resetAt"] = cur?["resetAt"]
-            if cur?["resetIds"] != nil { out["resetIds"] = cur?["resetIds"] }
-            else { out.removeValue(forKey: "resetIds") }
-        } else if rc != 0 && rc == rn && (cur?["resetIds"] != nil || out["resetIds"] != nil) {
-            out["resetIds"] = .object(mergeResetIds(obj(cur?["resetIds"]), obj(out["resetIds"])))
-        }
-        return out
-    }
 
     // MARK: - Deletions (`deleted`)
 
@@ -961,33 +848,6 @@ public enum SyncMerge {
         let ks = m.keys.sorted { abs(num(m[$0])) < abs(num(m[$1])) }
         var out = m
         for k in ks.prefix(max(0, m.count - deletedMax)) { out.removeValue(forKey: k) }
-        return out
-    }
-    /// Record in `next.deleted` every entry `prev` had and `next` no longer has, at `now`, and
-    /// mark as added back (`-now`) any entry `next` brought in again whose removal was on record.
-    public static func stampDeletions(_ prev: Doc?, _ next: Doc, now: Double) -> Doc {
-        var out = next
-        var del = obj(out["deleted"])
-        var touched = false
-        for f in delLists {
-            let before = arr(prev?[f]), after = arr(next[f])
-            let have = Set(after.filter { $0 != .null }.map { delKey(f, $0) })
-            var m = obj(del[f])
-            var changed = false
-            for x in before {
-                if x == .null { continue }
-                let k = delKey(f, x)
-                if !have.contains(k) { m[k] = .number(max(now, delTime(f, x) + 1)); changed = true }
-            }
-            let had = Set(before.filter { $0 != .null }.map { delKey(f, $0) })
-            for k in have {
-                if had.contains(k) { continue }
-                if let mv = m[k] { if num(mv) > 0 { m[k] = .number(-now); changed = true } }
-                else if f == "favEx" { m[k] = .number(-now); changed = true }
-            }
-            if changed { del[f] = .object(capStamps(m)); touched = true }
-        }
-        if touched { out["deleted"] = .object(del) }
         return out
     }
     /// Whether removal record `v` replaces `cur`: the later stamp, and on a tie the add-back.
@@ -1029,56 +889,6 @@ public enum SyncMerge {
         return (out, gone)
     }
 
-    // MARK: - Edit stamps (`edited`)
-
-    /// Whether two lists hold the routines both have in a different order.
-    public static func orderMoved(_ a: [JSONValue], _ b: [JSONValue]) -> Bool {
-        let ia = a.compactMap { idKey($0) }, ib = b.compactMap { idKey($0) }
-        let inA = Set(ia), inB = Set(ib)
-        return ia.filter { inB.contains($0) } != ib.filter { inA.contains($0) }
-    }
-    /// Stamp in `next.edited` every field (and plan day, note, bar weight) that differs from
-    /// `prev`, at `now`. Drops per-key stamps for keys neither copy holds after 180 days.
-    public static func stampEdits(_ prev: Doc?, _ next: Doc, now: Double) -> Doc {
-        var out = next
-        var ed = obj(out["edited"])
-        var touched = false
-        let allKeys = Set((prev ?? [:]).keys).union(next.keys)
-        for k in allKeys {
-            if ownMerge.contains(k) { continue }
-            let p = prev?[k], n = next[k]
-            if perKey.contains(k) {
-                let pm = obj(p), nm = obj(n)
-                if sameJSON(p, n) { continue }
-                for sub in Set(pm.keys).union(nm.keys) {
-                    if (pm[sub] != nil) != (nm[sub] != nil) || !sameJSON(pm[sub], nm[sub]) {
-                        ed["\(k).\(sub)"] = .number(now); touched = true
-                    }
-                }
-            } else if !sameJSON(p, n) { ed[k] = .number(now); touched = true }
-        }
-        if let prev, !sameJSON(prev["routines"], next["routines"]), orderMoved(arr(prev["routines"]), arr(next["routines"])) {
-            ed[orderKey] = .number(now); touched = true
-        }
-        // An own accent colour is one choice made in two fields.
-        if touched && str(next["accent"]) == "custom" &&
-            ((ed["accent"] != nil && num(ed["accent"]) == now) || (ed["accentCustom"] != nil && num(ed["accentCustom"]) == now)) {
-            ed["accent"] = .number(now); ed["accentCustom"] = .number(now)
-        }
-        if touched {
-            for (k, at) in ed {
-                guard let dot = k.firstIndex(of: "."), now - num(at) >= editKeepMs else { continue }
-                let f = String(k[..<dot]), sub = String(k[k.index(after: dot)...])
-                if isMap(next[f]), obj(next[f])[sub] == nil { ed.removeValue(forKey: k) }
-            }
-            out["edited"] = .object(ed)
-        }
-        if out["undone"] != nil {
-            if let u = settleMarks(out["undone"], ed, now) { out["undone"] = .object(u) }
-            else { out.removeValue(forKey: "undone") }
-        }
-        return out
-    }
     /// Both copies' edit stamps: per key, the later one. `a` wins a tie. nil when empty.
     public static func mergeEdits(_ a: Doc?, _ b: Doc?) -> Doc? {
         var out = a ?? [:]
@@ -1143,7 +953,7 @@ public enum SyncMerge {
         guard let b0 else { return clone(a0) }
         var a = a0, b = b0
         let hasPrefer = prefer == "a" || prefer == "b"
-        // newerOf returns b only when b._ts > a._ts; on a tie a wins (first argument).
+        // b is the newer side only when b._ts > a._ts; on a tie a wins (first argument).
         var side = hasPrefer ? prefer! : (num(b["_ts"]) > num(a["_ts"]) ? "b" : "a")
         let ra = num(a["resetAt"]), rb = num(b["resetAt"])
         if !hasPrefer {
@@ -1356,199 +1166,6 @@ public enum SyncMerge {
         return out
     }
 
-    // MARK: - Restored backups
 
-    /// Stamp `next`, a restored backup, as a deliberate add-back of every entry whose removal is
-    /// on record, and of its settings, plan days and plans. `others` are the copies it replaces.
-    public static func stampRestore(_ next: Doc, others: [Doc?] = [], now: Double) -> Doc {
-        var out = next
-        var del = mergeDeletions(obj(out["deleted"]), nil) ?? [:]
-        for o in others { del = mergeDeletions(del, obj(o?["deleted"])) ?? [:] }
-        for f in delLists {
-            var m = obj(del[f])
-            for x in arr(out[f]) {
-                if x == .null { continue }
-                let k = delKey(f, x)
-                if num(m[k]) > 0 { m[k] = .number(-now) }
-            }
-            if !m.isEmpty { del[f] = .object(m) }
-        }
-        if !del.isEmpty { out["deleted"] = .object(del) }
-        else { out.removeValue(forKey: "deleted") }
-        var ed = obj(out["edited"])
-        for k in out.keys { if !ownMerge.contains(k) && !perKey.contains(k) { ed[k] = .number(now) } }
-        for f in perKey {
-            for s in [out] + others.compactMap({ $0 }) {
-                for sub in obj(s[f]).keys { ed["\(f).\(sub)"] = .number(now) }
-            }
-        }
-        ed[orderKey] = .number(now)
-        out["edited"] = .object(ed)
-        for f in ["routines", "customEx"] {
-            guard let list = out[f]?.array else { continue }
-            out[f] = .array(list.map { x in var d = obj(x); d["_ts"] = .number(now); return .object(d) })
-        }
-        return out
-    }
-    /// A backup that replaces the profile: every entry `others` held that the backup lacks is
-    /// recorded as removed, and every field of an entry the backup holds in another version is
-    /// stamped at `now`.
-    public static func stampReplace(_ next: Doc, others: [Doc?] = [], now: Double) -> Doc {
-        var out = next
-        var known: [String: [JSONValue]] = [:]
-        for f in delLists { known[f] = others.flatMap { arr($0?[f]) }.filter { $0 != .null } }
-        var knownDoc: Doc = [:]
-        for (f, list) in known { knownDoc[f] = .array(list) }
-        out = stampDeletions(knownDoc, out, now: now)
-        for f in ["workouts", "routines", "customEx", "equipProfiles", "gymCards"] {
-            var versions: [String: [Doc]] = [:]
-            for o in others {
-                for x in arr(o?[f]) {
-                    if isMap(x), let id = idKey(x) { versions[id, default: []].append(obj(x)) }
-                }
-            }
-            guard let list = out[f]?.array else { continue }
-            out[f] = .array(list.map { x -> JSONValue in
-                var row = obj(x)
-                guard let id = idKey(x), let oldVersions = versions[id] else { return x }
-                var fields = obj(row["_f"])
-                var moved = false
-                for old in oldVersions {
-                    for k in Set(old.keys).union(row.keys) {
-                        if entryMeta.contains(k) { continue }
-                        if (old[k] != nil) != (row[k] != nil) || !sameJSON(old[k], row[k]) {
-                            fields[k] = .number(now); moved = true
-                        }
-                    }
-                }
-                if !moved { return x }
-                row["_f"] = .object(fields)
-                row.removeValue(forKey: "_u")
-                row["_ts"] = .number(max(num(row["_ts"]), now))
-                return .object(row)
-            })
-        }
-        for f in stampedMaps {
-            guard isMap(out[f]) else { continue }
-            var m = obj(out[f])
-            for (k, v) in m {
-                guard isMap(v) else { continue }
-                var entry = obj(v)
-                let differs = others.contains { o in
-                    guard let otherV = obj(o?[f])[k], isMap(otherV) else { return false }
-                    var ov = obj(otherV); ov["_ts"] = .number(0)
-                    var nv = entry; nv["_ts"] = .number(0)
-                    return !sameJSON(.object(ov), .object(nv))
-                }
-                if differs { entry["_ts"] = .number(max(stampOf(v), now)); m[k] = .object(entry) }
-            }
-            out[f] = .object(m)
-        }
-        return out
-    }
 
-    // MARK: - One causal time per change
-
-    /// The latest stamp a copy carries: its `_ts`, every setting, removal and entry stamp.
-    public static func highestStamp(_ s: Doc?) -> Double {
-        guard let s else { return 0 }
-        var m = 0.0
-        func see(_ v: JSONValue?) { let n = abs(num(v)); if n > m { m = n } }
-        see(s["_ts"]); see(obj(s["unitSet"])["at"]); see(s["resetAt"])
-        for v in obj(s["edited"]).values { see(v) }
-        for f in obj(s["deleted"]).values { for v in obj(f).values { see(v) } }
-        for f in ["workouts", "routines", "customEx", "equipProfiles", "gymCards"] {
-            for x in arr(s[f]) {
-                if !isMap(x) { continue }
-                see(obj(x)["_ts"])
-                for v in obj(obj(x)["_f"]).values { see(v) }
-            }
-        }
-        for f in stampedMaps { for v in obj(s[f]).values { see(.number(stampOf(v))) } }
-        for f in ["bodyweight", "measurements"] { for e in arr(s[f]) { if isMap(e) { see(obj(e)["t"]) } } }
-        return m
-    }
-    private static func sameEntry(_ a: JSONValue?, _ b: JSONValue?) -> Bool {
-        var aa = obj(a), bb = obj(b)
-        for k in ["_ts", "_f", "_u"] { aa[k] = .number(0); bb[k] = .number(0) }
-        return sameJSON(.object(aa), .object(bb))
-    }
-    private static func stampEntryList(_ prev: [JSONValue], _ next: [JSONValue], now: Double, putBack: (Doc) -> Bool = { _ in false }) -> [JSONValue] {
-        var before: [String: Doc] = [:]
-        for r in prev { if let id = idKey(r) { before[id] = obj(r) } }
-        return next.map { x -> JSONValue in
-            guard let id = idKey(x) else { return x }
-            let old = before[id]
-            if old == nil && putBack(obj(x)) { return x }
-            if old == nil || !sameEntry(.object(old!), x) { return .object(stampEntry(old, obj(x), now: now)) }
-            return x
-        }
-    }
-    /// Stamp everything the change from `prev` to `next` touched, at one time after every stamp
-    /// `prev` carries (and `wall`). `next` is stamped in place; returns the time used.
-    public static func stampChange(_ prev: Doc?, _ next: inout Doc, wall: Double) -> Double {
-        let now = max(wall, highestStamp(prev) + 1)
-        var out = next
-        // Workouts a screen re-stamped.
-        var beforeW: [String: Doc] = [:]
-        for w in arr(prev?["workouts"]) { if let id = idKey(w) { beforeW[id] = obj(w) } }
-        if let list = out["workouts"]?.array {
-            out["workouts"] = .array(list.map { w -> JSONValue in
-                var row = obj(w)
-                guard let id = idKey(w), row["_ts"] != nil, let old = beforeW[id] else { return w }
-                if num(row["_ts"]) != num(old["_ts"]) { row = stampEntry(old, row, now: now) }
-                return .object(row)
-            })
-        }
-        // Settings maps whose entries carry their own stamp.
-        for f in stampedMaps {
-            guard isMap(out[f]) else { continue }
-            var m = obj(out[f])
-            for (k, v) in m {
-                guard isMap(v), obj(v)["_ts"] != nil else { continue }
-                if stampOf(v) != stampOf(obj(prev?[f])[k]) { var e = obj(v); e["_ts"] = .number(now); m[k] = .object(e) }
-            }
-            out[f] = .object(m)
-        }
-        // A weigh-in logged or corrected takes the change's time.
-        for f in ["bodyweight", "measurements"] {
-            var before: [String: Doc] = [:]
-            for e in arr(prev?[f]) { if let d = str(obj(e)["d"]) { before[d] = obj(e) } }
-            guard let list = out[f]?.array else { continue }
-            out[f] = .array(list.map { e -> JSONValue in
-                var row = obj(e)
-                guard let d = str(row["d"]), row["t"] != nil else { return e }
-                let old = before[d]
-                if old == nil || num(old?["t"]) != num(row["t"]) { row["t"] = .number(max(num(row["t"]), now)) }
-                return .object(row)
-            })
-        }
-        // Routines put back by an Undo keep the edit time they had.
-        let gone = obj(obj(prev?["deleted"])["routines"])
-        let putBack = { (r: Doc) -> Bool in
-            guard let id = str(r["id"]) else { return false }
-            return num(gone[id]) > 0 && (!(num(r["_ts"]) > 0) || num(r["_ts"]) < num(gone[id]))
-                && !arr(prev?["routines"]).contains(where: { str(obj($0)["id"]) == id })
-        }
-        for f in ["routines", "customEx", "equipProfiles", "gymCards"] {
-            guard let list = out[f]?.array else { continue }
-            out[f] = .array(stampEntryList(arr(prev?[f]), list, now: now, putBack: f == "routines" ? putBack : { _ in false }))
-        }
-        out = stampDeletions(prev, out, now: now)
-        out = stampEdits(prev, out, now: now)
-        next = out
-        return now
-    }
-
-    /// Stamps `_ts` on every routine of `next` that is new or differs from its version in `prev`.
-    public static func stampRoutines(_ prev: [JSONValue], _ next: [JSONValue], now: Double, putBack: (Doc) -> Bool = { _ in false }) -> [JSONValue] {
-        stampEntryList(prev, next, now: now, putBack: putBack)
-    }
-    /// stampRoutines for custom exercises (and any list of entries with ids).
-    public static func stampCustomEx(_ prev: [JSONValue], _ next: [JSONValue], now: Double) -> [JSONValue] {
-        stampEntryList(prev, next, now: now)
-    }
-    public static func stampEntries(_ prev: [JSONValue], _ next: [JSONValue], now: Double) -> [JSONValue] {
-        stampCustomEx(prev, next, now: now)
-    }
 }

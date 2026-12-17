@@ -140,10 +140,8 @@ public struct CSVExportState: Equatable, Sendable {
         self.bodyweight = bodyweight; self.measurements = measurements; self.customMeasurements = customMeasurements
     }
 }
-public struct CSVCounts: Equatable, Sendable { public let workouts: Int, sets: Int, weighIns: Int, measurements: Int }
 
 // Internal building blocks for the importer (value-semantic, deterministic).
-private struct CSVDropBuild { var w: Double, r: Double }
 private struct CSVEntryBuild {
     var id: String, sets: [CSVSet] = [], notes: [String] = [], sg: String? = nil
     var pendingNo: String? = nil, pendingSides: Set<String> = []   // the open per-side row
@@ -607,7 +605,7 @@ public enum CSVTransfer {
         return csvNum(value) * factor
     }
 
-    // MARK: - Workout CSV export (export-csv.js workoutRows / workoutsCSV / csvCounts)
+    // MARK: - Workout CSV export (export-csv.js workoutRows / workoutsCSV)
 
     private static func workoutDay(_ w: CSVExportWorkout) -> String? {
         if w.d.count == 10, csvDayComponents(w.d) != nil { return w.d }
@@ -705,14 +703,6 @@ public enum CSVTransfer {
     }
     public static func workoutsCSV(_ state: CSVExportState, from: String? = nil, to: String? = nil) -> String {
         csvText(workoutColumns, workoutRows(state, from: from, to: to))
-    }
-    public static func csvCounts(_ state: CSVExportState, from: String? = nil, to: String? = nil) -> CSVCounts {
-        CSVCounts(
-            workouts: state.workouts.filter { inRange(workoutDay($0), from: from, to: to) }.count,
-            sets: workoutRows(state, from: from, to: to).count,
-            weighIns: state.bodyweight.filter { inRange($0.d, from: from, to: to) && ($0.w ?? 0) > 0 }.count,
-            measurements: state.measurements.filter { inRange($0.d, from: from, to: to) }.count
-        )
     }
 
     // MARK: - Measurement column helpers (measurements.js CSV half)
@@ -1186,8 +1176,9 @@ public enum CSVTransfer {
         return days
     }
 
-    /// Body-weight history from a CSV (or an Apple Health XML scan). Existing days are not checked
-    /// here; mergeImport does that. Returns a precise error for an empty or unrecognised file.
+    /// Body-weight history from a CSV: Strong's measurements export, or a weight-only CSV such as
+    /// Apple Health's. Existing days are not checked here; mergeImport does that. Returns a
+    /// precise error for an empty or unrecognised file.
     public static func parseBodyweight(_ text: String, unit: String = "kg", now: Date = Date()) throws -> CSVBodyResult {
         let rows = parseCSV(text)
         guard rows.count >= 2 else { throw CSVTransferError.empty }
@@ -1244,51 +1235,6 @@ public enum CSVTransfer {
             bodyweight: dates.map { CSVWeighIn($0, convert(out[$0]!)) },
             measurements: measurements,
             fileUnit: unitLabel, converted: converted, from: all.first, to: all.last)
-    }
-
-    /// Apple Health's XML body-mass records: scan for Record tags, read value/date/unit per record.
-    public static func parseAppleHealthBodyweight(_ text: String, unit: String = "kg", now: Date = Date()) throws -> CSVBodyResult {
-        guard text.contains("HKQuantityTypeIdentifierBodyMass") else {
-            throw CSVTransferError.unrecognised(GymLocalization.string("不是 Apple Health 体重记录"))
-        }
-        let tagPattern = #"<Record[^>]*type="HKQuantityTypeIdentifierBodyMass"[^>]*>"#
-        guard let re = try? NSRegularExpression(pattern: tagPattern, options: []) else {
-            throw CSVTransferError.unrecognised(GymLocalization.string("Apple Health 记录无法解析"))
-        }
-        let ns = text as NSString
-        var out: [String: (w: Double, u: String)] = [:]
-        for m in re.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
-            let tag = ns.substring(with: m.range)
-            let val = csvFirstMatch(#"value="([\d.]+)""#, in: tag)?[1] ?? ""
-            let dt = csvFirstMatch(#"startDate="([^"]+)""#, in: tag)?[1] ?? csvFirstMatch(#"creationDate="([^"]+)""#, in: tag)?[1] ?? ""
-            let u = csvFirstMatch(#"unit="([^"]+)""#, in: tag)?[1] ?? ""
-            guard let when = parseWhen(dt, now: now) else { continue }
-            let w = Double(val) ?? 0
-            let recUnit = u.range(of: "lb", options: .caseInsensitive) != nil ? "lb" : !u.isEmpty ? "kg" : ""
-            guard w > 0, bodyOk(w, recUnit.isEmpty ? unit : recUnit) else { continue }
-            out[when.day] = (w, recUnit)
-        }
-        return try finishBodyweight(out, unit: unit, source: "Apple Health", measurements: [])
-    }
-
-    /// Sniff the file and parse it as whatever it is.
-    public static func parseImport(_ text: String, unit: String = "kg", now: Date = Date(),
-                                   catalogue: [CSVCatalogueExercise] = [], hevyTitles: [String: String] = [:],
-                                   customEx: [CSVCustomExercise] = []) throws -> ImportResult {
-        if text.contains("HKQuantityTypeIdentifier") || text.trimmingCharacters(in: .whitespaces).hasPrefix("<") {
-            return .bodyweight(try parseAppleHealthBodyweight(text, unit: unit, now: now))
-        }
-        do {
-            return .workouts(try parseWorkoutCSV(text, unit: unit, customEx: customEx, catalogue: catalogue,
-                                                hevyTitles: hevyTitles, now: now))
-        } catch {
-            let body = try? parseBodyweight(text, unit: unit, now: now)
-            if let body { return .bodyweight(body) }
-            throw error
-        }
-    }
-    public enum ImportResult: Equatable, Sendable {
-        case workouts(CSVWorkoutResult), bodyweight(CSVBodyResult)
     }
 
     // MARK: - Merge (import-csv.js mergeImport): existing days win, importing twice never duplicates

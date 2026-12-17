@@ -55,7 +55,7 @@ On 2026-11-05, the Debug architecture mismatch was fixed in the project. Two act
 
 On 2026-11-05, actual Duo simulator folding and rotation exposed and fixed a reserved-region layout loop and an AX5 calendar overlap. The scoped navigation, draft/background, report, calendar and training-persistence checks, their reruns and limitations are recorded in [the Duo acceptance report](../docs/IPHONE-DUO.md). Synthetic training data was removed and the original training file was restored byte for byte.
 
-On 2026-12-17, Xcode 27.3 built the app and UI tests for an iPhone 18 Pro simulator (iOS 27.2), `swift test` passed 421 tests in 27 suites and `scripts/check-all.sh` exited 0. Four UI tests passed there, each on a simulator with an empty store, and each leaves its synthetic workout behind:
+On 2026-12-17, Xcode 27.3 built the app and UI tests for an iPhone 18 Pro simulator (iOS 27.2), `swift test` passed 311 tests in 27 suites and `scripts/check-all.sh` exited 0. Four UI tests passed there, each on a simulator with an empty store, and each leaves its synthetic workout behind:
 
 - `testSupersetFlowMovesMarkerAndStartsRests`: in the Cards layout, ticking the first member of a superset moves the marker to its partner and starts no rest, finishing the group starts the rest into the next exercise, skipping that rest moves on by itself, and the session's last set starts no rest.
 - `testPerSideSetIsTickedOneSideAtATime`: a per-side set offers a tick for each side, the set counts done only once both are ticked, no rest starts between the sides of a set with no break of its own, and undoing one side keeps the other.
@@ -63,6 +63,8 @@ On 2026-12-17, Xcode 27.3 built the app and UI tests for an iPhone 18 Pro simula
 - `testFreestyleWorkoutPersistsAcrossRelaunchAndSavesToHistory`: a freestyle workout survives a relaunch, saves to History, and opens from there.
 
 Each test needs the store erased before it (`xcrun simctl erase <udid>`), because the previous one leaves an active workout behind. On this simulator a switch's accessibility frame is its whole row and a tap on the label does not switch it; the focus row is the one whose label is tappable.
+
+Later the same day the dead code and the redundant tests were removed (see [PARITY-2026-11-04.md](../docs/PARITY-2026-11-04.md)). All 21 UI tests were then run one by one on the slimmed files, with the store erased before each: 18 passed, 2 skipped themselves because they only run on an iPhone Duo, and `testActivityHeatmapAdaptsAndSelectsDays` passed on a second run after one failure that did not reproduce. Two Duo tests fail on this simulator, and they fail the same way on the last commit before the cleanup: `testUpstreamBodyMapSupportsBothViews` (on an erased simulator the chest list never shows "above head chest stretch") and `testEveryContentTabRendersItsScreen` (in landscape-left and landscape-right, tapping History does not show its screen; portrait passes).
 
 These checks do not establish full feature parity, physical-camera/hinge behavior, all interactions, permission handling, background tasks, notifications, Health, Watch, accessibility, or lock-screen behavior.
 

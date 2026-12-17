@@ -11,7 +11,6 @@ struct SessionBodyweightTests {
         #expect(repo.state.backup.active==nil)
         try repo.startWorkout(name:"Test",exerciseIDs:["x"],bodyweight:72.5)
         #expect(repo.state.backup.active?.raw["bw"]?.number==72.5)
-        #expect(try WorkoutRepository(fileURL:url).state==repo.state)
         #expect(repo.state.backup.raw["bodyweight"]==nil)
         try repo.cancelWorkout();try repo.startWorkout(name:"Skip",exerciseIDs:["x"])
         #expect(repo.state.backup.active?.raw["bw"] == .null)

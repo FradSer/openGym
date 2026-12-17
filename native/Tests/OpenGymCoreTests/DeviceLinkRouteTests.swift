@@ -16,10 +16,9 @@ struct DeviceLinkRouteTests {
     }
     @Test func rejectsCredentialsAndAmbiguousURLRoutes() {
         let suffix = "?link=ABCD-EFGH-JKLM"
-        for prefix in ["http://gym.example/", "file:///tmp/", "opengym://gym/", "https://name:secret@gym.example/", "https://gym.example/a/../", "https://gym.example/%2e%2e/", "https://gym.example/a%2fb/", "https://gym.example//", "https://gym..example/", "https://gym.example:99999/"] {
-            #expect(throws: DeviceLinkRouteError.self) { try DeviceLinkRoute.parse(prefix + suffix) }
-        }
-        for url in ["https://gym.example/?link=ABCD-EFGH-JKLM#fragment", "https://gym.example/?link=ABCD-EFGH-JKLM&link=ABCD-EFGH-JKLM", "https://gym.example/?link=ABCD-EFGH-JKLM&server=https://evil.example", "https://gym.example/?code=ABCD-EFGH-JKLM", " https://gym.example/?link=ABCD-EFGH-JKLM", "https://gym.example/?link=ABCD-EFGH-JKLM\n"] {
+        let bad = ["http://gym.example/", "file:///tmp/", "opengym://gym/", "https://name:secret@gym.example/", "https://gym.example/a/../", "https://gym.example/%2e%2e/", "https://gym.example/a%2fb/", "https://gym.example//", "https://gym..example/", "https://gym.example:99999/"].map { $0 + suffix }
+            + ["https://gym.example/?link=ABCD-EFGH-JKLM#fragment", "https://gym.example/?link=ABCD-EFGH-JKLM&link=ABCD-EFGH-JKLM", "https://gym.example/?link=ABCD-EFGH-JKLM&server=https://evil.example", "https://gym.example/?code=ABCD-EFGH-JKLM", " https://gym.example/?link=ABCD-EFGH-JKLM", "https://gym.example/?link=ABCD-EFGH-JKLM\n"]
+        for url in bad {
             #expect(throws: DeviceLinkRouteError.self) { try DeviceLinkRoute.parse(url) }
         }
     }

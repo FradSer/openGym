@@ -6,22 +6,6 @@ extension WorkoutRepository {
         guard let object = value.object else { throw GymError.invalidInput(GymLocalization.string("原字段格式不受支持，已保留且未修改")) }
         return object
     }
-    public func setDayNote(day: String, tag: String, text: String, clear: Bool = false, now: Date = Date()) throws {
-        let format = DateFormatter(); format.locale = Locale(identifier:"en_US_POSIX"); format.dateFormat = "yyyy-MM-dd"; format.isLenient = false
-        guard let date = format.date(from: day), format.string(from: date) == day, day <= format.string(from: now),
-              text.count <= 500, ["", "sick", "travel", "rest", "injured"].contains(tag) else { throw GymError.invalidInput(GymLocalization.string("日期备注无效")) }
-        var notes = try editableObject(state.backup.raw["dayNotes"])
-        var value = try editableObject(notes[day])
-        value.removeValue(forKey:"tag"); value.removeValue(forKey:"text")
-        if !clear {
-            if !tag.isEmpty { value["tag"] = .string(tag) }
-            let clean = text.trimmingCharacters(in:.whitespacesAndNewlines)
-            if !clean.isEmpty { value["text"] = .string(clean) }
-        }
-        value["_ts"] = .number(now.timeIntervalSince1970 * 1000)
-        notes[day] = .object(value)
-        try setValue(key:"dayNotes", value:.object(notes))
-    }
     public func setExerciseBarWeight(exerciseID: String, weight: Double?) throws {
         guard !exerciseID.isEmpty, weight == nil || (weight!.isFinite && (0...1000).contains(weight!)) else { throw GymError.invalidInput(GymLocalization.string("杆重无效")) }
         var values = try editableObject(state.backup.raw["barWeights"])

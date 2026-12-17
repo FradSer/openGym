@@ -35,9 +35,6 @@ struct CoachPresentationTests {
    let c=try CoachCohortPresentation(value);#expect(c.sessions == nil);#expect(c.exercises.isEmpty)
   }
  }
-}
-
-extension CoachPresentationTests {
  @Test func refineAndSpecificDebriefMatchUpstreamProtocol() throws {
   let refine=try CoachRequestPresentation.payload(action:"refine",text:"每次短一点",profile:nil,workoutID:nil)
   #expect(refine.path == "/api/coach/plan");#expect(refine.body["refine"] == .string("每次短一点"));#expect(refine.body["intake"] == nil)

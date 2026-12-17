@@ -32,26 +32,6 @@ private let kNeedsEx: Set<String> = [
 ]
 
 // The exact state field path each type writes. Mirrors CHANGE_APPLY in lib/coach.js.
-private let kFieldPaths: [String: String] = [
-    "add-exercise": "routines[].ex[]+",
-    "remove-exercise": "routines[].ex[]-",
-    "swap-exercise": "routines[].ex[].id",
-    "sets": "routines[].ex[].sets",
-    "reps": "routines[].ex[].reps",
-    "repsMin": "routines[].ex[].repsMin",
-    "repsMax": "routines[].ex[].repsMax",
-    "sec": "routines[].ex[].sec",
-    "cardio": "routines[].ex[].min|speed",
-    "inc": "routines[].ex[].inc",
-    "exercise-prog": "routines[].ex[].prog",
-    "routine-prog": "routines[].prog",
-    "reorder": "routines[].ex[]",
-    "superset": "routines[].ex[].sg",
-    "add-routine": "routines[]+",
-    "remove-routine": "routines[]-,week[],dayPlan[]-",
-    "rename-routine": "routines[].name",
-    "week": "week[]",
-]
 
 // The state keys the engine may write (and therefore snapshots for undo).
 private let kWritableKeys = ["routines", "week", "queue", "settings", "dayPlan", "coach"]
@@ -90,11 +70,6 @@ public struct CoachUndo: Sendable {
 }
 
 public enum CoachProposal {
-    // MARK: - public API
-
-    /// The closed list of change types this engine can apply, and their exact field paths.
-    public static var changeTypes: [String] { kChangeTypes }
-    public static var fieldPaths: [String: String] { kFieldPaths }
 
     /// Apply a proposal to `state`. `accepted` / `rejected` decide each change by id;
     /// `dismissed` turns the whole card down and writes nothing to the plan. Stale changes

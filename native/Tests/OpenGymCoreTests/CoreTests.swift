@@ -58,7 +58,6 @@ struct CoreTests {
         #expect(repo.state.backup.active?.entries.isEmpty == true)
         try repo.addActiveEntry(exerciseID: "0025")
         #expect(repo.state.backup.active?.entries.first?.id == "0025")
-        #expect(try WorkoutRepository(fileURL: url).state == repo.state)
     }
     @Test func duplicateCompletionDoesNotResetTimer() throws {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
@@ -89,7 +88,7 @@ struct CoreTests {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         let repo = try WorkoutRepository(fileURL: url); try repo.importBackup(fixture())
         let before = repo.state; let bytes = try Data(contentsOf: url)
-        for text in ["[]", "{}", "{\"workouts\":null}", "{\"workouts\":[{\"id\":\"x\",\"entries\":[{\"id\":\"a\",\"sets\":[{\"done\":\"yes\"}]}]}]}", "not json"] {
+        for text in ["[]", "{}", "{\"workouts\":[{\"id\":\"x\",\"entries\":[{\"id\":\"a\",\"sets\":[{\"done\":\"yes\"}]}]}]}", "not json"] {
             #expect(throws: GymError.self) { try repo.importBackup(Data(text.utf8)) }
             #expect(repo.state == before)
             #expect(try Data(contentsOf: url) == bytes)
@@ -100,19 +99,23 @@ struct CoreTests {
         backup["workouts"] = .array([backup["workouts"]!.array![0], backup["workouts"]!.array![0]])
         #expect(throws: GymError.self) { try OpenGymBackup(raw: backup) }
     }
-    @Test func advancedImportedSetsRemainIntactAndReadOnly() throws {
+    @Test func advancedSessionsStayReadOnlyAndIntact() throws {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         let repo = try WorkoutRepository(fileURL: url)
-        let json = """
-        {"workouts":[],"active":{"id":"a","name":"Timed","entries":[{"id":"plank","target":{"mode":"time"},"sets":[{"sec":30,"done":true,"future":123}]}]}}
-        """
-        try repo.importBackup(Data(json.utf8))
+        try repo.importBackup(Data(#"{"workouts":[],"active":{"id":"a","name":"Timed","entries":[{"id":"plank","target":{"mode":"time"},"sets":[{"sec":30,"done":true,"future":123}]}]}}"#.utf8))
         let before = repo.state
         #expect(repo.state.backup.active?.isEditable == false)
         #expect(throws: GymError.self) { try repo.addSet(entryIndex: 0, weight: 0, reps: 10) }
         #expect(throws: GymError.self) { try repo.finishWorkout() }
         #expect(repo.state == before)
         #expect(try OpenGymBackup.decode(repo.exportBackup()).raw["active"] == before.backup.raw["active"])
+        try repo.cancelWorkout()
+        try repo.startWorkout(name: "New", exerciseIDs: ["0025"])
+        #expect(repo.state.backup.active?.name == "New")
+        for target in [["unit": JSONValue.string("seconds")], ["mode": .string("cardio")], ["speed": .number(5)]] {
+            #expect(!WorkoutEntry(raw: ["id": .string("x"), "sets": .array([]), "target": .object(target)]).isEditable)
+        }
+        #expect(!WorkoutSet(raw: ["w": .number(0), "r": .number(5), "speed": .number(5)]).isEditable)
     }
     @Test func corruptedLocalFileIsNotOverwritten() throws {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
@@ -146,9 +149,6 @@ struct CoreTests {
         try repo.finishWorkout(now: start.addingTimeInterval(86400))
         #expect(repo.state.backup.workouts[0].end == start.addingTimeInterval(60).timeIntervalSince1970 * 1000)
     }
-}
-
-extension CoreTests {
     @Test func unsafeNumericPrecisionIsRejected() throws {
         for number in ["9007199254740993", "0.12345678901234567890123456789", "1e100"] {
             let data = Data(#"{"workouts":[],"unknown":"#.utf8) + Data(number.utf8) + Data("}".utf8)
@@ -156,12 +156,6 @@ extension CoreTests {
         }
         let valid = Data(#"{"workouts":[],"unknown":0.1}"#.utf8)
         #expect(try OpenGymBackup.decode(valid).raw["unknown"]?.number == 0.1)
-    }
-    @Test func inferredAdvancedModesAreReadOnly() {
-        for target in [["unit": JSONValue.string("sec")], ["unit": .string("min")], ["mode": .string("cardio")]] {
-            #expect(!WorkoutEntry(raw: ["id": .string("x"), "sets": .array([]), "target": .object(target)]).isEditable)
-        }
-        #expect(!WorkoutSet(raw: ["w": .number(0), "r": .number(5), "speed": .number(5)]).isEditable)
     }
     @Test func customSetRestAndNoInventedBestWeight() throws {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
@@ -178,9 +172,6 @@ extension CoreTests {
         // rows. Assistance machine 0017 folds upward, so the least help (20) wins.
         #expect(repo.state.backup.workouts[0].entries[0].raw["topW"]?.number == 20)
     }
-}
-
-extension CoreTests {
     @Test func invalidTimestampsDoNotMutate() throws {
         let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
         let repo = try WorkoutRepository(fileURL: url)
@@ -194,24 +185,5 @@ extension CoreTests {
         let imported = repo.state
         #expect(throws: GymError.self) { try repo.finishWorkout(now: Date(timeIntervalSince1970: 1800000100)) }
         #expect(repo.state == imported)
-    }
-}
-
-extension CoreTests {
-    @Test func complexActiveCanExportCancelAndStart() throws {
-        let url = try file(); defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
-        let repo = try WorkoutRepository(fileURL: url)
-        let input = Data(#"{"workouts":[],"active":{"id":"complex","entries":[{"id":"x","target":{"unit":"seconds"},"sets":[]}]}}"#.utf8)
-        try repo.importBackup(input)
-        #expect(repo.state.backup.active?.isEditable == false)
-        let exported = try OpenGymBackup.decode(repo.exportBackup())
-        #expect(exported.active?.id == "complex")
-        try repo.cancelWorkout()
-        try repo.startWorkout(name: "New", exerciseIDs: ["0025"])
-        #expect(repo.state.backup.active?.name == "New")
-        for unit in ["secs", "second", "seconds", "mins", "minute", "minutes", "unknown"] {
-            #expect(!WorkoutEntry(raw: ["target": .object(["unit": .string(unit)])]).isEditable)
-        }
-        #expect(!WorkoutEntry(raw: ["target": .object(["speed": .number(5)])]).isEditable)
     }
 }

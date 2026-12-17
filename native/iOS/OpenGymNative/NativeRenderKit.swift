@@ -5,20 +5,6 @@ import ImageIO
 import UniformTypeIdentifiers
 import Foundation
 
-/// An opaque grouped-card background, derived purely from SwiftUI's
-/// `ColorScheme` environment. The page uses `.background.secondary` (a tinted
-/// hierarchical style) and cards use this brighter opaque color, restoring the
-/// native grouped-table hierarchy without `UIColor`/`Color(uiColor:)`.
-struct NativeGroupedCard: ViewModifier {
-    func body(content: Content) -> some View {
-        content.nativeHealthCard()
-    }
-}
-
-extension View {
-    func nativeGroupedCard() -> some View { modifier(NativeGroupedCard()) }
-}
-
 /// SwiftUI-native rendering helpers. These replace every UIKit value type the
 /// app used to build visible elements or documents (`UIImage`, `UIFont`,
 /// `UIColor`, `UIGraphicsPDFRenderer`, `PDFView`). Images are `CGImage`s shown

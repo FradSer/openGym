@@ -54,24 +54,13 @@ public enum PushOutcome: Equatable, Sendable {
 }
 
 public enum ServerSync {
-    public static let getTimeout: TimeInterval = 20
     public static let putTimeout: TimeInterval = 60
     public static let maxRetries = 2
     public static let contentType = "application/json"
 
-    // MARK: URL safety
-
-    /// Strip user-info, query and fragment from a URL so it never carries a credential. This is a
-    /// normalizer, not a gate: use `guardURL` to reject a scheme/host that cannot be trusted.
-    public static func redact(_ url: URL) -> URL {
-        guard var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
-        parts.user = nil; parts.password = nil; parts.query = nil; parts.queryItems = nil; parts.fragment = nil
-        return parts.url ?? url
-    }
-
     /// Reject a URL that cannot be sent a credential: a non-HTTPS scheme (localhost/loopback
     /// exempt), user-info in the authority, a query, a fragment, or dot segments in the path.
-    /// Throws ServerSyncError(status: 0, code: "invalid-server"). This is the gate redact feeds.
+    /// Throws ServerSyncError(status: 0, code: "invalid-server").
     public static func guardURL(_ url: URL) throws -> URL {
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let scheme = parts.scheme?.lowercased(), let host = parts.host?.lowercased(), !host.isEmpty,
@@ -80,19 +69,6 @@ public enum ServerSync {
             throw ServerSyncError(status: 0, code: "invalid-server", message: GymLocalization.string("服务器地址必须使用 HTTPS（本机除外）且不含凭据、查询或片段。"))
         }
         return clean
-    }
-
-    /// A redirect is allowed only to the exact same origin (scheme, host, port) and only when the
-    /// target carries no user-info and is itself a trusted scheme/host. A Bearer token must never
-    /// follow a cross-origin hop. A query on the redirect is fine; credentials are not.
-    public static func allowsRedirect(from original: URL, to target: URL) -> Bool {
-        guard let bc = URLComponents(url: original, resolvingAgainstBaseURL: false),
-              let nc = URLComponents(url: target, resolvingAgainstBaseURL: false),
-              let bs = bc.scheme?.lowercased(), let bh = bc.host?.lowercased(),
-              let ns = nc.scheme?.lowercased(), let nh = nc.host?.lowercased(),
-              isSecure(scheme: ns, host: nh), nc.user == nil, nc.password == nil,
-              bs == ns, bh == nh, bc.port == nc.port else { return false }
-        return true
     }
 
     private static func isSecure(scheme: String, host: String) -> Bool {
@@ -229,24 +205,6 @@ public enum ServerSync {
 
 /// POST /api/pair/redeem. No session: the one-shot code is the credential. The reply carries the
 /// same signed token a cookie would, plus the session user.
-public struct PairRedeem: Sendable {
-    public struct Request: Sendable {
-        public let code: String
-        public init(code: String) { self.code = code }
-        public func body() throws -> Data { try JSONEncoder().encode(JSONValue.object(["code": .string(code)])) }
-    }
-    public struct Response: Sendable {
-        public let token: String
-        public let user: [String: JSONValue]
-        public init(_ value: JSONValue) throws {
-            guard let object = value.object, let token = object["token"]?.string, !token.isEmpty,
-                  let user = object["user"]?.object, user["id"]?.string != nil else {
-                throw ServerSyncError(status: 200, data: value.object ?? [:], message: GymLocalization.string("服务器返回的配对数据无效。"))
-            }
-            self.token = token; self.user = user
-        }
-    }
-}
 
 /// POST /api/coach/pending/resolve. Records which proposed changes were kept and clears the
 /// proposal; accepted changes are applied to the client's own state and synced separately. `ok` in

@@ -7,14 +7,7 @@ final class ScreenshotCaptureUITests: XCTestCase {
     /// this flow never creates a plan, starts training, or saves preferences.
     func testHealthVisualFlow() throws {
         continueAfterFailure = false
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
-        if ProcessInfo.processInfo.environment["OPENGYM_REVIEW_AX5"] == "1" {
-            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-        }
-        app.launch()
-        let skip = app.buttons["跳过入门"]
-        if skip.waitForExistence(timeout: 5) { skip.tap() }
+        let app = launchApp()
         let output = FileManager.default.temporaryDirectory.appendingPathComponent("opengym-health-review-" + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
         var report = ["scope=read-only Health visual review; optional existing records only"]
@@ -27,6 +20,12 @@ final class ScreenshotCaptureUITests: XCTestCase {
             let lists = app.collectionViews.allElementsBoundByIndex + app.tables.allElementsBoundByIndex + app.scrollViews.allElementsBoundByIndex
             return lists.last(where: { $0.exists && $0.frame.width > 0 && $0.frame.height > 0 && $0.frame.intersects(window) }) ?? app.collectionViews.firstMatch
         }
+        func drag(up: Bool) {
+            let list = scroller()
+            let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.65 : 0.35))
+            let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.35 : 0.65))
+            start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
         func reveal(_ element: XCUIElement, towardStart: Bool = false, readable: Bool = false) {
             var up = !towardStart
             for _ in 0..<20 {
@@ -38,10 +37,7 @@ final class ScreenshotCaptureUITests: XCTestCase {
                     if !readable && element.isHittable { return }
                 }
                 if element.exists && element.frame.width > 0 && element.frame.height > 0 { up = element.frame.midY >= app.windows.firstMatch.frame.midY }
-                let list = scroller()
-                let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.65 : 0.35))
-                let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.35 : 0.65))
-                start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+                drag(up: up)
             }
             fail("Read-only review content is unreachable", app: app)
         }
@@ -69,9 +65,7 @@ final class ScreenshotCaptureUITests: XCTestCase {
                     throw XCTSkip("\(description) not found after a bounded read-only scan reached an unchanged list end; no seed will be created")
                 }
                 previous = signature
-                let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
-                let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
-                start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+                drag(up: true)
             }
             // Reaching the scan limit is not evidence that the record is absent.
             fail("Read-only search budget exhausted before proving absence of \(description)", app: app)
@@ -96,15 +90,15 @@ final class ScreenshotCaptureUITests: XCTestCase {
             XCTAssertTrue(control.exists && control.isHittable, "System back navigation is unavailable"); control.tap()
         }
 
+        let bench = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS %@", "bench press", "杠铃卧推")).firstMatch
         if let routine = ProcessInfo.processInfo.environment["OPENGYM_REVIEW_ROUTINE_NAME"], !routine.isEmpty {
             XCTAssertTrue(navigate(["Plans", "计划"], app: app))
             let name = app.staticTexts[routine].firstMatch
             try findOptional(name, description: "Requested existing review routine")
             reveal(name); name.tap()
             try screen("routine-detail", anchor: button(["plan.start", "plan.resume"]))
-            let exercise = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS %@", "bench press", "杠铃卧推")).firstMatch
-            try findOptional(exercise, description: "Existing bench-press target in the review routine")
-            reveal(exercise); exercise.tap()
+            try findOptional(bench, description: "Existing bench-press target in the review routine")
+            reveal(bench); bench.tap()
             try screen("routine-targets-read-only", anchor: app.textFields["plan.target.weight"])
             back([routine]) // Deliberately never taps Save.
         } else { report.append("SKIPPED optional routine detail: OPENGYM_REVIEW_ROUTINE_NAME was not supplied") }
@@ -125,10 +119,7 @@ final class ScreenshotCaptureUITests: XCTestCase {
         if !search.waitForExistence(timeout: 2) {
             // navigationBarDrawer search appears when the real list is pulled down.
             for _ in 0..<2 {
-                let list = scroller()
-                let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
-                let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
-                start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+                drag(up: false)
                 if search.waitForExistence(timeout: 2) { break }
             }
             if !search.exists {
@@ -142,7 +133,6 @@ final class ScreenshotCaptureUITests: XCTestCase {
             }
         }
         XCTAssertTrue(search.waitForExistence(timeout: 5)); search.tap(); search.typeText("0025")
-        let bench = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS %@", "bench press", "杠铃卧推")).firstMatch
         XCTAssertTrue(bench.waitForExistence(timeout: 10))
         try screen("exercise-search-0025", anchor: bench); bench.tap()
         let catalogueID = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["ID、0025", "ID, 0025", "0025"])).firstMatch
@@ -170,14 +160,7 @@ final class ScreenshotCaptureUITests: XCTestCase {
         // A unique folder prevents overwriting any earlier capture.
         let output = base.appendingPathComponent("opengym-capture-" + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
-        if ProcessInfo.processInfo.environment["OPENGYM_REVIEW_AX5"] == "1" {
-            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-        }
-        app.launch()
-        let skip = app.buttons["跳过入门"]
-        if skip.waitForExistence(timeout: 5) { skip.tap() }
+        let app = launchApp()
         var report = ["output=\(output.path)", "actualWindow=\(app.windows.firstMatch.frame)",
                       "launchLocale=zh_CN; saved app language may override it",
                       "scope=visual capture; not full functional acceptance"]
@@ -213,6 +196,18 @@ final class ScreenshotCaptureUITests: XCTestCase {
         let attachment = XCTAttachment(string: text)
         attachment.name = "capture-report"; attachment.lifetime = .keepAlways; add(attachment)
         print("OPENGYM_SCREENSHOT_OUTPUT \(output.path)")
+    }
+
+    private func launchApp() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        if ProcessInfo.processInfo.environment["OPENGYM_REVIEW_AX5"] == "1" {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        }
+        app.launch()
+        let skip = app.buttons["跳过入门"]
+        if skip.waitForExistence(timeout: 5) { skip.tap() }
+        return app
     }
 
     private func navigate(_ labels: [String], app: XCUIApplication) -> Bool {

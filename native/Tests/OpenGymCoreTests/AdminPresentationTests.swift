@@ -13,9 +13,6 @@ struct AdminPresentationTests {
         #expect(try AdminAuditEvent(named).person == "未知调用者")
     }
     @Test func coachCardUsesServerTruthNotLocalDefaults()throws{let response:JSONValue = .object(["provider":.string("compatible"),"enabled":.bool(false),"providers":.array([.object(["id":.string("compatible"),"label":.string("Local gateway"),"baseUrl":.bool(true)])]),"runtime":.object(["ok":.bool(false),"error":.string("fixture unavailable")]),"auth":.object(["state":.string("unreadable")]),"jobsToday":.number(3)]);let value=try AdminCoachSnapshot(response);#expect(!value.enabled);#expect(value.runtimeOK==false);#expect(value.authState=="unreadable");#expect(value.jobsToday==3)}
-}
-
-extension AdminPresentationTests {
     @Test func mutationsRequireExplicitAcknowledgementAndCompleteRecoveryCode()throws {
         #expect(throws:OpenGymServiceError.self){try AdminMutationReceipt(.object([:]))}
         #expect(throws:OpenGymServiceError.self){try AdminMutationReceipt(.object(["ok":.bool(false)]))}
@@ -23,9 +20,6 @@ extension AdminPresentationTests {
         let receipt=try AdminMutationReceipt(.object(["ok":.bool(true),"code":.string("fixture"),"name":.string("User"),"expires":.number(1800000000000)]),requiresOneTimeCode:true)
         #expect(receipt.code=="fixture")
     }
-}
-
-extension AdminPresentationTests {
     @Test func modelListRejectsPartialOrDuplicateResults()throws {
         #expect(try AdminCoachSnapshot.modelList(.object(["ok":.bool(true),"models":.array([.string("a")])]))==["a"])
         #expect(throws:OpenGymServiceError.self){try AdminCoachSnapshot.modelList(.object(["ok":.bool(true),"models":.array([.string("a"),.number(1)])]))}
