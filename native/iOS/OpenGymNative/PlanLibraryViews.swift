@@ -335,7 +335,7 @@ private struct RotationEditorSection: View {
                 Text("plan.effectiveDate \(backup.raw["queue"]?.object?["startsOn"]?.string ?? NativeLocalization.lookup("未知"))").font(.caption)
                 Button("停止当前轮，回到固定周计划", role: .destructive) { confirmStop = true }
             }
-            Text("新轮按真实 queue 格式写入，重复/休息日将分段；本页显示当前段的真实完成记录。自动跨段推进尚未移植；重开按钮从第一段开始，不冒充下一段。修改定义不自动重写正在执行的轮次。").font(.caption).foregroundStyle(.secondary)
+            Text("新轮按真实 queue 格式写入，重复/休息日将分段；本页显示当前段的真实完成记录。完训后本应用管理的轮次自动进入下一段，教练写入的队列不会被改写；重开按钮从第一段开始。修改定义不自动重写正在执行的轮次。").font(.caption).foregroundStyle(.secondary)
         }
         .navigationDestination(isPresented: $showActive) { ActiveWorkoutView() }
         .confirmationDialog("开始新轮？", isPresented: $confirmRestart, titleVisibility: .visible) {
@@ -348,9 +348,9 @@ private struct RotationEditorSection: View {
         .confirmationDialog("停止当前轮？", isPresented: $confirmStop, titleVisibility: .visible) {
             Button("停止轮次", role: .destructive) {
                 guard let backup = store.backup else { return }
-                let ids = NativePlanTransfer.queueIDs(backup); var days = backup.raw["dayPlan"]?.object ?? [:]
-                for (day, value) in days where day >= NativePlanTransfer.iso() && ids.contains(value.string ?? "") { days.removeValue(forKey: day) }
-                _ = store.perform { try $0.applyProfileFields(["queue": .null, "scheduleMode": .string("week"), "dayPlan": .object(days)]) }
+                var raw = backup.raw
+                Rotation.stopPass(&raw, today: NativePlanTransfer.iso())
+                _ = store.perform { try $0.applyProfileFields(["queue": .null, "scheduleMode": .string("week"), "dayPlan": raw["dayPlan"] ?? .object([:])]) }
             }
         } message: { Text("保留轮换定义、历史与固定周计划，清除当前轮和它的未来固定日期。") }
     }

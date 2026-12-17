@@ -214,3 +214,5 @@ struct NativeDocumentPreview: View {
         }
     }
 }
+
+extension NativeRender.RenderError: NativeRenderFailure {}

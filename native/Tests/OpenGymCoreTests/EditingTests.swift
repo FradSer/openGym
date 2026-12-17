@@ -212,7 +212,8 @@ extension EditingTests {
         try repo.completeActiveSet(entryIndex: 0,setIndex: 0)
         try repo.uncompleteActiveSet(entryIndex: 0,setIndex: 0)
         #expect(repo.state.backup.active?.completedSetCount == 0)
-        #expect(repo.state.restDeadline == nil)
+        // Undoing a set does not stop the rest its completion started.
+        #expect(repo.state.restDeadline != nil)
         try repo.replaceActiveEntry(entryIndex: 0,exerciseID: "x")
         #expect(repo.state.backup.active?.entries[0].sets.isEmpty == true)
         try repo.keepActiveEntryInRoutine(entryIndex: 0,routineID: "a")

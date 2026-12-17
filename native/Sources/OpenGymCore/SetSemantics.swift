@@ -64,6 +64,17 @@ public enum SetSemantics {
         }
     }
 
+    /// A per-side row's scalar mirror: reps are the two sides' total, weight the heavier side,
+    /// and the row is done only once both sides are. Any other row is returned as it is.
+    public static func syncingSides(_ row: [String: JSONValue]) -> [String: JSONValue] {
+        guard let sides = row["sides"]?.object, let left = sides["L"]?.object, let right = sides["R"]?.object else { return row }
+        var out = row
+        out["w"] = .number(max(left["w"]?.number ?? 0, right["w"]?.number ?? 0))
+        out["r"] = .number((left["r"]?.number ?? 0) + (right["r"]?.number ?? 0))
+        out["done"] = .bool(left["done"]?.bool == true && right["done"]?.bool == true)
+        return out
+    }
+
     public static func settingCompletion(_ raw: [String: JSONValue], done: Bool) -> [String: JSONValue] {
         var row = raw; row["done"] = .bool(done)
         if !done { row.removeValue(forKey:"at") }
@@ -100,11 +111,14 @@ public enum SetSemantics {
 extension WorkoutRepository {
     /// Completes explicit reps/time/cardio/drops/rest-pause/both-side records atomically.
     /// Both-side completion means the user explicitly confirms BOTH sides, not one limb.
-    public func completeActiveSet(entryIndex: Int, setIndex: Int, now: Date = Date()) throws {
+    /// Returns what the tick decided for the marker and the rest, or nil when the set was
+    /// already done and nothing changed.
+    @discardableResult
+    public func completeActiveSet(entryIndex: Int, setIndex: Int, now: Date = Date()) throws -> WorkoutFlow.SetCompletion? {
         guard let active = state.backup.active else { throw GymError.noActiveWorkout }
         guard active.entries.indices.contains(entryIndex), active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput(GymLocalization.string("组不存在")) }
         var row = active.entries[entryIndex].sets[setIndex].raw
-        if row["done"]?.bool == true { return }
+        if row["done"]?.bool == true { return nil }
         let target = active.entries[entryIndex].raw["target"]?.object ?? [:]
         try SetSemantics.validateModes(row, target: target)
         row["mode"] = .string(SetSemantics.mode(row, target: target))
@@ -116,30 +130,61 @@ extension WorkoutRepository {
                 var side = sides[key]!.object!; side["done"] = .bool(true); side["at"] = .number(stamp); sides[key] = .object(side)
             }
             row["sides"] = .object(sides)
-            row["w"] = .number(max(sides["L"]!.object!["w"]?.number ?? 0, sides["R"]!.object!["w"]?.number ?? 0))
-            row["r"] = .number((sides["L"]!.object!["r"]?.number ?? 0) + (sides["R"]!.object!["r"]?.number ?? 0))
+            row = SetSemantics.syncingSides(row)
+        } else {
+            row["done"] = .bool(true)
         }
-        row["done"] = .bool(true); row["at"] = .number(stamp)
-        var next = state
-        var workout = active.raw; var entries = workout["entries"]!.array!; var entry = entries[entryIndex].object!
-        var sets = entry["sets"]!.array!; sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
-        workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout)
-        // supersetFlow.js: group rest (longest member / sgRest), set-specific rest,
-        // then the warm-up ramp rules into the first work set.
-        let flowEntries = active.entries.map(\.raw)
-        let units = WorkoutNavigation.chips(active.entries).map(\.entries)
-        let unit = units.first { $0.contains(entryIndex) } ?? [entryIndex]
-        let defaultRest = next.backup.raw["restSec"]?.number
-        let ownRow = WorkoutFlow.ownSetRest(row)
-        let setRest = row["restSec"]?.number.map { (idx: entryIndex, sec: $0) }
-        let workRest = ownRow ?? WorkoutFlow.restSecFor(flowEntries, unit, defaultRest, setRest)
-        let profileRest = next.backup.raw["warmupRestSec"]?.number
-        let seconds = ownRow ?? WorkoutFlow.warmupRestSecFor(active.entries[entryIndex].raw,
-                                                             setIdx: setIndex,
-                                                             workRestSec: workRest,
-                                                             profileSec: profileRest)
-        next.restDeadline = stamp + min(3600, max(0, seconds)) * 1000
-        try commit(next)
+        row["at"] = .number(stamp)
+        // supersetFlow.js: where the marker goes and which rest the set earns (group rest,
+        // set-specific rest, warm-up ramp rules, transition into the next exercise).
+        return try commitCompletedSet(entryIndex: entryIndex, setIndex: setIndex, row: row, stamp: stamp)
+    }
+
+    /// Ticks one side of a per-side set. The set counts done, and takes the ordinary completion
+    /// path, only once both sides are; until then the first side earns the pause between sides
+    /// (supersetFlow.js sideRestFor). Returns nil when that side was already done, or when the
+    /// set is still open with the other side to go.
+    @discardableResult
+    public func completeActiveSetSide(entryIndex: Int, setIndex: Int, side: String, now: Date = Date()) throws -> WorkoutFlow.SetCompletion? {
+        guard ["L", "R"].contains(side) else { throw GymError.invalidInput(GymLocalization.string("只能勾选左侧或右侧")) }
+        guard let active = state.backup.active else { throw GymError.noActiveWorkout }
+        guard active.entries.indices.contains(entryIndex), active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput(GymLocalization.string("组不存在")) }
+        var row = active.entries[entryIndex].sets[setIndex].raw
+        guard var sides = row["sides"]?.object, var part = sides[side]?.object else {
+            throw GymError.invalidInput(GymLocalization.string("这一组不是左右分别记录的组"))
+        }
+        if part["done"]?.bool == true { return nil }
+        let target = active.entries[entryIndex].raw["target"]?.object ?? [:]
+        try SetSemantics.validateModes(row, target: target)
+        row["mode"] = .string(SetSemantics.mode(row, target: target))
+        let stamp = now.timeIntervalSince1970 * 1000
+        guard stamp.isFinite, stamp >= (active.start ?? 0) else { throw GymError.invalidInput(GymLocalization.string("时间早于开始")) }
+        part["done"] = .bool(true); part["at"] = .number(stamp)
+        sides[side] = .object(part)
+        row["sides"] = .object(sides)
+        row = SetSemantics.syncingSides(row)
+        row["at"] = .number(stamp)
+        try SetSemantics.validate(row, completed: row["done"]?.bool == true)
+        guard row["done"]?.bool == true else {
+            // One side ticked, the other still to go: the set's own rest when it has one (#853),
+            // else the exercise's break between sides; none otherwise, and a rest that is
+            // already running is left alone.
+            var next = state
+            var workout = active.raw
+            var entries = workout["entries"]!.array!
+            var entry = entries[entryIndex].object!
+            var sets = entry["sets"]!.array!
+            sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
+            workout["entries"] = .array(entries)
+            next.backup.raw["active"] = .object(workout)
+            if let pause = WorkoutFlow.sideRestFor(target, timed: false, ownSec: WorkoutFlow.ownSetRest(row)), pause > 0 {
+                next.restDeadline = stamp + min(3600, pause) * 1000
+                next.restForEntry = entryIndex
+            }
+            try commit(next)
+            return nil
+        }
+        return try commitCompletedSet(entryIndex: entryIndex, setIndex: setIndex, row: row, stamp: stamp)
     }
 
     public func finishRecordedWorkout(now: Date = Date()) throws {

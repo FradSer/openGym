@@ -249,6 +249,16 @@ struct ActiveWorkoutView: View {
     @State private var expandedCompleted:Set<Int>=[]
     @State private var priorIdleTimer:Bool?
     private func layout(_ workout: Workout) -> String { workout.raw["workoutView"]?.string ?? store.backup?.raw["workoutView"]?.string ?? "list" }
+    /// The marker the flow moves on its own (`active.cur`), clamped to the entries.
+    private func marker(_ workout: Workout) -> Int {
+        guard let raw = workout.raw["cur"]?.number, raw.isFinite else { return 0 }
+        return min(max(Int(raw.rounded()), 0), max(0, workout.entries.count - 1))
+    }
+    /// Cards and Focus move on by themselves when a rest ends; list and compact show every exercise.
+    private func advanceAfterRest(_ workout: Workout) {
+        guard focus || layout(workout) == "cards" else { return }
+        _ = store.perform { try $0.advanceAfterRest() }
+    }
 
     private func move(_ direction:Int,workout:Workout) {
         var candidate=selectedEntry+direction
@@ -278,7 +288,7 @@ struct ActiveWorkoutView: View {
                     }
                     if store.backup?.raw["wc"]?.object?["muscleMap"]?.bool == true {WorkoutMuscleOverview(workout:workout)}
                     if store.remaining(at: .now) > 0 {
-                        Section { NativeRestControls() } header: {
+                        Section { NativeRestControls().accessibilityIdentifier("workout.rest") } header: {
                             NativeHealthSectionLabel(title: "workout.rest", systemName: "timer", tone: .strength)
                         }
                     }
@@ -286,10 +296,10 @@ struct ActiveWorkoutView: View {
                         Section {
                             NativeActionRow {
                                 Button {move(-1,workout:workout);withAnimation{proxy.scrollTo("entry-\(selectedEntry)",anchor:.top)}} label: {Text("上个动作").nativeActionTarget()}.disabled(selectedEntry==0)
-                                Text("\(selectedEntry+1) / \(workout.entries.count)").monospacedDigit()
+                                Text("\(selectedEntry+1) / \(workout.entries.count)").monospacedDigit().accessibilityIdentifier("workout.marker")
                                 Button {move(1,workout:workout);withAnimation{proxy.scrollTo("entry-\(selectedEntry)",anchor:.top)}} label: {Text("下个动作").nativeActionTarget()}.disabled(selectedEntry>=workout.entries.count-1)
                             }.buttonStyle(.borderless)
-                            if focus || layout(workout) == "cards" {Text("左右滑动可切换动作；不会自动完成组或推进超级组。").font(.caption)}
+                            if focus || layout(workout) == "cards" {Text("左右滑动可切换动作；勾组后自动轮到超级组搭档，休息结束自动进入下一个动作。").font(.caption)}
                         }
                     }
                     ForEach(Array(workout.entries.enumerated()), id: \.offset) { entryIndex, entry in
@@ -308,7 +318,9 @@ struct ActiveWorkoutView: View {
                                 }
                                 }
                                 NavigationLink("添加组") { SetEditorView(entryIndex: entryIndex, setIndex: nil, initial: ["mode": .string(SetSemantics.mode([:], target: entry.raw["target"]?.object ?? [:])), "w": .number(0), "r": .number(8)]) }
+                                    .accessibilityIdentifier("workout.entry.\(entryIndex).addSet")
                                 NavigationLink("动作备注与排序") { ActiveEntryEditor(entryIndex: entryIndex) }
+                                    .accessibilityIdentifier("workout.entry.\(entryIndex).edit")
                             } header: {
                                 HStack(spacing: 8) {
                                     NativeHealthIcon(systemName: "dumbbell.fill", tone: .strength, size: 26)
@@ -326,14 +338,23 @@ struct ActiveWorkoutView: View {
                             Picker("训练布局", selection: Binding(get: { workout.raw["workoutView"]?.string ?? store.backup?.raw["workoutView"]?.string ?? "list" }, set: { layout in _ = store.perform { try $0.setWorkoutLayout(layout) } })) {
                                 Text("卡片").tag("cards"); Text("列表").tag("list"); Text("紧凑").tag("compact")
                             }
-                            Toggle("专注单个动作", isOn: $focus)
+                            // The switch is what VoiceOver and Switch Control use; the label beside
+                            // it is its visible twin, so a tap on the words toggles too.
+                            HStack {
+                                Button { focus.toggle() } label: {
+                                    Text("专注单个动作").frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityHidden(true)
+                                Toggle("专注单个动作", isOn: $focus).labelsHidden().accessibilityLabel("专注单个动作")
+                            }
                             if (focus || layout(workout) == "cards") && !workout.entries.isEmpty {
                                 Picker("workout.currentExercise", selection: $selectedEntry) {
                                     ForEach(Array(workout.entries.enumerated()), id: \.offset) { index, entry in Text(ExerciseCatalogue.name(entry.id, backup: store.backup)).tag(index) }
                                 }
                             }
                             NativeRestControls()
-                            Text("计时使用保存的截止时间；未实现后台提醒、Live Activity 和自动超级组推进。")
+                            Text("计时使用保存的截止时间；未实现后台提醒和 Live Activity。")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
@@ -352,13 +373,21 @@ struct ActiveWorkoutView: View {
                     guard focus || layout(workout) == "cards",abs(gesture.translation.width)>abs(gesture.translation.height)*1.5 else{return}
                     move(gesture.translation.width<0 ? 1:-1,workout:workout)
                 })
+                .onChange(of: workout.raw["cur"]?.number) { _, _ in
+                    guard let live = store.backup?.active else { return }
+                    let target = marker(live)
+                    guard target != selectedEntry else { return }
+                    withAnimation { selectedEntry = target }
+                    proxy.scrollTo("entry-\(target)", anchor: .top)
+                }
+                .background { RestEndObserver { advanceAfterRest(workout) } }
                 }.navigationTitle(workout.name).navigationBarTitleDisplayMode(.inline)
             } else {
                 ContentUnavailableView("当前没有进行中的训练", systemImage: "checkmark.circle")
             }
         }
         .toolbar(.hidden, for: .tabBar)
-        .onAppear {if priorIdleTimer==nil {priorIdleTimer=UIApplication.shared.isIdleTimerDisabled};if store.backup?.raw["keepAwake"]?.bool != false {UIApplication.shared.isIdleTimerDisabled=true}}
+        .onAppear {if priorIdleTimer==nil {priorIdleTimer=UIApplication.shared.isIdleTimerDisabled};if store.backup?.raw["keepAwake"]?.bool != false {UIApplication.shared.isIdleTimerDisabled=true};if let workout=store.backup?.active {selectedEntry=marker(workout)}}
         .onDisappear {if let priorIdleTimer {UIApplication.shared.isIdleTimerDisabled=priorIdleTimer};priorIdleTimer=nil}
         .onChange(of:store.backup?.raw["keepAwake"]?.bool){_,enabled in if let original=priorIdleTimer{UIApplication.shared.isIdleTimerDisabled=enabled != false ? true : original}}
         .onChange(of: store.backup?.active?.entries.count) { _, count in selectedEntry = min(selectedEntry,max(0,(count ?? 0)-1)) }
@@ -392,6 +421,19 @@ struct ActiveWorkoutView: View {
     }
 }
 
+/// Fires once when a running rest reaches zero, the moment Cards and Focus move on by themselves.
+private struct RestEndObserver: View {
+    @Environment(TrainingStore.self) private var store
+    let onEnded: () -> Void
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            Color.clear.onChange(of: store.remaining(at: context.date)) { old, new in
+                if old > 0 && new == 0 { onEnded() }
+            }
+        }
+    }
+}
+
 /// The editor remains the same navigation destination when large text moves actions below it.
 private struct ActiveWorkoutSetRow: View {
     @Environment(TrainingStore.self) private var store
@@ -406,6 +448,14 @@ private struct ActiveWorkoutSetRow: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .center, spacing: 16))
     }
+    /// A timed per-side hold is two rows, left then right, that read as one set.
+    private var sideTag: String? {
+        switch set.raw["side"]?.string {
+        case "L": return NativeLocalization.lookup("set.side.left")
+        case "R": return NativeLocalization.lookup("set.side.right")
+        default: return nil
+        }
+    }
 
     var body: some View {
         layout {
@@ -413,25 +463,46 @@ private struct ActiveWorkoutSetRow: View {
                 SetEditorView(entryIndex: entryIndex, setIndex: setIndex, initial: set.raw, target: target)
             } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: set.done ? "checkmark.circle.fill" : "circle")
+                    Image(systemName: set.done ? "checkmark.circle.fill" : set.hasCompletedWork ? "circle.lefthalf.filled" : "circle")
                         .foregroundStyle(set.done ? Color.green : Color.secondary)
                         .font(.title3).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("第 \(setIndex + 1) 组").font(.headline)
+                        Text("第 \(setIndex + 1) 组" + (sideTag.map { " · \($0)" } ?? "")).font(.headline)
                         SetSummary(set: set, unit: store.backup?.unit ?? "kg", target: target)
                             .foregroundStyle(.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
-            if !set.done {
+            if let sides = set.raw["sides"]?.object {
+                // A per-side set is ticked one side at a time; it counts done once both sides are.
+                ForEach(["L", "R"], id: \.self) { side in
+                    let done = sides[side]?.object?["done"]?.bool == true
+                    let sideName = NativeLocalization.lookup(side == "L" ? "set.side.left" : "set.side.right")
+                    Button {
+                        _ = store.perform { repo in
+                            if done { try repo.uncompleteActiveSetSide(entryIndex: entryIndex, setIndex: setIndex, side: side) }
+                            else { try repo.completeActiveSetSide(entryIndex: entryIndex, setIndex: setIndex, side: side) }
+                        }
+                    } label: {
+                        Label(sideName, systemImage: done ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(done ? Color.green : Color.accentColor)
+                            .nativeActionTarget()
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("\(NativeLocalization.lookup(done ? "workout.set.undo" : "workout.set.complete")) \(sideName)")
+                    .accessibilityIdentifier("workout.set.\(done ? "undo" : "complete").\(entryIndex).\(setIndex).\(side)")
+                }
+            } else if !set.done {
                 Button {
                     _ = store.perform { try $0.completeActiveSet(entryIndex: entryIndex, setIndex: setIndex) }
-                } label: {Text(set.raw["sides"] == nil ? LocalizedStringKey("workout.set.complete") : LocalizedStringKey("双侧完成")).nativeActionTarget()}.buttonStyle(.borderless)
+                } label: {Text("workout.set.complete").nativeActionTarget()}
+                    .buttonStyle(.borderless).accessibilityIdentifier("workout.set.complete.\(entryIndex).\(setIndex)")
             } else {
                 Button {
                     _ = store.perform { try $0.uncompleteActiveSet(entryIndex: entryIndex, setIndex: setIndex) }
-                } label: {Text("workout.set.undo").nativeActionTarget()}.buttonStyle(.borderless)
+                } label: {Text("workout.set.undo").nativeActionTarget()}
+                    .buttonStyle(.borderless).accessibilityIdentifier("workout.set.undo.\(entryIndex).\(setIndex)")
             }
             if !set.done, ["time", "cardio"].contains(SetSemantics.mode(set.raw, target: target)) {
                 Button {

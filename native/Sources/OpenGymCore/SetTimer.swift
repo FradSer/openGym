@@ -52,10 +52,8 @@ extension WorkoutRepository {
         if mode=="time"{row["sec"] = .number(seconds)}else{row["min"] = .number(seconds/60)}
         try SetSemantics.validate(row,completed:true)
         let stamp=now.timeIntervalSince1970*1000;row["done"] = .bool(true);row["at"] = .number(stamp)
-        var next=state;var workout=active.raw;var entries=workout["entries"]!.array!;var entry=entries[ei].object!;var sets=entry["sets"]!.array!
-        sets[si] = .object(row);entry["sets"] = .array(sets);entries[ei] = .object(entry);workout["entries"] = .array(entries)
-        next.backup.raw["active"] = .object(workout);next.backup.raw["nativeSetTimer"] = .null
-        next.restDeadline=stamp+min(3600,max(0,row["restSec"]?.number ?? next.backup.raw["restSec"]?.number ?? 90))*1000
-        try commit(next)
+        // A timed set completed by its timer is a ticked set: it earns its rest and moves the
+        // marker like any other (supersetFlow.js).
+        try commitCompletedSet(entryIndex: ei, setIndex: si, row: row, stamp: stamp, clearSetTimer: true)
     }
 }

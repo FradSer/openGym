@@ -123,6 +123,7 @@ extension WorkoutRepository {
         guard (0...3600).contains(seconds) else { throw GymError.invalidInput(GymLocalization.string("休息应为 0–3600 秒")) }
         var next = state
         next.restDeadline = seconds == 0 ? nil : now.timeIntervalSince1970 * 1000 + Double(seconds * 1000)
+        // Skipping keeps the owner, so Cards and Focus still move on from the unit this rest was for.
         try commit(next)
     }
     func editActive(_ change: (inout [String: JSONValue]) throws -> Void) throws {
@@ -293,7 +294,26 @@ extension WorkoutRepository {
             row["sides"] = .object(sides)
         }
         sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
-        workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout); next.restDeadline = nil; try commit(next)
+        // Undoing a set leaves the rest alone (supersetFlow.js: an uncheck never stops the timer).
+        workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout); try commit(next)
+    }
+    /// Un-ticks one side of a per-side set. The other side stays as it is, and a rest that is
+    /// running keeps running, as for any undo.
+    public func uncompleteActiveSetSide(entryIndex: Int, setIndex: Int, side: String) throws {
+        guard ["L", "R"].contains(side) else { throw GymError.invalidInput(GymLocalization.string("只能撤销左侧或右侧")) }
+        guard let active = state.backup.active, active.entries.indices.contains(entryIndex),
+              active.entries[entryIndex].sets.indices.contains(setIndex) else { throw GymError.invalidInput(GymLocalization.string("组不存在")) }
+        var next = state; var workout = active.raw; var entries = workout["entries"]!.array!
+        var entry = entries[entryIndex].object!; var sets = entry["sets"]!.array!; var row = sets[setIndex].object!
+        guard var sides = row["sides"]?.object, var part = sides[side]?.object else {
+            throw GymError.invalidInput(GymLocalization.string("这一组不是左右分别记录的组"))
+        }
+        part["done"] = .bool(false); part.removeValue(forKey: "at")
+        sides[side] = .object(part); row["sides"] = .object(sides)
+        row = SetSemantics.syncingSides(row)
+        if row["sides"]?.object?.values.allSatisfy({ $0.object?["done"]?.bool != true }) == true { row.removeValue(forKey: "at") }
+        sets[setIndex] = .object(row); entry["sets"] = .array(sets); entries[entryIndex] = .object(entry)
+        workout["entries"] = .array(entries); next.backup.raw["active"] = .object(workout); try commit(next)
     }
 }
 
@@ -318,7 +338,7 @@ extension WorkoutRepository {
         active["routineIds"] = .array(ids.map(JSONValue.string))
         active["name"] = .string(routines.map { $0["name"]?.string ?? GymLocalization.string("训练") }.joined(separator: " + "))
         active["bw"] = try sessionBodyweight(bodyweight)
-        var next = state; next.backup.raw["active"] = .object(active); next.restDeadline = nil; try commit(next)
+        var next = state; next.backup.raw["active"] = .object(active); next.restDeadline = nil; next.restForEntry = nil; try commit(next)
     }
     public func appendRoutine(id: String, now: Date = Date()) throws {
         guard let active = state.backup.active else { throw GymError.noActiveWorkout }

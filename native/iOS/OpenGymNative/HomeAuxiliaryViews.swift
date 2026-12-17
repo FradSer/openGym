@@ -27,7 +27,7 @@ struct HomePlanningSection: View {
                         .foregroundStyle(item.state == "next" ? Color.accentColor : Color.secondary)
                     }
                     let tally = HomeSchedule.weekTally(store.backup)
-                    Text("本周 \(tally.done) / \(tally.planned)；按已完成训练判断，不将进行中训练算作完成。这里不自动改写轮转队列。").font(.caption).foregroundStyle(.secondary)
+                    Text("本周 \(tally.done) / \(tally.planned)；按已完成训练判断，不将进行中训练算作完成。本应用管理的轮次在完训后自动进入下一轮；教练写入的队列不会被改写。").font(.caption).foregroundStyle(.secondary)
                 }
             }
             NavigationLink("编辑日程") { PlansView() }
@@ -206,8 +206,8 @@ struct WorkoutFinishExtras: View {
         }
         if let nextDate {HomePlanningSection(date:nextDate)}
         else {Section("下一次安排") {Text("未来7天没有已排定例程。");NavigationLink("安排下一次训练") {PlansView()}}}
-        if let next = HomeSchedule.queueIDs(store.backup).first(where:{!HomeSchedule.done($0,store.backup)}) {
-            Section("轮转仍待完成") {NavigationLink(HomeSchedule.routines(store.backup).first {$0["id"]?.string == next}?["name"]?.string ?? next) {RoutineDetailView(routineID:next)}}
+        if let next = HomeSchedule.nextSession(store.backup) {
+            Section("轮转仍待完成") {NavigationLink(next.name) {RoutineDetailView(routineID:next.id)}}
         }
     }
 }

@@ -14,6 +14,12 @@
 | Coach 应用/撤销/resolve | `iOS/OpenGymNative/NativeCoachViews.swift` | Given 2 条提案；When 应用 1 条；Then 原子写入、生成 undo、再撤销精确恢复，且仅本地成功后 POST resolve | 不改写训练历史；本地失败不谎称远端已处理 |
 | 队列自动跨段 | `Sources/OpenGymCore/WorkoutRepository.swift`、`iOS/OpenGymNative/PlanLibraryViews.swift` | Given 队列 push/pull/legs；When Push 完训；Then `queueNext` 指向 pull 且首页今日例程同步 | "重开"与"推进"语义分离；weekTally 同步 |
 
+进度（2026-12-17）："自动超级组 UI 推进"与"队列自动跨段"已完成，规则对齐上游 1.4.7，落点与验收证据见
+`PARITY-2026-11-04.md` 的同日小节。P0 其余各项：
+
+- 真实服务器读回与自动同步：读回与真实 `baseRev`/`baseWid` 已接（`PARITY-2026-11-04.md` 12:30 小节），自动同步仍未接。
+- PR / e1RM 呈现、Coach 应用/撤销/resolve：已接（同一小节）。
+
 ## P1：数据与平台功能
 
 | 项 | 要改的文件 | Given / When / Then | Done 判据 |

@@ -67,7 +67,7 @@ struct ActiveEntryActions: View {
                     let text=group.trimmingCharacters(in:.whitespacesAndNewlines)
                     _ = store.perform{try $0.updateActiveEntry(entryIndex:entryIndex,fields:["sg":text.isEmpty ? .null : .string(text)])}
                 }
-                Text("分组标识被保存与展示；自动轮流、组间休息流程尚未移植，完成不会自动勾选其他动作。").font(.caption)
+                Text("分组标识被保存与展示；勾组后自动轮到同组搭档，轮末按组内最长休息计时。完成不会自动勾选其他动作。").font(.caption)
                 if let backups=entry.raw["target"]?.object?["subs"]?.array?.compactMap(\.string),!backups.isEmpty {
                     Menu("选择已配置的备用动作") {
                         ForEach(Array(Set(backups)).sorted(),id:\.self) {id in
@@ -269,8 +269,8 @@ struct WorkoutCompletionView:View {
             }
             if let nextDate {HomePlanningSection(date:nextDate)}
             else {Section("下一次安排") {Text("未来7天没有已排定例程。");NavigationLink("安排下一次训练") {PlansView()}}}
-            if let next = HomeSchedule.queueIDs(store.backup).first(where:{!HomeSchedule.done($0,store.backup)}) {
-                Section("轮转仍待完成") {NavigationLink(HomeSchedule.routines(store.backup).first {$0["id"]?.string == next}?["name"]?.string ?? next) {RoutineDetailView(routineID:next)}}
+            if let next = HomeSchedule.nextSession(store.backup) {
+                Section("轮转仍待完成") {NavigationLink(next.name) {RoutineDetailView(routineID:next.id)}}
             }
             Section {
                 NavigationLink { WorkoutReadView(workout: workout) } label: {

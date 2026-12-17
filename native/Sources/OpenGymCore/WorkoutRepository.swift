@@ -5,6 +5,11 @@ import Foundation
 public final class WorkoutRepository {
     public let fileURL: URL
     public private(set) var state: NativeState
+    /// Per mounted session, like upstream's progressHighWater ref: the largest number of
+    /// simultaneously completed sets seen per entry, so an uncheck/re-check does not replay the
+    /// flow. Never persisted; a different active workout starts it over.
+    private var progressHighWater: [Int: Int] = [:]
+    private var highWaterWorkoutID: String?
 
     public init(fileURL: URL) throws {
         self.fileURL = fileURL
@@ -15,7 +20,9 @@ public final class WorkoutRepository {
                       envelope["format"]?.string == "opengym-native-v1",
                       let backup = envelope["backup"]?.object else { throw GymError.corruptStore }
                 if let timer = envelope["restDeadline"], timer != .null, timer.number == nil { throw GymError.corruptStore }
-                state = NativeState(backup: try OpenGymBackup(raw: backup), restDeadline: envelope["restDeadline"]?.number)
+                if let owner = envelope["restForEntry"], owner != .null, owner.number == nil { throw GymError.corruptStore }
+                state = NativeState(backup: try OpenGymBackup(raw: backup), restDeadline: envelope["restDeadline"]?.number,
+                                    restForEntry: envelope["restForEntry"]?.number.flatMap { Int(exactly: $0.rounded()) })
             } catch { throw GymError.corruptStore }
         } else { state = NativeState() }
     }
@@ -24,6 +31,7 @@ public final class WorkoutRepository {
         try OpenGymBackup.validate(candidate.backup.raw)
         var envelope: [String: JSONValue] = ["format": .string("opengym-native-v1"), "backup": .object(candidate.backup.raw)]
         envelope["restDeadline"] = candidate.restDeadline.map(JSONValue.number) ?? .null
+        envelope["restForEntry"] = candidate.restForEntry.map { .number(Double($0)) } ?? .null
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let data = try encoder.encode(JSONValue.object(envelope))
         // Never write values that this repository's guarded decoder cannot recover.
@@ -67,7 +75,7 @@ public final class WorkoutRepository {
             "id": .string(UUID().uuidString), "name": .string(name), "d": .string(date.string(from: now)),
             "start": .number(try milliseconds(now)), "routineIds": .array([]), "entries": .array(entries), "bw": try sessionBodyweight(bodyweight)
         ])
-        next.restDeadline = nil
+        next.restDeadline = nil; next.restForEntry = nil
         try commit(next)
     }
 
@@ -134,8 +142,19 @@ public final class WorkoutRepository {
         var workouts = next.backup.raw["workouts"]!.array!
         guard !next.backup.workouts.contains(where: { $0.id == active.id }) else { throw GymError.invalidInput(GymLocalization.string("训练 ID 已存在")) }
         workouts.append(.object(finished)); next.backup.raw["workouts"] = .array(workouts)
+        // A rotation pass this app manages starts its next pass the moment the last session
+        // lands (rotation.js); a planner's queue is left alone, to complete and wait for its
+        // writer. A session redone first starts the pass over from it.
+        var raw = next.backup.raw
+        let day = DateFormatter(); day.calendar = Calendar(identifier: .gregorian)
+        day.locale = Locale(identifier: "en_US_POSIX"); day.dateFormat = "yyyy-MM-dd"
+        let today = day.string(from: now)
+        Rotation.restartOnRedo(&raw, w: finished, today: today)
+        Rotation.refillAfter(&raw, w: finished, today: today, now: end)
+        next.backup.raw = raw
         if !isBackfill { Self.updateExerciseWeights(&finished, in: &next.backup.raw) }
-        next.backup.raw["active"] = .null; next.backup.raw["nativeSetTimer"] = .null; next.restDeadline = nil
+        next.backup.raw["active"] = .null; next.backup.raw["nativeSetTimer"] = .null
+        next.restDeadline = nil; next.restForEntry = nil
         try commit(next)
     }
 
@@ -243,7 +262,8 @@ public final class WorkoutRepository {
     /// Clears only the explicitly cancelled active session, never the history.
     public func cancelWorkout() throws {
         guard state.backup.active != nil else { throw GymError.noActiveWorkout }
-        var next = state; next.backup.raw["active"] = .null; next.backup.raw["nativeSetTimer"] = .null; next.restDeadline = nil
+        var next = state; next.backup.raw["active"] = .null; next.backup.raw["nativeSetTimer"] = .null
+        next.restDeadline = nil; next.restForEntry = nil
         try commit(next)
     }
     public func restRemaining(now: Date = Date()) -> Int {
@@ -251,6 +271,84 @@ public final class WorkoutRepository {
         let remaining = (deadline - now.timeIntervalSince1970 * 1000) / 1000
         guard remaining.isFinite else { return 0 }
         return Int(min(3600, max(0, ceil(remaining))))
+    }
+
+    /// The marker (`active.cur`), clamped to the entries; 0 when it was never set.
+    static func marker(_ workout: Workout) -> Int {
+        guard let raw = workout.raw["cur"]?.number, raw.isFinite, let value = Int(exactly: raw.rounded()) else { return 0 }
+        return min(max(value, 0), max(0, workout.entries.count - 1))
+    }
+
+    /// Marks the validated, stamped `row` done, applies what the tick does to the marker and the
+    /// rest (WorkoutFlow.setCompletion), and commits. Returns that decision. Callers refuse a set
+    /// that was already done, so a completion is always new progress here.
+    @discardableResult
+    func commitCompletedSet(entryIndex: Int, setIndex: Int, row: [String: JSONValue], stamp: Double,
+                            clearSetTimer: Bool = false) throws -> WorkoutFlow.SetCompletion? {
+        guard let active = state.backup.active else { throw GymError.noActiveWorkout }
+        if highWaterWorkoutID != active.id { highWaterWorkoutID = active.id; progressHighWater = [:] }
+        var next = state
+        var workout = active.raw
+        var entries = workout["entries"]!.array!
+        var entry = entries[entryIndex].object!
+        var sets = entry["sets"]!.array!
+        sets[setIndex] = .object(row)
+        entry["sets"] = .array(sets)
+        entries[entryIndex] = .object(entry)
+        let profile = next.backup.raw
+        // Upstream folds finished units away in the list layouts only.
+        let layout = workout["workoutView"]?.string ?? profile["workoutView"]?.string ?? "list"
+        let collapse = layout != "cards" && (workout["collapseCompleted"]?.bool ?? (profile["collapseCompleted"]?.bool == true))
+        let cur = workout["cur"]?.number.flatMap { $0.isFinite ? Int(exactly: $0.rounded()) : nil } ?? 0
+        let completion = WorkoutFlow.setCompletion(
+            entries: entries.compactMap(\.object), index: entryIndex, setIndex: setIndex,
+            previousHighWater: progressHighWater[entryIndex] ?? 0,
+            profile: .init(restSec: profile["restSec"]?.number, warmupRestSec: profile["warmupRestSec"]?.number,
+                           nextRestSec: profile["nextRestSec"]?.number, collapseCompleted: collapse),
+            cur: cur, timerRunning: state.restDeadline.map { $0 > stamp } ?? false)
+        if let completion {
+            if let marker = completion.nextEntry { workout["cur"] = .number(Double(marker)) }
+            switch completion.rest {
+            case .keep: break
+            case .stop: next.restDeadline = nil; next.restForEntry = nil
+            case .start(let seconds, _):
+                // "No timer" stops the rest that was running; nothing replaces it.
+                if seconds.isFinite, seconds > 0 {
+                    next.restDeadline = stamp + min(3600, seconds) * 1000
+                    next.restForEntry = entryIndex
+                } else {
+                    next.restDeadline = nil; next.restForEntry = nil
+                }
+            }
+        }
+        workout["entries"] = .array(entries)
+        next.backup.raw["active"] = .object(workout)
+        if clearSetTimer { next.backup.raw["nativeSetTimer"] = .null }
+        try commit(next)
+        if let completion { progressHighWater[entryIndex] = completion.highWater }
+        return completion
+    }
+
+    /// Where Cards and Focus move on their own once the rest for a finished unit has run out
+    /// (#532, #1017): the next unit with work left, its first exercise. Returns the entry the
+    /// marker moved to, or nil when it stays put: no rest owner, a rest still counting down, the
+    /// unit unfinished, the screen already moved on, or the session's last unit. The caller
+    /// decides when a rest has ended.
+    @discardableResult
+    public func advanceAfterRest(now: Date = Date()) throws -> Int? {
+        guard let active = state.backup.active, let forIdx = state.restForEntry,
+              active.entries.indices.contains(forIdx) else { return nil }
+        if let deadline = state.restDeadline, deadline > now.timeIntervalSince1970 * 1000 { return nil }
+        let entries = active.entries.map(\.raw)
+        let cur = Self.marker(active)
+        // #1017: with "Next exercise when the rest ends" on (the default), weighted work moves on too.
+        let every = state.backup.raw["autoNextExercise"]?.bool != false
+        let to = WorkoutFlow.advanceAfterTimedRest(entries, WorkoutFlow.units(entries), forIdx: forIdx, cur: cur) { idx in
+            every || SetSemantics.mode([:], target: entries[idx]["target"]?.object ?? [:]) == "time"
+        }
+        guard let to, to != cur else { return nil }
+        try editActive { $0["cur"] = .number(Double(to)) }
+        return to
     }
     private func updateEntry(_ index: Int, edit: (inout [String: JSONValue]) throws -> Void) throws {
         guard let active = state.backup.active else { throw GymError.noActiveWorkout }

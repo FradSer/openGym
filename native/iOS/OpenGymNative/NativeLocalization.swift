@@ -3,6 +3,11 @@ import Foundation
 import SwiftUI
 import OpenGymCore
 
+/// An error raised by the app's own render layer. The protocol is declared here so this file
+/// never names a type from the SwiftUI render kit, which the command-line model checks
+/// (scripts/verify-native-models.sh) compile without it.
+protocol NativeRenderFailure: LocalizedError {}
+
 enum NativeLocalization {
     static let supportedLanguages = ["en", "zh"]
 
@@ -54,7 +59,7 @@ enum NativeLocalization {
         if let error = error as? OpenGymServiceError {
             return error.errorDescription ?? string("操作未完成", language: language)
         }
-        if error is CSVTransferError || error is DeviceLinkRouteError || error is PasskeyContractError || error is ServerSyncError || error is NativeRender.RenderError {
+        if error is CSVTransferError || error is DeviceLinkRouteError || error is PasskeyContractError || error is ServerSyncError || error is NativeRenderFailure {
             return (error as? LocalizedError)?.errorDescription ?? string("操作未完成", language: language)
         }
         let value = error as NSError

@@ -104,5 +104,9 @@ public struct NativeState: Equatable, Sendable {
     public var backup: OpenGymBackup
     /// Wall-clock deadline in milliseconds. No background tick dependency.
     public var restDeadline: Double?
-    public init(backup: OpenGymBackup = OpenGymBackup(), restDeadline: Double? = nil) { self.backup = backup; self.restDeadline = restDeadline }
+    /// The entry whose set earned the running rest: where an auto-advance starts from.
+    public var restForEntry: Int?
+    public init(backup: OpenGymBackup = OpenGymBackup(), restDeadline: Double? = nil, restForEntry: Int? = nil) {
+        self.backup = backup; self.restDeadline = restDeadline; self.restForEntry = restForEntry
+    }
 }

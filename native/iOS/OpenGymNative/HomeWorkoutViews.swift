@@ -786,7 +786,7 @@ struct SetEditorView: View {
                 }
             }
             Section {
-                Text("保存保留未修改字段；复杂组按实际数据记录，计时请从组旁按钮启动；不运行自动进阶或超级组流程。单侧完成按钮明确同时完成左右两侧。")
+                Text("保存保留未修改字段；复杂组按实际数据记录，计时请从组旁按钮启动；不运行自动进阶。左右侧分别勾选，两侧都完成后这一组才算完成。")
                     .font(.footnote).foregroundStyle(.secondary)
                 Button("保存") {
                     var fields = draft; fields.removeValue(forKey: "done"); fields.removeValue(forKey: "at")

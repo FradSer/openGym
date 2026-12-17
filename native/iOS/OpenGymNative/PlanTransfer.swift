@@ -232,48 +232,22 @@ enum NativePlanTransfer {
     }
     static let starterNames = ["ppl": "推 / 拉 / 腿（3 天）", "upper-lower": "上肢 / 下肢（4 天）", "full-body": "全身（3 天）", "5x5": "5 × 5（3 天）"]
 
-    static func queueIDs(_ backup: OpenGymBackup) -> [String] {
-        let valid = Set(objects(backup.raw["routines"]).map(id)); var seen = Set<String>()
-        return strings(backup.raw["queue"]?.object?["ids"]).filter { valid.contains($0) && seen.insert($0).inserted }
+    /// queue.ts queueOf and queueDone, read for `today`.
+    static func queueIDs(_ backup: OpenGymBackup) -> [String] { WorkoutFlow.queueOf(backup.raw)?.ids ?? [] }
+    static func queueDone(_ backup: OpenGymBackup, today: String = iso()) -> Set<String> {
+        Set(WorkoutFlow.queueDone(backup.raw, today: today))
     }
-    static func queueDone(_ backup: OpenGymBackup) -> Set<String> {
-        guard let queue = backup.raw["queue"]?.object, let since = queue["since"]?.number else { return [] }
-        let starts = queue["startsOn"]?.string ?? iso(Date(timeIntervalSince1970: since / 1000))
-        let routines = objects(backup.raw["routines"])
-        return Set(queueIDs(backup).filter { rid in
-            backup.workouts.contains { workout in
-                let ids = strings(workout.raw["routineIds"] ?? workout.raw["routineId"])
-                guard ids.contains(rid) else { return false }
-                let name = routines.first { id($0) == rid }?["name"]?.string ?? ""
-                return (workout.start ?? 0) >= since ||
-                    (queue["strict"]?.bool != true && workout.date >= starts && workout.name.components(separatedBy: " + ").contains(name))
-            }
-        })
-    }
+    /// rotation.js startNewPass: the first segment of the loop, strict from now, with the old
+    /// pass's future pins swept. The fields to apply, or a refusal the view can show.
     static func startNewPass(_ backup: OpenGymBackup, now: Date = Date()) throws -> [String: JSONValue] {
         guard backup.active == nil else { throw GymError.invalidInput("请先结束进行中的训练，再重开轮次") }
-        guard var rotation = backup.raw["rotation"]?.object, let rid = rotation["id"]?.string else { throw GymError.invalidInput("请先建立轮换") }
-        let valid = Set(objects(backup.raw["routines"]).map(id))
-        let sequence = strings(rotation["sequence"]).filter { $0 == "rest" || valid.contains($0) }
-        guard let first = sequence.firstIndex(where: { $0 != "rest" }) else { throw GymError.invalidInput("轮换没有有效例程") }
-        var ids: [String] = []
-        for value in sequence[first...] {
-            if value == "rest" || ids.contains(value) { break }; ids.append(value)
+        guard backup.raw["rotation"]?.object?["id"]?.string != nil else { throw GymError.invalidInput("请先建立轮换") }
+        var raw = backup.raw
+        guard Rotation.startNewPass(&raw, today: iso(now), now: now.timeIntervalSince1970 * 1000) else {
+            throw GymError.invalidInput("轮换没有有效例程")
         }
-        var since = now.timeIntervalSince1970 * 1000
-        let oldIDs = queueIDs(backup)
-        let oldStart = backup.raw["queue"]?.object?["startsOn"]?.string ?? ""
-        // Past pass future-clock records must not instantly credit a freshly reset pass.
-        for workout in backup.workouts where workout.date >= oldStart {
-            if !Set(strings(workout.raw["routineIds"] ?? workout.raw["routineId"])).isDisjoint(with: Set(oldIDs)) {
-                since = max(since, (workout.start ?? 0) + 1)
-            }
-        }
-        let today = iso(now); var days = backup.raw["dayPlan"]?.object ?? [:]
-        for (date, value) in days where date >= today && oldIDs.contains(value.string ?? "") { days.removeValue(forKey: date) }
-        rotation["at"] = .number(Double(first))
-        let queue: [String: JSONValue] = ["ids": .array(ids.map(JSONValue.string)), "since": .number(since), "startsOn": .string(today), "label": rotation["label"] ?? .string("我的轮换"), "strict": .bool(true), "rotationId": .string(rid)]
-        return ["rotation": .object(rotation), "queue": .object(queue), "dayPlan": .object(days), "scheduleMode": .string("rotation")]
+        return ["rotation": raw["rotation"] ?? .null, "queue": raw["queue"] ?? .null,
+                "dayPlan": raw["dayPlan"] ?? .object([:]), "scheduleMode": .string("rotation")]
     }
     private static let starterData: [String: JSONValue] = (try? JSONDecoder().decode(JSONValue.self, from: Data(starterSource.utf8)))?.object ?? [:]
     static let aliases: [String: String] = (try? JSONDecoder().decode([String: String].self, from: Data(aliasSource.utf8))) ?? [:]

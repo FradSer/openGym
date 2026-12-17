@@ -18,7 +18,7 @@ extension WorkoutRepository {
         copy["entries"] = .array(source.entries.map { e in
             var raw = e.raw; raw["sets"] = .array(e.sets.map { reset(.object($0.raw)) }); raw["topW"] = .null; return .object(raw)
         })
-        var next = state; next.backup.raw["active"] = .object(copy); next.restDeadline = nil; try commit(next)
+        var next = state; next.backup.raw["active"] = .object(copy); next.restDeadline = nil; next.restForEntry = nil; try commit(next)
     }
     /// Edit existing history, not a new workout. Caller holds a draft until Save.
     public func updateWorkout(id: String, fields: [String: JSONValue]) throws {

@@ -30,6 +30,8 @@
   - **Given/When/Then**：Given 本机与目标服务器各有不同 `exWeights` 且服务器 rev=N；When 用户在设置页点"同步"并触发一次上传；Then 客户端 GET rev 得到 N、PUT 带 `baseRev=N`，服务器返回 200 或 409→`mergeStates` 重试≤2 次，双方字段按 stamp 取新值，UI 显示真实 rev 与合并次数，且 `active` 与 token 均不写入导出 JSON。
 
 ### 2. 自动超级组 UI 推进
+> **2026-12-17 已关闭**：规则先对齐上游 1.4.7，再接入产品路径，落点与验收证据见 `PARITY-2026-11-04.md` 同日小节。
+> 逐侧勾选（两侧之间的切换暂停）与"撤销完成"保留正在跑的休息也在同日补齐；仍有的差异只有计时动作的判定不含上游按动作目录判断有氧的 `isCardio`。
 - **上游**：`frontend/src/lib/supersetFlow.js:14-160`；`frontend/src/views/Workout.jsx:20`（导入）、`:1830-1906`（`setProgressHighWater`→`nextUnfinishedUnit`→`supersetFlowStep` 更新 `s.active.cur`、`roundDone` 启动休息）、`:1026-1033`（`advanceAfterTimedRest` 休息结束自动推进）、`:1869-1871`（`collapseCompleted` 折叠后把 `cur` 移到下一单元）。
 - **原生现状**：**源码存在但未接线**。`WorkoutFlow.swift:172` 已有 `supersetFlowStep`，`SetSemantics.swift:103-143` 的 `completeActiveSet` **只接了休息秒数计算**（`restSecFor` / `warmupRestSecFor` / `ownSetRest`），不更新 `active.cur`、不推进单元、不处理 `roundDone`、`advanceAfterTimedRest`。全仓对 `supersetFlowStep`/`stepUnitIndex`/`nextUnfinishedUnit`/`advanceAfterTimedRest` 的调用**只在 `Tests/OpenGymCoreTests/WorkoutFlowTests.swift`**。`OpenGymNativeApp.swift:331` 页脚与 `:341` 明示"不会自动完成组或推进超级组"；`:299-305` 只有手动"上个动作/下个动作"按钮和 `move()`（`:299`）。`HomeSchedule`/`SetSemantics` 接了 `WorkoutFlow.queueOf` 等 9 处，但那是队列/休息，不是训练内导航。
 - **用户可见后果**：做 A1/A2 超级组时，勾完 A1 组不会跳到 A2，必须手动点"下个动作"；组间倒计时归零不会自动前进；`collapseCompleted` 折叠后当前动作不跟着走。超级组训练节奏完全靠手动。
@@ -37,6 +39,7 @@
   - **Given/When/Then**：Given 活跃训练含 `sg="g1"` 的两个动作、各 2 组、`cur=0`；When 勾完动作 0 第 1 组；Then `active.cur` 变为 1 且滚动到该动作，`roundDone` 时启动 `restSecFor` 计算出的休息；再勾完动作 1 第 1 组应回到 `cur=0`；全部组完成后弹结束确认，重复勾选已完成组不重放导航（对齐 `Workout.jsx:1858` 的 `!progress.isNew` 分支）。
 
 ### 3. 队列轮换自动跨段推进
+> **2026-12-17 已关闭**：读取规则对齐上游 1.4.7 的 `queue.ts` / `day-pick.ts`，完训时按 `rotation.js` 重开或推进，"开始新轮""停止当前轮"改走同一套规则；落点与验收证据见 `PARITY-2026-11-04.md` 同日小节。仍未移植：同步合并后的 `refillIfComplete`，以及编辑轮换定义时的即时推进。
 - **上游**：`frontend/src/lib/queue.js:55-209`（`queueOf`/`queueDone`/`queueNext`/`queueView`/`weekTally` 与 DONE RULE）、`frontend/src/lib/rotation.js:258` `startNewPass`、`frontend/src/lib/history.js:505`（`queueNext` 参与记录归类）、`frontend/src/views/Plan.jsx:24,77-123,379-381`。
 - **原生现状**：**源码存在但未接线 + 完全缺失（跨段）**。`WorkoutFlow.swift:258` 有 `queueNext`、`:209-321` 有 `queueOf`/`queueView`/`weekTally`；`HomeSchedule.swift:14-45` 与 `HomeAuxiliaryViews.swift:22-29` 接了只读队列与周计数。`PlanTransfer.swift:244` 有 `startNewPass`。但 `PlanLibraryViews.swift:266,278-284` 的"开始新轮"明确"从第一阶段重开"，且 `:278` 原文："**自动跨段推进尚未移植；重开按钮从第一段开始，不冒充下一段**"；`queueNext` 在完成训练时无人调用。
 - **用户可见后果**：一轮 PPL 走完 Push 后，队列不会自动指向 Pull，周计划/首页"今日有效例程"停在旧段或需人工重开；`weekTally` 的 done/planned 与实际推进脱节。
